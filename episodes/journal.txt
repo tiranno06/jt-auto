@@ -1,72 +1,124 @@
-Modal : 0.75 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 0.67 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@vincedessine/video/7703615943876005153) : on passe directement à la suite
-Chaîne : vidéo 4/10 lancée
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : caserne (police barracks briefing room with metal lockers a), matin, temps normal, ambiance calme, niveau moyen, bruits entendus : scream
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : moment : matin -> soir (dit dans le dialogue); panneaux : CRS, PLANNING -> — (pas d'enseigne dans « caserne ») (corrigé)
-    correction : moment : matin -> soir (dit dans le dialogue)
-    correction : panneaux : CRS, PLANNING -> — (pas d'enseigne dans « caserne »)
-  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@yan_animation0/video/7675422913217957153) : on passe directement à la suite
+Chaîne : vidéo 3/10 lancée
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  Gemini : gemini-2.5-flash n'existe plus (404), plus appelé pendant 7 jours
+  fiche de tournage : gemini-2.5-flash n'a pas répondu (HTTP Error 404: Not Found)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (small living room with beige walls and a wall cloc), jour, temps normal, ambiance dispute, niveau modeste, bruits entendus : crying, kiss, laughter
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : panneaux : IL EST QUELLE HEURE? -> — (pas d'enseigne dans « salon ») (corrigé)
+    correction : panneaux : IL EST QUELLE HEURE? -> — (pas d'enseigne dans « salon »)
+  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur) : repliques.19.objet : verre -> None (Le dialogue à la réplique 19 ne mentionne aucun verre, le verre est mentionné à la réplique 20.) (corrigé)
+    correction : repliques.19.objet : verre -> None (Le dialogue à la réplique 19 ne mentionne aucun verre, le verre est mentionné à la réplique 20.)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-  jeu du dessin animé lu par Gemini : presentateur 3 expression(s), invite 2 expression(s)
-Sketch : « MOTIVATION DU LUNDI CRS », 6 répliques
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 569/978 [00:00<00:00, 5671.99it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5627.87it/s]
-  Grounding DINO : 12 images regardées, jusqu'à 3 personne(s) ensemble
-  décor semi-réaliste 0 (cadré ×1.65, pieds au sol) : [semi] police barracks briefing room with metal lockers and 
+  jeu du dessin animé lu par Gemini : presentateur 13 expression(s), invite 7 expression(s)
+Sketch : « MARIAGE CONFUS », 22 répliques
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 562/978 [00:00<00:00, 5619.28it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5612.31it/s]
+  Grounding DINO : 52 images regardées, jusqu'à 3 personne(s) ensemble
+  décor 0 : tirage 1/2 choisi par Gemini (fiche de tournage)
+  décor 0 : notes de beauté des tirages [5.974, 6.457]
+  décor semi-réaliste 0 (cadré ×1.70, pieds au sol) : [semi] small living room with beige walls and a wall clock w
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796161670.648377    3829 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796160623.602894    3835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796161672.133419    3829 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796160625.119971    3835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3047424/3244808[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2670592/6040200[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m4112384/6040200[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 0us/step[1m5373952/6040200[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-montage : 1 plans (0.0:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.1:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['caserne'], tenues presentateur=uniforme, invite=uniforme, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 20.8 s, 6 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-montage : 1 plans (0.0:large>pre/coupe)
+studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=robe, 1 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 80.4 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+Contrôle image : 5 défaut(s) — 19.75 s tete_coupee (presentateur), 54.75 s tete_coupee (presentateur), 55.25 s tete_coupee (presentateur), 55.75 s tete_coupee (presentateur), 58.25 s tete_coupee (presentateur)
+Pré-jury (avant de dessiner) : réaction « regard_camera » à la réplique 22
+montage : 1 plans (0.1:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['caserne'], tenues presentateur=uniforme, invite=uniforme, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 20.8 s, 6 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 1 machine(s) d'aide + celle-ci (2 morceaux de ~623 images)
-  morceau 623–1246 reçu d'une machine d'aide
-  dessin partagé terminé en 2.7 min
+studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=robe, 1 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 80.4 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+Contrôle image : 5 défaut(s) — 19.75 s tete_coupee (presentateur), 54.75 s tete_coupee (presentateur), 55.25 s tete_coupee (presentateur), 55.75 s tete_coupee (presentateur), 58.25 s tete_coupee (presentateur)
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1206 images)
+  morceau 1206–2413 reçu d'une machine d'aide
+  morceau 2413–3620 reçu d'une machine d'aide
+  morceau 3620–4826 reçu d'une machine d'aide
+  dessin partagé terminé en 8.1 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.4/10 — Humoriste 7.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le décor de caserne militaire ne correspond pas à l'ambiance des CRS de l'original.; 1.2 s Les tenues des personnages manquent de détails distinctifs par rapport aux CRS originaux. | Ingénieur du son 8.6/10 :  | Spectateur TikTok 7.6/10 : 
-Manque par rapport à la vidéo d'origine : Manque les collègues CRS en arrière-plan comme dans la vidéo originale.
+Jury : 5 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.8/10 — Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 19.8 s tête de presentateur coupée par le bord de l'image (large); 54.8 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 6.0/10 : 1 s Le décor d'origine comporte un écriteau explicite et un décor spécifique.; 1 s Décor simplifié par rapport à l'original | Ingénieur du son 8.6/10 :  | Spectateur TikTok 7.8/10 : 
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.18 s (mesure seulement : le son n'est jamais déplacé)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (5 remarque(s))
+  transcription Groq (Whisper, gratuit) : 195 mots
+  karaoké contrôlé à l'oreille : 123 mots, écart médian 0.08 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 76 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 22 % des phrases (répliques 8, 12, 15)
+  6 remarque(s) légère(s) gardée(s) au journal seulement : 13.6 s sous-titre « Hé, mon Dieu. » mais on entend « mons ; 19.8 s tete coupee (presentateur) ; 54.8 s tete coupee (presentateur) ; 55.2 s tete coupee (presentateur) ; 55.8 s tete coupee (presentateur) ; 58.2 s tete coupee (presentateur)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Il y a deux filles et non une seule personne invitée. ; 16.1 s l'image de l'original montre l'autre personne parler pendant
+Compte rendu (tour 1, confiance 76/100) : corrections demandées au robot :
+- à 0.0 s : Il y a deux filles et non une seule personne invitée.
+- à 19.8 s : tête de presentateur coupée par le bord de l'image (large)
+- à 54.8 s : tête de presentateur coupée par le bord de l'image (large)
+- à 1.0 s : Le décor d'origine comporte un écriteau explicite et un décor spécifique.
+- à 1.0 s : Décor simplifié par rapport à l'original
+Remarque comprise : L'auteur signale qu'il faut deux personnages féminins au lieu d'une seule invitée, corriger le cadrage de la tête du présentateur à 19.8 s et 54.8 s, et rétablir le décor original avec son écriteau.
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : un_seul, casting, casting, lieu
+Compte rendu : réplique 8 -> presentateur (image de l'original) ; réplique 15 -> presentateur (image de l'original) ; invite : humain ; envoyee : humain ; casting de invite : age 45, taille 1.0, barbe aucune ; casting de envoyee : age 25, taille 1.0, barbe rien
+montage : 1 plans (0.1:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=robe, 1 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 80.4 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  image 300/4826 (4 processeurs)
+  image 600/4826
+  image 900/4826
+  image 1200/4826
+  image 1500/4826
+  image 1800/4826
+  image 2100/4826
+  image 2400/4826
+  image 2700/4826
+  image 3000/4826
+  image 3300/4826
+  image 3600/4826
+  image 3900/4826
+  image 4200/4826
+  image 4500/4826
+  image 4800/4826
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 66 mots
-  karaoké contrôlé à l'oreille : 66 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 97 %)
+  transcription Groq (Whisper, gratuit) : 195 mots
+  karaoké contrôlé à l'oreille : 123 mots, écart médian 0.08 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 76 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  1 remarque(s) légère(s) gardée(s) au journal seulement : 13.6 s sous-titre « Hé, mon Dieu. » mais on entend « écou
 Contrôle de la vidéo finie : 0 point(s) à vérifier
-  LanguageTool : 1 faute(s) d'orthographe corrigée(s) (accents, accords muets)
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.2/10 — Humoriste 6.8/10 :  | Réalisateur 7.0/10 :  | Directeur artistique 5.0/10 : 0.4 s L'invité est un adulte alors qu'il est appelé mon fils; invite est appelé « fiston / mon fils » mais il est dessiné en adulte | Ingénieur du son 7.0/10 :  | Spectateur TikTok 5.8/10 : 
+Manque par rapport à la vidéo d'origine : La disposition des personnages sur le canapé diffère de l'original à plusieurs moments (notamment les plans de groupe)
+Corrections tirées des remarques du jury : lieux_separes
+Compte rendu corrigé : confiance 76 → 100/100, jury 6.2/10
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×5, groq ×1, appels = {'gemini': 5, 'groq': 1}, epuisees = [], quota = {'groq': {'reste_jour': 997, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 9646, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 102, 'total_usd': 0.032, 'modal_mesure_usd': 0.07}
-⏱️ Temps par étape : Installation de la machine 1.5 min, Démarrage du robot 0.2 min, Écoute du son TikTok 1.4 min, Décors 1.7 min, Dessin des images 3.4 min, Contrôle qualité par le jury 1.3 min, Contrôle de la vidéo finie 0.7 min, Corrections du compte rendu 0.2 min
-Quota de l'API GitHub : 4761 appels restants
-OK : sortie/2026-12-01_22h46_emission.mp4 (21 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×2, appels = {'gemini': 11, 'groq': 2}, epuisees = [], quota = {'groq': {'reste_jour': 995, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 32835, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 409, 'total_usd': 0.127, 'modal_mesure_usd': 0.27}
+⏱️ Étapes plus lentes que d'habitude : Corrections du compte rendu 16 min (d'habitude 1 min)
+⏱️ Temps par étape : Installation de la machine 1.5 min, Démarrage du robot 5.2 min, Écoute du son TikTok 0.7 min, Décors 6.8 min, Dessin des images 10.0 min, Contrôle qualité par le jury 4.1 min, Contrôle de la vidéo finie 1.5 min, Corrections du compte rendu 16.9 min
+Quota de l'API GitHub : 4657 appels restants
+OK : sortie/2026-12-01_22h23_emission.mp4 (81 s)
