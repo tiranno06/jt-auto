@@ -6,17 +6,18 @@
  "invite_role": "Expert (fictif)",
  "invite_look": "chauve",
  "lieu_direct": "Assemblée",
- "titre_accroche": "POV : Absence gérée",
- "question": "Team dentiste ou team entraînement de foot ?",
+ "titre_accroche": "POV : Quand tu préviens ton prof",
+ "question": "Team prof au bout de sa vie ou team élève intenable ? 🎒",
  "running_gag": "",
  "verite": "",
  "repliques": [
   {
-   "p": "envoyee",
+   "p": "presentateur",
    "t": "Au fait j'ai oublié de vous dire, demain je serai pas là de 9 à 10 parce que j'ai rendez-vous chez le dentiste.",
    "_deb": 0.14,
-   "_fin": 4.348,
+   "_fin": 4.368,
    "d": "[neutral] Au fait j'ai oublié de vous dire, demain je serai pas là de 9 à 10 parce que j'ai rendez-vous chez le dentiste.",
+   "objet": "stylo",
    "_mots": [
     [
      "Au",
@@ -65,7 +66,7 @@
     ],
     [
      "serai",
-     1.623,
+     1.603,
      1.743
     ],
     [
@@ -86,7 +87,7 @@
     [
      "9",
      2.18,
-     2.4
+     2.38
     ],
     [
      "à",
@@ -131,187 +132,180 @@
     [
      "dentiste.",
      3.847,
-     4.208
+     4.228
     ]
    ],
-   "objet": "verre",
    "_geste": "explique"
   },
   {
    "p": "invite",
-   "t": "Quoi.",
-   "_deb": 4.348,
-   "_fin": 4.508,
-   "d": "[choc] Quoi.",
+   "t": "Quoi. Non. Non. Non. Non. Non.",
+   "_deb": 4.388,
+   "_fin": 6.773,
+   "d": "[shocked] Quoi. Non. Non. Non. Non. Non.",
    "_mots": [
     [
      "Quoi.",
      0.0,
-     0.16
-    ]
-   ],
-   "_geste": "desespoir"
-  },
-  {
-   "p": "invite",
-   "t": "Non. Non. Non. Putain.",
-   "_deb": 4.508,
-   "_fin": 6.653,
-   "d": "[desespoir] Non. Non. Non. Putain.",
-   "_mots": [
-    [
-     "Non.",
-     0.0,
-     1.262
+     0.12
     ],
     [
      "Non.",
-     1.283,
-     1.463
+     0.12,
+     1.383
     ],
     [
-     "Non",
-     1.503,
-     1.532
+     "Non.",
+     1.383,
+     1.583
     ],
     [
-     "",
-     1.532,
-     1.924
+     "Non.",
+     1.623,
+     1.824
     ],
     [
-     "Putain.",
-     1.924,
-     2.145
+     "Non.",
+     2.184,
+     2.265
+    ],
+    [
+     "Non.",
+     2.305,
+     2.385
     ]
    ],
    "objet": "verre",
-   "_signe": "veine",
+   "_geste": "desespoir"
+  },
+  {
+   "p": "envoyee",
+   "t": "Putain.",
+   "_deb": 6.793,
+   "_fin": 6.913,
+   "d": "[annoyed] Putain.",
+   "_mots": [
+    [
+     "Putain.",
+     0.0,
+     0.12
+    ]
+   ],
    "_geste": "facepalm"
   },
   {
    "p": "invite",
-   "t": "Putain.",
-   "_deb": 7.8,
-   "_fin": 8.7,
-   "d": "[colere] Putain.",
-   "_mots": [
-    [
-     "Putain.",
-     0.0,
-     0.9
-    ]
-   ],
-   "_geste": "gratte_tete"
-  },
-  {
-   "p": "presentateur",
-   "t": "Putain.",
-   "_deb": 8.7,
-   "_fin": 10.04,
-   "d": "[colere] Putain.",
+   "t": "Putain. Putain.",
+   "_deb": 8.72,
+   "_fin": 10.1,
+   "d": "[annoyed] Putain. Putain.",
    "_voix_corrigee": true,
    "_mots": [
     [
      "Putain.",
      0.0,
-     1.34
+     0.34
+    ],
+    [
+     "Putain.",
+     0.34,
+     1.38
     ]
    ],
    "objet": "verre",
-   "_geste": "mains_hanches"
+   "_geste": "gratte_tete"
   },
   {
-   "p": "presentateur",
+   "p": "envoyee",
    "t": "Désolé. On se calme, on se calme. C'est pas grave, c'est une heure.",
-   "_deb": 10.46,
-   "_fin": 14.146,
-   "d": "[explique] Désolé. On se calme, on se calme. C'est pas grave, c'est une heure.",
+   "_deb": 10.6,
+   "_fin": 14.127,
+   "d": "[calm] Désolé. On se calme, on se calme. C'est pas grave, c'est une heure.",
+   "_voix_corrigee": true,
    "_mots": [
     [
      "Désolé.",
      0.0,
-     0.8
+     0.2
     ],
     [
      "On",
-     0.961,
-     1.001
+     0.822,
+     0.862
     ],
     [
      "se",
-     1.102,
-     1.182
+     0.962,
+     1.042
     ],
     [
      "calme,",
-     1.302,
-     1.643
+     1.162,
+     1.503
     ],
     [
      "on",
-     1.803,
-     1.843
+     1.663,
+     1.703
     ],
     [
      "se",
-     1.923,
-     2.003
+     1.783,
+     1.864
     ],
     [
      "calme.",
-     2.103,
-     2.364
+     1.964,
+     2.224
     ],
     [
      "C'est",
-     2.544,
-     2.905
+     2.405,
+     2.505
     ],
     [
      "pas",
-     2.945,
-     3.025
+     2.805,
+     2.885
     ],
     [
      "grave,",
-     3.045,
-     3.266
+     2.906,
+     3.126
     ],
     [
      "c'est",
-     3.306,
-     3.386
+     3.146,
+     3.246
     ],
     [
      "une",
-     3.406,
-     3.486
+     3.266,
+     3.346
     ],
     [
      "heure.",
-     3.506,
-     3.686
+     3.366,
+     3.527
     ]
    ],
    "_geste": "explique"
   },
   {
-   "p": "invite",
-   "t": "Bah monsieur j'en profite, le 27 d'heure l'après-midi je suis pas là.",
+   "p": "envoyee",
+   "t": "Bah monsieur j'en profite, le 27 d'heure à l'après-midi je suis pas là.",
    "_deb": 14.507,
-   "_fin": 16.534,
-   "d": "[sceptique] Bah monsieur j'en profite, le 27 d'heure l'après-midi je suis pas là.",
-   "objet": "stylo",
+   "_fin": 16.535,
+   "d": "[neutral] Bah monsieur j'en profite, le 27 d'heure à l'après-midi je suis pas là.",
    "_mots": [
     [
      "Bah",
      0.0,
-     0.16
+     0.161
     ],
     [
      "monsieur",
-     0.16,
+     0.161,
      0.361
     ],
     [
@@ -322,7 +316,7 @@
     [
      "profite,",
      0.501,
-     0.781
+     0.782
     ],
     [
      "le",
@@ -332,47 +326,52 @@
     [
      "27",
      1.113,
-     1.143
+     1.133
     ],
     [
      "d'heure",
-     1.143,
-     1.445
+     1.064,
+     1.446
+    ],
+    [
+     "à",
+     1.466,
+     1.486
     ],
     [
      "l'après-midi",
-     1.485,
-     1.766
+     1.486,
+     1.767
     ],
     [
      "je",
-     1.766,
-     1.806
+     1.767,
+     1.807
     ],
     [
      "suis",
-     1.806,
-     1.886
+     1.807,
+     1.888
     ],
     [
      "pas",
-     1.907,
-     1.967
+     1.908,
+     1.968
     ],
     [
      "là.",
-     1.987,
-     2.027
+     1.988,
+     2.028
     ]
    ],
-   "_geste": "haussement"
+   "_geste": "explique"
   },
   {
-   "p": "invite",
+   "p": "envoyee",
    "t": "Ah bon. Ouais je suis pas là, rien à faire.",
-   "_deb": 16.534,
-   "_fin": 18.503,
-   "d": "[fier] Ah bon. Ouais je suis pas là, rien à faire.",
+   "_deb": 16.535,
+   "_fin": 18.504,
+   "d": "[neutral] Ah bon. Ouais je suis pas là, rien à faire.",
    "_mots": [
     [
      "Ah",
@@ -387,12 +386,12 @@
     [
      "Ouais",
      0.964,
-     1.105
+     1.065
     ],
     [
      "je",
-     1.105,
-     1.145
+     1.085,
+     1.125
     ],
     [
      "suis",
@@ -428,11 +427,11 @@
    "_geste": "explique"
   },
   {
-   "p": "invite",
+   "p": "envoyee",
    "t": "Entraînement de foot à la mosquée je peux pas, j'ai pas décalé.",
-   "_deb": 18.784,
-   "_fin": 20.292,
-   "d": "[ferme] Entraînement de foot à la mosquée je peux pas, j'ai pas décalé.",
+   "_deb": 18.785,
+   "_fin": 20.293,
+   "d": "[neutral] Entraînement de foot à la mosquée je peux pas, j'ai pas décalé.",
    "_mots": [
     [
      "Entraînement",
@@ -442,11 +441,11 @@
     [
      "de",
      0.281,
-     0.321
+     0.322
     ],
     [
      "foot",
-     0.321,
+     0.322,
      0.422
     ],
     [
@@ -457,7 +456,7 @@
     [
      "la",
      0.502,
-     0.542
+     0.543
     ],
     [
      "mosquée",
@@ -467,31 +466,31 @@
     [
      "je",
      0.804,
-     0.884
+     0.846
     ],
     [
      "peux",
-     0.884,
-     0.964
+     0.846,
+     0.966
     ],
     [
      "pas,",
-     0.984,
-     1.045
+     0.966,
+     1.086
     ],
     [
      "j'ai",
-     1.107,
-     1.167
+     1.086,
+     1.147
     ],
     [
      "pas",
-     1.207,
-     1.267
+     1.167,
+     1.287
     ],
     [
      "décalé.",
-     1.287,
+     1.307,
      1.508
     ]
    ],
@@ -500,10 +499,10 @@
   },
   {
    "p": "invite",
-   "t": "Oh non.",
-   "_deb": 20.693,
-   "_fin": 21.014,
-   "d": "[choc] Oh non.",
+   "t": "Oh non. Non non non Jawad, non. Attends tu préviens une semaine à l'avance, non.",
+   "_deb": 20.694,
+   "_fin": 25.186,
+   "d": "[colere] Oh non. Non non non Jawad, non. Attends tu préviens une semaine à l'avance, non.",
    "_mots": [
     [
      "Oh",
@@ -514,93 +513,83 @@
      "non.",
      0.16,
      0.321
-    ]
-   ],
-   "_geste": "facepalm"
-  },
-  {
-   "p": "presentateur",
-   "t": "Non non non JAWED, non. Attends tu préviens une semaine à l'avance, non.",
-   "_deb": 21.636,
-   "_fin": 25.185,
-   "d": "[enerve] Non non non JAWED, non. Attends tu préviens une semaine à l'avance, non.",
-   "_mots": [
+    ],
     [
      "Non",
-     0.0,
-     0.14
+     0.942,
+     1.083
     ],
     [
      "non",
-     0.26,
-     0.361
+     1.203,
+     1.303
     ],
     [
      "non",
-     0.441,
-     0.581
+     1.383,
+     1.524
     ],
     [
-     "JAWED,",
-     0.681,
-     1.042
+     "Jawad,",
+     1.624,
+     1.985
     ],
     [
      "non.",
-     1.123,
-     1.283
+     2.065,
+     2.226
     ],
     [
      "Attends",
-     1.544,
-     2.005
+     2.486,
+     2.948
     ],
     [
      "tu",
-     2.005,
-     2.065
+     2.948,
+     3.008
     ],
     [
      "préviens",
-     2.105,
-     2.366
+     3.048,
+     3.309
     ],
     [
      "une",
-     2.366,
-     2.466
+     3.309,
+     3.409
     ],
     [
      "semaine",
-     2.486,
-     2.687
+     3.429,
+     3.63
     ],
     [
      "à",
-     2.707,
-     2.747
+     3.65,
+     3.69
     ],
     [
      "l'avance,",
-     2.787,
-     3.289
+     3.73,
+     4.231
     ],
     [
      "non.",
-     3.389,
-     3.549
+     4.332,
+     4.492
     ]
    ],
    "objet": "verre",
    "_signe": "veine",
-   "_geste": "pointe_d"
+   "_geste": "desespoir"
   },
   {
-   "p": "presentateur",
+   "p": "envoyee",
    "t": "Ah ça vous fait rien que Jawad soit pas là demain après-midi.",
-   "_deb": 25.867,
-   "_fin": 27.465,
-   "d": "[sceptique] Ah ça vous fait rien que Jawad soit pas là demain après-midi.",
+   "_deb": 25.868,
+   "_fin": 27.477,
+   "d": "[annoyed] Ah ça vous fait rien que Jawad soit pas là demain après-midi.",
    "_mots": [
     [
      "Ah",
@@ -609,12 +598,12 @@
     ],
     [
      "ça",
-     0.101,
-     0.161
+     0.1,
+     0.16
     ],
     [
      "vous",
-     0.201,
+     0.2,
      0.281
     ],
     [
@@ -625,42 +614,42 @@
     [
      "rien",
      0.421,
-     0.562
+     0.543
     ],
     [
      "que",
-     0.562,
-     0.642
+     0.543,
+     0.624
     ],
     [
      "Jawad",
-     0.642,
-     0.746
+     0.624,
+     0.805
     ],
     [
      "soit",
-     0.746,
-     0.949
+     0.825,
+     0.925
     ],
     [
      "pas",
-     0.949,
-     1.03
+     0.946,
+     1.026
     ],
     [
      "là",
-     1.05,
-     1.131
+     1.046,
+     1.126
     ],
     [
      "demain",
-     1.131,
-     1.314
+     1.126,
+     1.307
     ],
     [
      "après-midi.",
-     1.314,
-     1.598
+     1.307,
+     1.609
     ]
    ],
    "objet": "telephone",
@@ -669,46 +658,47 @@
   {
    "p": "invite",
    "t": "Ah oui.",
-   "_deb": 29.256,
-   "_fin": 29.521,
-   "d": "[neutre] Ah oui.",
+   "_deb": 27.98,
+   "_fin": 29.507,
+   "d": "[neutral] Ah oui.",
+   "_voix_corrigee": true,
    "_mots": [
     [
      "Ah",
      0.0,
-     0.061
+     1.32
     ],
     [
      "oui.",
-     0.122,
-     0.265
+     1.387,
+     1.527
     ]
    ],
    "objet": "telephone",
-   "_geste": "stop"
+   "_geste": "haussement"
   },
   {
-   "p": "presentateur",
+   "p": "invite",
    "t": "Oh non.",
-   "_deb": 31.314,
+   "_deb": 31.315,
    "_fin": 31.598,
    "d": "[colere] Oh non.",
    "_mots": [
     [
      "Oh",
      0.0,
-     0.041
+     0.04
     ],
     [
      "non.",
-     0.041,
-     0.284
+     0.04,
+     0.283
     ]
    ],
-   "_geste": "desespoir"
+   "_geste": "facepalm"
   },
   {
-   "p": "presentateur",
+   "p": "invite",
    "t": "Oh non.",
    "_deb": 33.512,
    "_fin": 33.773,
@@ -725,14 +715,14 @@
      0.261
     ]
    ],
-   "_geste": "desespoir"
+   "_geste": "facepalm"
   },
   {
-   "p": "envoyee",
+   "p": "presentateur",
    "t": "Et moi j'ai dit que j'allais partir et tout le monde s'en fout.",
    "_deb": 34.658,
    "_fin": 36.93,
-   "d": "[pleurs] Et moi j'ai dit que j'allais partir et tout le monde s'en fout.",
+   "d": "[sad] Et moi j'ai dit que j'allais partir et tout le monde s'en fout.",
    "_mots": [
     [
      "Et",
@@ -803,41 +793,42 @@
    "_geste": "explique"
   },
   {
-   "p": "presentateur",
+   "p": "envoyee",
    "t": "Ah tu pars",
    "_deb": 37.276,
    "_fin": 37.724,
-   "d": "[boude] Ah tu pars",
+   "d": "[shocked] Ah tu pars",
    "chute": true,
    "_mots": [
     [
      "Ah",
      0.0,
-     0.102
+     0.101
     ],
     [
      "tu",
-     0.102,
+     0.101,
      0.163
     ],
     [
      "pars",
-     0.224,
+     0.203,
      0.448
     ]
    ],
-   "_geste": "haussement"
+   "_geste": "explique"
   }
  ],
  "bandeau": [],
  "gag": null,
- "legende": "Quand quelqu'un annonce une absence et que ça part totalement en vrille dans la classe.",
+ "legende": "Quand personne n'en a rien à faire de ton absence.",
  "hashtags": [
   "petitsdramas",
   "humour",
   "ecole",
-  "sketch",
-  "drole"
+  "prof",
+  "eleve",
+  "skit"
  ],
  "sources": [
   "https://www.tiktok.com/@jawedyoussef/video/7629004248348511510"
@@ -860,121 +851,117 @@
     11,
     12,
     13,
-    14,
-    15,
-    16
+    14
    ],
    "lieu": "",
    "son": "",
    "duree": 0.0,
-   "decor": "bright modern university amphitheater with wooden desks and rows of seats with wooden student desks, whiteboard on wall, notebooks and pens",
-   "titre": "Les excuses des eleves"
+   "decor": "small high school classroom with desks and chairs with wooden school desks, blackboard on wall, students sitting down",
+   "titre": "La salle de classe"
   }
  ],
- "commentaire": "Vous auriez réagi comment à sa place ? 😅",
+ "commentaire": "Quel élève ferait ça ? 😂",
  "studio": {
+  "objets": [
+   {
+    "objet": "stylo",
+    "replique": 0
+   }
+  ],
+  "lieux": [
+   "classe"
+  ],
+  "cadence": "rapide",
+  "personnages": {
+   "presentateur": {
+    "age": 25,
+    "corpulence": 0.32,
+    "espece": "humain",
+    "genre": "f",
+    "taille": 1,
+    "genre_vu": "f",
+    "cheveux": "court",
+    "barbe": "aucune"
+   },
+   "invite": {
+    "age": 30,
+    "corpulence": 0.32,
+    "espece": "humain",
+    "genre": "h",
+    "taille": 1.0,
+    "genre_vu": "h",
+    "cheveux": "court",
+    "barbe": "trois_jours"
+   },
+   "envoyee": {
+    "age": 28,
+    "corpulence": 0.32,
+    "espece": "humain",
+    "genre": "h",
+    "taille": 1.0,
+    "genre_vu": "h",
+    "barbe": "aucune"
+   },
+   "narrateur": {
+    "genre_vu": "h"
+   }
+  },
+  "metiers": {
+   "invite": "enseignant"
+  },
+  "ambiances": [
+   "poussiere"
+  ],
+  "gags": [],
+  "moment": "jour",
   "costumes": {
    "presentateur": {
-    "bas": "jean",
-    "c_haut": "blanc",
+    "bas": "pantalon",
+    "c_haut": [
+     200,
+     200,
+     255
+    ],
+    "chaussures": "baskets",
+    "cheveux": "long",
+    "details": [
+     "rouge_levres"
+    ],
+    "haut": "blouse_dentaire",
+    "motif": "uni"
+   },
+   "invite": {
+    "bas": "pantalon",
+    "c_haut": [
+     180,
+     180,
+     180
+    ],
     "chaussures": "baskets",
     "cheveux": "court",
     "details": [
      "lunettes_soleil"
     ],
-    "haut": "tshirt",
-    "motif": "uni"
-   },
-   "invite": {
-    "bas": "pantalon",
-    "c_haut": "noir",
-    "chaussures": "ville",
-    "cheveux": "court",
-    "details": [],
-    "haut": "pull",
+    "haut": "uniforme_scolaire",
     "motif": "uni"
    },
    "envoyee": {
-    "bas": "pantalon",
-    "c_haut": "noir",
+    "bas": "jean",
+    "c_haut": [
+     180,
+     180,
+     180
+    ],
+    "chapeau": "casquette",
     "chaussures": "baskets",
-    "cheveux": "long",
-    "c_cheveux": "brun",
-    "details": [],
-    "haut": "blouson",
+    "cheveux": "court",
+    "details": [
+     "chaine"
+    ],
+    "haut": "uniforme_scolaire",
     "motif": "uni"
    }
   },
-  "gags": [
-   "Post-it sur le tableau : 'Attention prof strict !'"
-  ],
-  "moment": "jour",
-  "ambiances": [
-   "poussiere"
-  ],
-  "personnages": {
-   "presentateur": {
-    "age": 35,
-    "corpulence": 0.32,
-    "genre": "h",
-    "taille": 1.0,
-    "genre_vu": "h",
-    "cheveux": "court",
-    "barbe": "trois_jours"
-   },
-   "invite": {
-    "age": 28,
-    "corpulence": 0.32,
-    "genre": "h",
-    "taille": 1.0,
-    "genre_vu": "h",
-    "cheveux": "boucles",
-    "barbe": "trois_jours"
-   },
-   "envoyee": {
-    "age": 30,
-    "corpulence": 0.32,
-    "genre": "f",
-    "taille": 1.1,
-    "genre_vu": "f",
-    "cheveux": "long",
-    "barbe": "aucune"
-   },
-   "narrateur": {
-    "genre_vu": "f"
-   }
-  },
-  "plans": [
-   {
-    "mouvement": "fixe",
-    "plan": "moyen",
-    "replique": 0
-   },
-   {
-    "replique": 5,
-    "plan": "serre",
-    "mouvement": "zoom_choc"
-   },
-   {
-    "replique": 10,
-    "plan": "large",
-    "mouvement": "epaule"
-   }
-  ],
-  "cadence": "rapide",
-  "objets": [
-   {
-    "objet": "telephone",
-    "replique": 2
-   },
-   {
-    "objet": "stylo",
-    "replique": 6
-   }
-  ],
-  "lieux": [
-   "amphi"
-  ],
   "tenues_fiche": {
    "envoyee": {
     "tenue": "normale",
@@ -986,7 +973,7 @@
    },
    "invite": {
     "tenue": "normale",
-    "haut": "blouson",
+    "haut": "pull",
     "c_haut": "noir",
     "c_cheveux": "brun",
     "lunettes": false,
@@ -994,8 +981,8 @@
    },
    "presentateur": {
     "tenue": "normale",
-    "haut": "col_roule",
-    "c_haut": "noir",
+    "haut": "tshirt",
+    "c_haut": "blanc",
     "c_cheveux": "brun",
     "lunettes": false,
     "etats": []
@@ -1017,7 +1004,7 @@
    {
     "replique": 2,
     "emotion": "colere",
-    "intensite": 3,
+    "intensite": 2,
     "geste": "facepalm"
    },
    {
@@ -1027,16 +1014,16 @@
     "geste": "gratte_tete"
    },
    {
-    "replique": 4,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "mains_hanches"
+    "replique": 5,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
    },
    {
     "replique": 6,
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "haussement"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
    },
    {
     "replique": 7,
@@ -1046,93 +1033,71 @@
    },
    {
     "replique": 8,
-    "emotion": "neutre",
-    "intensite": 2,
-    "geste": "explique"
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": "desespoir"
    },
    {
     "replique": 9,
-    "emotion": "choc",
-    "intensite": 3,
-    "geste": "facepalm"
-   },
-   {
-    "replique": 10,
-    "emotion": "colere",
-    "intensite": 3,
-    "geste": "pointe_d"
-   },
-   {
-    "replique": 11,
-    "emotion": "neutre",
+    "emotion": "sceptique",
     "intensite": 1,
     "geste": "explique"
    },
    {
-    "replique": 12,
+    "replique": 10,
     "emotion": "neutre",
-    "intensite": 2,
-    "geste": "stop"
+    "intensite": 1,
+    "geste": "haussement"
    },
    {
-    "replique": 13,
+    "replique": 11,
     "emotion": "choc",
-    "intensite": 3,
-    "geste": "desespoir"
+    "intensite": 2,
+    "geste": "facepalm"
+   },
+   {
+    "replique": 12,
+    "emotion": "choc",
+    "intensite": 2,
+    "geste": "facepalm"
    },
    {
     "replique": 14,
-    "emotion": "choc",
-    "intensite": 3,
-    "geste": "desespoir"
-   },
-   {
-    "replique": 16,
     "emotion": "sceptique",
     "intensite": 1,
-    "geste": "haussement"
+    "geste": "explique"
+   },
+   {
+    "replique": 4,
+    "emotion": "calme",
+    "geste": "mouvement_personnage",
+    "intensite": "moderee"
    }
   ],
   "reactions": [
    {
-    "n": 0,
-    "qui": "invite",
-    "mot": "dentiste",
-    "reaction": "choque"
-   },
-   {
-    "n": 6,
-    "qui": "presentateur",
-    "mot": "midi",
+    "n": 13,
+    "qui": "envoyee",
+    "mot": "partir",
     "reaction": "yeux_au_ciel"
-   },
-   {
-    "n": 10,
-    "qui": "invite",
-    "mot": "avance",
-    "reaction": "gene"
-   },
-   {
-    "n": 15,
-    "qui": "invite",
-    "mot": "fout",
-    "reaction": "sourire_coin"
    }
   ],
   "animations": [],
-  "panneaux": [],
+  "panneaux": [
+   "Classe de seconde"
+  ],
   "ecran_tel": "",
-  "lumiere_ambiance": "bright natural daylight from large windows",
+  "lumiere_ambiance": "bright fluorescent classroom lighting",
   "interieur": true,
   "decor_fiche": {
-   "lieu": "amphi",
-   "lieu_precis": "bright modern university amphitheater with wooden desks and rows of seats",
+   "lieu": "classe",
+   "lieu_precis": "small high school classroom with desks and chairs",
    "details": [
-    "wooden student desks",
-    "whiteboard on wall",
-    "notebooks and pens"
+    "wooden school desks",
+    "blackboard on wall",
+    "students sitting down"
    ],
-   "niveau": "moyen",
+   "niveau": "modeste",
    "ambiance": "dispute",
    "occasion": "",
    "meteo": "",
@@ -1141,11 +1106,11 @@
   }
  },
  "doublage": {
-  "piste": "/tmp/tmpjcvhmmw4/piste.wav",
+  "piste": "/tmp/tmpk68th9br/piste.wav",
   "duree": 38.8,
   "source": "https://www.tiktok.com/@jawedyoussef/video/7629004248348511510",
   "auteur": "jawedyoussef",
-  "contexte": "Une élève annonce à sa classe qu'elle sera absente le lendemain pour un rendez-vous chez le dentiste, provoquant des drames et des excuses improbables chez ses camarades.",
+  "contexte": "Dans une salle de classe, une élève annonce son absence au prof, ce qui déclenche une vague d'annonces similaires de la part des autres élèves.",
   "evenements": [
    [
     7.0,
@@ -1346,17 +1311,17 @@
   },
   "audio": {
    "duree": 38.8,
-   "nb_voix": 7,
+   "nb_voix": 6,
    "voix": [
     {
-     "hz": 306,
+     "hz": 227,
      "genre": "f",
-     "part": 0.05
+     "part": 0.07
     },
     {
-     "hz": 329,
-     "genre": "f",
-     "part": 0.35
+     "hz": 160,
+     "genre": "h",
+     "part": 0.25
     },
     {
      "hz": 225,
@@ -1366,26 +1331,21 @@
     {
      "hz": 215,
      "genre": "f",
-     "part": 0.16
+     "part": 0.15
     },
     {
-     "hz": 334,
+     "hz": 339,
      "genre": "f",
-     "part": 0.08
+     "part": 0.09
     },
     {
-     "hz": null,
-     "genre": null,
-     "part": 0.02
-    },
-    {
-     "hz": 179,
-     "genre": "?",
-     "part": 0.26
+     "hz": 332,
+     "genre": "f",
+     "part": 0.36
     }
    ],
-   "debit": 4.71,
-   "blanc_moyen": 0.89,
+   "debit": 4.6,
+   "blanc_moyen": 0.73,
    "coupes": 2,
    "dynamique_db": 29.0,
    "cris": 0.066,
@@ -1400,18 +1360,16 @@
     "crying": 1
    },
    "emotions": {
-    "colere": 4,
-    "choc": 2,
-    "sceptique": 2,
-    "neutral": 1,
-    "desespoir": 1,
-    "explique": 1,
-    "fier": 1,
-    "ferme": 1
+    "neutral": 5,
+    "annoyed": 3,
+    "colere": 3,
+    "shocked": 2,
+    "calm": 1,
+    "sad": 1
    }
   },
   "silences": [],
-  "video_origine": "/tmp/tmpjcvhmmw4/src.mp4",
+  "video_origine": "/tmp/tmpk68th9br/src.mp4",
   "debut": 0.0,
   "titre": "Pourquoi moi tout le monde s'en fout ? 😭😂 #rire #humour #viral #drole...",
   "lieu_ia": "classe",
@@ -1508,7 +1466,6 @@
     "MONDE S'EN"
    ]
   ],
-  "ressemblance": 0.202,
   "nb_vus": 8
  },
  "fiche": {
@@ -1532,15 +1489,13 @@
      11,
      12,
      13,
-     14,
-     15,
-     16
+     14
     ],
     "lieu": "",
     "son": "",
     "duree": 0.0,
-    "decor": "bright modern university amphitheater with wooden desks and rows of seats with wooden student desks, whiteboard on wall, notebooks and pens",
-    "titre": "Les excuses des eleves"
+    "decor": "small high school classroom with desks and chairs with wooden school desks, blackboard on wall, students sitting down",
+    "titre": "La salle de classe"
    }
   ]
  },
@@ -1653,21 +1608,11 @@
   ],
   [
    3.92,
-   4.0,
+   4.03,
    "O"
   ],
   [
-   4.0,
-   4.28,
-   "T"
-  ],
-  [
-   4.28,
-   4.41,
-   "M"
-  ],
-  [
-   4.41,
+   4.03,
    4.52,
    "T"
   ],
@@ -1714,20 +1659,25 @@
   [
    6.44,
    6.51,
-   "T"
+   "E"
   ],
   [
    6.51,
+   6.65,
+   "T"
+  ],
+  [
+   6.65,
    6.93,
    "A"
   ],
   [
    6.93,
-   7.42,
+   7.35,
    "E"
   ],
   [
-   7.42,
+   7.35,
    7.56,
    "T"
   ],
@@ -2028,16 +1978,11 @@
   ],
   [
    18.98,
-   19.21,
+   19.29,
    "T"
   ],
   [
-   19.21,
-   19.28,
-   "O"
-  ],
-  [
-   19.28,
+   19.29,
    19.37,
    "M"
   ],
@@ -2068,31 +2013,21 @@
   ],
   [
    20.07,
-   20.11,
-   "T"
-  ],
-  [
-   20.11,
-   20.29,
+   20.26,
    "O"
   ],
   [
-   20.29,
-   20.5,
+   20.26,
+   20.61,
    "T"
   ],
   [
-   20.5,
-   20.62,
-   "M"
-  ],
-  [
-   20.62,
-   20.69,
+   20.61,
+   20.68,
    "O"
   ],
   [
-   20.69,
+   20.68,
    20.75,
    "U"
   ],
@@ -2168,66 +2103,56 @@
   ],
   [
    22.78,
-   23.06,
+   23.05,
    "A"
   ],
   [
-   23.06,
-   23.34,
+   23.05,
+   23.33,
    "O"
   ],
   [
-   23.34,
-   23.41,
+   23.33,
+   23.4,
    "T"
   ],
   [
-   23.41,
-   23.55,
+   23.4,
+   23.61,
    "U"
   ],
   [
-   23.55,
-   23.69,
+   23.61,
+   23.68,
    "T"
   ],
   [
-   23.69,
-   23.76,
+   23.68,
+   23.82,
    "F"
   ],
   [
-   23.76,
-   23.83,
-   "T"
-  ],
-  [
-   23.83,
-   23.97,
+   23.82,
+   23.96,
    "E"
   ],
   [
-   23.97,
-   24.04,
+   23.96,
+   24.03,
    "T"
   ],
   [
-   24.04,
-   24.11,
+   24.03,
+   24.1,
    "F"
   ],
   [
-   24.11,
-   24.25,
-   "E"
+   24.1,
+   24.18,
+   "M"
   ],
   [
-   24.25,
-   24.32,
-   "T"
-  ],
-  [
-   24.32,
+   24.18,
    24.46,
    "E"
   ],
@@ -2304,10 +2229,20 @@
   [
    26.41,
    26.48,
-   "U"
+   "T"
   ],
   [
    26.48,
+   26.55,
+   "O"
+  ],
+  [
+   26.55,
+   26.62,
+   "U"
+  ],
+  [
+   26.62,
    26.69,
    "T"
   ],
@@ -2318,16 +2253,11 @@
   ],
   [
    26.77,
-   27.12,
+   27.22,
    "E"
   ],
   [
-   27.12,
-   27.24,
-   "M"
-  ],
-  [
-   27.24,
+   27.22,
    27.71,
    "T"
   ],
@@ -2403,13 +2333,13 @@
   ],
   [
    32.0,
-   32.21,
+   32.28,
    "E"
   ],
   [
-   32.21,
+   32.28,
    32.35,
-   "T"
+   "O"
   ],
   [
    32.35,
@@ -2418,21 +2348,11 @@
   ],
   [
    32.7,
-   33.33,
+   34.44,
    "T"
   ],
   [
-   33.33,
-   33.45,
-   null
-  ],
-  [
-   33.45,
-   34.41,
-   "T"
-  ],
-  [
-   34.41,
+   34.44,
    34.62,
    null
   ],
@@ -2586,7 +2506,7 @@
    "poste": "ingé son",
    "controle": "mots à une vitesse possible",
    "ok": true,
-   "detail": "4 mot(s) trop courts",
+   "detail": "2 mot(s) trop courts",
    "revoir": false
   },
   {
@@ -2607,28 +2527,28 @@
    "poste": "ingé son",
    "controle": "deux transcriptions d'accord",
    "ok": true,
-   "detail": "85 % de mots identiques, 2 doute(s), 2 tranché(s) par une 3e écoute, 1 corrigé(s)",
+   "detail": "84 % de mots identiques, 1 doute(s), 1 tranché(s) par une 3e écoute, 0 corrigé(s)",
    "revoir": false
   },
   {
    "poste": "ingé son",
    "controle": "sous-titres écrits par le créateur relus",
    "ok": true,
-   "detail": "68 % des lettres entendues écrites à l'écran, 1 doute(s), 1 mot(s) corrigé(s)",
+   "detail": "67 % des lettres entendues écrites à l'écran, 1 doute(s), 0 mot(s) corrigé(s)",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "témoin image (qui parle dans l'original)",
    "ok": true,
-   "detail": "24/24 phrases lisibles (Gemini (vidéo entière), visages, silhouettes (SAM 2), mouvements)",
+   "detail": "27/27 phrases lisibles (Gemini (vidéo entière), visages, silhouettes (SAM 2), mouvements)",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "plusieurs personnages joués par la même voix",
    "ok": true,
-   "detail": "7 personnages vus dans l'original",
+   "detail": "6 personnages vus dans l'original",
    "revoir": false
   },
   {
@@ -2642,14 +2562,14 @@
    "poste": "scripte",
    "controle": "téléphone en main seulement s'il en est question",
    "ok": true,
-   "detail": "retiré sur 1 réplique(s) (corrigé)",
+   "detail": "",
    "revoir": false
   },
   {
    "poste": "scripte",
    "controle": "autant de personnages que de voix",
    "ok": true,
-   "detail": "7 voix, 3 personnage(s)",
+   "detail": "6 voix, 3 personnage(s)",
    "revoir": false
   },
   {
@@ -2691,55 +2611,57 @@
    "poste": "casting voix",
    "controle": "dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage)",
    "ok": true,
-   "detail": "1 réplique(s) remise(s) sur la bonne voix (corrigé) : réplique 4 (Putain.) -> presentateur (écart 0.10)",
+   "detail": "3 réplique(s) remise(s) sur la bonne voix (corrigé) : réplique 10 (Ah oui.) -> invite (écart 0.26) ; réplique 4 (Désolé. On se calme, on se calme. C'est ) -> envoyee (écart 0.17) ; réplique ",
    "revoir": false
   },
   {
    "poste": "fiche de tournage",
    "controle": "contrôle 1 : règles (cohérence avec ce qui est dit)",
    "ok": true,
-   "detail": "réplique 15 signe : nuage -> — (pas cohérent avec l'émotion « neutre ») (corrigé)",
+   "detail": "réplique 1 signe : veine -> — (pas cohérent avec l'émotion « choc »); réplique 13 signe : nuage -> — (pas cohérent avec l'émotion « neutre ») (corrigé)",
    "revoir": false
   },
   {
    "poste": "fiche de tournage",
    "controle": "contrôle 2 : 2e IA (autre fournisseur)",
    "ok": true,
-   "detail": "repliques.12.emotion : rire -> neutre (Le texte « Ah oui. » ne correspond pas à une émotion de rire, mais à une réponse neutre.) (corrigé)",
+   "detail": "",
    "revoir": false
   },
   {
    "poste": "fiche de tournage",
    "controle": "contrôle 3 : image de l'original, puis règles",
    "ok": true,
-   "detail": "",
+   "detail": "envoyee genre : f -> h (vu dans la vidéo d'origine); presentateur genre : h -> f (vu dans la vidéo d'origine) (corrigé)",
    "revoir": false
   }
  ],
  "_fiche": {
-  "lieu": "amphi",
-  "lieu_precis": "bright modern university amphitheater with wooden desks and rows of seats",
+  "lieu": "classe",
+  "lieu_precis": "small high school classroom with desks and chairs",
   "interieur": true,
   "moment": "jour",
   "meteo": "",
   "occasion": "",
   "ambiance": "dispute",
-  "niveau": "moyen",
+  "niveau": "modeste",
   "details": [
-   "wooden student desks",
-   "whiteboard on wall",
-   "notebooks and pens"
+   "wooden school desks",
+   "blackboard on wall",
+   "students sitting down"
   ],
-  "lumiere": "bright natural daylight from large windows",
-  "panneaux": [],
+  "lumiere": "bright fluorescent classroom lighting",
+  "panneaux": [
+   "Classe de seconde"
+  ],
   "ecran_tel": "",
   "animations": [],
   "personnages": {
    "envoyee": {
-    "genre": "f",
-    "age": 30,
+    "genre": "h",
+    "age": 28,
     "corpulence": "moyen",
-    "taille": "grand",
+    "taille": "moyen",
     "cheveux": "long",
     "c_cheveux": "noir",
     "barbe": "aucune",
@@ -2751,21 +2673,7 @@
    },
    "invite": {
     "genre": "h",
-    "age": 28,
-    "corpulence": "moyen",
-    "taille": "moyen",
-    "cheveux": "boucles",
-    "c_cheveux": "brun",
-    "barbe": "trois_jours",
-    "lunettes": false,
-    "tenue": "normale",
-    "haut": "blouson",
-    "c_haut": "noir",
-    "etat_tenue": []
-   },
-   "presentateur": {
-    "genre": "h",
-    "age": 35,
+    "age": 30,
     "corpulence": "moyen",
     "taille": "moyen",
     "cheveux": "court",
@@ -2773,8 +2681,22 @@
     "barbe": "trois_jours",
     "lunettes": false,
     "tenue": "normale",
-    "haut": "col_roule",
+    "haut": "pull",
     "c_haut": "noir",
+    "etat_tenue": []
+   },
+   "presentateur": {
+    "genre": "f",
+    "age": 25,
+    "corpulence": "moyen",
+    "taille": "moyen",
+    "cheveux": "court",
+    "c_cheveux": "brun",
+    "barbe": "aucune",
+    "lunettes": false,
+    "tenue": "normale",
+    "haut": "tshirt",
+    "c_haut": "blanc",
     "etat_tenue": []
    }
   },
@@ -2791,9 +2713,8 @@
    },
    "2": {
     "emotion": "colere",
-    "intensite": 3,
-    "geste": "facepalm",
-    "signe": "veine"
+    "intensite": 2,
+    "geste": "facepalm"
    },
    "3": {
     "emotion": "colere",
@@ -2801,18 +2722,19 @@
     "geste": "gratte_tete"
    },
    "4": {
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "mains_hanches"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
    },
    "5": {
+    "emotion": "neutre",
     "intensite": 1,
     "geste": "explique"
    },
    "6": {
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "haussement"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
    },
    "7": {
     "emotion": "neutre",
@@ -2820,250 +2742,164 @@
     "geste": "explique"
    },
    "8": {
-    "emotion": "neutre",
-    "intensite": 2,
-    "geste": "explique"
-   },
-   "9": {
-    "emotion": "choc",
-    "intensite": 3,
-    "geste": "facepalm"
-   },
-   "10": {
     "emotion": "colere",
     "intensite": 3,
-    "geste": "pointe_d",
+    "geste": "desespoir",
     "signe": "veine"
    },
-   "11": {
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "explique"
-   },
-   "12": {
-    "emotion": "neutre",
-    "intensite": 2,
-    "geste": "stop"
-   },
-   "13": {
-    "emotion": "choc",
-    "intensite": 3,
-    "geste": "desespoir"
-   },
-   "14": {
-    "emotion": "choc",
-    "intensite": 3,
-    "geste": "desespoir"
-   },
-   "15": {
-    "intensite": 2,
-    "geste": "explique"
-   },
-   "16": {
+   "9": {
     "emotion": "sceptique",
     "intensite": 1,
+    "geste": "explique"
+   },
+   "10": {
+    "emotion": "neutre",
+    "intensite": 1,
     "geste": "haussement"
+   },
+   "11": {
+    "emotion": "choc",
+    "intensite": 2,
+    "geste": "facepalm"
+   },
+   "12": {
+    "emotion": "choc",
+    "intensite": 2,
+    "geste": "facepalm"
+   },
+   "13": {
+    "intensite": 2,
+    "geste": "explique"
+   },
+   "14": {
+    "emotion": "sceptique",
+    "intensite": 1,
+    "geste": "explique"
    }
   },
   "reactions": [
    {
-    "n": 0,
-    "qui": "invite",
-    "mot": "dentiste",
-    "reaction": "choque"
-   },
-   {
-    "n": 6,
-    "qui": "presentateur",
-    "mot": "midi",
+    "n": 13,
+    "qui": "envoyee",
+    "mot": "partir",
     "reaction": "yeux_au_ciel"
-   },
-   {
-    "n": 10,
-    "qui": "invite",
-    "mot": "avance",
-    "reaction": "gene"
-   },
-   {
-    "n": 15,
-    "qui": "invite",
-    "mot": "fout",
-    "reaction": "sourire_coin"
    }
   ],
   "source": "video",
-  "controles": 2
+  "controles": 4
  },
- "_sans_fin": true,
  "_decors_semi": [],
  "_decors_cles": {},
  "_voix_hz": {
-  "envoyee": 210,
-  "invite": 196,
-  "presentateur": 320
+  "presentateur": 210,
+  "invite": 345,
+  "envoyee": 163
  },
  "_voix_timbre": {
-  "envoyee": 1130,
-  "invite": 984,
-  "presentateur": 1073
+  "presentateur": 1130,
+  "invite": 1033,
+  "envoyee": 970
  },
  "_voix_mesuree": [
-  "envoyee",
+  "presentateur",
   "invite",
-  "presentateur"
+  "envoyee"
  ],
  "_voix_ina": {
-  "envoyee": "f",
-  "invite": "h"
+  "presentateur": "f",
+  "invite": "f",
+  "envoyee": "h"
  },
  "_voix_vtl": {
-  "envoyee": 15.84,
-  "invite": 17.92,
-  "presentateur": 16.22
+  "presentateur": 15.84,
+  "invite": 16.8,
+  "envoyee": 17.18
  },
  "_voix_vtl_genre": {
-  "envoyee": "f",
-  "invite": "h"
+  "presentateur": "f",
+  "invite": "h",
+  "envoyee": "h"
  },
  "_voix_timbre_genre": {
-  "envoyee": "f",
-  "invite": "h"
+  "presentateur": "f",
+  "invite": "h",
+  "envoyee": "h"
+ },
+ "_voix_genre": {
+  "invite": "f",
+  "envoyee": "h"
  },
  "_casting_final": {
-  "envoyee": {
+  "presentateur": {
    "fiche": {
     "genre": "f",
-    "age": 30,
+    "age": 25,
     "corpulence": 0.32,
-    "taille": 1.067,
+    "taille": 0.97,
     "peau": [
-     214,
-     160,
-     118
+     130,
+     86,
+     58
     ],
     "visage": "rond",
     "iris": [
-     120,
-     120,
-     110
+     80,
+     130,
+     90
     ],
-    "yeux": 1.0973965692526542,
-    "nez": "fin",
-    "levres": 1.3320696891902666,
-    "sourcils": 0.8539099644366048,
-    "cheveux": "long",
+    "yeux": 0.9547282230042043,
+    "nez": "rond",
+    "levres": 1.0625904930191368,
+    "sourcils": 0.9126374162349422,
+    "cheveux": "carre",
     "c_cheveux": [
-     70,
-     45,
-     32
+     56,
+     44,
+     38
     ],
     "barbe": "",
     "lunettes": "",
     "maquillage": false
    },
    "costume": {
-    "haut": "blouson",
+    "haut": "tshirt",
     "c_haut": [
-     40,
-     40,
-     46
+     60,
+     70,
+     100
     ],
     "motif": "uni",
-    "bas": "pantalon",
+    "c_motif": [
+     43,
+     50,
+     72
+    ],
+    "bas": "jean",
     "c_bas": [
-     70,
-     100,
-     150
+     50,
+     55,
+     70
     ],
     "chaussures": "baskets",
     "c_chaussures": [
-     240,
-     240,
-     240
+     90,
+     160,
+     110
     ],
-    "details": [],
-    "c_motif": [
-     28,
-     28,
-     33
+    "details": [
+     "tatouage"
     ],
-    "cheveux": "long",
     "c_cheveux": [
-     70,
-     45,
-     32
+     56,
+     44,
+     38
     ]
    }
   },
   "invite": {
    "fiche": {
     "genre": "h",
-    "age": 28,
-    "corpulence": 0.32,
-    "taille": 1.04,
-    "peau": [
-     96,
-     64,
-     46
-    ],
-    "visage": "long",
-    "iris": [
-     80,
-     50,
-     30
-    ],
-    "yeux": 1.0348437450371561,
-    "nez": "rond",
-    "levres": 0.8799397879023417,
-    "sourcils": 1.0420353985294117,
-    "cheveux": "court",
-    "c_cheveux": [
-     56,
-     44,
-     38
-    ],
-    "barbe": "trois_jours",
-    "lunettes": "",
-    "maquillage": false
-   },
-   "costume": {
-    "haut": "pull",
-    "c_haut": [
-     40,
-     40,
-     46
-    ],
-    "motif": "uni",
-    "bas": "pantalon",
-    "c_bas": [
-     70,
-     100,
-     150
-    ],
-    "chaussures": "ville",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [],
-    "c_motif": [
-     28,
-     28,
-     33
-    ],
-    "cheveux": "court",
-    "c_cheveux": [
-     56,
-     44,
-     38
-    ]
-   }
-  },
-  "presentateur": {
-   "fiche": {
-    "genre": "h",
-    "age": 35,
+    "age": 30,
     "corpulence": 0.32,
     "taille": 1.04,
     "peau": [
@@ -3071,55 +2907,122 @@
      160,
      118
     ],
-    "visage": "ovale",
+    "visage": "long",
     "iris": [
      80,
      130,
      90
     ],
-    "yeux": 0.947657831265513,
+    "yeux": 0.9692819409542411,
     "nez": "fort",
-    "levres": 1.099944336241125,
-    "sourcils": 1.1805682016270536,
-    "cheveux": "afro",
+    "levres": 1.0575418031121102,
+    "sourcils": 1.1634405166699866,
+    "cheveux": "court",
     "c_cheveux": [
-     150,
-     110,
-     60
+     56,
+     42,
+     36
     ],
     "barbe": "trois_jours",
     "lunettes": "",
     "maquillage": false
    },
    "costume": {
-    "haut": "tshirt",
+    "haut": "polo",
     "c_haut": [
-     246,
-     246,
-     246
+     60,
+     70,
+     100
     ],
-    "motif": "uni",
+    "motif": "carreaux",
+    "c_motif": [
+     43,
+     50,
+     72
+    ],
     "bas": "jean",
     "c_bas": [
-     70,
-     100,
-     150
+     90,
+     90,
+     100
     ],
-    "chaussures": "baskets",
+    "chaussures": "bottes",
     "c_chaussures": [
-     240,
-     240,
-     240
+     120,
+     90,
+     60
     ],
     "details": [
-     "lunettes_soleil"
+     "bracelet",
+     "montre"
     ],
-    "c_motif": [
-     177,
-     177,
-     177
+    "c_cheveux": [
+     56,
+     42,
+     36
+    ]
+   }
+  },
+  "envoyee": {
+   "fiche": {
+    "genre": "h",
+    "age": 28,
+    "corpulence": 0.32,
+    "taille": 1.04,
+    "peau": [
+     234,
+     186,
+     146
     ],
-    "cheveux": "court",
+    "visage": "carre",
+    "iris": [
+     80,
+     130,
+     90
+    ],
+    "yeux": 0.9678322527667131,
+    "nez": "droit",
+    "levres": 1.2388040468195514,
+    "sourcils": 1.4686210440079415,
+    "cheveux": "chauve",
+    "c_cheveux": [
+     45,
+     33,
+     29
+    ],
+    "barbe": "moustache",
+    "lunettes": "rondes",
+    "maquillage": false
+   },
+   "costume": {
+    "haut": "gilet",
+    "c_haut": [
+     150,
+     110,
+     80
+    ],
+    "c_dessous": [
+     240,
+     240,
+     235
+    ],
+    "bas": "pantalon",
+    "c_bas": [
+     110,
+     100,
+     90
+    ],
+    "chaussures": "ville",
+    "c_chaussures": [
+     80,
+     50,
+     30
+    ],
+    "details": [
+     "lunettes_vue",
+     "echarpe"
+    ],
+    "motif": "uni",
     "c_cheveux": [
      45,
      33,
@@ -3132,23 +3035,19 @@
  "realisation": {
   "moment": "jour",
   "lieux": [
-   "amphi"
+   "classe"
   ],
-  "gags": [
-   "Post-it sur le tableau : 'Attention prof strict !'"
-  ],
+  "gags": [],
   "ambiances": [
    "poussiere"
   ],
   "source": "auteur+image",
   "tenues": {
-   "envoyee": "blouson",
-   "invite": "pull",
-   "presentateur": "tshirt"
+   "presentateur": "blouson",
+   "invite": "tshirt",
+   "envoyee": "gilet"
   },
   "plans": [
-   "large/fixe",
-   "large/fixe",
    "large/fixe",
    "large/fixe",
    "large/fixe",
@@ -3167,12 +3066,415 @@
   ]
  },
  "_recette": {
-  "lieu": "amphi",
+  "lieu": "classe",
   "animal": false,
   "persos": 3,
   "partie": false
  },
  "_controles_sautes": [
   "qui parle d'après l'image de l'original (image illisible)"
- ]
+ ],
+ "_bible": {
+  "graine": 1681406485,
+  "moment": "jour",
+  "lieux": [
+   "classe"
+  ],
+  "gags": [],
+  "costumes": {
+   "presentateur": {
+    "haut": "tshirt",
+    "c_haut": [
+     60,
+     70,
+     100
+    ],
+    "motif": "uni",
+    "c_motif": [
+     43,
+     50,
+     72
+    ],
+    "bas": "jean",
+    "c_bas": [
+     50,
+     55,
+     70
+    ],
+    "chaussures": "baskets",
+    "c_chaussures": [
+     90,
+     160,
+     110
+    ],
+    "details": [
+     "tatouage"
+    ],
+    "c_cheveux": [
+     56,
+     44,
+     38
+    ]
+   },
+   "invite": {
+    "haut": "polo",
+    "c_haut": [
+     60,
+     70,
+     100
+    ],
+    "motif": "carreaux",
+    "c_motif": [
+     43,
+     50,
+     72
+    ],
+    "bas": "jean",
+    "c_bas": [
+     90,
+     90,
+     100
+    ],
+    "chaussures": "bottes",
+    "c_chaussures": [
+     120,
+     90,
+     60
+    ],
+    "details": [
+     "bracelet",
+     "montre"
+    ],
+    "c_cheveux": [
+     56,
+     42,
+     36
+    ]
+   },
+   "envoyee": {
+    "haut": "gilet",
+    "c_haut": [
+     150,
+     110,
+     80
+    ],
+    "c_dessous": [
+     240,
+     240,
+     235
+    ],
+    "bas": "pantalon",
+    "c_bas": [
+     110,
+     100,
+     90
+    ],
+    "chaussures": "ville",
+    "c_chaussures": [
+     80,
+     50,
+     30
+    ],
+    "details": [
+     "lunettes_vue",
+     "echarpe"
+    ],
+    "motif": "uni",
+    "c_cheveux": [
+     45,
+     33,
+     29
+    ]
+   }
+  },
+  "figurants": [],
+  "ambiances": [
+   "poussiere"
+  ],
+  "lumiere": 1,
+  "ombre": 0.24,
+  "etalonnage": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "heure": [
+   14,
+   20
+  ],
+  "style_ia": "bright daylight",
+  "plans": [],
+  "jeu": [
+   {
+    "replique": 0,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 1,
+    "emotion": "choc",
+    "intensite": 3,
+    "geste": "desespoir"
+   },
+   {
+    "replique": 2,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "facepalm"
+   },
+   {
+    "replique": 3,
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": "gratte_tete"
+   },
+   {
+    "replique": 5,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 6,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 7,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 8,
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": "desespoir"
+   },
+   {
+    "replique": 9,
+    "emotion": "sceptique",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 10,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "haussement"
+   },
+   {
+    "replique": 11,
+    "emotion": "choc",
+    "intensite": 2,
+    "geste": "facepalm"
+   },
+   {
+    "replique": 12,
+    "emotion": "choc",
+    "intensite": 2,
+    "geste": "facepalm"
+   },
+   {
+    "replique": 14,
+    "emotion": "sceptique",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 4,
+    "emotion": "calme",
+    "geste": "mouvement_personnage",
+    "intensite": "moderee"
+   }
+  ],
+  "source": "auteur+image",
+  "c_mur": [
+   144,
+   136,
+   127
+  ],
+  "rythme": {
+   "serre": 0.865,
+   "large": 0.111,
+   "tres_serre": 0.519,
+   "camera": {
+    "fixe": 0.105,
+    "avance": 0.14,
+    "recul": 0.246,
+    "travelling": 0.333,
+    "epaule": 0.175
+   },
+   "energie": 1.0,
+   "sourires": 0.024,
+   "duree_plan": 1.69
+  },
+  "fiches": {
+   "presentateur": {
+    "genre": "f",
+    "age": 25,
+    "corpulence": 0.32,
+    "taille": 0.97,
+    "peau": [
+     130,
+     86,
+     58
+    ],
+    "visage": "rond",
+    "iris": [
+     80,
+     130,
+     90
+    ],
+    "yeux": 0.9547282230042043,
+    "nez": "rond",
+    "levres": 1.0625904930191368,
+    "sourcils": 0.9126374162349422,
+    "cheveux": "carre",
+    "c_cheveux": [
+     56,
+     44,
+     38
+    ],
+    "barbe": "",
+    "lunettes": "",
+    "maquillage": false
+   },
+   "invite": {
+    "genre": "h",
+    "age": 30,
+    "corpulence": 0.32,
+    "taille": 1.04,
+    "peau": [
+     214,
+     160,
+     118
+    ],
+    "visage": "long",
+    "iris": [
+     80,
+     130,
+     90
+    ],
+    "yeux": 0.9692819409542411,
+    "nez": "fort",
+    "levres": 1.0575418031121102,
+    "sourcils": 1.1634405166699866,
+    "cheveux": "court",
+    "c_cheveux": [
+     56,
+     42,
+     36
+    ],
+    "barbe": "trois_jours",
+    "lunettes": "",
+    "maquillage": false
+   },
+   "envoyee": {
+    "genre": "h",
+    "age": 28,
+    "corpulence": 0.32,
+    "taille": 1.04,
+    "peau": [
+     234,
+     186,
+     146
+    ],
+    "visage": "carre",
+    "iris": [
+     80,
+     130,
+     90
+    ],
+    "yeux": 0.9678322527667131,
+    "nez": "droit",
+    "levres": 1.2388040468195514,
+    "sourcils": 1.4686210440079415,
+    "cheveux": "chauve",
+    "c_cheveux": [
+     45,
+     33,
+     29
+    ],
+    "barbe": "moustache",
+    "lunettes": "rondes",
+    "maquillage": false
+   }
+  },
+  "cadence": "rapide",
+  "assis": {
+   "0": "presentateur"
+  },
+  "meubles": {
+   "0": {
+    "presentateur": "chaise"
+   }
+  },
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "decoupe": {},
+  "coupes_origine": [
+   4.32,
+   4.8,
+   6.72,
+   7.68,
+   8.64,
+   10.56,
+   11.52,
+   14.4,
+   20.16,
+   21.12,
+   23.52,
+   25.44,
+   25.92,
+   27.36,
+   27.84,
+   28.32,
+   29.28,
+   31.68,
+   32.64,
+   34.56,
+   36.96,
+   38.4
+  ],
+  "gestes_origine": [
+   5.76,
+   24.96,
+   26.4,
+   32.16
+  ],
+  "postures_origine": [
+   [
+    29.28,
+    30.72,
+    0.34,
+    "menton"
+   ]
+  ],
+  "reactions": [
+   {
+    "n": 13,
+    "qui": "envoyee",
+    "mot": "partir",
+    "reaction": "yeux_au_ciel"
+   }
+  ],
+  "animations": [],
+  "panneaux": [
+   "Classe de seconde"
+  ],
+  "ecran_tel": "",
+  "lumiere_ambiance": "bright fluorescent classroom lighting",
+  "interieur": true
+ }
 }
