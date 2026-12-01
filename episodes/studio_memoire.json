@@ -7399,35 +7399,36 @@
   "cadence": null
  },
  {
-  "moment": "nuit",
+  "moment": "soir",
   "lieux": [
-   "chambre"
+   "caserne"
   ],
   "source": "auteur+image",
-  "duree": 53.1,
+  "duree": 20.8,
   "plans": {
-   "large": 20
+   "large": 6
   },
   "mouvements": {
-   "fixe": 20
+   "fixe": 6
   },
   "costumes": {
-   "envoyee": "pyjama",
-   "presentateur": "pyjama",
-   "invite": "pyjama"
+   "presentateur": "uniforme",
+   "invite": "uniforme"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 9.5 s Le personnage qui écoute manque d'expressivité au moment de la vente. | Directeur artistique 6.6/10 : ils se parlent au téléphone : chacun devrait être",
-  "fichier": "2026-12-01_22h15_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le décor de caserne militaire ne correspond pas à l'ambiance des CRS de l'original.; 1.2 s Les tenues des personnages ",
+  "fichier": "2026-12-01_22h46_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
   "cadence": "normal"
