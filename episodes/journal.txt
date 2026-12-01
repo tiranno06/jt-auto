@@ -1,83 +1,90 @@
-Modal : 22.45 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 0.67 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
-  mistral : mistral 402 : {"object":"error","message":"You need a subscription to access this API.","type":"billing_no_api_budget_configured","param":null,"code":"2314","ra
-Crédits au départ : Claude secours, Mistral epuise, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : groq
-Vidéo manuelle (script) : « Jojo : Attends… regarde le compteur… on est 500 ?!
-Lila : 500 abonnés ! Mais c'est énorme !
-Kévin : Franchement, merci à vous tous, vraiment.
-Jojo : Allez, on continue : une nouvelle histoire chaque j »
-  script mis en scène : 4 répliques, 2 scène(s)
-Sketch : « ATTENDS… REGARDE LE COMPTEUR… », 4 répliques
-Accroche (question) : « What should our next daily story be? »
-Casting des voix (sources : kyutai,chatterbox)…
-  kyutai     cml-tts/fr/10087_11650_000028-0002_enh genre f f0   206 {'sim': 1.0, 'blanc': 0.06, 'debit': 0.83, 'mos': 2.88, 'expr': 2.6} OK score 6.74
-  kyutai     cml-tts/fr/10177_10625_000134-0003_enh genre f f0   179 {'sim': 1.0, 'blanc': 0.18, 'debit': 0.79, 'mos': 2.55, 'expr': 4.1} refusée score 6.69
-  kyutai     cml-tts/fr/10179_11051_000005-0001_enh genre f f0   286 {'sim': 1.0, 'blanc': 0.06, 'debit': 0.88, 'mos': 2.63, 'expr': 2.5} OK score 6.41
-  kyutai     cml-tts/fr/12080_11650_000047-0001_enh genre f f0   232 {'sim': 1.0, 'blanc': 0.06, 'debit': 0.7, 'mos': 2.19, 'expr': 3.2} refusée score 5.76
-  kyutai     cml-tts/fr/12205_11650_000004-0002_enh genre f f0   198 {'sim': 1.0, 'blanc': 0.18, 'debit': 0.77, 'mos': 3.05, 'expr': 3.7} OK score 7.30
-  kyutai     cml-tts/fr/12977_10625_000037-0001_enh genre f f0   218 {'sim': 1.0, 'blanc': 0.06, 'debit': 0.77, 'mos': 2.39, 'expr': 3.9} refusée score 6.38
-  kyutai     cml-tts/fr/1406_1028_000009-0003_enhan genre h f0   108 {'sim': 1.0, 'blanc': 0.1, 'debit': 0.79, 'mos': 3.06, 'expr': 3.2} OK score 7.19
-  kyutai     cml-tts/fr/1591_1028_000108-0004_enhan genre f f0   223 {'sim': 1.0, 'blanc': 0.06, 'debit': 0.72, 'mos': 2.06, 'expr': 2.8} refusée score 5.45
-  kyutai     cml-tts/fr/1770_1028_000036-0002_enhan genre h f0   147 {'sim': 1.0, 'blanc': 0.08, 'debit': 0.72, 'mos': 2.64, 'expr': 4.2} OK score 6.73
-  kyutai     cml-tts/fr/2114_1656_000053-0001_enhan genre h f0   130 {'sim': 1.0, 'blanc': 0.12, 'debit': 0.97, 'mos': 2.96, 'expr': 4.1} OK score 7.51
-  kyutai     cml-tts/fr/2154_2576_000020-0003_enhan genre f f0   200 {'sim': 1.0, 'blanc': 0.1, 'debit': 0.94, 'mos': 2.58, 'expr': 3.2} refusée score 6.63
-  kyutai     cml-tts/fr/2216_1745_000007-0001_enhan genre h f0   125 {'sim': 1.0, 'blanc': 0.0, 'debit': 0.79, 'mos': 2.94, 'expr': 5.0} OK score 7.27
-  kyutai     cml-tts/fr/2223_1745_000009-0002_enhan genre h f0   115 {'sim': 1.0, 'blanc': 0.08, 'debit': 0.88, 'mos': 3.0, 'expr': 3.7} OK score 7.37
-  kyutai     cml-tts/fr/2465_1943_000152-0002_enhan genre f f0   206 {'sim': 1.0, 'blanc': 0.08, 'debit': 0.76, 'mos': 2.78, 'expr': 2.1} OK score 6.32
-  kyutai     cml-tts/fr/296_1028_000022-0001_enhanc genre h f0   140 {'sim': 1.0, 'blanc': 0.08, 'debit': 0.93, 'mos': 3.34, 'expr': 2.7} OK score 7.57
-  kyutai     cml-tts/fr/3267_1902_000075-0001_enhan genre f f0   235 {'sim': 1.0, 'blanc': 0.08, 'debit': 0.81, 'mos': 2.64, 'expr': 3.4} OK score 6.64
-  chatterbox presentateur                           genre h f0   134 {'sim': 1.0, 'blanc': 0.08, 'debit': 0.82, 'mos': 2.56, 'expr': 4.1} refusée score 6.04
-  chatterbox invite                                 genre h f0    84 {'sim': 1.0, 'blanc': 0.02, 'debit': 0.71, 'mos': 2.67, 'expr': 8.9} OK score 6.06
-  chatterbox envoyee                                genre f f0   195 {'sim': 1.0, 'blanc': 0.18, 'debit': 0.78, 'mos': 2.31, 'expr': 2.1} refusée score 4.95
-  -> presentateur : kyutai:cml-tts/fr/296_1028_000022-0001_enhanced.wav, kyutai:cml-tts/fr/2114_1656_000053-0001_enhanced.wav, kyutai:cml-tts/fr/2223_1745_000009-0002_enhanced.wav
-  -> invite : kyutai:cml-tts/fr/2223_1745_000009-0002_enhanced.wav, kyutai:cml-tts/fr/2114_1656_000053-0001_enhanced.wav, kyutai:cml-tts/fr/1406_1028_000009-0003_enhanced.wav
-  -> envoyee : kyutai:cml-tts/fr/12205_11650_000004-0002_enhanced.wav, kyutai:cml-tts/fr/10087_11650_000028-0002_enhanced.wav, kyutai:cml-tts/fr/3267_1902_000075-0001_enhanced.wav
-  voix sur mesure des personnages en remplaçantes
-  voix 2 (envoyee, kyutai:cml-tts/fr/12205_11650_000004-, prise 1) {'sim': 1.0, 'blanc': 0.0, 'debit': 1.21, 'mos': 3.18} OK
-  voix 3 (invite, kyutai:cml-tts/fr/2223_1745_000009-00, prise 1) {'sim': 1.0, 'blanc': 0.0, 'debit': 0.94, 'mos': 3.2} OK
-    elevenlabs PjAkkDaPt1wolu0EMUTN : HTTP 401 {"detail":{"type":"invalid_request","code":"quota_exceeded","message":"This request exceeds your quota of 10000. You have 0 credits remaining, while 10 credits are required for this request.","status"
-    ElevenLabs indisponible (crédit ou accès) : passage aux voix gratuites
-  narrateur : la voix elevenlabs:PjAkkDaPt1wolu0EMUTN échoue, passage à la voix de remplacement
-  voix 0 (narrateur, kyutai:cml-tts/fr/10087_11650_000028-, prise 1) {'sim': 1.0, 'blanc': 0.0, 'debit': 1.12, 'mos': 4.13} OK
-  voix 1 (presentateur, kyutai:cml-tts/fr/296_1028_000022-000, prise 1) {'sim': 1.0, 'blanc': 0.0, 'debit': 1.08, 'mos': 2.98} OK
-  voix 4 (presentateur, kyutai:cml-tts/fr/296_1028_000022-000, prise 1) {'sim': 1.0, 'blanc': 0.0, 'debit': 0.74, 'mos': 3.44} OK
-Voix : Kyutai TTS (CC BY 4.0), voix CML-TTS (CC BY 4.0)
-Personnages distingués : invite : haut d'une autre couleur
-  décor semi-réaliste 0 (lieu déjà connu) : [semi] cozy living room, sofa, posters on the wall, coffee table, lamp
-  décor semi-réaliste 1 (lieu déjà connu) : [semi] cozy living room, sofa, posters on the wall, coffee table, lamp
-Personnages distingués : invite : haut d'une autre couleur
-  inaSpeechSegmenter indisponible (No module named 'inaSpeechSegmenter')
-Personnages distingués : invite : haut d'une autre couleur
-montage : 2 plans (0.1:large>nar/coupe 11.5:large>pre/coupe)
+Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
+Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@yan_animation0/video/7695388361023966497) : on passe directement à la suite
+Chaîne : vidéo 2/10 lancée
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  Gemini : gemini-2.5-flash n'existe plus (404), plus appelé pendant 7 jours
+  fiche de tournage : gemini-2.5-flash n'a pas répondu (HTTP Error 404: Not Found)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : chambre (small dark messy bedroom with a bed and bedside ta), nuit, temps normal, ambiance calme, niveau desordre, bruits entendus : glass, horn
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> busy street outside (cité dans le dialogue ou entendu) (corrigé)
+    correction : décor : — -> busy street outside (cité dans le dialogue ou entendu)
+  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur) : occasion : mariage -> bapteme (Le dialogue mentionne explicitement un baptême (ligne 15) alors que la fiche indique "mariage" comme occasion, ce qui cr) (corrigé)
+    correction : occasion : mariage -> bapteme (Le dialogue mentionne explicitement un baptême (ligne 15) alors que la fiche indique "mariage" comme occasion, ce qui cr)
+  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
+Sketch : « ORGANISATION DE PLANS », 20 répliques
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : invite : coiffure herisse
+  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] small dark messy bedroom with a bed and bedside table
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m1024000/3244808[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+/home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(**kwargs)
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m1130496/6040200[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : invite : coiffure herisse
+montage : 1 plans (0.2:large>env/coupe)
+décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon', 'salon'], tenues presentateur=chemise, envoyee=tshirt, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 17.5 s, 5 répliques, 2 scène(s), personnages ['presentateur', 'envoyee', 'invite']
-Personnages distingués : invite : haut d'une autre couleur
-montage : 2 plans (0.1:large>nar/coupe 11.5:large>pre/coupe)
+studio : nuit, lieux ['chambre'], tenues envoyee=pyjama, presentateur=pyjama, invite=pyjama, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 53.1 s, 20 répliques, 1 scène(s), personnages ['envoyee', 'presentateur', 'invite']
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : invite : coiffure herisse
+montage : 1 plans (0.2:large>env/coupe)
+décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon', 'salon'], tenues presentateur=chemise, envoyee=tshirt, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 17.5 s, 5 répliques, 2 scène(s), personnages ['presentateur', 'envoyee', 'invite']
-  image 300/1050 (4 processeurs)
-  image 600/1050
-  image 900/1050
+studio : nuit, lieux ['chambre'], tenues envoyee=pyjama, presentateur=pyjama, invite=pyjama, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 53.1 s, 20 répliques, 1 scène(s), personnages ['envoyee', 'presentateur', 'invite']
+  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~1061 images)
+  morceau 2122–3183 reçu d'une machine d'aide
+  morceau 1061–2122 reçu d'une machine d'aide
+  dessin partagé terminé en 5.2 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury qualité (ia) : 6.0/10 — Humoriste 6.0/10 : 3.7 s La réaction face aux 500 abonnés manque d'intensité comique. | Réalisateur 6.0/10 : 12.7 s Le présentateur manque d'expressivité au moment de conclure. | Directeur artistique 5.0/10 : 0.4 s Les tenues se ressemblent trop entre les différents personnages. | Ingénieur du son 7.0/10 : 6.6 s Il manque un petit effet sonore dynamique lors de l'annonce des 500 abonnés. | Spectateur TikTok 6.0/10 : 0.4 s L'accroche initiale gagnerait à fixer directement le spectateur des yeux.
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.4/10 — Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 9.5 s Le personnage qui écoute manque d'expressivité au moment de la vente. | Directeur artistique 6.6/10 : ils se parlent au téléphone : chacun devrait être dans son propre décor | Ingénieur du son 9.0/10 :  | Spectateur TikTok 6.0/10 : 9.5 s Sous-titres un peu denses à lire rapidement par moments.
+Manque par rapport à la vidéo d'origine : Le personnage unique dans son lit avec son oreiller et son flacon Pipi / Baby oil. ; La scène où il se met de l'huile sur les jambes. ; La faucheuse à la fin comme dans l'original.
+Corrections du jury (tour 1) : un décor pour chaque personnage (lieux séparés)
+  lieux séparés proposés par l'IA refusés : rien dans le son ne dit qu'ils se parlent à distance
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : invite : coiffure herisse
+montage : 1 plans (0.2:large>env/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : nuit, lieux ['chambre'], tenues envoyee=pyjama, presentateur=pyjama, invite=pyjama, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 53.1 s, 20 répliques, 1 scène(s), personnages ['envoyee', 'presentateur', 'invite']
+  redessin partiel : 2362/3183 images à redessiner (3 passage(s)), le reste repris tel quel
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.8/10 — Humoriste 6.8/10 : 33.8 s Le personnage d'écoute ne réagit pas assez fort à la bêtise de l'appel. | Réalisateur 7.0/10 : 0.4 s Les personnages sont tous groupés dans le même plan au lieu d'être chacun dans leur lieu d'appel. | Directeur artistique 5.8/10 : 0.4 s Le design des personnages ne correspond pas à l'ambiance de l'original (un seul mec au lit).; ils se parlent au téléphone : chacun devrait être dans son propre décor | Ingénieur du son 8.8/10 :  | Spectateur TikTok 6.0/10 : 0.4 s Les sous-titres sont un peu trop denses et rapides à suivre.; 52.5 s La fin avec la faucheuse dans l'original est complètement absente de notre version.
+Manque par rapport à la vidéo d'origine : La vidéo se passe dans une chambre avec un seul personnage allongé dans son lit avec son téléphone. ; Présence d'une bouteille avec l'étiquette 'Pipi' puis 'Baby Oil' dans la chambre. ; Un personnage féminin apparaît dans le lit aux instants 9 à 12. ; À la fin (instant 16), la faucheuse apparaît dans l'embrasure de la porte.
+La version corrigée n'est pas meilleure : on garde la première.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 33 mots
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 100 %)
+  transcription Groq (Whisper, gratuit) : 118 mots
+  karaoké contrôlé à l'oreille : 97 mots, écart médian 0.03 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 85 %)
+  réponse coupée (limite de 2500 jetons atteinte) pour controle
   [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu) (note de confiance plafonnée)
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 0.2 s on entend « What should our next daily story be » 
 Contrôle de la vidéo finie : 0 point(s) à vérifier
-Qualité : 0/100 — vidéo manuelle (script imposé)
-Outils utilisés : claude = secours, mistral = epuise, gemini = ok, groq = ok, ia = groq ×1, gemini ×2, appels = {'groq': 1, 'gemini': 2}, epuisees = ['mistral'], quota = {'groq': {'reste_jour': 998, 'limite_jour': 1000}}, voix = piper, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 7845, 'cache_lu': 0, 'eleven_caracteres': 46, 'gpu_s': 0, 'total_usd': 0.01, 'modal_mesure_usd': 0.26}
-⏱️ Temps par étape : Installation de la machine 0.7 min, Démarrage du robot 0.2 min, Recherche de l'idée 0.1 min, Voix des personnages 16.6 min, Décors 0.0 min, Dessin des images 2.8 min, Contrôle qualité par le jury 0.8 min, Contrôle de la vidéo finie 0.3 min
-Quota de l'API GitHub : 4938 appels restants
-OK : sortie/2026-11-28_14h35_emission.mp4 (18 s)
+Compte rendu (tour 1, confiance 98/100) : corrections demandées au robot :
+- à 9.5 s : Le personnage qui écoute manque d'expressivité au moment de la vente.
+- ils se parlent au téléphone : chacun devrait être dans son propre décor
+- à 9.5 s : Sous-titres un peu denses à lire rapidement par moments.
+Remarque comprise : L'auteur signale trois problèmes : manque d'expressivité du personnage qui écoute vers 9.5 s, les deux interlocuteurs sont dans le même décor alors qu'ils sont au téléphone et les sous‑titres sont tro
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 3 correction(s) : reaction, lieux_separes, reaction
+Compte rendu : rien que le robot sache corriger lui-même
+Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×7, groq ×2, appels = {'gemini': 7, 'groq': 2}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 25719, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 6, 'total_usd': 0.002, 'modal_mesure_usd': 0.08}
+⏱️ Étapes plus lentes que d'habitude : Contrôle de la vidéo finie 4 min (d'habitude 1 min)
+⏱️ Temps par étape : Installation de la machine 1.1 min, Démarrage du robot 5.2 min, Écoute du son TikTok 0.6 min, Décors 0.1 min, Dessin des images 7.0 min, Contrôle qualité par le jury 0.6 min, Nouvelle version corrigée par le jury 12.8 min, Contrôle de la vidéo finie 4.8 min, Corrections du compte rendu 0.4 min
+Quota de l'API GitHub : 4895 appels restants
+OK : sortie/2026-12-01_22h15_emission.mp4 (54 s)

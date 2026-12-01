@@ -1,44 +1,5 @@
 [
  {
-  "moment": "soir",
-  "lieux": [
-   "salon"
-  ],
-  "source": "robot",
-  "duree": 16.5,
-  "plans": {
-   "large": 2,
-   "epaule": 2,
-   "moyen": 2,
-   "serre": 1
-  },
-  "mouvements": {
-   "fixe": 6,
-   "avance": 1
-  },
-  "costumes": {
-   "envoyee": "tshirt",
-   "invite": "capuche"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "ok",
-  "fichier": "2026-10-11_21h34_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "jour",
   "lieux": [
    "salon"
@@ -7436,5 +7397,39 @@
    "son": true
   },
   "cadence": null
+ },
+ {
+  "moment": "nuit",
+  "lieux": [
+   "chambre"
+  ],
+  "source": "auteur+image",
+  "duree": 53.1,
+  "plans": {
+   "large": 20
+  },
+  "mouvements": {
+   "fixe": 20
+  },
+  "costumes": {
+   "envoyee": "pyjama",
+   "presentateur": "pyjama",
+   "invite": "pyjama"
+  },
+  "figurants": 0,
+  "ambiances": [],
+  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 9.5 s Le personnage qui écoute manque d'expressivité au moment de la vente. | Directeur artistique 6.6/10 : ils se parlent au téléphone : chacun devrait être",
+  "fichier": "2026-12-01_22h15_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "normal"
  }
 ]
