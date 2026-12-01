@@ -1,38 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "salon"
-  ],
-  "source": "robot+image",
-  "duree": 19.6,
-  "plans": {
-   "large": 1,
-   "serre": 1
-  },
-  "mouvements": {
-   "avance": 2
-  },
-  "costumes": {
-   "envoyee": "chemise"
-  },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "ok",
-  "fichier": "2026-10-11_21h52_emission.mp4",
-  "cine": {
-   "focus": true,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "soir",
   "lieux": [
    "salon"
@@ -7399,28 +7366,28 @@
   "cadence": null
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "salon"
+   "caserne"
   ],
   "source": "auteur+image",
-  "duree": 80.4,
+  "duree": 20.8,
   "plans": {
-   "large": 22
+   "large": 6
   },
   "mouvements": {
-   "fixe": 22
+   "fixe": 6
   },
   "costumes": {
-   "presentateur": "debardeur",
-   "invite": "robe"
+   "presentateur": "uniforme",
+   "invite": "uniforme"
   },
-  "figurants": 1,
+  "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 19.8 s tête de presentateur coupée par le bord de l'image (large); 54.8 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 6",
-  "fichier": "2026-12-01_22h23_emission.mp4",
+  "controle": "Humoriste 7.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le décor de caserne militaire ne correspond pas à l'ambiance des CRS de l'original.; 1.2 s Les tenues des personnages ",
+  "fichier": "2026-12-01_22h46_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7428,7 +7395,42 @@
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": false,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur",
+  "duree": 6.9,
+  "plans": {
+   "large": 1
+  },
+  "mouvements": {
+   "fixe": 1
+  },
+  "costumes": {
+   "presentateur": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "pluie",
+   "vapeur"
+  ],
+  "controle": "Humoriste 4.0/10 : 0 s Le personnage dessiné est un humain (style bâton) alors qu'il s'agit d'un steak haché dans un micro-ondes selon les consignes prioritaires.; 0.4 s Le texte 'Dans la poêle des il",
+  "fichier": "2026-12-01_23h05_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
    "son": true
   },
   "cadence": "rapide"

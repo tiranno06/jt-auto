@@ -59,5 +59,25 @@
   "jours": {
    "2026-11-28": 1
   }
+ },
+ "OpenCV(N.N) <chemin>:N: error: (-N:Assertion failed) number < max_number in function «…»": {
+  "n": 1,
+  "premiere": "2026-12-01",
+  "derniere": "2026-12-01",
+  "exemple": "OpenCV(5.1.0) /io/opencv/modules/videoio/src/cap_images.cpp:262: error: (-215:Assertion failed) number < max_number in function 'icvExtractPattern'",
+  "etape": "fiche de tournage",
+  "jours": {
+   "2026-12-01": 1
+  }
+ },
+ "contrôles qui n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
+  "n": 1,
+  "premiere": "2026-12-01",
+  "derniere": "2026-12-01",
+  "exemple": "contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)",
+  "etape": "fiche de tournage",
+  "jours": {
+   "2026-12-01": 1
+  }
  }
 }
