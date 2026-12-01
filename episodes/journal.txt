@@ -1,147 +1,99 @@
-Modal : 0.91 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 1.06 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@vincedessine/video/7622336678874647830) : on passe directement à la suite
-Chaîne : vidéo 6/10 lancée
-  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (cozy vintage living room with wooden walls and old), jour, temps normal, ambiance calme, niveau modeste
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@vincedessine/video/7703983699527748897) : on passe directement à la suite
+Chaîne : vidéo 7/10 lancée
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : montagne (historic French alpine mountain pass with bare gra), jour, froid, ambiance suspense, niveau moyen
   [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-Sketch : « STEAK HACHÉ EN CRISE », 1 répliques
-  presentateur : « steak » vu dans l'original mais jamais dit : reste humain
-[ WARN:0@25.516] global cap.cpp:172 open VIDEOIO(CV_IMAGES): raised OpenCV exception:
-
-OpenCV(5.1.0) /io/opencv/modules/videoio/src/cap_images.cpp:262: error: (-215:Assertion failed) number < max_number in function 'icvExtractPattern'
-
-
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 564/978 [00:00<00:00, 5639.05it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5690.58it/s]
-[ WARN:0@31.372] global cap.cpp:172 open VIDEOIO(CV_IMAGES): raised OpenCV exception:
-
-OpenCV(5.1.0) /io/opencv/modules/videoio/src/cap_images.cpp:262: error: (-215:Assertion failed) number < max_number in function 'icvExtractPattern'
-
-
-  Grounding DINO : 0 images regardées, jusqu'à 0 personne(s) ensemble
-  décor semi-réaliste 0 (cadré ×1.35, pieds au sol) : [semi] small modest cozy vintage living room with wooden wal
-  presentateur : « steak » vu dans l'original mais jamais dit : reste humain
-montage : 1 plans (0.0:large>pre/coupe)
+Essai : sans carton de fin « Abonne-toi »
+Sketch : « LE DÉFI DE L'EMPEREUR », 4 répliques
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  41%|████      | 402/978 [00:00<00:00, 4012.05it/s]Loading weights:  82%|████████▏ | 804/978 [00:00<00:00, 3808.68it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 3865.34it/s]
+  Grounding DINO : 7 images regardées, jusqu'à 1 personne(s) ensemble
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] historic French alpine mountain pass with bare grassy
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+/home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(**kwargs)
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+montage : 1 plans (0.7:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, 0 figurant(s), ambiances ['pluie', 'vapeur'] ; plans large/fixe
-cartoon : durée 6.9 s, 1 répliques, 1 scène(s), personnages ['presentateur']
-  presentateur : « steak » vu dans l'original mais jamais dit : reste humain
-montage : 1 plans (0.0:large>pre/coupe)
+studio : jour, lieux ['montagne'], tenues invite=uniforme, presentateur=redingote, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 11.6 s, 4 répliques, 1 scène(s), personnages ['invite', 'presentateur']
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+montage : 1 plans (0.7:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, 0 figurant(s), ambiances ['pluie', 'vapeur'] ; plans large/fixe
-cartoon : durée 6.9 s, 1 répliques, 1 scène(s), personnages ['presentateur']
-  image 300/413 (4 processeurs)
+studio : jour, lieux ['montagne'], tenues invite=uniforme, presentateur=redingote, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 11.6 s, 4 répliques, 1 scène(s), personnages ['invite', 'presentateur']
+  image 300/695 (4 processeurs)
+  image 600/695
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 4.4/10 — Humoriste 4.0/10 : 0 s Le personnage dessiné est un humain (style bâton) alors qu'il s'agit d'un steak haché dans un micro-ondes selon les consignes prioritaires.; 0.4 s Le texte 'Dans la poêle des illusions' ne correspond pas au sujet du micro-ondes. | Réalisateur 5.0/10 : 0 s Décor de salon au lieu d'un micro-ondes. | Directeur artistique 3.0/10 : 0.4 s Le personnage est un homme aux lunettes et non un steak haché.; 6.3 s Écran de fin générique 'Petits.Dramas' sans lien avec le sketch du steak haché. | Ingénieur du son 6.8/10 :  | Spectateur TikTok 4.0/10 : 6.3 s Incohérence totale entre le visuel (salon avec un humain) et le thème demandé (steak haché dans un micro-ondes).
-Manque par rapport à la vidéo d'origine : Un steak haché dans un micro-ondes
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 9.3/10 — Humoriste 6.8/10 : 9.5 s Le soulagement de l'empereur manque d'ironie. | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : 
+Manque par rapport à la vidéo d'origine : Le régiment de soldats en arrière-plan manque cruellement dans notre version enneigée.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.30 s (mesure seulement : le son n'est jamais déplacé)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 3 mots
-  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille
+  transcription Groq (Whisper, gratuit) : 23 mots
+  karaoké contrôlé à l'oreille : 19 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 94 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-Contrôle de la vidéo finie : 1 point(s) à vérifier — None s deux personnes trouvées : une seule voix et pas de relecture
-Compte rendu (tour 1, confiance 65/100) : corrections demandées au robot :
-- deux personnes trouvées : une seule voix et pas de relecture possible : un seul personnage parle
-- à 0.0 s : Le personnage dessiné est un humain (style bâton) alors qu'il s'agit d'un steak haché dans un micro-ondes selon les consignes prioritaires.
-- à 0.4 s : Le texte 'Dans la poêle des illusions' ne correspond pas au sujet du micro-ondes.
-- à 0.0 s : Décor de salon au lieu d'un micro-ondes.
-- à 0.4 s : Le personnage est un homme aux lunettes et non un steak haché.
-- à 6.3 s : Écran de fin générique 'Petits.Dramas' sans lien avec le sketch du steak haché.
-- à 6.3 s : Incohérence totale entre le visuel (salon avec un humain) et le thème demandé (steak haché dans un micro-ondes).
-Remarque comprise : L'auteur signale que la vidéo ne respecte pas les consignes : le décor et les personnages sont un salon avec un humain, alors qu'il faut un steak haché dans un micro‑ondes, le texte est incohérent, il
-Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 8 correction(s) : un_seul, contenant, lieu, casting, reaction, reaction, reaction, reaction
-Compte rendu : presentateur dans : micro_ondes ; steak : steak ; décor de la scène 1 : cuisine ; casting de steak : age 0, taille 0.3, barbe aucune
-  presentateur : « steak » vu dans l'original mais jamais dit : reste humain
-  décor semi-réaliste 0 : lieu déjà montré cette semaine, nouveau tirage
-[ WARN:0@146.447] global cap.cpp:172 open VIDEOIO(CV_IMAGES): raised OpenCV exception:
-
-OpenCV(5.1.0) /io/opencv/modules/videoio/src/cap_images.cpp:262: error: (-215:Assertion failed) number < max_number in function 'icvExtractPattern'
-
-
-  décor semi-réaliste 0 (cadré ×1.65, pieds au sol) : [semi] small modest cozy vintage living room with wooden wal
-  presentateur : « steak » vu dans l'original mais jamais dit : reste humain
-montage : 1 plans (0.0:large>pre/coupe)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Il neige alors que la météo prévue est 'froid' sans neige ex ; 1.0 s Le présentateur transpire et a l'air effrayé alors que le to
+Compte rendu (tour 1, confiance 76/100) : corrections demandées au robot :
+- à 0.0 s : Il neige alors que la météo prévue est 'froid' sans neige explicite
+- à 1.0 s : Le présentateur transpire et a l'air effrayé alors que le ton est autoritaire
+- à 9.5 s : Le soulagement de l'empereur manque d'ironie.
+Remarque comprise : L'auteur signale trois problèmes : il neige alors que la météo annoncée est simplement froide, le présentateur transpire et semble effrayé alors que son ton doit être autoritaire, et le soulagement de
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 3 correction(s) : lieu, reaction, jeu
+Compte rendu : jeu plus marqué à la réplique 3
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] historic French alpine mountain pass with bare grassy
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+montage : 1 plans (0.7:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['cuisine'], tenues presentateur=tablier, 0 figurant(s), ambiances ['pluie', 'vapeur'] ; plans large/fixe
-cartoon : durée 6.9 s, 1 répliques, 1 scène(s), personnages ['presentateur']
-  image 300/413 (4 processeurs)
+studio : jour, lieux ['montagne'], tenues invite=uniforme, presentateur=redingote, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 11.6 s, 4 répliques, 1 scène(s), personnages ['invite', 'presentateur']
+  image 300/695 (4 processeurs)
+  image 600/695
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.30 s (mesure seulement : le son n'est jamais déplacé)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 3 mots
-  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille
-  [vidéo finie · contrôle IA] 3 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  transcription Groq (Whisper, gratuit) : 23 mots
+  karaoké contrôlé à l'oreille : 19 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 94 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  3 remarque(s) légère(s) gardée(s) au journal seulement : 1.0 s Le lieu indiqué est une cuisine avec un micro-onde ; 3.0 s Le lieu indiqué est une cuisine avec un micro-onde ; 5.0 s Le lieu indiqué est une cuisine avec un micro-onde
-Contrôle de la vidéo finie : 1 point(s) à vérifier — None s deux personnes trouvées : une seule voix et pas de relecture
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.8/10 — Humoriste 6.8/10 : 0 s Le personnage manque d'une expression plus marquée pour faire mouche. | Réalisateur 7.0/10 : 0 s Le plan unique est respecté mais le jeu de scène reste figé. | Directeur artistique 5.0/10 : 0 s Le personnage et le décor ne correspondent pas au concept demandé par l'auteur (steak haché dans un micro-ondes).; 0 s Le décor de cuisine avec piano ne colle pas aux consignes de l'auteur. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 6.8/10 : 
-Manque par rapport à la vidéo d'origine : Le steak haché parlant dans un micro-ondes.
-Compte rendu corrigé : confiance 65 → 72/100, jury 6.8/10
-Compte rendu (tour 2, confiance 72/100) : corrections demandées au robot :
-- deux personnes trouvées : une seule voix et pas de relecture possible : un seul personnage parle
-- à 0.0 s : Le personnage manque d'une expression plus marquée pour faire mouche.
-- à 0.0 s : Le plan unique est respecté mais le jeu de scène reste figé.
-- à 0.0 s : Le personnage et le décor ne correspondent pas au concept demandé par l'auteur (steak haché dans un micro-ondes).
-- à 0.0 s : Le décor de cuisine avec piano ne colle pas aux consignes de l'auteur.
-Remarque comprise : Le commentaire indique qu'il faut deux personnages (pas une seule voix), une expression plus marquée, un jeu de scène plus vivant, et un décor de cuisine sans piano correspondant à un steak haché dans
-Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 7 correction(s) : un_seul, contenant, lieu, casting, casting, jeu, jeu
-Compte rendu : presentateur dans : micro_ondes ; presentateur : steak ; steak : steak ; casting de presentateur : age 35, taille 1.0, barbe aucune ; casting de steak : age 0, taille 0.3, barbe aucune ; jeu plus marqué à la réplique 1 ; jeu plus marqué à la réplique 1
-  presentateur : « steak » vu dans l'original mais jamais dit : reste humain
-montage : 1 plans (0.0:large>pre/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['cuisine'], tenues presentateur=tablier, 0 figurant(s), ambiances ['pluie', 'vapeur'] ; plans large/fixe
-cartoon : durée 6.9 s, 1 répliques, 1 scène(s), personnages ['presentateur']
-  image 300/413 (4 processeurs)
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.45 s (mesure seulement : le son n'est jamais déplacé)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 3 mots
-  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille
-  [vidéo finie · contrôle IA] 3 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  3 remarque(s) légère(s) gardée(s) au journal seulement : 1.0 s Le lieu est un salon avec un piano au lieu d'un mi ; 3.0 s Le décor est un salon avec un piano au lieu d'un m ; 5.0 s Le décor est un salon avec un piano au lieu d'un m
-Contrôle de la vidéo finie : 1 point(s) à vérifier — None s deux personnes trouvées : une seule voix et pas de relecture
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 5.6/10 — Humoriste 5.0/10 : 0.4 s Le personnage ne correspond pas aux consignes prioritaires (steak haché dans un micro-ondes).; 0.2 s Manque de dynamisme humoristique dans l'expression du personnage. | Réalisateur 6.8/10 :  | Directeur artistique 4.0/10 : 0.4 s Le personnage est un humain en slip au lieu d'un steak haché parlant.; 0.2 s Le décor est un salon avec piano au lieu d'une cuisine/micro-ondes. | Ingénieur du son 7.0/10 :  | Spectateur TikTok 5.8/10 : 
-Manque par rapport à la vidéo d'origine : Le personnage principal doit être un steak haché dans un micro-ondes. ; Le décor doit être une cuisine ou l'intérieur d'un micro-ondes.
-Compte rendu : la version corrigée n'est pas meilleure (72 → 70) : on garde la première
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Il neige visiblement tout au long de la scène, ce qui n'est  ; 9.0 s Le personnage rit aux éclats alors que la réplique (« Me voi
+Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.7/10 — Humoriste 7.6/10 :  | Réalisateur 7.0/10 : 4.7 s Manque de réaction appuyée du second personnage pendant l'allocution. | Directeur artistique 5.0/10 : 0.4 s Le design des personnages est trop éloigné de l'original (style pirate au lieu de soldats historiques).; 0.4 s Le décor de montagne ne correspond pas à une troupe de soldats alignés en caserne ou en formation. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 6.8/10 : 
+Manque par rapport à la vidéo d'origine : Absence de la troupe de soldats alignés en arrière-plan avec le drapeau tricolore français. ; Le personnage principal de l'original porte un long manteau gris avec des parements verts et un pantalon rouge.
+Compte rendu : la version corrigée n'est pas meilleure (76 → 76) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×10, groq ×3, appels = {'gemini': 10, 'groq': 3}, epuisees = [], quota = {'groq': {'reste_jour': 994, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 24618, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 40, 'total_usd': 0.012, 'modal_mesure_usd': 0.27}
-⏱️ Temps par étape : Installation de la machine 1.4 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.2 min, Décors 0.7 min, Dessin des images 0.8 min, Contrôle qualité par le jury 0.3 min, Contrôle de la vidéo finie 0.1 min, Corrections du compte rendu 2.8 min
-Quota de l'API GitHub : 4557 appels restants
-OK : sortie/2026-12-01_23h05_emission.mp4 (8 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×7, groq ×2, appels = {'gemini': 7, 'groq': 2}, epuisees = [], quota = {'groq': {'reste_jour': 997, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 16389, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 77, 'total_usd': 0.024, 'modal_mesure_usd': 0.13}
+⏱️ Étapes plus lentes que d'habitude : Corrections du compte rendu 4 min (d'habitude 1 min)
+⏱️ Temps par étape : Installation de la machine 1.0 min, Démarrage du robot 0.2 min, Écoute du son TikTok 2.8 min, Décors 1.3 min, Dessin des images 3.1 min, Contrôle qualité par le jury 2.9 min, Contrôle de la vidéo finie 1.0 min, Corrections du compte rendu 4.8 min
+Quota de l'API GitHub : 4341 appels restants
+OK : sortie/2026-12-01_23h15_emission.mp4 (12 s)

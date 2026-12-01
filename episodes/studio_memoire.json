@@ -7366,28 +7366,28 @@
   "cadence": null
  },
  {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
-   "caserne"
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 20.8,
+  "duree": 80.4,
   "plans": {
-   "large": 6
+   "large": 22
   },
   "mouvements": {
-   "fixe": 6
+   "fixe": 22
   },
   "costumes": {
-   "presentateur": "uniforme",
-   "invite": "uniforme"
+   "presentateur": "debardeur",
+   "invite": "robe"
   },
-  "figurants": 0,
+  "figurants": 1,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 7.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le décor de caserne militaire ne correspond pas à l'ambiance des CRS de l'original.; 1.2 s Les tenues des personnages ",
-  "fichier": "2026-12-01_22h46_emission.mp4",
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 19.8 s tête de presentateur coupée par le bord de l'image (large); 54.8 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 6",
+  "fichier": "2026-12-01_22h23_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7395,44 +7395,44 @@
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": true,
+   "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  },
  {
   "moment": "jour",
   "lieux": [
-   "salon"
+   "montagne"
   ],
-  "source": "auteur",
-  "duree": 6.9,
+  "source": "auteur+image",
+  "duree": 11.6,
   "plans": {
-   "large": 1
+   "large": 4
   },
   "mouvements": {
-   "fixe": 1
+   "fixe": 4
   },
   "costumes": {
-   "presentateur": "chemise"
+   "invite": "uniforme",
+   "presentateur": "redingote"
   },
   "figurants": 0,
   "ambiances": [
-   "pluie",
-   "vapeur"
+   "poussiere"
   ],
-  "controle": "Humoriste 4.0/10 : 0 s Le personnage dessiné est un humain (style bâton) alors qu'il s'agit d'un steak haché dans un micro-ondes selon les consignes prioritaires.; 0.4 s Le texte 'Dans la poêle des il",
-  "fichier": "2026-12-01_23h05_emission.mp4",
+  "controle": "Humoriste 6.8/10 : 9.5 s Le soulagement de l'empereur manque d'ironie. | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
+  "fichier": "2026-12-01_23h15_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": true,
+   "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]

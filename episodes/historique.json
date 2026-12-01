@@ -31312,5 +31312,144 @@
   },
   "titre_affiche": "POV : Vous êtes un steak",
   "fin_carte": true
+ },
+ {
+  "date": "2026-12-01",
+  "format": "mini",
+  "titre": "LE DÉFI DE L'EMPEREUR",
+  "sources": [
+   "https://www.tiktok.com/@vincedessine/video/7703983699527748897"
+  ],
+  "note": 0,
+  "decision": "vidéo manuelle (bande son d'une vidéo TikTok)",
+  "accroche": "Soldats du cinquième de ligne.",
+  "mots": [
+   "bande",
+   "profil",
+   "tiktok"
+  ],
+  "empreinte": [
+   "cinquie",
+   "defi",
+   "empereu",
+   "ligne",
+   "parmi",
+   "soldat",
+   "suis",
+   "tuer",
+   "veuille",
+   "voila",
+   "votre"
+  ],
+  "voix": "bande son TikTok",
+  "gag": false,
+  "controle_video": "Humoriste 6.8/10 : 9.5 s Le soulagement de l'empereur manque d'ironie. | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
+  "running_gag": "",
+  "duree": 12.2,
+  "fichier": "2026-12-01_23h15_emission.mp4",
+  "tag": "emissions-2026-12",
+  "legende": "Quand Napoléon teste la loyauté de ses troupes.\n\nTeam loyauté ou team mutinerie ? ⚔️\n\n🔔 Abonne-toi : une nouvelle histoire chaque jour !\n\n🎧 Son original : @vincedessine\n\n#petitsdramas #francophone #humourfrancophone #humourfrancais #napoleon #histoire #animation #humour #doublage #dessinanime #drole #sketch #cartoon",
+  "publie": null,
+  "commentaire": "Vous auriez osé tirer sur l'Empereur ? 🎯🇫🇷",
+  "style_accroche": null,
+  "couverture_ms": 9758,
+  "outils": {
+   "claude": "secours",
+   "mistral": "ok",
+   "gemini": "ok",
+   "groq": "ok",
+   "ia": "gemini ×7, groq ×2",
+   "appels": {
+    "gemini": 7,
+    "groq": 2
+   },
+   "epuisees": [],
+   "quota": {
+    "groq": {
+     "reste_jour": 997,
+     "limite_jour": 1000
+    }
+   },
+   "voix": "tiktok",
+   "decors": "dessines",
+   "eco": false
+  },
+  "jury": {
+   "note": 9.3,
+   "source": "ia",
+   "notes": {
+    "humoriste": 6.8,
+    "realisateur": 10.0,
+    "directeur_artistique": 10.0,
+    "son": 10.0,
+    "spectateur": 9.9
+   },
+   "remarques": [
+    "Le soulagement de l'empereur manque d'ironie."
+   ],
+   "corrigees": [],
+   "manques": [
+    "Le régiment de soldats en arrière-plan manque cruellement dans notre version enneigée."
+   ]
+  },
+  "web": true,
+  "a_verifier": [
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "Il neige alors que la météo prévue est 'froid' sans neige explicite",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "meteo",
+      "valeur": "neige",
+      "raison": "Il neige alors que la météo prévue est 'froid' sans neige explicite"
+     }
+    ]
+   },
+   {
+    "t": 1.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "Le présentateur transpire et a l'air effrayé alors que le ton est autoritaire",
+    "grave": true
+   }
+  ],
+  "confiance": 76,
+  "equipe": "21/21 contrôles bons",
+  "filiere": "tiktok",
+  "source_audio": "https://www.tiktok.com/@vincedessine/video/7703983699527748897",
+  "theme": "Bande son : https://www.tiktok.com/@vincedessine/video/7703983699527748897",
+  "titre_source": "Me voilà #napoleon #christianclavier ",
+  "couts": {
+   "claude_usd": 0.0,
+   "claude_jetons": 16389,
+   "cache_lu": 0,
+   "eleven_caracteres": 0,
+   "gpu_s": 77,
+   "total_usd": 0.024,
+   "modal_mesure_usd": 0.13
+  },
+  "temps": {
+   "Installation de la machine": 61.3,
+   "Démarrage du robot": 11.3,
+   "Écoute du son TikTok": 166.5,
+   "Décors": 77.7,
+   "Dessin des images": 185.8,
+   "Contrôle qualité par le jury": 176.3,
+   "Contrôle de la vidéo finie": 58.3,
+   "Corrections du compte rendu": 286.1
+  },
+  "temps_lents": [
+   "Corrections du compte rendu"
+  ],
+  "type_couverture": "chute",
+  "recette": {
+   "lieu": "montagne",
+   "animal": false,
+   "persos": 2,
+   "partie": false
+  },
+  "titre_affiche": "POV : Tu défies tes soldats",
+  "fin_carte": false
  }
 ]
