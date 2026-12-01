@@ -1,5 +1,43 @@
 [
  {
+  "moment": "matin",
+  "lieux": [
+   "rue"
+  ],
+  "source": "robot",
+  "duree": 25.7,
+  "plans": {
+   "large": 2,
+   "epaule": 2,
+   "moyen": 2,
+   "serre": 1
+  },
+  "mouvements": {
+   "fixe": 6,
+   "avance": 1
+  },
+  "costumes": {
+   "invite": "blouson",
+   "envoyee": "capuche",
+   "presentateur": "chemise"
+  },
+  "figurants": 2,
+  "ambiances": [],
+  "controle": "ok",
+  "fichier": "2026-10-11_22h25_emission.mp4",
+  "cine": {
+   "focus": true,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": true,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": null
+ },
+ {
   "moment": "soir",
   "lieux": [
    "salon",
@@ -7356,66 +7394,30 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
-  "lieux": [
-   "amphi"
-  ],
-  "source": "auteur+image",
-  "duree": 39.2,
-  "plans": {
-   "large": 17
-  },
-  "mouvements": {
-   "fixe": 17
-  },
-  "costumes": {
-   "envoyee": "blouson",
-   "invite": "pull",
-   "presentateur": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 4.5 s Le personnage en rouge s'énerve mais manque de dynamisme dans sa posture.; 6.2 s tête de presentateur coupée par le bord de l'image (large) | Directeur",
-  "fichier": "2026-12-01_23h48_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": false,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
   "moment": "soir",
   "lieux": [
-   "bar"
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 33.7,
+  "duree": 56.9,
   "plans": {
-   "large": 9
+   "large": 22
   },
   "mouvements": {
-   "fixe": 9
+   "fixe": 22
   },
   "costumes": {
-   "presentateur": "blouse",
-   "invite": "chemise"
+   "presentateur": "tshirt",
+   "envoyee": "tshirt",
+   "invite": "polo"
   },
   "figurants": 0,
   "ambiances": [
-   "neige",
-   "neon",
+   "pluie",
    "poussiere"
   ],
-  "controle": "Humoriste 7.8/10 : 31.5 s Ajouter une réaction plus marquée sur la fin. | Réalisateur 8.8/10 :  | Directeur artistique 8.0/10 : 1.4 s Le style de dessin et les décors fonctionnent bien, mais on pourra",
-  "fichier": "2026-12-02_00h26_emission.mp4",
+  "controle": "Humoriste 7.8/10 : 11.1 s Manque de réaction exagérée de l'invité face aux reproches de la tromperie. | Réalisateur 7.0/10 : 0.4 s Le présentateur est partiellement coupé par le haut du cadre.; 17.8 s",
+  "fichier": "2026-12-02_00h17_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7423,9 +7425,9 @@
    "etalonnage": true,
    "profondeur": true,
    "grain": true,
-   "reflets": true,
+   "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  }
 ]
