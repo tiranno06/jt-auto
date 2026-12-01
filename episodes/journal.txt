@@ -1,164 +1,426 @@
-Modal : 0.82 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 1.19 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
-Type de vidéo : gag éclair (~15 s)
+Type de vidéo : sketch long (+1 min)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@vincedessine/video/7673495326472408353) : on passe directement à la suite
-Chaîne : vidéo 5/10 lancée
-  fiche de tournage : lieu plage -> salon (écrit sur la vidéo d'origine)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (sunny tropical sandy beach with calm ocean and lux), jour, chaud, ambiance suspense, niveau aise, bruits entendus : glass
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : panneaux : Le Jean-Michel Trognette -> — (pas d'enseigne dans « salon ») (corrigé)
-    correction : panneaux : Le Jean-Michel Trognette -> — (pas d'enseigne dans « salon »)
-  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
+Éclaireur : 6 son(s) pris dans le classement d'il y a 92 min (5 créateur(s))
+Vidéo depuis TikTok : https://www.tiktok.com/@jawedyoussef/video/7629004248348511510
+  son téléchargé (yt-dlp --impersonate chrome)
+  son récupéré : 38.8 s, compte d'origine @jawedyoussef
+  voix isolées : crédit ElevenLabs épuisé, outil gratuit (Demucs)
+  voix isolées gratuitement (Demucs, 25 s)
+/home/runner/venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+  transcription : crédit ElevenLabs épuisé, Whisper gratuit
+  transcription Groq (Whisper, gratuit) : 127 mots
+  [équipe · ingé son] ✔ aucune phrase inventée (« Sous-titrage Radio-Canada »…)
+  [équipe · ingé son] ✔ pas de phrase répétée en boucle
+  [équipe · ingé son] ✔ mots à une vitesse possible : 4 mot(s) trop courts
+  [équipe · ingé son] ✔ pas de long passage sans texte
+  [équipe · ingé son] ✔ pas de mots là où personne ne parle (Silero)
+[ WARN:0@44.518] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+  TransNetV2 : 22 changement(s) de plan dans l'original
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796164603.809004    4214 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796164603.830249    4215 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796164603.857649    4216 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+  image de la vidéo : 23 plans (≈ 1.69 s chacun) ; cadrages : très serré 51 %, serré 34 %, moyen 2 %, large 11 % ; caméra : fixe 10 %, avance 14 %, recul 24 %, travelling 33 %, epaule 17 % ; 1 personne(s) à l'écran : centre (habit [37, 32, 32], cheveux [45, 33, 29], sourit 1 %); droite (habit [112, 107, 86], cheveux [56, 44, 38], sourit 0 %); gauche (habit [48, 31, 31], cheveux [56, 42, 36], sourit 7 %) ; agitation 1.0 ; lumière soir ; fond [38, 31, 30] ; postures : menton (29.3–30.7 s)
+[0;93m2026-12-01 22:36:54.084034135 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  transcription gratuite (Whisper sur la machine) : 152 mots
+  transcription Groq (whisper-large-v3, gratuit) : 128 mots
+  [équipe · ingé son] ✔ deux transcriptions d'accord : 85 % de mots identiques, 2 doute(s), 2 tranché(s) par une 3e écoute, 1 corrigé(s)
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16192.75it/s]
+  mots recalés sur la voix (120 mots, écart moyen 81 ms, 19 s)
+  [équipe · ingé son] ✔ sous-titres écrits par le créateur relus : 68 % des lettres entendues écrites à l'écran, 1 doute(s), 1 mot(s) corrigé(s)
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]Loading weights: 100%|██████████| 447/447 [00:00<00:00, 8907.05it/s]
+  bruits de l'original (CLAP, 8 s) : crying, scream
+  voix séparées par NeMo : 2 voix, 19 tours de parole (47 s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  voix vérifiées mot par mot : 7 mot(s) remis sur la bonne voix
+  Gemini a regardé la vidéo entière (gemini-flash-lite-latest) : 8 personnage(s), une même personne en joue plusieurs, lieu « classe »
+W0000 00:00:1796164782.664814    4564 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796164782.670253    4566 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796164782.683868    4566 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+I0000 00:00:1796164782.756693    4570 hand_gesture_recognizer_graph.cc:257] Custom gesture classifier is not defined.
+W0000 00:00:1796164782.768426    4573 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796164782.780186    4574 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796164782.780915    4573 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796164782.781027    4573 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+  témoin visages : 26 piste(s), 7 personnage(s) d'après l'apparence et le regard, 17/24 phrases lisibles
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 379/978 [00:00<00:00, 3789.65it/s]Loading weights:  78%|███████▊  | 758/978 [00:00<00:00, 3688.70it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 3650.76it/s]
+  Grounding DINO : 26 images regardées, jusqu'à 2 personne(s) ensemble
+Loading weights:   0%|          | 0/309 [00:00<?, ?it/s]Loading weights: 100%|██████████| 309/309 [00:00<00:00, 3846.01it/s]
+  SAM 2 : 7/24 phrases où l'on voit qui bouge
+  [équipe · casting voix] ✔ témoin image (qui parle dans l'original) : 24/24 phrases lisibles (Gemini (vidéo entière), visages, silhouettes (SAM 2), mouvements)
+  7 personnages joués par la même voix : chaque phrase au personnage vu dans l'original
+  [équipe · casting voix] ✔ plusieurs personnages joués par la même voix : 7 personnages vus dans l'original
+2026-12-01 22:43:30,983 [INFO] download models from model hub: hf
+2026-12-01 22:43:31,012 [INFO] HTTP Request: GET https://huggingface.co/api/models/emotion2vec/emotion2vec_plus_base/revision/main "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,053 [INFO] HTTP Request: GET https://huggingface.co/api/models/emotion2vec/emotion2vec_plus_base/tree/b318240bfe67db81a8c572ecb37ce9c3759b81c9?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]2026-12-01 22:43:31,074 [INFO] HTTP Request: HEAD https://huggingface.co/emotion2vec/emotion2vec_plus_base/resolve/b318240bfe67db81a8c572ecb37ce9c3759b81c9/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-01 22:43:31,080 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/README.md?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2FREADME.md=&etag=%22ccefd8db27fe7387b8712cf974e32c430d05da28%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,086 [INFO] HTTP Request: HEAD https://huggingface.co/emotion2vec/emotion2vec_plus_base/resolve/b318240bfe67db81a8c572ecb37ce9c3759b81c9/.gitattributes "HTTP/1.1 307 Temporary Redirect"
+2026-12-01 22:43:31,087 [INFO] HTTP Request: HEAD https://huggingface.co/emotion2vec/emotion2vec_plus_base/resolve/b318240bfe67db81a8c572ecb37ce9c3759b81c9/configuration.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-01 22:43:31,088 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/README.md?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2FREADME.md=&etag=%22ccefd8db27fe7387b8712cf974e32c430d05da28%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,089 [INFO] HTTP Request: HEAD https://huggingface.co/emotion2vec/emotion2vec_plus_base/resolve/b318240bfe67db81a8c572ecb37ce9c3759b81c9/emotion2vec%2Bradar.png "HTTP/1.1 307 Temporary Redirect"
+2026-12-01 22:43:31,090 [INFO] HTTP Request: HEAD https://huggingface.co/emotion2vec/emotion2vec_plus_base/resolve/b318240bfe67db81a8c572ecb37ce9c3759b81c9/example/test.wav "HTTP/1.1 307 Temporary Redirect"
+2026-12-01 22:43:31,091 [INFO] HTTP Request: HEAD https://huggingface.co/emotion2vec/emotion2vec_plus_base/resolve/b318240bfe67db81a8c572ecb37ce9c3759b81c9/config.yaml "HTTP/1.1 307 Temporary Redirect"
+2026-12-01 22:43:31,093 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/.gitattributes?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2F.gitattributes=&etag=%22a64593593a8fb6afc0499b748a7fe13836ec8706%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,093 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/configuration.json?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Fconfiguration.json=&etag=%22f165bb611a674faee647fe64a9a7a00ad36f0a8f%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,095 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/emotion2vec%2Bradar.png?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Femotion2vec%2Bradar.png=&etag=%222e29f11035eeb2958f338b4fa334e7a9b4f1b854%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,096 [INFO] HTTP Request: GET https://huggingface.co/api/models/emotion2vec/emotion2vec_plus_base/xet-read-token/b318240bfe67db81a8c572ecb37ce9c3759b81c9 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,098 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/example%2Ftest.wav?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Fexample%2Ftest.wav=&etag=%22002786ccb9d3fdbec1f754e3bc249486c9df87c5%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,099 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/config.yaml?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Fconfig.yaml=&etag=%225625920e6ae5a26903114251f0c1411178c4d5e2%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,108 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/configuration.json?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Fconfiguration.json=&etag=%22f165bb611a674faee647fe64a9a7a00ad36f0a8f%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,110 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/example%2Ftest.wav?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Fexample%2Ftest.wav=&etag=%22002786ccb9d3fdbec1f754e3bc249486c9df87c5%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,111 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/emotion2vec%2Bradar.png?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Femotion2vec%2Bradar.png=&etag=%222e29f11035eeb2958f338b4fa334e7a9b4f1b854%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,113 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/.gitattributes?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2F.gitattributes=&etag=%22a64593593a8fb6afc0499b748a7fe13836ec8706%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,114 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/config.yaml?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Fconfig.yaml=&etag=%225625920e6ae5a26903114251f0c1411178c4d5e2%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,124 [INFO] HTTP Request: HEAD https://huggingface.co/emotion2vec/emotion2vec_plus_base/resolve/b318240bfe67db81a8c572ecb37ce9c3759b81c9/tokens.txt "HTTP/1.1 307 Temporary Redirect"
+2026-12-01 22:43:31,130 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/tokens.txt?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Ftokens.txt=&etag=%22e5a8dfffb0836ed38f37915905d1c05bdb18f1af%22 "HTTP/1.1 200 OK"
+2026-12-01 22:43:31,138 [INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/models/emotion2vec/emotion2vec_plus_base/b318240bfe67db81a8c572ecb37ce9c3759b81c9/tokens.txt?%2Femotion2vec%2Femotion2vec_plus_base%2Fresolve%2Fb318240bfe67db81a8c572ecb37ce9c3759b81c9%2Ftokens.txt=&etag=%22e5a8dfffb0836ed38f37915905d1c05bdb18f1af%22 "HTTP/1.1 200 OK"
+Fetching 9 files:  89%|████████▉ | 8/9 [00:00<00:00, 14.03it/s]Fetching 9 files: 100%|██████████| 9/9 [00:04<00:00,  2.14it/s]
+2026-12-01 22:43:35,275 [WARNING] trust_remote_code: False
+2026-12-01 22:43:35,348 [WARNING] AutoModel: requested device 'cuda' is unavailable for model 'Emotion2vec'; falling back to CPU. Check your PyTorch build and accelerator availability, or set device='cpu' to use CPU explicitly.
+2026-12-01 22:43:36,113 [INFO] Loading pretrained params from /home/runner/.cache/huggingface/hub/models--emotion2vec--emotion2vec_plus_base/snapshots/b318240bfe67db81a8c572ecb37ce9c3759b81c9/model.pt
+2026-12-01 22:43:36,115 [INFO] ckpt: /home/runner/.cache/huggingface/hub/models--emotion2vec--emotion2vec_plus_base/snapshots/b318240bfe67db81a8c572ecb37ce9c3759b81c9/model.pt
+2026-12-01 22:43:36,537 [INFO] scope_map: ['d2v_model.', 'none', 'module.', 'None']
+2026-12-01 22:43:36,537 [INFO] excludes: None
+2026-12-01 22:43:36,537 [INFO] init param, map: modality_encoders.AUDIO.extra_tokens from d2v_model.modality_encoders.AUDIO.extra_tokens in ckpt
+2026-12-01 22:43:36,537 [INFO] init param, map: modality_encoders.AUDIO.alibi_scale from d2v_model.modality_encoders.AUDIO.alibi_scale in ckpt
+2026-12-01 22:43:36,537 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.0.0.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.0.0.weight in ckpt
+2026-12-01 22:43:36,537 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.0.2.1.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.0.2.1.weight in ckpt
+2026-12-01 22:43:36,537 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.0.2.1.bias from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.0.2.1.bias in ckpt
+2026-12-01 22:43:36,537 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.1.0.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.1.0.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.1.2.1.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.1.2.1.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.1.2.1.bias from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.1.2.1.bias in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.2.0.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.2.0.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.2.2.1.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.2.2.1.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.2.2.1.bias from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.2.2.1.bias in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.3.0.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.3.0.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.3.2.1.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.3.2.1.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.3.2.1.bias from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.3.2.1.bias in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.4.0.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.4.0.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.4.2.1.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.4.2.1.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.4.2.1.bias from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.4.2.1.bias in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.5.0.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.5.0.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.5.2.1.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.5.2.1.weight in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.5.2.1.bias from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.5.2.1.bias in ckpt
+2026-12-01 22:43:36,538 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.6.0.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.6.0.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.6.2.1.weight from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.6.2.1.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.local_encoder.conv_layers.6.2.1.bias from d2v_model.modality_encoders.AUDIO.local_encoder.conv_layers.6.2.1.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.project_features.1.weight from d2v_model.modality_encoders.AUDIO.project_features.1.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.project_features.1.bias from d2v_model.modality_encoders.AUDIO.project_features.1.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.project_features.2.weight from d2v_model.modality_encoders.AUDIO.project_features.2.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.project_features.2.bias from d2v_model.modality_encoders.AUDIO.project_features.2.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.1.0.weight from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.1.0.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.1.0.bias from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.1.0.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.2.0.weight from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.2.0.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.2.0.bias from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.2.0.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.3.0.weight from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.3.0.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.3.0.bias from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.3.0.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.4.0.weight from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.4.0.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.4.0.bias from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.4.0.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.5.0.weight from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.5.0.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.relative_positional_encoder.5.0.bias from d2v_model.modality_encoders.AUDIO.relative_positional_encoder.5.0.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.norm1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.norm1.weight in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.norm1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.norm1.bias in ckpt
+2026-12-01 22:43:36,539 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.attn.qkv.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.attn.qkv.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.attn.proj.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.attn.proj.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.attn.proj.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.attn.proj.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.norm2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.norm2.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.norm2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.norm2.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.0.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.norm1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.norm1.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.norm1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.norm1.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.attn.qkv.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.attn.qkv.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.attn.proj.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.attn.proj.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.attn.proj.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.attn.proj.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.norm2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.norm2.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.norm2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.norm2.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.1.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.norm1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.norm1.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.norm1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.norm1.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.attn.qkv.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.attn.qkv.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.attn.proj.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.attn.proj.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.attn.proj.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.attn.proj.bias in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.norm2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.norm2.weight in ckpt
+2026-12-01 22:43:36,540 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.norm2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.norm2.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.2.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.norm1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.norm1.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.norm1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.norm1.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.attn.qkv.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.attn.qkv.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.attn.proj.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.attn.proj.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.attn.proj.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.attn.proj.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.norm2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.norm2.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.norm2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.norm2.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc1.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc1.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc2.weight from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc2.bias from d2v_model.modality_encoders.AUDIO.context_encoder.blocks.3.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.norm.weight from d2v_model.modality_encoders.AUDIO.context_encoder.norm.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: modality_encoders.AUDIO.context_encoder.norm.bias from d2v_model.modality_encoders.AUDIO.context_encoder.norm.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.norm1.weight from d2v_model.blocks.0.norm1.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.norm1.bias from d2v_model.blocks.0.norm1.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.attn.qkv.weight from d2v_model.blocks.0.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.attn.qkv.bias from d2v_model.blocks.0.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.attn.proj.weight from d2v_model.blocks.0.attn.proj.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.attn.proj.bias from d2v_model.blocks.0.attn.proj.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.norm2.weight from d2v_model.blocks.0.norm2.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.norm2.bias from d2v_model.blocks.0.norm2.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.mlp.fc1.weight from d2v_model.blocks.0.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.mlp.fc1.bias from d2v_model.blocks.0.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.mlp.fc2.weight from d2v_model.blocks.0.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.0.mlp.fc2.bias from d2v_model.blocks.0.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.1.norm1.weight from d2v_model.blocks.1.norm1.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.1.norm1.bias from d2v_model.blocks.1.norm1.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.1.attn.qkv.weight from d2v_model.blocks.1.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.1.attn.qkv.bias from d2v_model.blocks.1.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,541 [INFO] init param, map: blocks.1.attn.proj.weight from d2v_model.blocks.1.attn.proj.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.1.attn.proj.bias from d2v_model.blocks.1.attn.proj.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.1.norm2.weight from d2v_model.blocks.1.norm2.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.1.norm2.bias from d2v_model.blocks.1.norm2.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.1.mlp.fc1.weight from d2v_model.blocks.1.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.1.mlp.fc1.bias from d2v_model.blocks.1.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.1.mlp.fc2.weight from d2v_model.blocks.1.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.1.mlp.fc2.bias from d2v_model.blocks.1.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.norm1.weight from d2v_model.blocks.2.norm1.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.norm1.bias from d2v_model.blocks.2.norm1.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.attn.qkv.weight from d2v_model.blocks.2.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.attn.qkv.bias from d2v_model.blocks.2.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.attn.proj.weight from d2v_model.blocks.2.attn.proj.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.attn.proj.bias from d2v_model.blocks.2.attn.proj.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.norm2.weight from d2v_model.blocks.2.norm2.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.norm2.bias from d2v_model.blocks.2.norm2.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.mlp.fc1.weight from d2v_model.blocks.2.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.mlp.fc1.bias from d2v_model.blocks.2.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.mlp.fc2.weight from d2v_model.blocks.2.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.2.mlp.fc2.bias from d2v_model.blocks.2.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.norm1.weight from d2v_model.blocks.3.norm1.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.norm1.bias from d2v_model.blocks.3.norm1.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.attn.qkv.weight from d2v_model.blocks.3.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.attn.qkv.bias from d2v_model.blocks.3.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.attn.proj.weight from d2v_model.blocks.3.attn.proj.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.attn.proj.bias from d2v_model.blocks.3.attn.proj.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.norm2.weight from d2v_model.blocks.3.norm2.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.norm2.bias from d2v_model.blocks.3.norm2.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.mlp.fc1.weight from d2v_model.blocks.3.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.mlp.fc1.bias from d2v_model.blocks.3.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,542 [INFO] init param, map: blocks.3.mlp.fc2.weight from d2v_model.blocks.3.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.3.mlp.fc2.bias from d2v_model.blocks.3.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.norm1.weight from d2v_model.blocks.4.norm1.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.norm1.bias from d2v_model.blocks.4.norm1.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.attn.qkv.weight from d2v_model.blocks.4.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.attn.qkv.bias from d2v_model.blocks.4.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.attn.proj.weight from d2v_model.blocks.4.attn.proj.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.attn.proj.bias from d2v_model.blocks.4.attn.proj.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.norm2.weight from d2v_model.blocks.4.norm2.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.norm2.bias from d2v_model.blocks.4.norm2.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.mlp.fc1.weight from d2v_model.blocks.4.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.mlp.fc1.bias from d2v_model.blocks.4.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.mlp.fc2.weight from d2v_model.blocks.4.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.4.mlp.fc2.bias from d2v_model.blocks.4.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.5.norm1.weight from d2v_model.blocks.5.norm1.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.5.norm1.bias from d2v_model.blocks.5.norm1.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.5.attn.qkv.weight from d2v_model.blocks.5.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.5.attn.qkv.bias from d2v_model.blocks.5.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.5.attn.proj.weight from d2v_model.blocks.5.attn.proj.weight in ckpt
+2026-12-01 22:43:36,543 [INFO] init param, map: blocks.5.attn.proj.bias from d2v_model.blocks.5.attn.proj.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.5.norm2.weight from d2v_model.blocks.5.norm2.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.5.norm2.bias from d2v_model.blocks.5.norm2.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.5.mlp.fc1.weight from d2v_model.blocks.5.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.5.mlp.fc1.bias from d2v_model.blocks.5.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.5.mlp.fc2.weight from d2v_model.blocks.5.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.5.mlp.fc2.bias from d2v_model.blocks.5.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.norm1.weight from d2v_model.blocks.6.norm1.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.norm1.bias from d2v_model.blocks.6.norm1.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.attn.qkv.weight from d2v_model.blocks.6.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.attn.qkv.bias from d2v_model.blocks.6.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.attn.proj.weight from d2v_model.blocks.6.attn.proj.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.attn.proj.bias from d2v_model.blocks.6.attn.proj.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.norm2.weight from d2v_model.blocks.6.norm2.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.norm2.bias from d2v_model.blocks.6.norm2.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.mlp.fc1.weight from d2v_model.blocks.6.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.mlp.fc1.bias from d2v_model.blocks.6.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.mlp.fc2.weight from d2v_model.blocks.6.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.6.mlp.fc2.bias from d2v_model.blocks.6.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.norm1.weight from d2v_model.blocks.7.norm1.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.norm1.bias from d2v_model.blocks.7.norm1.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.attn.qkv.weight from d2v_model.blocks.7.attn.qkv.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.attn.qkv.bias from d2v_model.blocks.7.attn.qkv.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.attn.proj.weight from d2v_model.blocks.7.attn.proj.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.attn.proj.bias from d2v_model.blocks.7.attn.proj.bias in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.norm2.weight from d2v_model.blocks.7.norm2.weight in ckpt
+2026-12-01 22:43:36,544 [INFO] init param, map: blocks.7.norm2.bias from d2v_model.blocks.7.norm2.bias in ckpt
+2026-12-01 22:43:36,545 [INFO] init param, map: blocks.7.mlp.fc1.weight from d2v_model.blocks.7.mlp.fc1.weight in ckpt
+2026-12-01 22:43:36,545 [INFO] init param, map: blocks.7.mlp.fc1.bias from d2v_model.blocks.7.mlp.fc1.bias in ckpt
+2026-12-01 22:43:36,545 [INFO] init param, map: blocks.7.mlp.fc2.weight from d2v_model.blocks.7.mlp.fc2.weight in ckpt
+2026-12-01 22:43:36,545 [INFO] init param, map: blocks.7.mlp.fc2.bias from d2v_model.blocks.7.mlp.fc2.bias in ckpt
+2026-12-01 22:43:36,596 [INFO] Loading ckpt: /home/runner/.cache/huggingface/hub/models--emotion2vec--emotion2vec_plus_base/snapshots/b318240bfe67db81a8c572ecb37ce9c3759b81c9/model.pt, status: <All keys matched successfully>
+  émotions entendues dans la voix (emotion2vec) : 8 réplique(s) (5 s) ['angry', 'scared', 'sigh', 'surprised']
+  17 répliques, voix : {'speaker_2': 306, 'speaker_4': 329, 'speaker_5': 225, 'speaker_0': 215, 'speaker_1': 334, 'speaker_6': None, 'speaker_3': 179}
+  son de la vidéo : 7 voix [306 Hz (f, 5 %), 329 Hz (f, 35 %), 225 Hz (f, 8 %), 215 Hz (f, 16 %), 334 Hz (f, 8 %), None Hz (?, 2 %), 179 Hz (?, 26 %)], 4.71 mots/s, blancs 0.89 s, 2 coupure(s) de parole, dynamique 29.0 dB, musique de fond, 5 bruitage(s) (0 graves, 5 aigus, 3 sur une fin de réplique), événements {'scream': 2, 'crying': 1}, émotions {}
+  scène reconstituée : Une élève annonce à sa classe qu'elle sera absente le lendemain pour un rendez-vous chez le dentiste, provoquant des drames et des excuses improbables chez ses camarades.
+  casting : speaker_0 → Lila, speaker_1 → Jojo, speaker_2 → Kévin, speaker_3 → Kévin, speaker_4 → Jojo, speaker_5 → voix off, speaker_6 → Jojo
+  sous-titres : 1 réplique(s) corrigée(s) (mots mal entendus par la reconnaissance vocale)
+  Claude a réattribué 3 réplique(s) à la bonne personne (voix proches)
+  noms des personnages écrits sur l'original : 10 PARCE, AH NON, DESOLE. ON, ET MOI, FoUt. AH,, L'avance, non?, MONDE S'EN, NON NON, NON, JAWED,, Oh non., PAS LA., PUTAIN, QUE J'AI, QUOI. NON, SE CALME,
+  événements sonores : crying, scream
+  [équipe · scripte] ✔ une réplique = une seule personne
+  [équipe · scripte] ✔ téléphone en main seulement s'il en est question : retiré sur 1 réplique(s) (corrigé)
+  [équipe · scripte] ✔ autant de personnages que de voix : 7 voix, 3 personnage(s)
+  [équipe · monteur] ✔ chaque mot dans sa réplique (lèvres et sous-titres calés)
+  [équipe · monteur] ✔ chaque réplique a une durée
+  [équipe · monteur] ✔ rien après la fin du son
+  [équipe · monteur] ✔ répliques dans l'ordre du son
+  [équipe · monteur] ✔ un personnage ne parle jamais deux fois en même temps
+2026-12-01 22:43:49,611 [INFO] Fetch hyperparams.yaml: Using symlink found at '/home/runner/work/jt-auto/jt-auto/moteur/../outils/ecapa/hyperparams.yaml'
+2026-12-01 22:43:49,766 [INFO] Fetch embedding_model.ckpt: Using symlink found at '/home/runner/work/jt-auto/jt-auto/moteur/../outils/ecapa/embedding_model.ckpt'
+2026-12-01 22:43:49,766 [INFO] Fetch mean_var_norm_emb.ckpt: Using symlink found at '/home/runner/work/jt-auto/jt-auto/moteur/../outils/ecapa/mean_var_norm_emb.ckpt'
+2026-12-01 22:43:49,766 [INFO] Fetch classifier.ckpt: Using symlink found at '/home/runner/work/jt-auto/jt-auto/moteur/../outils/ecapa/classifier.ckpt'
+2026-12-01 22:43:49,766 [INFO] Fetch label_encoder.txt: Using symlink found at '/home/runner/work/jt-auto/jt-auto/moteur/../outils/ecapa/label_encoder.ckpt'
+2026-12-01 22:43:49,766 [INFO] Loading pretrained files for: embedding_model, mean_var_norm_emb, classifier, label_encoder
+  [équipe · casting voix] ✔ dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage) : 1 réplique(s) remise(s) sur la bonne voix (corrigé) : réplique 4 (Putain.) -> presentateur (écart 0.10)
+    voix corrigée : réplique 4 (Putain.) -> presentateur (écart 0.10)
+  jeu de l'original : visages dessinés (aplat 0.82) : rien de recopié
+  Rhubarb : 204 formes de bouche lues dans la voix
+  objets vus dans l'original : réplique 3 : verre, réplique 1 : verre, réplique 13 : telephone, réplique 5 : verre, réplique 11 : verre, réplique 9 : telephone, réplique 12 : telephone
+  bulletin de l'équipe : 18/18 contrôles bons
+  fiche de tournage : gemini-flash-latest n'a pas répondu (The read operation timed out)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : amphi (bright modern university amphitheater with wooden ), jour, temps normal, ambiance dispute, niveau moyen, bruits entendus : crying, scream
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : réplique 15 signe : nuage -> — (pas cohérent avec l'émotion « neutre ») (corrigé)
+    correction : réplique 15 signe : nuage -> — (pas cohérent avec l'émotion « neutre »)
+  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur) : repliques.12.emotion : rire -> neutre (Le texte « Ah oui. » ne correspond pas à une émotion de rire, mais à une réponse neutre.) (corrigé)
+    correction : repliques.12.emotion : rire -> neutre (Le texte « Ah oui. » ne correspond pas à une émotion de rire, mais à une réponse neutre.)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-  jeu du dessin animé lu par Gemini : presentateur 5 expression(s)
+  jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)
 Essai : sans carton de fin « Abonne-toi »
-Sketch : « LE SECRET DES YACHTS DE RICHES », 18 répliques
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 561/978 [00:00<00:00, 5608.15it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5612.76it/s]
-  Grounding DINO : 37 images regardées, jusqu'à 1 personne(s) ensemble
-  décor semi-réaliste 0 (cadré ×1.70, pieds au sol) : [semi] comfortable well furnished cozy living room, sofa, po
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796162427.348034    3826 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796162428.986896    3826 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Sketch : « ABSENCE EN COURS », 17 répliques
+Son TikTok : une seule scène, un seul décor (pas de changement inutile)
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] bright modern university amphitheater with wooden des
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2818048/3244808[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-/home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
-  super().__init__(**kwargs)
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3325952/6040200[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-montage : 1 plans (0.2:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+montage : 1 plans (0.1:large>env/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=tshirt, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-montage : 1 plans (0.2:large>pre/coupe)
+studio : jour, lieux ['amphi'], tenues envoyee=blouson, invite=pull, presentateur=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 39.2 s, 17 répliques, 1 scène(s), personnages ['envoyee', 'invite', 'presentateur']
+Contrôle image : 9 défaut(s) — 6.25 s tete_coupee (presentateur), 6.75 s tete_coupee (presentateur), 10.75 s chevauchement (invite+presentateur), 11.25 s chevauchement (invite+presentateur), 11.75 s chevauchement (invite+presentateur), 12.25 s chevauchement (invite+presentateur), 12.75 s chevauchement (invite+presentateur), 13.25 s chevauchement (invite+presentateur)
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+montage : 1 plans (0.1:large>env/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=tshirt, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~877 images)
-  morceau 877–1754 reçu d'une machine d'aide
-  morceau 1754–2631 reçu d'une machine d'aide
-  morceau 2631–3508 reçu d'une machine d'aide
-  dessin partagé terminé en 3.8 min
+studio : jour, lieux ['amphi'], tenues envoyee=blouson, invite=pull, presentateur=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 39.2 s, 17 répliques, 1 scène(s), personnages ['envoyee', 'invite', 'presentateur']
+Contrôle image : 9 défaut(s) — 6.25 s tete_coupee (presentateur), 6.75 s tete_coupee (presentateur), 10.75 s chevauchement (invite+presentateur), 11.25 s chevauchement (invite+presentateur), 11.75 s chevauchement (invite+presentateur), 12.25 s chevauchement (invite+presentateur), 12.75 s chevauchement (invite+presentateur), 13.25 s chevauchement (invite+presentateur)
+  dessin partagé : 1 machine(s) d'aide + celle-ci (2 morceaux de ~1176 images)
+  morceau 1176–2353 reçu d'une machine d'aide
+  dessin partagé terminé en 4.6 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.9/10 — Humoriste 7.8/10 : 39.3 s L'invité répond au mauvais moment par rapport au texte original | Réalisateur 6.0/10 : 25.7 s Le présentateur n'a pas le bon accessoire de pêche | Directeur artistique 6.0/10 : 0.4 s Le décor de salon ne colle pas à la thématique de la plage de l'original; 52.5 s Les personnages ne sont pas sur une plage avec un yacht comme dans l'original | Ingénieur du son 7.0/10 : 32.1 s Léger décalage dans la synchro labiale sur la longue phrase | Spectateur TikTok 7.6/10 : 
-Manque par rapport à la vidéo d'origine : Le personnage unique avec sa bouée flamant rose et son masque de plongée de l'original ; Le décor de plage avec le grand yacht blanc à la fin
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.13 s (mesure seulement : le son n'est jamais déplacé)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 180 mots
-  karaoké contrôlé à l'oreille : 177 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 33 % des phrases (répliques 2, 4, 6, 8, 10, 12)
-Contrôle de la vidéo finie : 3 point(s) à vérifier — None s Le présentateur porte des lunettes de vue alors que la fiche ; None s Le lieu indiqué est un salon avec plage tropicale visible en ; 3.8 s l'image de l'original montre l'autre personne parler pendant
-Compte rendu (tour 1, confiance 64/100) : corrections demandées au robot :
-- Le présentateur porte des lunettes de vue alors que la fiche ne le mentionne pas.
-- Le lieu indiqué est un salon avec plage tropicale visible en fond, mais la fiche indique simplement "salon", ce qui est trompeur sur le décor de fond de plage.
-- à 39.3 s : L'invité répond au mauvais moment par rapport au texte original
-- à 25.7 s : Le présentateur n'a pas le bon accessoire de pêche
-- à 0.4 s : Le décor de salon ne colle pas à la thématique de la plage de l'original
-- à 52.5 s : Les personnages ne sont pas sur une plage avec un yacht comme dans l'original
-- à 32.1 s : Léger décalage dans la synchro labiale sur la longue phrase
-Remarque comprise : L'auteur signale des incohérences de costumes, de lieu et de timing dans la vidéo.
-Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 4 correction(s) : costume, lieu, costume, reaction
-Compte rendu : tenue de presentateur ; tenue de presentateur
-Personnages distingués : invite : coiffure herisse
-montage : 1 plans (0.2:large>pre/coupe)
+Jury : 2 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 9 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.4/10 — Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 4.5 s Le personnage en rouge s'énerve mais manque de dynamisme dans sa posture.; 6.2 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 6.0/10 : 0.4 s L'élève qui parle au tout début est une femme aux cheveux noirs dans l'original, ici le design fait un peu trop neutre.; 3.5 s Le décor d'amphi est correct mais le tableau noir au fond avec le texte de maths perturbe l'immersion par rapport à la vraie salle de classe.; 10.9 s Les figurants en arrière-plan manquent de variété vestimentaire par rapport à la vidéo originale.; 10.8 s deux personnages l'un sur l'autre (invite+presentateur) | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.4/10 : 
+Manque par rapport à la vidéo d'origine : L'actrice principale a de longs cheveux noirs lisses et une veste en cuir noire dans la vidéo d'origine (plans 1 et 2). ; Le professeur a une barbe courte soignée et un col roulé noir bien visible (plans 3, 5, 6, 13, 14). ; Les élèves en arrière-plan portent des tenues très variées et colorées (comme le sweat imprimé personnages du plan 4 et 11). ; Le décor est une vraie salle de classe avec des tables et un fond de mur clair ou un écran, sans guirlandes de Noël ni tableau de mathématiques noir. ; La scène finale montre une élève en chemise à carreaux gris-blanc de près (plans 15 et 16).
+Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (6) : redessinées (celui qui écoute reste calme)
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+montage : 1 plans (0.1:large>env/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=polo, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/3508 (4 processeurs)
-  image 600/3508
-  image 900/3508
-  image 1200/3508
-  image 1500/3508
-  image 1800/3508
-  image 2100/3508
-  image 2400/3508
-  image 2700/3508
-  image 3000/3508
-  image 3300/3508
+studio : jour, lieux ['amphi'], tenues envoyee=blouson, invite=pull, presentateur=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 39.2 s, 17 répliques, 1 scène(s), personnages ['envoyee', 'invite', 'presentateur']
+Contrôle image : 9 défaut(s) — 6.25 s tete_coupee (presentateur), 6.75 s tete_coupee (presentateur), 10.75 s chevauchement (invite+presentateur), 11.25 s chevauchement (invite+presentateur), 11.75 s chevauchement (invite+presentateur), 12.25 s chevauchement (invite+presentateur), 12.75 s chevauchement (invite+presentateur), 13.25 s chevauchement (invite+presentateur)
+  redessin partiel : 480/2353 images à redessiner (1 passage(s)), le reste repris tel quel
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+Correction des bouches non gardée (pas mieux (1 → 1))
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.13 s (mesure seulement : le son n'est jamais déplacé)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · synchro] ✘ bouches du bon personnage : 1 réplique(s) à revoir
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 180 mots
-  karaoké contrôlé à l'oreille : 177 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
+  transcription Groq (Whisper, gratuit) : 139 mots
+  karaoké contrôlé à l'oreille : 111 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 89 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 33 % des phrases (répliques 2, 4, 6, 8, 10, 12)
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 3.8 s l'image de l'original montre l'autre personne parler pendant
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 5.9/10 — Humoriste 5.8/10 : 20.3 s Le timing comique de la réponse sur les piscines privées est un peu plat. | Réalisateur 6.8/10 :  | Directeur artistique 4.0/10 : 0.4 s Les personnages ne correspondent pas graphiquement au style épuré de la vidéo d'origine (bonhomme simple sur la plage). | Ingénieur du son 7.8/10 :  | Spectateur TikTok 5.8/10 : 0.4 s Le décor ne correspond pas à la plage de la vidéo originale, ce qui perturbe la compréhension immédiate.
-Manque par rapport à la vidéo d'origine : Le décor de la plage avec le yacht en arrière-plan est remplacé par un salon. ; Le personnage unique sur la plage avec sa bouée flamant rose et ses palmes est remplacé par deux personnages dans un salon. ; Le yacht final avec le nom 'Le Jean-Michel Trognette' à l'instant 15.
-Compte rendu corrigé : confiance 64 → 88/100, jury 5.9/10
-Compte rendu (tour 2, confiance 88/100) : corrections demandées au robot :
-- à 20.3 s : Le timing comique de la réponse sur les piscines privées est un peu plat.
-- à 0.4 s : Les personnages ne correspondent pas graphiquement au style épuré de la vidéo d'origine (bonhomme simple sur la plage).
-- à 0.4 s : Le décor ne correspond pas à la plage de la vidéo originale, ce qui perturbe la compréhension immédiate.
-Remarque comprise : L'auteur critique le timing comique à 20.3 s, le style graphique des personnages et le décor qui ne correspondent pas à la plage simple de la vidéo originale.
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 3 correction(s) : jeu, casting, lieu
-Compte rendu : presentateur : humain ; jeu plus marqué à la réplique 8 ; casting de presentateur : age 22, taille 1, barbe aucune
-Personnages distingués : invite : coiffure herisse
-montage : 1 plans (0.2:large>pre/coupe)
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  9 remarque(s) légère(s) gardée(s) au journal seulement : 4.5 s karaoké décalé de 0.66 s sur « Non. Non. Non. Puta ; 6.2 s tete coupee (presentateur) ; 6.8 s tete coupee (presentateur) ; 10.8 s chevauchement (invite+presentateur) ; 11.2 s chevauchement (invite+presentateur) ; 11.8 s chevauchement (invite+presentateur)
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 10.5 s pendant la réplique de presentateur (« Désolé. On se calme, 
+Compte rendu (tour 1, confiance 82/100) : corrections demandées au robot :
+- à 10.5 s : pendant la réplique de presentateur (« Désolé. On se calme, on se calme. C'est  »), c'est un autre personnage qui bouge
+- à 4.5 s : Le personnage en rouge s'énerve mais manque de dynamisme dans sa posture.
+- à 6.2 s : tête de presentateur coupée par le bord de l'image (large)
+- à 0.4 s : L'élève qui parle au tout début est une femme aux cheveux noirs dans l'original, ici le design fait un peu trop neutre.
+- à 3.5 s : Le décor d'amphi est correct mais le tableau noir au fond avec le texte de maths perturbe l'immersion par rapport à la vraie salle de classe.
+- à 10.9 s : Les figurants en arrière-plan manquent de variété vestimentaire par rapport à la vidéo originale.
+- à 10.8 s : deux personnages l'un sur l'autre (invite+presentateur)
+Remarque comprise : L'auteur signale plusieurs incohérences de timing, de posture, de cadrage, de design de personnage, de décor et de variété des figurants dans la vidéo.
+Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 6 correction(s) : casting, jeu, reaction, reaction, figurant, lieu
+Compte rendu : casting de envoyee :  ; jeu plus marqué à la réplique 3
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] bright modern university amphitheater with wooden des
+Personnages distingués : presentateur : coiffure afro
+Personnages distingués : presentateur : cheveux d'une autre couleur
+montage : 1 plans (0.1:large>env/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=polo, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/3508 (4 processeurs)
-  image 600/3508
-  image 900/3508
-  image 1200/3508
-  image 1500/3508
-  image 1800/3508
-  image 2100/3508
-  image 2400/3508
-  image 2700/3508
-  image 3000/3508
-  image 3300/3508
+studio : jour, lieux ['amphi'], tenues envoyee=blouson, invite=pull, presentateur=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 39.2 s, 17 répliques, 1 scène(s), personnages ['envoyee', 'invite', 'presentateur']
+Contrôle image : 9 défaut(s) — 6.25 s tete_coupee (presentateur), 6.75 s tete_coupee (presentateur), 10.75 s chevauchement (invite+presentateur), 11.25 s chevauchement (invite+presentateur), 11.75 s chevauchement (invite+presentateur), 12.25 s chevauchement (invite+presentateur), 12.75 s chevauchement (invite+presentateur), 13.25 s chevauchement (invite+presentateur)
+  image 300/2353 (4 processeurs)
+  image 600/2353
+  image 900/2353
+  image 1200/2353
+  image 1500/2353
+  image 1800/2353
+  image 2100/2353
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.13 s (mesure seulement : le son n'est jamais déplacé)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · synchro] ✘ bouches du bon personnage : 1 réplique(s) à revoir
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 180 mots
-  karaoké contrôlé à l'oreille : 177 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
+  transcription Groq (Whisper, gratuit) : 139 mots
+  karaoké contrôlé à l'oreille : 111 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 89 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 33 % des phrases (répliques 2, 4, 6, 8, 10, 12)
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 3.8 s l'image de l'original montre l'autre personne parler pendant
-Jury : 5 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.0/10 — Humoriste 7.6/10 :  | Réalisateur 7.8/10 : 1 s Le décor intérieur de salon ne correspond pas du tout au sketch d'origine qui se passe entièrement à la plage. | Directeur artistique 5.0/10 : 1 s Le design des personnages ne colle pas du tout avec le style épuré et le contexte de plagiste de l'original.; 40 s Les sous-titres écrits en gros cachent une partie de l'arrière-plan. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 6.8/10 : 1 s Le texte dans la première seconde est trop dense à lire rapidement.
-Manque par rapport à la vidéo d'origine : Le personnage unique sur la plage avec sa bouée flamant rose et son masque de plongée. ; Le décor de plage de sable fin avec l'eau bleue et le yacht au loin. ; Le grand yacht final nommé 'Le Jean-Michel Trognette'.
-Compte rendu corrigé : confiance 88 → 88/100, jury 7.0/10
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  9 remarque(s) légère(s) gardée(s) au journal seulement : 4.5 s karaoké décalé de 0.66 s sur « Non. Non. Non. Puta ; 6.2 s tete coupee (presentateur) ; 6.8 s tete coupee (presentateur) ; 10.8 s chevauchement (invite+presentateur) ; 11.2 s chevauchement (invite+presentateur) ; 11.8 s chevauchement (invite+presentateur)
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 10.5 s pendant la réplique de presentateur (« Désolé. On se calme, 
+Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.4/10 — Humoriste 6.8/10 : 19.6 s Le personnage pourrait faire une grimace plus marquée en sortant cette excuse improbable. | Réalisateur 7.0/10 : 20.9 s Le plan unique fixe montre un léger chevauchement visuel entre les personnages.; 20.9 s Manque d'une réaction corporelle plus vive du présentateur face à cette excuse.; 6.2 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 6.0/10 : 0.4 s Le style graphique des personnages est un peu trop simpliste pour bien retranscrire les expressions de l'original.; 0.4 s L'invité ne porte pas une tenue assez proche de la veste en cuir de l'original.; 10.8 s deux personnages l'un sur l'autre (invite+presentateur) | Ingénieur du son 9.6/10 :  | Spectateur TikTok 7.8/10 : 35.8 s Le personnage devrait marquer un temps de détresse plus visible.
+Manque par rapport à la vidéo d'origine : La fille aux cheveux bruns et veste en cuir de l'original est remplacée par un personnage féminin au look trop neutre. ; Le décor de l'amphithéâtre manque de profondeur et de détails par rapport à la vraie salle de classe.
+Compte rendu : la version corrigée n'est pas meilleure (82 → 82) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×3, appels = {'gemini': 11, 'groq': 3}, epuisees = [], quota = {'groq': {'reste_jour': 996, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 50483, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 219, 'total_usd': 0.068, 'modal_mesure_usd': 0.37}
-⏱️ Étapes plus lentes que d'habitude : Corrections du compte rendu 24 min (d'habitude 1 min)
-⏱️ Temps par étape : Installation de la machine 1.5 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.7 min, Décors 3.7 min, Dessin des images 5.4 min, Contrôle qualité par le jury 2.1 min, Contrôle de la vidéo finie 0.8 min, Corrections du compte rendu 24.9 min
-Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : l'image de l'original montre l'autre personne parler pendant 33 % des phrases (répliques 2, 4, 6, 8, 10, 12)
-Quota de l'API GitHub : 4997 appels restants
-OK : sortie/2026-12-01_22h56_emission.mp4 (59 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×3, appels = {'gemini': 11, 'groq': 3}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 47972, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 36, 'total_usd': 0.011, 'modal_mesure_usd': 0.56}
+⏱️ Étapes plus lentes que d'habitude : Écoute du son TikTok 12 min (d'habitude 2 min), Corrections du compte rendu 13 min (d'habitude 4 min)
+⏱️ Temps par étape : Installation de la machine 1.0 min, Démarrage du robot 0.2 min, Écoute du son TikTok 12.5 min, Décors 0.6 min, Dessin des images 6.0 min, Contrôle qualité par le jury 0.5 min, Correction des bouches 4.5 min, Contrôle de la vidéo finie 1.3 min, Corrections du compte rendu 13.2 min
+Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : pendant la réplique de presentateur (« Désolé. On se calme, on se calme. C'est  »), c'est un autre personnage qui bouge
+Quota de l'API GitHub : 4648 appels restants
+OK : sortie/2026-12-01_23h48_emission.mp4 (40 s)
