@@ -8,90 +8,6 @@
   "source": "auteur+image",
   "duree": 93.1,
   "plans": {
-   "large": 52
-  },
-  "mouvements": {
-   "avance": 2,
-   "fixe": 14,
-   "recul": 36
-  },
-  "costumes": {
-   "invite": "chemise",
-   "presentateur": "debardeur"
-  },
-  "figurants": 3,
-  "ambiances": [
-   "neige",
-   "pluie",
-   "poussiere"
-  ],
-  "controle": "Humoriste 7.0/10 : 85.3 s La chute finale ('Tu seras un homme') manque d'impact visuel. Un zoom choc ou une réaction exagérée du personnage serait nécessaire pour renforcer le côté drôle.; 40.8 s Le g",
-  "fichier": "2026-10-16_18h41_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": "normal"
- },
- {
-  "moment": "nuit",
-  "lieux": [
-   "rue",
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 93.1,
-  "plans": {
-   "large": 9,
-   "tres_serre": 12,
-   "moyen": 10,
-   "serre": 21
-  },
-  "mouvements": {
-   "avance": 20,
-   "recul": 13,
-   "fixe": 3,
-   "travelling": 13,
-   "zoom_choc": 3
-  },
-  "costumes": {
-   "invite": "chemise",
-   "presentateur": "tshirt"
-  },
-  "figurants": 3,
-  "ambiances": [
-   "neige",
-   "pluie"
-  ],
-  "controle": "Humoriste 10.0/10 :  | Réalisateur 8.9/10 : 17.8 s 4 plans trop courts (moins d'une demi-seconde) | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 8.0/10 : 0.4 s L'a",
-  "fichier": "2026-10-16_18h52_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": null
- },
- {
-  "moment": "soir",
-  "lieux": [
-   "rue",
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 93.1,
-  "plans": {
    "large": 49
   },
   "mouvements": {
@@ -7242,12 +7158,12 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 62.4,
+  "duree": 70.1,
   "plans": {
    "large": 22
   },
@@ -7256,22 +7172,94 @@
   },
   "costumes": {
    "presentateur": "chemise",
-   "invite": "polo"
+   "envoyee": "capuche"
   },
   "figurants": 0,
   "ambiances": [
-   "pluie",
    "poussiere"
   ],
-  "controle": "Humoriste 7.8/10 : 22.2 s Le gag de la salade manque d'un regard appuyé vers le spectateur. | Réalisateur 7.0/10 :  | Directeur artistique 8.0/10 : 11.7 s Le personnage féminin a des lunettes de solei",
-  "fichier": "2026-12-02_10h49_emission.mp4",
+  "controle": "Humoriste 7.0/10 : 35.3 s La réaction au moment de la notification pourrait être plus appuyée. | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s Le design des personnages est globalement c",
+  "fichier": "2026-12-02_10h34_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": true,
    "etalonnage": false,
    "profondeur": false,
-   "grain": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "rue",
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 78.0,
+  "plans": {
+   "large": 37
+  },
+  "mouvements": {
+   "fixe": 37
+  },
+  "costumes": {
+   "envoyee": "robe",
+   "presentateur": "capuche",
+   "invite": "capuche"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 :  | Directeur artistique 8.0/10 : 39.6 s Le personnage secondaire à l'arrière-plan manque d'un petit détail pour mieux correspondre au style croquis aquarelle",
+  "fichier": "2026-12-02_11h26_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 62.5,
+  "plans": {
+   "large": 19
+  },
+  "mouvements": {
+   "fixe": 19
+  },
+  "costumes": {
+   "presentateur": "blouse",
+   "invite": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.8/10 : 0.9 s Manque une réaction marquée du présentateur au début | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 : 0.4 s Le style vestimentaire des personnages manque de fidélité av",
+  "fichier": "2026-12-02_12h49_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
    "reflets": false,
    "son": true
   },
@@ -7280,33 +7268,68 @@
  {
   "moment": "jour",
   "lieux": [
-   "rue"
+   "balcon"
   ],
   "source": "auteur+image",
-  "duree": 61.3,
+  "duree": 77.2,
   "plans": {
-   "large": 33
+   "large": 36
   },
   "mouvements": {
-   "fixe": 33
+   "fixe": 36
   },
   "costumes": {
-   "presentateur": "blouson",
-   "invite": "blouson"
+   "presentateur": "chemise",
+   "invite": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [
-   "neon"
-  ],
-  "controle": "Humoriste 7.0/10 : 31 s Il manque une grimace exagérée de la femme quand elle s'enerve sur le téléphone.; 33 s Le présentateur n'a pas assez l'air suppliant pendant qu'elle l'agresse. | Réalisateur 8.",
-  "fichier": "2026-12-02_12h37_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 7.0/10 : 27 s Manque d'exagération dans la grimace quand elle s'enerve sur les chiffres | Réalisateur 8.0/10 :  | Directeur artistique 8.0/10 : 1 s Le design du présentateur diffère trop de ",
+  "fichier": "2026-12-02_13h21_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "bar"
+  ],
+  "source": "auteur+image",
+  "duree": 64.6,
+  "plans": {
+   "large": 23
+  },
+  "mouvements": {
+   "fixe": 23
+  },
+  "costumes": {
+   "envoyee": "robe",
+   "presentateur": "chemise",
+   "invite": "chemise"
+  },
+  "figurants": 1,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.0/10 : 2.2 s Manque d'exagération dans la réaction face au craquage. | Réalisateur 7.0/10 : 0.4 s La tête de la femme est légèrement coupée par le haut du cadre.; 53.8 s tête de envoyee co",
+  "fichier": "2026-12-02_14h14_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
    "tiers": false,
    "etalonnage": true,
    "profondeur": true,
-   "grain": false,
+   "grain": true,
    "reflets": false,
    "son": true
   },
@@ -7315,10 +7338,10 @@
  {
   "moment": "soir",
   "lieux": [
-   "plateau_tele"
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 80.1,
+  "duree": 61.1,
   "plans": {
    "large": 24
   },
@@ -7326,61 +7349,26 @@
    "fixe": 24
   },
   "costumes": {
-   "invite": "robe"
+   "presentateur": "debardeur",
+   "invite": "pull"
   },
   "figurants": 0,
   "ambiances": [
-   "neon",
+   "neige",
    "poussiere"
   ],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 9.6/10 :  | Directeur artistique 7.0/10 : 0.4 s Le style de l'avatar cartoon est bien posé mais le décor de plateau télé manque un peu de lisibilité par endroits.; 69",
-  "fichier": "2026-12-02_14h01_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": true,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "normal"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "classe"
-  ],
-  "source": "auteur+image",
-  "duree": 66.4,
-  "plans": {
-   "large": 23
-  },
-  "mouvements": {
-   "fixe": 23
-  },
-  "costumes": {
-   "presentateur": "pull",
-   "invite": "tshirt",
-   "envoyee": "pull"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 6.0/10 : 13.1 s La réaction de la fille sur le plan 13 est un peu plate par rapport à l'escalade de tension.; 55.2 s Manque d'expression comique exagérée sur la menace de virer tout le monde",
-  "fichier": "2026-12-02_14h46_emission.mp4",
+  "controle": "Humoriste 8.0/10 : 49.7 s Manque une réaction de panique visuelle au moment de la menace. | Réalisateur 7.0/10 : 50.8 s Le pistolet est peu visible sur le dessin, il mériterait d'être plus explicite. ",
+  "fichier": "2026-12-02_15h09_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": false,
    "etalonnage": true,
    "profondeur": false,
-   "grain": true,
-   "reflets": false,
+   "grain": false,
+   "reflets": true,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]
