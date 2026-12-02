@@ -7332,71 +7332,74 @@
  {
   "moment": "soir",
   "lieux": [
-   "caserne"
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 20.8,
+  "duree": 70.1,
   "plans": {
-   "large": 6
+   "large": 22
   },
   "mouvements": {
-   "fixe": 6
+   "fixe": 22
   },
   "costumes": {
-   "invite": "uniforme"
+   "presentateur": "chemise",
+   "envoyee": "capuche"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 6.8/10 :  | Réalisateur 7.0/10 : 7.3 s Le personnage reste trop neutre lors de l'évocation de la nourriture. | Directeur artistique 5.0/10 : 0.4 s Le personnage est habillé en policier/milit",
-  "fichier": "2026-12-02_10h28_emission.mp4",
+  "controle": "Humoriste 7.0/10 : 35.3 s La réaction au moment de la notification pourrait être plus appuyée. | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s Le design des personnages est globalement c",
+  "fichier": "2026-12-02_10h34_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": true,
+   "etalonnage": false,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "rue",
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 78.0,
+  "plans": {
+   "large": 37
+  },
+  "mouvements": {
+   "fixe": 37
+  },
+  "costumes": {
+   "envoyee": "robe",
+   "presentateur": "capuche",
+   "invite": "capuche"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 :  | Directeur artistique 8.0/10 : 39.6 s Le personnage secondaire à l'arrière-plan manque d'un petit détail pour mieux correspondre au style croquis aquarelle",
+  "fichier": "2026-12-02_11h26_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
    "reflets": true,
    "son": true
   },
-  "cadence": "normal"
- },
- {
-  "moment": "soir",
-  "lieux": [
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 79.4,
-  "plans": {
-   "large": 24
-  },
-  "mouvements": {
-   "fixe": 24
-  },
-  "costumes": {
-   "presentateur": "pull",
-   "invite": "chemise"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neige",
-   "poussiere"
-  ],
-  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 26 s Le jeu d'acteur mériterait un peu plus d'expressivité au moment où le personnage transpire. | Directeur artistique 8.0/10 : 26 s Le changement de pull d",
-  "fichier": "2026-12-02_11h00_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "normal"
+  "cadence": "rapide"
  }
 ]

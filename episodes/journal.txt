@@ -1,122 +1,172 @@
-Modal : 3.31 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 3.39 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7649042161106783521) : on passe directement à la suite
-Chaîne : vidéo 4/10 lancée
-  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (cozy modern living room with sofa wooden shelves a), soir, temps normal, ambiance gene, niveau moyen, bruits entendus : crying, kiss, laughter
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> television (cité dans le dialogue ou entendu); réplique 23 objet : — -> telecommande (« télécommande » est dit) (corrigé)
-    correction : décor : — -> television (cité dans le dialogue ou entendu)
-    correction : réplique 23 objet : — -> telecommande (« télécommande » est dit)
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7634576781281856790) : on passe directement à la suite
+Chaîne : vidéo 5/10 lancée
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.6-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : lieu salon -> concert (écrit sur la vidéo d'origine)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : concert (small cozy living room with a sofa and wall art), soir, temps normal, ambiance dispute, niveau moyen, bruits entendus : crying, laughter, phone, scream
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> glasses on a table (cité dans le dialogue ou entendu); réplique 31 objet : — -> telephone (« téléphone » est dit) (corrigé)
+    correction : décor : — -> glasses on a table (cité dans le dialogue ou entendu)
+    correction : réplique 31 objet : — -> telephone (« téléphone » est dit)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
-  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-Sketch : « SOIRÉE FILM EN COUPLE », 24 répliques
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 545/978 [00:00<00:00, 5446.36it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5483.47it/s]
-  Grounding DINO : 51 images regardées, jusqu'à 2 personne(s) ensemble
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] cozy modern living room with sofa wooden shelves and 
+  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles : envoyee genre : f -> h (vu dans la vidéo d'origine) (corrigé)
+    correction : envoyee genre : f -> h (vu dans la vidéo d'origine)
+Essai : sans carton de fin « Abonne-toi »
+Sketch : « QUIPROQUO TÉLÉPHONIQUE », 37 répliques
+Lieux séparés : chaque personnage a son propre décor (appel, visio, l'un ailleurs)
+Personnages distingués : presentateur : haut d'une autre couleur
+Personnages distingués : invite : haut d'une autre couleur
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+  décor semi-réaliste 0 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
+  décor semi-réaliste 1 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 560/978 [00:00<00:00, 5596.80it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5669.58it/s]
+  Grounding DINO : 52 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 (cadré ×1.55, pieds au sol) : [semi] quiet city street at dusk, parked car at the curb, si
+  décor semi-réaliste 1 (cadré ×1.50, pieds au sol) : [semi] cozy living room, sofa, posters on the wall, coffee t
+  lieux séparés : 12 réplique(s) remise(s) dans le décor de leur personnage
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796205908.542746    3829 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796207515.060545    3835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796205910.020054    3829 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796207516.515400    3835 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
 [1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (0.1:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2867200/6040200[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m5750784/6040200[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+Personnages distingués : presentateur : haut d'une autre couleur
+Personnages distingués : invite : haut d'une autre couleur
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 29 plans (0.1:large>env/coupe 1.3:large>pre/coupe 2.6:large>env/coupe 3.5:large>pre/coupe 4.9:large>env/coupe 6.4:large>pre/coupe 7.4:large>inv/coupe 8.6:large>pre/coupe 10.0:large>inv/coupe 11.2:large>pre/coupe 11.5:large>inv/coupe 12.9:large>pre/coupe 16.5:large>env/coupe 16.7:large>pre/coupe 18.1:large>inv/coupe 25.7:large>pre/coupe 27.5:large>inv/coupe 29.4:large>pre/coupe 34.4:large>inv/coupe 37.2:large>pre/coupe 42.2:large>inv/coupe 43.5:large>pre/coupe 50.5:large>inv/coupe 55.2:large>pre/coupe 56.7:large>inv/coupe 58.4:large>pre/coupe 60.5:large>inv/coupe 69.9:large>pre/coupe 74.4:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-montage : 1 plans (0.1:large>pre/coupe)
+studio : soir, lieux ['rue', 'salon'], tenues envoyee=robe, presentateur=capuche, invite=capuche, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 78.0 s, 37 répliques, 2 scène(s), personnages ['envoyee', 'presentateur', 'invite']
+  lieux séparés : 12 réplique(s) remise(s) dans le décor de leur personnage
+Personnages distingués : presentateur : haut d'une autre couleur
+Personnages distingués : invite : haut d'une autre couleur
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 29 plans (0.1:large>env/coupe 1.3:large>pre/coupe 2.6:large>env/coupe 3.5:large>pre/coupe 4.9:large>env/coupe 6.4:large>pre/coupe 7.4:large>inv/coupe 8.6:large>pre/coupe 10.0:large>inv/coupe 11.2:large>pre/coupe 11.5:large>inv/coupe 12.9:large>pre/coupe 16.5:large>env/coupe 16.7:large>pre/coupe 18.1:large>inv/coupe 25.7:large>pre/coupe 27.5:large>inv/coupe 29.4:large>pre/coupe 34.4:large>inv/coupe 37.2:large>pre/coupe 42.2:large>inv/coupe 43.5:large>pre/coupe 50.5:large>inv/coupe 55.2:large>pre/coupe 56.7:large>inv/coupe 58.4:large>pre/coupe 60.5:large>inv/coupe 69.9:large>pre/coupe 74.4:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1190 images)
-  morceau 2381–3572 reçu d'une machine d'aide
-  morceau 3572–4762 reçu d'une machine d'aide
-  morceau 1190–2381 reçu d'une machine d'aide
-  dessin partagé terminé en 9.4 min
+studio : soir, lieux ['rue', 'salon'], tenues envoyee=robe, presentateur=capuche, invite=capuche, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 78.0 s, 37 répliques, 2 scène(s), personnages ['envoyee', 'presentateur', 'invite']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1169 images)
+  morceau 2338–3508 reçu d'une machine d'aide
+  morceau 1169–2338 reçu d'une machine d'aide
+  morceau 3508–4677 reçu d'une machine d'aide
+  dessin partagé terminé en 10.6 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.3/10 — Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 26 s Le jeu d'acteur mériterait un peu plus d'expressivité au moment où le personnage transpire. | Directeur artistique 8.0/10 : 26 s Le changement de pull de l'invité par rapport à l'original n'est pas marqué visuellement de façon assez claire dans les tons. | Ingénieur du son 9.0/10 :  | Spectateur TikTok 8.8/10 : 
-Manque par rapport à la vidéo d'origine : Manque le coussin lancé à l'instant 12 comme dans l'original. ; Manque le clin d'œil final de la fille à l'instant 14.
-Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (6) : redessinées (celui qui écoute reste calme)
-montage : 1 plans (0.1:large>pre/coupe)
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.5/10 — Humoriste 8.6/10 :  | Réalisateur 8.0/10 :  | Directeur artistique 8.0/10 : 39.6 s Le personnage secondaire à l'arrière-plan manque d'un petit détail pour mieux correspondre au style croquis aquarelle. | Ingénieur du son 9.8/10 :  | Spectateur TikTok 8.0/10 : 0.4 s Les sous-titres demandent un petit effort de lecture rapide, comme noté par le spectateur.
+Manque par rapport à la vidéo d'origine : Le décor d'origine montre un changement de pièce (salle de bain) à partir du milieu de la vidéo qui n'est pas totalement retranscrit dans notre décor unique de 
+Bouches : 8 réplique(s) où un autre personnage bougeait plus que celui qui parle (11, 16, 19, 21, 24, 26, 34, 37) : redessinées (celui qui écoute reste calme)
+Personnages distingués : presentateur : haut d'une autre couleur
+Personnages distingués : invite : haut d'une autre couleur
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 29 plans (0.1:large>env/coupe 1.3:large>pre/coupe 2.6:large>env/coupe 3.5:large>pre/coupe 4.9:large>env/coupe 6.4:large>pre/coupe 7.4:large>inv/coupe 8.6:large>pre/coupe 10.0:large>inv/coupe 11.2:large>pre/coupe 11.5:large>inv/coupe 12.9:large>pre/coupe 16.5:large>env/coupe 16.7:large>pre/coupe 18.1:large>inv/coupe 25.7:large>pre/coupe 27.5:large>inv/coupe 29.4:large>pre/coupe 34.4:large>inv/coupe 37.2:large>pre/coupe 42.2:large>inv/coupe 43.5:large>pre/coupe 50.5:large>inv/coupe 55.2:large>pre/coupe 56.7:large>inv/coupe 58.4:large>pre/coupe 60.5:large>inv/coupe 69.9:large>pre/coupe 74.4:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  redessin partiel : 480/4762 images à redessiner (1 passage(s)), le reste repris tel quel
+studio : soir, lieux ['rue', 'salon'], tenues envoyee=robe, presentateur=capuche, invite=capuche, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 78.0 s, 37 répliques, 2 scène(s), personnages ['envoyee', 'presentateur', 'invite']
+  redessin partiel : 2649/4677 images à redessiner (5 passage(s)), le reste repris tel quel
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Bouches corrigées : 1 → 0 réplique(s) à revoir
+Correction des bouches non gardée (pas mieux (8 → 8))
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · synchro] ✘ bouches du bon personnage : 8 réplique(s) à revoir
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 248 mots
-  karaoké contrôlé à l'oreille : 143 mots, écart médian 0.07 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 83 %)
+  transcription Groq (Whisper, gratuit) : 231 mots
+  karaoké contrôlé à l'oreille : 147 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 78 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  4 remarque(s) légère(s) gardée(s) au journal seulement : 8.6 s sous-titre « 50 et des degrés. » mais on entend «  ; 20.0 s karaoké décalé de 0.45 s sur « Ouais, si tu veux,  ; 54.0 s on entend « Je déteste les gens qui parlent pendan ; 62.6 s karaoké décalé de 5.98 s sur « Oh putain, Eva ! »
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 62.6 s sous-titre « Oh putain, Eva ! » mais on entend « J'avais cha
-Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
-- à 62.6 s : sous-titre « Oh putain, Eva ! » mais on entend « J'avais chance avec. Non. 51 degrès. Tu veux pas q »
-- à 26.0 s : Le jeu d'acteur mériterait un peu plus d'expressivité au moment où le personnage transpire.
-- à 26.0 s : Le changement de pull de l'invité par rapport à l'original n'est pas marqué visuellement de façon assez claire dans les tons.
-Remarque comprise : L'auteur signale trois problèmes : le sous-titre à 62.6 s ne correspond pas à l’audio, le jeu d'acteur manque d'expressivité lorsqu'il transpire autour de 26 s, et le changement de pull de l'invité n'
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 3 correction(s) : reaction, jeu, costume
-Compte rendu : jeu plus marqué à la réplique 11 ; tenue de invite
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] cozy modern living room with sofa wooden shelves and 
-montage : 1 plans (0.1:large>pre/coupe)
+  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  3 remarque(s) légère(s) gardée(s) au journal seulement : 4.9 s sous-titre « Nan, je parle avec ma copine Clara. » ; 11.5 s sous-titre « Elle est où, Lina ? » mais on entend  ; 20.6 s sous-titre « C'est qui, sinon ? » mais on entend «
+Contrôle de la vidéo finie : 8 point(s) à vérifier — 11.5 s pendant la réplique de invite (« Elle est où, Lina ? »), c'e ; 18.1 s pendant la réplique de invite (« Euh, ouais. »), c'est un au ; 22.5 s pendant la réplique de invite (« Oh, non, on ne peut pas cro ; 27.5 s pendant la réplique de invite (« Ah oui, comment tu vas ? ») ; 34.4 s pendant la réplique de invite (« Oh, ok. Je... »), c'est un  ; 42.2 s pendant la réplique de invite (« Oh non, c'est trop gentil, 
+Compte rendu (tour 1, confiance 0/100) : corrections demandées au robot :
+- à 11.5 s : pendant la réplique de invite (« Elle est où, Lina ? »), c'est un autre personnage qui bouge
+- à 18.1 s : pendant la réplique de invite (« Euh, ouais. »), c'est un autre personnage qui bouge
+- à 22.5 s : pendant la réplique de invite (« Oh, non, on ne peut pas croire que c'est »), c'est un autre personnage qui bouge
+- à 27.5 s : pendant la réplique de invite (« Ah oui, comment tu vas ? »), c'est un autre personnage qui bouge
+- à 34.4 s : pendant la réplique de invite (« Oh, ok. Je... »), c'est un autre personnage qui bouge
+- à 42.2 s : pendant la réplique de invite (« Oh non, c'est trop gentil, vraiment. »), c'est un autre personnage qui bouge
+- à 65.1 s : pendant la réplique de invite (« Non, laisse-la tranquille. Allô, c'est q »), c'est un autre personnage qui bouge
+- à 74.4 s : pendant la réplique de invite (« Ah, c'est une bonne soirée, ouais. »), c'est un autre personnage qui bouge
+- à 39.6 s : Le personnage secondaire à l'arrière-plan manque d'un petit détail pour mieux correspondre au style croquis aquarelle.
+- à 0.4 s : Les sous-titres demandent un petit effort de lecture rapide, comme noté par le spectateur.
+  IA groq indisponible (groq 429 : {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m674dng2ejgrq8) : on passe à la suivante
+Remarque comprise : Correction des personnages qui bougent pendant certaines répliques de l'invité.
+Remarque de l'auteur : 8 réplique(s) à rendre à un autre personnage, 8 correction(s) : jeu, jeu, jeu, jeu, jeu, jeu, jeu, jeu
+Compte rendu : jeu plus marqué à la réplique 11 ; jeu plus marqué à la réplique 16 ; jeu plus marqué à la réplique 19 ; jeu plus marqué à la réplique 21 ; jeu plus marqué à la réplique 24 ; jeu plus marqué à la réplique 26 ; jeu plus marqué à la réplique 34 ; jeu plus marqué à la réplique 37
+Personnages distingués : presentateur : haut d'une autre couleur
+Personnages distingués : invite : haut d'une autre couleur
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 29 plans (0.1:large>env/coupe 1.3:large>pre/coupe 2.6:large>env/coupe 3.5:large>pre/coupe 4.9:large>env/coupe 6.4:large>pre/coupe 7.4:large>inv/coupe 8.6:large>pre/coupe 10.0:large>inv/coupe 11.2:large>pre/coupe 11.5:large>inv/coupe 12.9:large>pre/coupe 16.5:large>env/coupe 16.7:large>pre/coupe 18.1:large>inv/coupe 25.7:large>pre/coupe 27.5:large>inv/coupe 29.4:large>pre/coupe 34.4:large>inv/coupe 37.2:large>pre/coupe 42.2:large>inv/coupe 43.5:large>pre/coupe 50.5:large>inv/coupe 55.2:large>pre/coupe 56.7:large>inv/coupe 58.4:large>pre/coupe 60.5:large>inv/coupe 69.9:large>pre/coupe 74.4:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=pull, invite=pull, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/4762 (4 processeurs)
-  image 600/4762
-  image 900/4762
-  image 1200/4762
-  image 1500/4762
-  image 1800/4762
-  image 2100/4762
-  image 2400/4762
-  image 2700/4762
-  image 3000/4762
-  image 3300/4762
-  image 3600/4762
-  image 3900/4762
-  image 4200/4762
-  image 4500/4762
+studio : soir, lieux ['rue', 'salon'], tenues envoyee=robe, presentateur=capuche, invite=capuche, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 78.0 s, 37 répliques, 2 scène(s), personnages ['envoyee', 'presentateur', 'invite']
+  image 300/4677 (4 processeurs)
+  image 600/4677
+  image 900/4677
+  image 1200/4677
+  image 1500/4677
+  image 1800/4677
+  image 2100/4677
+  image 2400/4677
+  image 2700/4677
+  image 3000/4677
+  image 3300/4677
+  image 3600/4677
+  image 3900/4677
+  image 4200/4677
+  image 4500/4677
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · synchro] ✘ bouches du bon personnage : 8 réplique(s) à revoir
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 248 mots
-  karaoké contrôlé à l'oreille : 143 mots, écart médian 0.07 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 83 %)
+  transcription Groq (Whisper, gratuit) : 231 mots
+  écoute des passages : Gemini surchargé, nouvel essai dans 20 s (tour 2/2)
+  karaoké contrôlé à l'oreille : 147 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 78 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
+  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  4 remarque(s) légère(s) gardée(s) au journal seulement : 8.6 s sous-titre « 50 et des degrés. » mais on entend «  ; 20.0 s karaoké décalé de 0.45 s sur « Ouais, si tu veux,  ; 54.0 s on entend « Je déteste les gens qui parlent pendan ; 62.6 s karaoké décalé de 5.98 s sur « Oh putain, Eva ! »
-Contrôle de la vidéo finie : 3 point(s) à vérifier — 19.0 s Le présentateur mentionne un massage, mais l'audio indique a ; 62.6 s sous-titre « Oh putain, Eva ! » mais on entend « Oh, j'avais ; 115.0 s La fiche mentionne la télécommande comme objet mais elle est
-Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.3/10 — Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 48 s Le coussin qui arrive sur l'épaule dans l'original manque de dynamisme visuel dans le dessin. | Directeur artistique 7.8/10 : 56.1 s Le chat apparaît de manière un peu aléatoire, il faudrait qu'il soit plus intégré au décor du salon dès le début. | Ingénieur du son 9.6/10 :  | Spectateur TikTok 7.8/10 : 
-Manque par rapport à la vidéo d'origine : La version originale utilise une actrice blonde et un acteur brun dans un canapé de salon moderne avec une lampe d'appoint spécifique. ; Le coussin lancé sur l'épaule à 48 secondes est plus net et rapide dans l'original.
-Corrections tirées des remarques du jury : lieux_separes
-Compte rendu : la version corrigée n'est pas meilleure (88 → 64) : on garde la première
+  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  3 remarque(s) légère(s) gardée(s) au journal seulement : 4.9 s sous-titre « Nan, je parle avec ma copine Clara. » ; 11.5 s sous-titre « Elle est où, Lina ? » mais on entend  ; 20.6 s sous-titre « C'est qui, sinon ? » mais on entend «
+Contrôle de la vidéo finie : 8 point(s) à vérifier — 11.5 s pendant la réplique de invite (« Elle est où, Lina ? »), c'e ; 20.6 s pendant la réplique de invite (« C'est qui, sinon ? »), c'es ; 22.5 s pendant la réplique de invite (« Oh, non, on ne peut pas cro ; 27.5 s pendant la réplique de invite (« Ah oui, comment tu vas ? ») ; 34.4 s pendant la réplique de invite (« Oh, ok. Je... »), c'est un  ; 42.2 s pendant la réplique de invite (« Oh non, c'est trop gentil, 
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.5/10 — Humoriste 7.0/10 : 11.4 s Le personnage ne réagit pas assez fortement au moment de la surprise de l'appel.; 11.4 s Manque de dynamisme dans la réaction de surprise. | Réalisateur 7.0/10 : 1.6 s Le personnage se décale légèrement du cadre fixe.; 1.6 s Le placement dans le décor pourrait être plus centré. | Directeur artistique 7.0/10 : 0.4 s Le chapeau rose n'est pas présent dans la vidéo d'origine pour ce personnage.; 0.4 s Incohérence de costume par rapport à l'original (sweat à capuche vert vs pull rouge et chapeau). | Ingénieur du son 9.6/10 :  | Spectateur TikTok 6.8/10 : 0.4 s Lisibilité du texte à améliorer sur certaines frames.
+Manque par rapport à la vidéo d'origine : Dans la scène du bain (plan 11), le personnage est dans une salle de bains avec un peignoir bleu, ce qui diffère du dessin.
+Compte rendu : la version corrigée n'est pas meilleure (0 → 0) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×9, groq ×2, appels = {'gemini': 9, 'groq': 2}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 35332, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 274, 'total_usd': 0.085, 'modal_mesure_usd': 0.24}
-⏱️ Temps par étape : Installation de la machine 1.2 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.5 min, Décors 4.6 min, Dessin des images 12.0 min, Contrôle qualité par le jury 0.7 min, Correction des bouches 6.0 min, Contrôle de la vidéo finie 1.2 min, Corrections du compte rendu 23.9 min
-Quota de l'API GitHub : 4629 appels restants
-OK : sortie/2026-12-02_11h00_emission.mp4 (80 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×12, groq ×1, appels = {'gemini': 12, 'groq': 1}, epuisees = ['groq'], quota = {'groq': {'reste_jour': 996, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 36118, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 320, 'total_usd': 0.099, 'modal_mesure_usd': 0.41}
+⏱️ Étapes plus lentes que d'habitude : Correction des bouches 16 min (d'habitude 4 min), Corrections du compte rendu 28 min (d'habitude 13 min)
+⏱️ Temps par étape : Installation de la machine 1.3 min, Démarrage du robot 0.2 min, Écoute du son TikTok 1.0 min, Décors 5.3 min, Dessin des images 12.8 min, Contrôle qualité par le jury 0.6 min, Correction des bouches 16.7 min, Contrôle de la vidéo finie 1.5 min, Corrections du compte rendu 29.0 min
+Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : pendant la réplique de invite (« Elle est où, Lina ? »), c'est un autre personnage qui bouge ; pendant la réplique de invite (« Euh, ouais. »), c'est un autre personnage qui bouge ; pendant la réplique de invite (« Oh, non, on ne peut pas croire que c'est »), c'est un autre personnage qui bouge
+Quota de l'API GitHub : 4832 appels restants
+OK : sortie/2026-12-02_11h26_emission.mp4 (79 s)

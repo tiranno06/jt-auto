@@ -71,14 +71,14 @@
   }
  },
  "contrôles qui n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
-  "n": 5,
+  "n": 6,
   "premiere": "2026-12-01",
   "derniere": "2026-12-02",
   "exemple": "contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)",
   "etape": "fiche de tournage",
   "jours": {
    "2026-12-01": 4,
-   "2026-12-02": 1
+   "2026-12-02": 2
   }
  },
  "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)": {
@@ -96,6 +96,16 @@
   "premiere": "2026-12-02",
   "derniere": "2026-12-02",
   "exemple": "erreur avalée dans cartoon.pose : ValueError « The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() »",
+  "etape": "fiche de tournage",
+  "jours": {
+   "2026-12-02": 1
+  }
+ },
+ "IA groq indisponible (groq N : {«…»:{«…»:\"Rate limit reached for model `openai/gpt-oss-Nb` in organization `org_NmNdngNejgrqN) : on passe à ": {
+  "n": 1,
+  "premiere": "2026-12-02",
+  "derniere": "2026-12-02",
+  "exemple": "IA groq indisponible (groq 429 : {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m674dng2ejgrq8) : on passe à la suivante",
   "etape": "fiche de tournage",
   "jours": {
    "2026-12-02": 1
