@@ -1,48 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "salon",
-   "salon"
-  ],
-  "source": "robot",
-  "duree": 61.5,
-  "plans": {
-   "large": 1,
-   "tres_serre": 5,
-   "serre": 3
-  },
-  "mouvements": {
-   "fixe": 4,
-   "epaule": 1,
-   "zoom_choc": 1,
-   "recul": 1,
-   "avance": 2
-  },
-  "costumes": {
-   "presentateur": "pull",
-   "envoyee": "pull",
-   "invite": "pull"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "pluie"
-  ],
-  "controle": "Humoriste 6.0/10 : 48 s La chute finale manque d'impact et mérite un zoom choc sur celui qui la prononce.; 44 s Manque une réaction sceptique de l'envoyée pour accentuer l'effet comique. | Réalisateur",
-  "fichier": "2026-10-16_17h39_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "soir",
   "lieux": [
    "rue"
@@ -7330,12 +7287,12 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 62.4,
+  "duree": 70.1,
   "plans": {
    "large": 22
   },
@@ -7344,61 +7301,97 @@
   },
   "costumes": {
    "presentateur": "chemise",
-   "invite": "polo"
+   "envoyee": "capuche"
   },
   "figurants": 0,
   "ambiances": [
-   "pluie",
    "poussiere"
   ],
-  "controle": "Humoriste 7.8/10 : 22.2 s Le gag de la salade manque d'un regard appuyé vers le spectateur. | Réalisateur 7.0/10 :  | Directeur artistique 8.0/10 : 11.7 s Le personnage féminin a des lunettes de solei",
-  "fichier": "2026-12-02_10h49_emission.mp4",
+  "controle": "Humoriste 7.0/10 : 35.3 s La réaction au moment de la notification pourrait être plus appuyée. | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s Le design des personnages est globalement c",
+  "fichier": "2026-12-02_10h34_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": true,
    "etalonnage": false,
    "profondeur": false,
-   "grain": false,
-   "reflets": false,
+   "grain": true,
+   "reflets": true,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "classe"
+   "rue",
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 63.8,
+  "duree": 78.0,
   "plans": {
-   "large": 27
+   "large": 37
   },
   "mouvements": {
-   "fixe": 27
+   "fixe": 37
   },
   "costumes": {
-   "envoyee": "pull",
-   "presentateur": "pull",
-   "invite": "pull"
+   "envoyee": "robe",
+   "presentateur": "capuche",
+   "invite": "capuche"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 :  | Directeur artistique 8.0/10 : 39.6 s Le personnage secondaire à l'arrière-plan manque d'un petit détail pour mieux correspondre au style croquis aquarelle",
+  "fichier": "2026-12-02_11h26_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 62.5,
+  "plans": {
+   "large": 19
+  },
+  "mouvements": {
+   "fixe": 19
+  },
+  "costumes": {
+   "presentateur": "blouse",
+   "invite": "chemise"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.8/10 : 5.2 s tête de envoyee coupée par le bord de l'image (large); 45.2 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 7.0/10 : 0 s",
-  "fichier": "2026-12-02_11h51_emission.mp4",
+  "controle": "Humoriste 7.8/10 : 0.9 s Manque une réaction marquée du présentateur au début | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 : 0.4 s Le style vestimentaire des personnages manque de fidélité av",
+  "fichier": "2026-12-02_12h49_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": true,
-   "tiers": true,
+   "vertige": false,
+   "tiers": false,
    "etalonnage": true,
-   "profondeur": true,
+   "profondeur": false,
    "grain": true,
    "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]
