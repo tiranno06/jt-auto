@@ -1,84 +1,95 @@
-Modal : 3.07 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 3.13 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
-Corriger qui parle : 4 réplique(s) rendue(s) au bon personnage
-  son téléchargé (yt-dlp --impersonate chrome)
-  son d'origine repris pour 6 répliques (mêmes instants)
-  banc d'essai : 2026-12-01_22h46_emission pas gardé (il faut 2 personnages et 6 répliques)
-Refaire (qui) : « MOTIVATION DU LUNDI CRS », mêmes répliques
-Sketch : « MOTIVATION DU LUNDI CRS », 6 répliques
-  décor semi-réaliste 0 : lieu déjà montré cette semaine, nouveau tirage
-  décor semi-réaliste 0 (cadré ×1.40, pieds au sol) : [semi] police barracks briefing room with metal lockers and 
-montage : 1 plans (0.0:large>inv/coupe)
+Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7637187871174167830) : on passe directement à la suite
+Chaîne : vidéo 2/10 lancée
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  Gemini : gemini-2.5-flash-lite n'existe plus (404), plus appelé pendant 7 jours
+  fiche de tournage : gemini-2.5-flash-lite n'a pas répondu (HTTP Error 404: Not Found)
+  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (cozy dim dim-lit living room with warm lamp lighti), soir, temps normal, ambiance dispute, niveau moyen, bruits entendus : crying, kiss, laughter
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> birthday cake and balloons (cité dans le dialogue ou entendu); décor : — -> vase of flowers (cité dans le dialogue ou entendu); réplique 11 objet : — -> telephone (« téléphone » (corrigé)
+    correction : décor : — -> birthday cake and balloons (cité dans le dialogue ou entendu)
+    correction : décor : — -> vase of flowers (cité dans le dialogue ou entendu)
+    correction : réplique 11 objet : — -> telephone (« téléphone » est dit)
+    correction : réplique 13 objet : — -> fleur (« des fleurs » est dit)
+    correction : réplique 19 objet : — -> pizza (« pizza » est dit)
+  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur) : repliques.1.objet : livre -> None (Le dialogue de la réplique 1 parle du rendez‑vous, aucun livre n’est mentionné.); repliques.3.objet : livre -> None (Le dialogue de la réplique 3 évoque un (corrigé)
+    correction : repliques.1.objet : livre -> None (Le dialogue de la réplique 1 parle du rendez‑vous, aucun livre n’est mentionné.)
+    correction : repliques.3.objet : livre -> None (Le dialogue de la réplique 3 évoque un SMS de la mère, aucun livre n’est présent.)
+    correction : repliques.4.emotion : rire -> neutre (La réplique 4 (« J'ai compris… ») n’est pas un rire mais une affirmation neutre.)
+    correction : repliques.4.objet : livre -> None (Aucun livre n’est mentionné dans la réplique 4.)
+    correction : repliques.21.emotion : blase -> colere (Le personnage lance une insulte (« Connasse »), ce qui correspond à de la colère, pas à un état blasé.)
+    correction : repliques.21.objet : livre -> None (Aucun livre n’est présent dans la réplique 21.)
+  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles : décor : — -> vase of flowers (cité dans le dialogue ou entendu) (corrigé)
+    correction : décor : — -> vase of flowers (cité dans le dialogue ou entendu)
+Sketch : « QUIPROQUO DE COUPLE », 22 répliques
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 753/978 [00:00<00:00, 7526.13it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7560.59it/s]
+  Grounding DINO : 45 images regardées, jusqu'à 1 personne(s) ensemble
+  décor 0 : tirage 1/1 choisi par Gemini (fiche de tournage)
+  décor 0 : notes de beauté des tirages [6.113, 6.799]
+  décor semi-réaliste 0 (cadré ×1.35, pieds au sol) : [semi] cozy living room, sofa, posters on the wall, coffee t
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796204238.558384    2921 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796204239.769979    2921 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2539520/3244808[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+/home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(**kwargs)
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m5447680/6040200[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.4:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['caserne'], tenues invite=uniforme, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 20.8 s, 6 répliques, 1 scène(s), personnages ['invite']
-montage : 1 plans (0.0:large>inv/coupe)
+studio : soir, lieux ['salon'], tenues presentateur=chemise, envoyee=capuche, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 70.1 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'envoyee']
+montage : 1 plans (0.4:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['caserne'], tenues invite=uniforme, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 20.8 s, 6 répliques, 1 scène(s), personnages ['invite']
-  dessin partagé : 1 machine(s) d'aide + celle-ci (2 morceaux de ~623 images)
-  morceau 623–1246 reçu d'une machine d'aide
-  dessin partagé terminé en 2.9 min
+studio : soir, lieux ['salon'], tenues presentateur=chemise, envoyee=capuche, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 70.1 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'envoyee']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1052 images)
+  morceau 3156–4208 reçu d'une machine d'aide
+  morceau 2104–3156 reçu d'une machine d'aide
+  morceau 1052–2104 reçu d'une machine d'aide
+  dessin partagé terminé en 8.1 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.4/10 — Humoriste 6.8/10 :  | Réalisateur 7.0/10 : 7.3 s Le personnage reste trop neutre lors de l'évocation de la nourriture. | Directeur artistique 5.0/10 : 0.4 s Le personnage est habillé en policier/militaire alors qu'il s'agit d'un steak haché dans un micro-ondes.; 0.4 s Le décor de caserne ne correspond pas au micro-ondes attendu pour le steak haché. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 6.0/10 : 0.4 s Le concept du personnage (steak haché dans un micro-ondes) n'est pas du tout respecté par le dessin actuel.
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.20 s (mesure seulement : le son n'est jamais déplacé)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 66 mots
-  karaoké contrôlé à l'oreille : 66 mots, écart médian 0.03 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.0 s Pas d'autres personnages présents dans la pièce malgré 'les 
-Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
-- à 0.0 s : Pas d'autres personnages présents dans la pièce malgré 'les mecs'
-- à 7.3 s : Le personnage reste trop neutre lors de l'évocation de la nourriture.
-- à 0.4 s : Le personnage est habillé en policier/militaire alors qu'il s'agit d'un steak haché dans un micro-ondes.
-- à 0.4 s : Le décor de caserne ne correspond pas au micro-ondes attendu pour le steak haché.
-- à 0.4 s : Le concept du personnage (steak haché dans un micro-ondes) n'est pas du tout respecté par le dessin actuel.
-Remarque comprise : L'auteur signale qu'il n'y a aucun autre personnage malgré la mention « les mecs », que le décor de caserne ne correspond pas à un micro‑ondes pour un steak haché, que le personnage porte un uniforme 
-Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 6 correction(s) : un_seul, contenant, lieu, casting, reaction, reaction
-Compte rendu : invite dans : micro_ondes ; invite : steak ; casting de invite : age 30, taille 1, barbe aucune
-  invite : « steak » vu dans l'original mais jamais dit : reste humain
-montage : 1 plans (0.0:large>inv/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['caserne'], tenues invite=uniforme, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 20.8 s, 6 répliques, 1 scène(s), personnages ['invite']
-  redessin partiel : 0/1246 images à redessiner (0 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré -0.20 s (mesure seulement : le son n'est jamais déplacé)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 66 mots
-  karaoké contrôlé à l'oreille : 66 mots, écart médian 0.03 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.0 s Il manque les "mecs" (autres policiers) mentionnés dans le d
 Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 5.9/10 — Humoriste 5.8/10 :  | Réalisateur 6.8/10 :  | Directeur artistique 4.0/10 : 0.4 s Le personnage est un agent en uniforme mais le décor ressemble à une caserne ou un dossier d'archives, la cohérence visuelle peut être affinée. | Ingénieur du son 7.0/10 :  | Spectateur TikTok 6.8/10 : 
-Compte rendu : la version corrigée n'est pas meilleure (88 → 88) : on garde la première
-  LanguageTool : 1 faute(s) d'orthographe corrigée(s) (accents, accords muets)
+Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.2/10 — Humoriste 7.0/10 : 35.3 s La réaction au moment de la notification pourrait être plus appuyée. | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s Le design des personnages est globalement cohérent avec le style BD. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 6.0/10 : 0.4 s Les sous-titres nécessitent d'être un peu plus aérés pour la lecture rapide.
+Manque par rapport à la vidéo d'origine : L'original montre des acteurs réels dans un salon, tandis que la version animée adopte un style BD avec des aplats et des traits noirs.
+Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (5) : redessinées (celui qui écoute reste calme)
+montage : 1 plans (0.4:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=chemise, envoyee=capuche, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 70.1 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'envoyee']
+  redessin partiel : 332/4208 images à redessiner (1 passage(s)), le reste repris tel quel
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+Bouches corrigées : 1 → 0 réplique(s) à revoir
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 264 mots
+  karaoké contrôlé à l'oreille : 234 mots, écart médian 0.03 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 84 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
+  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  1 remarque(s) légère(s) gardée(s) au journal seulement : 55.8 s karaoké décalé de 0.69 s sur « Merci, ça m'a fait 
+Contrôle de la vidéo finie : 0 point(s) à vérifier
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×6, groq ×1, appels = {'gemini': 6, 'groq': 1}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 16352, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 36, 'total_usd': 0.011, 'modal_mesure_usd': 0.18}
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×5, groq ×1, appels = {'gemini': 5, 'groq': 1}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 17312, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 182, 'total_usd': 0.056, 'modal_mesure_usd': 0.18}
 ⏱️ Étapes plus lentes que d'habitude : Installation de la machine 5 min (d'habitude 1 min)
-⏱️ Temps par étape : Installation de la machine 5.4 min, Démarrage du robot 0.1 min, Écoute du son TikTok 0.1 min, Décors 0.6 min, Dessin des images 3.3 min, Contrôle qualité par le jury 1.2 min, Contrôle de la vidéo finie 2.1 min, Corrections du compte rendu 6.2 min
-Vidéo refaite : 2026-12-02_10h28_emission.mp4 remplace 2026-12-01_22h46_emission.mp4 dans la liste (confiance 100 → 88) ; sa place « À publier » est gardée
-Quota de l'API GitHub : 4878 appels restants
-OK : sortie/2026-12-02_10h28_emission.mp4 (21 s)
+⏱️ Temps par étape : Installation de la machine 5.9 min, Démarrage du robot 0.2 min, Écoute du son TikTok 3.6 min, Décors 3.0 min, Dessin des images 9.8 min, Contrôle qualité par le jury 2.0 min, Correction des bouches 4.8 min, Contrôle de la vidéo finie 3.3 min, Corrections du compte rendu 0.4 min
+Quota de l'API GitHub : 4748 appels restants
+OK : sortie/2026-12-02_10h34_emission.mp4 (71 s)
