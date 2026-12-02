@@ -1,141 +1,161 @@
-Modal : 2.08 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 2.39 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : sketch long (+1 min)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7711680991529553185) : on passe directement à la suite
-Chaîne : vidéo 10/10 lancée
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7653527918169099552) : on passe directement à la suite
   fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : cuisine (small modern kitchen with dark oven and white coun), nuit, temps normal, ambiance dispute, niveau moyen, bruits entendus : crying, laughter, scream
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> pizza boxes (cité dans le dialogue ou entendu); décor : — -> pile of unpaid bills on the table (cité dans le dialogue ou entendu); réplique 1 objet : — -> pizza (« pizza » est d (corrigé)
-    correction : décor : — -> pizza boxes (cité dans le dialogue ou entendu)
-    correction : décor : — -> pile of unpaid bills on the table (cité dans le dialogue ou entendu)
-    correction : réplique 1 objet : — -> pizza (« pizza » est dit)
-    correction : réplique 4 objet : — -> pizza (« pizza » est dit)
-    correction : réplique 5 objet : — -> pizza (« pizza » est dit)
-    correction : réplique 6 objet : — -> pizza (« pizza » est dit)
-    correction : réplique 9 objet : — -> pizza (« pizza » est dit)
-    correction : réplique 10 objet : — -> facture (« impôts » est dit)
-    correction : réplique 16 objet : — -> pizza (« pizza » est dit)
-    correction : réplique 17 objet : — -> pizza (« pizza » est dit)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : chambre (small cozy messy bedroom with wardrobe and modern ), soir, temps normal, ambiance gene, niveau moyen
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : réplique 23 objet : telephone -> — (on ne parle pas de téléphone) (corrigé)
+    correction : réplique 23 objet : telephone -> — (on ne parle pas de téléphone)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-Essai : sans carton de fin « Abonne-toi »
-Sketch : « CAMBRIOLEUR CRITIQUE PIZZA », 20 répliques
-Son TikTok : une seule scène, un seul décor (pas de changement inutile)
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 728/978 [00:00<00:00, 7253.34it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7210.17it/s]
-  Grounding DINO : 38 images regardées, jusqu'à 2 personne(s) ensemble
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small modern kitchen with dark oven and white counter
+Sketch : « LE PLACARD SECRET », 24 répliques
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 737/978 [00:00<00:00, 7368.09it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7462.82it/s]
+  Grounding DINO : 39 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 (cadré ×1.65, pieds au sol) : [semi] small cozy messy bedroom with wardrobe and modern wal
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796169143.117316    2873 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796170944.573176    3797 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796169144.436443    2873 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796170945.979446    3797 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
 [1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m4374528/6040200[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (0.2:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.1:large>env/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : nuit, lieux ['cuisine'], tenues presentateur=tshirt, invite=pull, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.2 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-montage : 1 plans (0.2:large>pre/coupe)
+studio : soir, lieux ['chambre'], tenues envoyee=tshirt, invite=pull, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.4 s, 24 répliques, 1 scène(s), personnages ['envoyee', 'invite']
+  erreur avalée dans cartoon.pose : ValueError « The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() »
+Pré-jury (avant de dessiner) : réaction « regard_camera » à la réplique 24
+montage : 1 plans (0.1:large>env/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : nuit, lieux ['cuisine'], tenues presentateur=tshirt, invite=pull, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.2 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~1103 images)
-  morceau 1104–2207 reçu d'une machine d'aide
-  morceau 2207–3311 reçu d'une machine d'aide
-  dessin partagé terminé en 5.0 min
+studio : soir, lieux ['chambre'], tenues envoyee=tshirt, invite=pull, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.4 s, 24 répliques, 1 scène(s), personnages ['envoyee', 'invite']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~905 images)
+  morceau 2716–3621 reçu d'une machine d'aide
+  morceau 905–1810 reçu d'une machine d'aide
+  morceau 1810–2716 reçu d'une machine d'aide
+  dessin partagé terminé en 5.1 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.5/10 — Humoriste 7.8/10 : 8.3 s Le présentateur manque d'expressivité au moment de s'indigner contre la cuisson. | Réalisateur 8.8/10 :  | Directeur artistique 6.0/10 : 0.4 s L'invitée blonde ne ressemble pas assez au modèle original de la femme aux cheveux bouclés.; 0.4 s Le présentateur en cagoule/bonnet noir manque de fidélité par rapport au voleur de l'original. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 7.8/10 : 
-Manque par rapport à la vidéo d'origine : La femme a les cheveux blonds lisses au lieu de bouclés comme l'originale. ; Le décor de cuisine manque des détails d'ustensiles visibles dans l'original. ; La scène finale sur le canapé montre les personnages assis de profil alors qu'ils sont de face dans le dessin animé.
-Corrections tirées des remarques du jury : lieux_separes
-Corrections du jury (tour 1) : un décor pour chaque personnage (lieux séparés)
-  lieux séparés proposés par l'IA refusés : rien dans le son ne dit qu'ils se parlent à distance
-  décor 0 : tirage 2/2 choisi par Gemini (fiche de tournage)
-  décor 0 : notes de beauté des tirages [6.037, 6.444, 6.488]
-  décor semi-réaliste 0 (cadré ×1.10, pieds au sol) : [semi] small modern kitchen with dark oven and white counter
-montage : 1 plans (0.2:large>pre/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : nuit, lieux ['cuisine'], tenues presentateur=tshirt, invite=pull, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.2 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  redessin partiel : 863/3311 images à redessiner (2 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 5 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.8/10 — Humoriste 7.6/10 :  | Réalisateur 6.0/10 : 23.2 s Le geste d'étaler la pâte manque d'exagération visuelle.; 23.2 s La position des bras est rigide. | Directeur artistique 7.0/10 : 11.5 s La pizza apparaît et disparaît entre certains plans de manière peu naturelle.; 11.5 s Le haut de la femme change légèrement de style d'un plan à l'autre. | Ingénieur du son 7.6/10 :  | Spectateur TikTok 5.8/10 : 37.3 s Le changement vers la scène du canapé est trop abrupt en dessin.
-Manque par rapport à la vidéo d'origine : L'original se termine sur le canapé avec le bonnet baissé sur les yeux et la femme avec un sachet de snacks, ce qui manque dans l'adaptation animée à l'image 16 ; Le plan final dans l'original montre clairement le salon avec un plateau de bougies et tasses sur la table basse.
-Corrections tirées des remarques du jury : lieux_separes
-La version corrigée n'est pas meilleure : on garde la première.
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.2/10 — Humoriste 7.8/10 : 4 s Le timing de la grimace pourrait être légèrement accentué. | Réalisateur 8.0/10 : 1 s Le personnage féminin a des lunettes très rondes qui bougent un peu en incohérence avec l'original. | Directeur artistique 7.0/10 : 1 s Le style graphique est propre mais le fond manque de détails par rapport à l'original. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 6.0/10 : 1 s Les sous-titres sont un peu trop gros et cachent une partie du décor.; 
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] décalage mesuré +0.35 s (mesure seulement : le son n'est jamais déplacé)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 231 mots
-  karaoké contrôlé à l'oreille : 137 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 80 %)
+  transcription Groq (Whisper, gratuit) : 176 mots
+  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
+  karaoké contrôlé à l'oreille : 135 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 93 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 27.7 s sous-titre « Mais une pâte, tu ne pourras pas paye
-Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Il n'y a pas d'ordinateur visible sur la table malgré la dis ; 0.0 s Il n'y a pas de pile de factures impayées sur la table.
-Compte rendu (tour 1, confiance 76/100) : corrections demandées au robot :
-- à 0.0 s : Il n'y a pas d'ordinateur visible sur la table malgré la discussion sur le paiement des impôts sur Internet.
-- à 0.0 s : Il n'y a pas de pile de factures impayées sur la table.
-- à 8.3 s : Le présentateur manque d'expressivité au moment de s'indigner contre la cuisson.
-- à 0.4 s : L'invitée blonde ne ressemble pas assez au modèle original de la femme aux cheveux bouclés.
-- à 0.4 s : Le présentateur en cagoule/bonnet noir manque de fidélité par rapport au voleur de l'original.
-Remarque comprise : L'auteur signale cinq problèmes : absence d'ordinateur et de factures sur la table, manque d'expressivité du présentateur à 8.3 s, l'invitée ne ressemble pas à la version originale (blonde vs cheveux 
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 5 correction(s) : casting, casting, reaction, casting, costume
-Compte rendu : fiche de tournage : repliques.10.objet : facture -> ordinateur (Il n'y a pas d'ordinateur visible sur la table malgré la discussion sur le paiement des impôts sur I) ; ordinateur : ordinateur ; pile_factures : factures ; invite : humain ; casting de ordinateur : age 0, taille 0.5, barbe aucune ; casting de pile_factures : age 0, taille 0.3, barbe aucune ; casting de invite : age 28, taille 1, barbe aucune ; tenue de presentateur
-  décor semi-réaliste 0 : lieu déjà montré cette semaine, nouveau tirage
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small modern kitchen with dark oven and white counter
-montage : 1 plans (0.2:large>pre/coupe)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
+  [vidéo finie · voix et dessin] ✘ chaque réplique sur la bonne voix, homme / femme d'après la voix : 1 écart(s)
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 29 % des phrases (répliques 17, 21)
+Contrôle de la vidéo finie : 3 point(s) à vérifier — 4.0 s Le placard mentionné par le personnage n'est pas visible à l ; 26.6 s réplique 13 « C'est pour nos 5 ans la semaine prochaine. » : ; 36.7 s l'image de l'original montre l'autre personne parler pendant
+Compte rendu (tour 1, confiance 64/100) : corrections demandées au robot :
+- à 4.0 s : Le placard mentionné par le personnage n'est pas visible à l'écran.
+- à 1.0 s : Le personnage féminin a des lunettes très rondes qui bougent un peu en incohérence avec l'original.
+- à 1.0 s : Le style graphique est propre mais le fond manque de détails par rapport à l'original.
+- à 1.0 s : Les sous-titres sont un peu trop gros et cachent une partie du décor.
+Remarque comprise : L'auteur signale quatre problèmes : le placard mentionné n’apparaît pas à 4 s, les lunettes rondes de la femme bougent à 1 s, le décor de fond est trop simplifié et les sous‑titres sont trop gros et m
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : lieu, costume, lieu, lieu
+Compte rendu : réplique 13 -> invite (voix) ; tenue de envoyee
+montage : 1 plans (0.1:large>env/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : nuit, lieux ['cuisine'], tenues presentateur=tablier, invite=pull, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.2 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/3311 (4 processeurs)
-  image 600/3311
-  image 900/3311
-  image 1200/3311
-  image 1500/3311
-  image 1800/3311
-  image 2100/3311
-  image 2400/3311
-  image 2700/3311
-  image 3000/3311
-  image 3300/3311
+studio : soir, lieux ['chambre'], tenues envoyee=pyjama, invite=pull, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.4 s, 24 répliques, 1 scène(s), personnages ['envoyee', 'invite']
+  image 300/3621 (4 processeurs)
+  image 600/3621
+  image 900/3621
+  image 1200/3621
+  image 1500/3621
+  image 1800/3621
+  image 2100/3621
+  image 2400/3621
+  image 2700/3621
+  image 3000/3621
+  image 3300/3621
+  image 3600/3621
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] décalage mesuré +0.35 s (mesure seulement : le son n'est jamais déplacé)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 231 mots
-  karaoké contrôlé à l'oreille : 137 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 80 %)
+  transcription Groq (Whisper, gratuit) : 176 mots
+  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
+  karaoké contrôlé à l'oreille : 135 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 93 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 27.7 s sous-titre « Mais une pâte, tu ne pourras pas paye
-Contrôle de la vidéo finie : 0 point(s) à vérifier
-Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.9/10 — Humoriste 6.0/10 : 8.3 s Le gag avec la pâte à pizza ressemble peu à l'original.; 35.1 s Il manque le désespoir de l'impôt sur le visage. | Réalisateur 7.0/10 : 23.2 s Le geste sur la pâte n'est pas assez exagéré.; 48.4 s La réaction de la fille manque de dynamisme. | Directeur artistique 7.0/10 : 0.4 s Le présentateur est rouge comme un steak, respectons l'esprit bizarroïde demandé.; 20.8 s Le décor de cuisine est correct mais un peu basique. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 6.0/10 : 8.3 s Sous-titres trop denses par endroits, fatigue la lecture rapide.; 54.6 s La fin se vide un peu trop vite.
-Manque par rapport à la vidéo d'origine : Manque l'actrice blonde au naturel comme dans la vidéo d'origine. ; Le canapé de la fin est absent des plans finaux.
-Corrections tirées des remarques du jury : lieux_separes
-Compte rendu corrigé : confiance 76 → 100/100, jury 6.9/10
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 29 % des phrases (répliques 17, 21)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — None s Le personnage masculin dit "j'ai pas de cadeau" alors que la ; 36.7 s l'image de l'original montre l'autre personne parler pendant
+Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.2/10 — Humoriste 8.6/10 : 22 s Manque de réaction exagérée de Jawed face à la surprise | Réalisateur 8.0/10 : 1 s Le regard de la fille au début manque d'expressivité; 12 s Jawed ne pointe pas du doigt comme dans l'original; 55 s Le personnage devrait montrer plus de stress à la fin | Directeur artistique 7.0/10 : 1 s La tenue de la fille ne correspond pas au t-shirt gris oversized de l'original; 3 s Jawed devrait porter un polo vert plus fidèle à l'original; 1 s Le décor de la chambre manque de détails visuels présents dans la vidéo originale | Ingénieur du son 10.0/10 :  | Spectateur TikTok 7.8/10 : 4 s Il manque un effet visuel de colère sur le visage de la fille quand elle s'énerve; 22 s Manque d'engagement sur la surprise de Jawed
+Manque par rapport à la vidéo d'origine : Le t-shirt gris 'Toronto' oversized de la fille dans l'original ; Le polo vert à col de Jawed dans l'original ; Le placard visible à l'arrière-plan dans l'original ; Les mouvements de tête caractéristiques de l'acteur original
+Compte rendu corrigé : confiance 64 → 76/100, jury 8.2/10
+Compte rendu (tour 2, confiance 76/100) : corrections demandées au robot :
+- Le personnage masculin dit "j'ai pas de cadeau" alors que la fiche indique "objets : aucun".
+- à 22.0 s : Manque de réaction exagérée de Jawed face à la surprise
+- à 1.0 s : Le regard de la fille au début manque d'expressivité
+- à 12.0 s : Jawed ne pointe pas du doigt comme dans l'original
+- à 55.0 s : Le personnage devrait montrer plus de stress à la fin
+- à 1.0 s : La tenue de la fille ne correspond pas au t-shirt gris oversized de l'original
+- à 3.0 s : Jawed devrait porter un polo vert plus fidèle à l'original
+- à 1.0 s : Le décor de la chambre manque de détails visuels présents dans la vidéo originale
+- à 4.0 s : Il manque un effet visuel de colère sur le visage de la fille quand elle s'énerve
+- à 22.0 s : Manque d'engagement sur la surprise de Jawed
+Remarque comprise : L'auteur signale plusieurs incohérences de mise en scène, de costumes, de réactions et de dialogues dans la vidéo, notamment le manque d'expressivité du regard de la fille, des costumes non fidèles, d
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 10 correction(s) : reaction, costume, costume, lieu, reaction, reaction, reaction, reaction, jeu, reaction
+Compte rendu : tenue de envoyee ; tenue de invite
+montage : 1 plans (0.1:large>env/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['chambre'], tenues envoyee=pyjama, invite=pyjama, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.4 s, 24 répliques, 1 scène(s), personnages ['envoyee', 'invite']
+  image 300/3621 (4 processeurs)
+  image 600/3621
+  image 900/3621
+  image 1200/3621
+  image 1500/3621
+  image 1800/3621
+  image 2100/3621
+  image 2400/3621
+  image 2700/3621
+  image 3000/3621
+  image 3300/3621
+  image 3600/3621
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] décalage mesuré +0.35 s (mesure seulement : le son n'est jamais déplacé)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 176 mots
+  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
+  karaoké contrôlé à l'oreille : 135 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 93 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 29 % des phrases (répliques 17, 21)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 4.0 s Le dialogue dans la fiche est inversé entre le personnage 'e ; 36.7 s l'image de l'original montre l'autre personne parler pendant
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.3/10 — Humoriste 6.8/10 :  | Réalisateur 7.0/10 :  | Directeur artistique 8.0/10 : 0 s Le haut du personnage masculin ne correspond pas exactement au modèle original vert. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 6.0/10 : 0 s Sous-titres un peu trop denses à lire rapidement pour un format TikTok.
+Compte rendu : la version corrigée n'est pas meilleure (76 → 76) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×2, appels = {'gemini': 11, 'groq': 2}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 41161, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 182, 'total_usd': 0.056, 'modal_mesure_usd': 0.31}
-⏱️ Étapes plus lentes que d'habitude : Installation de la machine 5 min (d'habitude 1 min)
-⏱️ Temps par étape : Installation de la machine 5.6 min, Démarrage du robot 0.6 min, Écoute du son TikTok 0.4 min, Décors 3.0 min, Dessin des images 6.8 min, Contrôle qualité par le jury 1.1 min, Nouvelle version corrigée par le jury 5.4 min, Contrôle de la vidéo finie 0.7 min, Corrections du compte rendu 15.2 min
-Quota de l'API GitHub : 4491 appels restants
-OK : sortie/2026-12-02_00h49_emission.mp4 (56 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×10, groq ×3, appels = {'gemini': 10, 'groq': 3}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 52634, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 175, 'total_usd': 0.054, 'modal_mesure_usd': 0.03}
+⏱️ Étapes plus lentes que d'habitude : Corrections du compte rendu 31 min (d'habitude 4 min)
+⏱️ Temps par étape : Installation de la machine 1.5 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.3 min, Décors 2.9 min, Dessin des images 6.9 min, Contrôle qualité par le jury 2.8 min, Contrôle de la vidéo finie 0.8 min, Corrections du compte rendu 31.5 min
+Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : l'image de l'original montre l'autre personne parler pendant 29 % des phrases (répliques 17, 21)
+Quota de l'API GitHub : 4881 appels restants
+OK : sortie/2026-12-02_01h19_emission.mp4 (61 s)

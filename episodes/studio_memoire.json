@@ -1,47 +1,5 @@
 [
  {
-  "moment": "soir",
-  "lieux": [
-   "salon",
-   "rue"
-  ],
-  "source": "robot",
-  "duree": 61.5,
-  "plans": {
-   "large": 8,
-   "moyen": 5,
-   "epaule": 2,
-   "serre": 1
-  },
-  "mouvements": {
-   "fixe": 14,
-   "recul": 1,
-   "avance": 1
-  },
-  "costumes": {
-   "envoyee": "polo",
-   "presentateur": "chemise",
-   "invite": "tshirt"
-  },
-  "figurants": 2,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "ok",
-  "fichier": "2026-10-11_22h38_emission.mp4",
-  "cine": {
-   "focus": true,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": true,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "jour",
   "lieux": [
    "cuisine",
@@ -7392,32 +7350,70 @@
   "cadence": "rapide"
  },
  {
-  "moment": "nuit",
+  "moment": "soir",
   "lieux": [
-   "cuisine"
+   "bar"
   ],
   "source": "auteur+image",
-  "duree": 55.2,
+  "duree": 33.7,
   "plans": {
-   "large": 20
+   "large": 9
   },
   "mouvements": {
-   "fixe": 20
+   "fixe": 9
   },
   "costumes": {
-   "presentateur": "tshirt",
+   "presentateur": "blouse",
+   "invite": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neige",
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.8/10 : 31.5 s Ajouter une réaction plus marquée sur la fin. | Réalisateur 8.8/10 :  | Directeur artistique 8.0/10 : 1.4 s Le style de dessin et les décors fonctionnent bien, mais on pourra",
+  "fichier": "2026-12-02_00h26_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": true,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "chambre"
+  ],
+  "source": "auteur+image",
+  "duree": 60.4,
+  "plans": {
+   "large": 24
+  },
+  "mouvements": {
+   "fixe": 24
+  },
+  "costumes": {
+   "envoyee": "tshirt",
    "invite": "pull"
   },
   "figurants": 0,
   "ambiances": [
-   "vapeur"
+   "neon",
+   "poussiere"
   ],
-  "controle": "Humoriste 7.8/10 : 8.3 s Le présentateur manque d'expressivité au moment de s'indigner contre la cuisson. | Réalisateur 8.8/10 :  | Directeur artistique 6.0/10 : 0.4 s L'invitée blonde ne ressemble pa",
-  "fichier": "2026-12-02_00h49_emission.mp4",
+  "controle": "Humoriste 7.8/10 : 4 s Le timing de la grimace pourrait être légèrement accentué. | Réalisateur 8.0/10 : 1 s Le personnage féminin a des lunettes très rondes qui bougent un peu en incohérence avec l'o",
+  "fichier": "2026-12-02_01h19_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": true,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
