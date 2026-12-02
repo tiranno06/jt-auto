@@ -7343,37 +7343,40 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "hall"
+   "bar"
   ],
   "source": "auteur+image",
-  "duree": 31.8,
+  "duree": 64.6,
   "plans": {
-   "large": 5
+   "large": 23
   },
   "mouvements": {
-   "fixe": 5
+   "fixe": 23
   },
   "costumes": {
-   "envoyee": "blouson",
-   "invite": "chemise",
-   "presentateur": "col_roule"
+   "envoyee": "robe",
+   "presentateur": "chemise",
+   "invite": "chemise"
   },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 :  | Directeur artistique 8.0/10 : 0.4 s Le haut du personnage ne correspond pas assez visuellement à l'original. | Ingénieur du son 8.0/10 :  | Spectateur Tik",
-  "fichier": "2026-12-02_14h25_emission.mp4",
+  "figurants": 1,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.0/10 : 2.2 s Manque d'exagération dans la réaction face au craquage. | Réalisateur 7.0/10 : 0.4 s La tête de la femme est légèrement coupée par le haut du cadre.; 53.8 s tête de envoyee co",
+  "fichier": "2026-12-02_14h14_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": false,
    "etalonnage": true,
-   "profondeur": false,
+   "profondeur": true,
    "grain": true,
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  }
 ]
