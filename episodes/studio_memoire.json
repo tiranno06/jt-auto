@@ -1,51 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "cuisine",
-   "salon",
-   "salon"
-  ],
-  "source": "robot",
-  "duree": 61.5,
-  "plans": {
-   "large": 9,
-   "moyen": 5,
-   "epaule": 1,
-   "tres_serre": 1,
-   "serre": 1
-  },
-  "mouvements": {
-   "fixe": 13,
-   "recul": 2,
-   "zoom_choc": 1,
-   "avance": 1
-  },
-  "costumes": {
-   "envoyee": "tablier",
-   "presentateur": "capuche",
-   "invite": "capuche"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neige",
-   "vapeur"
-  ],
-  "controle": "ok",
-  "fichier": "2026-10-12_20h58_emission.mp4",
-  "cine": {
-   "focus": true,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": true,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "soir",
   "lieux": [
    "salon"
@@ -7421,5 +7375,41 @@
    "son": true
   },
   "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "cuisine"
+  ],
+  "source": "auteur+image",
+  "duree": 63.1,
+  "plans": {
+   "large": 25
+  },
+  "mouvements": {
+   "fixe": 25
+  },
+  "costumes": {
+   "envoyee": "blouse",
+   "invite": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "vapeur"
+  ],
+  "controle": "Humoriste 7.8/10 : 16.9 s Manque d'exagération sur la réaction gênée de l'homme quand il pense à l'équivoque du thé. | Réalisateur 8.0/10 : 0.4 s Le plan unique respecte bien la consigne mais l'acteur",
+  "fichier": "2026-12-02_02h12_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
  }
 ]
