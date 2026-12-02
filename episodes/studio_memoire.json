@@ -2,49 +2,6 @@
  {
   "moment": "soir",
   "lieux": [
-   "salon"
-  ],
-  "source": "robot+image",
-  "duree": 93.1,
-  "plans": {
-   "large": 21,
-   "epaule": 9,
-   "moyen": 18,
-   "tres_serre": 3,
-   "serre": 1
-  },
-  "mouvements": {
-   "avance": 2,
-   "fixe": 47,
-   "zoom_choc": 3
-  },
-  "costumes": {
-   "envoyee": "capuche",
-   "presentateur": "capuche"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neige",
-   "pluie",
-   "poussiere"
-  ],
-  "controle": "ok",
-  "fichier": "2026-10-16_08h15_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": null
- },
- {
-  "moment": "soir",
-  "lieux": [
    "restaurant"
   ],
   "source": "robot",
@@ -7404,6 +7361,40 @@
    "focus": false,
    "vertige": true,
    "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "caserne"
+  ],
+  "source": "auteur+image",
+  "duree": 20.8,
+  "plans": {
+   "large": 6
+  },
+  "mouvements": {
+   "fixe": 6
+  },
+  "costumes": {
+   "invite": "uniforme"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 6.8/10 :  | Réalisateur 7.0/10 : 7.3 s Le personnage reste trop neutre lors de l'évocation de la nourriture. | Directeur artistique 5.0/10 : 0.4 s Le personnage est habillé en policier/milit",
+  "fichier": "2026-12-02_10h28_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
