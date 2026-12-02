@@ -1,43 +1,5 @@
 [
  {
-  "moment": "matin",
-  "lieux": [
-   "rue"
-  ],
-  "source": "robot",
-  "duree": 25.7,
-  "plans": {
-   "large": 2,
-   "epaule": 2,
-   "moyen": 2,
-   "serre": 1
-  },
-  "mouvements": {
-   "fixe": 6,
-   "avance": 1
-  },
-  "costumes": {
-   "invite": "blouson",
-   "envoyee": "capuche",
-   "presentateur": "chemise"
-  },
-  "figurants": 2,
-  "ambiances": [],
-  "controle": "ok",
-  "fichier": "2026-10-11_22h25_emission.mp4",
-  "cine": {
-   "focus": true,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": true,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "soir",
   "lieux": [
    "salon",
@@ -7327,35 +7289,36 @@
   "cadence": null
  },
  {
-  "moment": "nuit",
+  "moment": "soir",
   "lieux": [
-   "chambre"
+   "caserne"
   ],
   "source": "auteur+image",
-  "duree": 53.1,
+  "duree": 20.8,
   "plans": {
-   "large": 20
+   "large": 6
   },
   "mouvements": {
-   "fixe": 20
+   "fixe": 6
   },
   "costumes": {
-   "envoyee": "pyjama",
-   "presentateur": "pyjama",
-   "invite": "pyjama"
+   "presentateur": "uniforme",
+   "invite": "uniforme"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 9.5 s Le personnage qui écoute manque d'expressivité au moment de la vente. | Directeur artistique 6.6/10 : ils se parlent au téléphone : chacun devrait être",
-  "fichier": "2026-12-01_22h15_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le décor de caserne militaire ne correspond pas à l'ambiance des CRS de l'original.; 1.2 s Les tenues des personnages ",
+  "fichier": "2026-12-01_22h46_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
   "cadence": "normal"
@@ -7365,66 +7328,103 @@
   "lieux": [
    "salon"
   ],
-  "source": "auteur+image",
-  "duree": 58.5,
+  "source": "auteur",
+  "duree": 6.9,
   "plans": {
-   "large": 18
+   "large": 1
   },
   "mouvements": {
-   "fixe": 18
+   "fixe": 1
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.8/10 : 39.3 s L'invité répond au mauvais moment par rapport au texte original | Réalisateur 6.0/10 : 25.7 s Le présentateur n'a pas le bon accessoire de pêche | Directeur artistique 6.0/10",
-  "fichier": "2026-12-01_22h56_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "normal"
- },
- {
-  "moment": "soir",
-  "lieux": [
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 56.9,
-  "plans": {
-   "large": 22
-  },
-  "mouvements": {
-   "fixe": 22
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "envoyee": "tshirt",
-   "invite": "polo"
+   "presentateur": "chemise"
   },
   "figurants": 0,
   "ambiances": [
    "pluie",
-   "poussiere"
+   "vapeur"
   ],
-  "controle": "Humoriste 7.8/10 : 11.1 s Manque de réaction exagérée de l'invité face aux reproches de la tromperie. | Réalisateur 7.0/10 : 0.4 s Le présentateur est partiellement coupé par le haut du cadre.; 17.8 s",
-  "fichier": "2026-12-02_00h17_emission.mp4",
+  "controle": "Humoriste 4.0/10 : 0 s Le personnage dessiné est un humain (style bâton) alors qu'il s'agit d'un steak haché dans un micro-ondes selon les consignes prioritaires.; 0.4 s Le texte 'Dans la poêle des il",
+  "fichier": "2026-12-01_23h05_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": false,
    "etalonnage": true,
-   "profondeur": true,
+   "profondeur": false,
    "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "classe"
+  ],
+  "source": "auteur+image",
+  "duree": 41.3,
+  "plans": {
+   "large": 15
+  },
+  "mouvements": {
+   "fixe": 15
+  },
+  "costumes": {
+   "presentateur": "blouson",
+   "invite": "tshirt",
+   "envoyee": "gilet"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 6.0/10 : 5.6 s Manque de réaction exagérée lors du choc de l'interro surprise. | Réalisateur 7.0/10 : 0.4 s Le plan unique est fixe mais les personnages se superposent parfois mal. | Directe",
+  "fichier": "2026-12-01_23h40_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "classe"
+  ],
+  "source": "auteur+image",
+  "duree": 57.6,
+  "plans": {
+   "large": 25
+  },
+  "mouvements": {
+   "fixe": 25
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "envoyee": "blouse",
+   "invite": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 6.8/10 :  | Réalisateur 6.0/10 : 27 s Tête du personnage en arrière-plan coupée par le bord de l'image; 13.8 s tête de invite coupée par le bord de l'image (large); 16.2 s tête de invite cou",
+  "fichier": "2026-12-02_01h00_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
    "reflets": false,
    "son": true
   },
