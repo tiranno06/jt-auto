@@ -1,108 +1,122 @@
-Modal : 3.23 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 3.31 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7696179594713435424) : on passe directement à la suite
-Chaîne : vidéo 3/10 lancée
-  fiche de tournage : gemini-flash-latest n'a pas répondu (The read operation timed out)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (bright modern living room with wooden shelves and ), jour, temps normal, ambiance gene, niveau aise, bruits entendus : laughter
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> open fridge (cité dans le dialogue ou entendu); réplique 0 objet : telephone -> — (on ne parle pas de téléphone) (corrigé)
-    correction : décor : — -> open fridge (cité dans le dialogue ou entendu)
-    correction : réplique 0 objet : telephone -> — (on ne parle pas de téléphone)
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7649042161106783521) : on passe directement à la suite
+Chaîne : vidéo 4/10 lancée
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (cozy modern living room with sofa wooden shelves a), soir, temps normal, ambiance gene, niveau moyen, bruits entendus : crying, kiss, laughter
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> television (cité dans le dialogue ou entendu); réplique 23 objet : — -> telecommande (« télécommande » est dit) (corrigé)
+    correction : décor : — -> television (cité dans le dialogue ou entendu)
+    correction : réplique 23 objet : — -> telecommande (« télécommande » est dit)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-Sketch : « LE FAUX RÉGIME FAST-FOOD », 22 répliques
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 389/978 [00:00<00:00, 3853.84it/s]Loading weights:  79%|███████▉  | 775/978 [00:00<00:00, 3787.39it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 3801.57it/s]
-  Grounding DINO : 40 images regardées, jusqu'à 2 personne(s) ensemble
-  décor semi-réaliste 0 (cadré ×1.55, pieds au sol) : [semi] comfortable well furnished bright modern living room 
+Sketch : « SOIRÉE FILM EN COUPLE », 24 répliques
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 545/978 [00:00<00:00, 5446.36it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5483.47it/s]
+  Grounding DINO : 51 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] cozy modern living room with sofa wooden shelves and 
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796205908.542746    3829 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796205910.020054    3829 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2310144/3244808[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 0us/step[1m3096576/3244808[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m5488640/6040200[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (0.2:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.1:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['pluie', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 62.4 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-montage : 1 plans (0.2:large>pre/coupe)
+studio : soir, lieux ['salon'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+montage : 1 plans (0.1:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['pluie', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 62.4 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~936 images)
-  morceau 936–1872 reçu d'une machine d'aide
-  morceau 2809–3745 reçu d'une machine d'aide
-  morceau 1872–2809 reçu d'une machine d'aide
-  dessin partagé terminé en 7.1 min
+studio : soir, lieux ['salon'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1190 images)
+  morceau 2381–3572 reçu d'une machine d'aide
+  morceau 3572–4762 reçu d'une machine d'aide
+  morceau 1190–2381 reçu d'une machine d'aide
+  dessin partagé terminé en 9.4 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.4/10 — Humoriste 7.8/10 : 22.2 s Le gag de la salade manque d'un regard appuyé vers le spectateur. | Réalisateur 7.0/10 :  | Directeur artistique 8.0/10 : 11.7 s Le personnage féminin a des lunettes de soleil en intérieur de manière étrange mais c'est le style du dessin, RAS. | Ingénieur du son 7.0/10 :  | Spectateur TikTok 7.0/10 : 1 s Les sous-titres sont un peu rapides à lire pour un spectateur distrait.
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.3/10 — Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 26 s Le jeu d'acteur mériterait un peu plus d'expressivité au moment où le personnage transpire. | Directeur artistique 8.0/10 : 26 s Le changement de pull de l'invité par rapport à l'original n'est pas marqué visuellement de façon assez claire dans les tons. | Ingénieur du son 9.0/10 :  | Spectateur TikTok 8.8/10 : 
+Manque par rapport à la vidéo d'origine : Manque le coussin lancé à l'instant 12 comme dans l'original. ; Manque le clin d'œil final de la fille à l'instant 14.
+Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (6) : redessinées (celui qui écoute reste calme)
+montage : 1 plans (0.1:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  redessin partiel : 480/4762 images à redessiner (1 passage(s)), le reste repris tel quel
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+Bouches corrigées : 1 → 0 réplique(s) à revoir
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 208 mots
-  sous-titre « Tu veux manger de la salade ? » confirmé par Gemini (la 2e transcription s'était trompée)
-  karaoké contrôlé à l'oreille : 147 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 83 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 40 % des phrases (répliques 8, 12)
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 27.6 s sous-titre « Je sais pas non, ça me chauffe moyen.
-Contrôle de la vidéo finie : 3 point(s) à vérifier — 22.7 s l'image de l'original montre l'autre personne parler pendant ; 32.0 s le présentateur ne lâche pas un sac de fast-food en papier ; 48.0 s le personnage n'ouvre pas réellement un frigo devant lui
-Compte rendu (tour 1, confiance 64/100) : corrections demandées au robot :
-- à 32.0 s : le présentateur ne lâche pas un sac de fast-food en papier
-- à 48.0 s : le personnage n'ouvre pas réellement un frigo devant lui
-- à 22.2 s : Le gag de la salade manque d'un regard appuyé vers le spectateur.
-- à 11.7 s : Le personnage féminin a des lunettes de soleil en intérieur de manière étrange mais c'est le style du dessin, RAS.
-- à 1.0 s : Les sous-titres sont un peu rapides à lire pour un spectateur distrait.
-Remarque comprise : L'auteur signale quatre problèmes : pas de sac de fast‑food lâché à 32 s, le frigo n'est pas ouvert à 48 s, le gag de la salade manque d'un regard vers le spectateur à 22 s, et les sous‑titres sont tr
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : jeu, jeu, reaction, reaction
-Compte rendu : jeu plus marqué à la réplique 13 ; jeu plus marqué à la réplique 19
-montage : 1 plans (0.2:large>pre/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['pluie', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 62.4 s, 22 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/3745 (4 processeurs)
-  image 600/3745
-  image 900/3745
-  image 1200/3745
-  image 1500/3745
-  image 1800/3745
-  image 2100/3745
-  image 2400/3745
-  image 2700/3745
-  image 3000/3745
-  image 3300/3745
-  image 3600/3745
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 208 mots
-  sous-titre « Tu veux manger de la salade ? » confirmé par Gemini (la 2e transcription s'était trompée)
-  karaoké contrôlé à l'oreille : 147 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 83 %)
+  transcription Groq (Whisper, gratuit) : 248 mots
+  karaoké contrôlé à l'oreille : 143 mots, écart médian 0.07 s
+  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 83 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 40 % des phrases (répliques 8, 12)
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 27.6 s sous-titre « Je sais pas non, ça me chauffe moyen.
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 22.7 s l'image de l'original montre l'autre personne parler pendant
-Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.5/10 — Humoriste 7.0/10 :  | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 :  | Ingénieur du son 8.0/10 :  | Spectateur TikTok 7.8/10 : 
-Manque par rapport à la vidéo d'origine : La femme est assise et a des lunettes de soleil sur la tête dans l'original.
-Compte rendu corrigé : confiance 64 → 88/100, jury 7.5/10
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  4 remarque(s) légère(s) gardée(s) au journal seulement : 8.6 s sous-titre « 50 et des degrés. » mais on entend «  ; 20.0 s karaoké décalé de 0.45 s sur « Ouais, si tu veux,  ; 54.0 s on entend « Je déteste les gens qui parlent pendan ; 62.6 s karaoké décalé de 5.98 s sur « Oh putain, Eva ! »
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 62.6 s sous-titre « Oh putain, Eva ! » mais on entend « J'avais cha
+Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
+- à 62.6 s : sous-titre « Oh putain, Eva ! » mais on entend « J'avais chance avec. Non. 51 degrès. Tu veux pas q »
+- à 26.0 s : Le jeu d'acteur mériterait un peu plus d'expressivité au moment où le personnage transpire.
+- à 26.0 s : Le changement de pull de l'invité par rapport à l'original n'est pas marqué visuellement de façon assez claire dans les tons.
+Remarque comprise : L'auteur signale trois problèmes : le sous-titre à 62.6 s ne correspond pas à l’audio, le jeu d'acteur manque d'expressivité lorsqu'il transpire autour de 26 s, et le changement de pull de l'invité n'
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 3 correction(s) : reaction, jeu, costume
+Compte rendu : jeu plus marqué à la réplique 11 ; tenue de invite
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] cozy modern living room with sofa wooden shelves and 
+montage : 1 plans (0.1:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=pull, invite=pull, 0 figurant(s), ambiances ['neige', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 79.4 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  image 300/4762 (4 processeurs)
+  image 600/4762
+  image 900/4762
+  image 1200/4762
+  image 1500/4762
+  image 1800/4762
+  image 2100/4762
+  image 2400/4762
+  image 2700/4762
+  image 3000/4762
+  image 3300/4762
+  image 3600/4762
+  image 3900/4762
+  image 4200/4762
+  image 4500/4762
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 248 mots
+  karaoké contrôlé à l'oreille : 143 mots, écart médian 0.07 s
+  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 83 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  4 remarque(s) légère(s) gardée(s) au journal seulement : 8.6 s sous-titre « 50 et des degrés. » mais on entend «  ; 20.0 s karaoké décalé de 0.45 s sur « Ouais, si tu veux,  ; 54.0 s on entend « Je déteste les gens qui parlent pendan ; 62.6 s karaoké décalé de 5.98 s sur « Oh putain, Eva ! »
+Contrôle de la vidéo finie : 3 point(s) à vérifier — 19.0 s Le présentateur mentionne un massage, mais l'audio indique a ; 62.6 s sous-titre « Oh putain, Eva ! » mais on entend « Oh, j'avais ; 115.0 s La fiche mentionne la télécommande comme objet mais elle est
+Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.3/10 — Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 48 s Le coussin qui arrive sur l'épaule dans l'original manque de dynamisme visuel dans le dessin. | Directeur artistique 7.8/10 : 56.1 s Le chat apparaît de manière un peu aléatoire, il faudrait qu'il soit plus intégré au décor du salon dès le début. | Ingénieur du son 9.6/10 :  | Spectateur TikTok 7.8/10 : 
+Manque par rapport à la vidéo d'origine : La version originale utilise une actrice blonde et un acteur brun dans un canapé de salon moderne avec une lampe d'appoint spécifique. ; Le coussin lancé sur l'épaule à 48 secondes est plus net et rapide dans l'original.
+Corrections tirées des remarques du jury : lieux_separes
+Compte rendu : la version corrigée n'est pas meilleure (88 → 64) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×9, groq ×2, appels = {'gemini': 9, 'groq': 2}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 34295, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 246, 'total_usd': 0.076, 'modal_mesure_usd': 0.16}
-⏱️ Temps par étape : Installation de la machine 1.7 min, Démarrage du robot 0.2 min, Écoute du son TikTok 4.4 min, Décors 4.1 min, Dessin des images 8.9 min, Contrôle qualité par le jury 3.5 min, Contrôle de la vidéo finie 2.3 min, Corrections du compte rendu 14.7 min
-Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : l'image de l'original montre l'autre personne parler pendant 40 % des phrases (répliques 8, 12)
-Quota de l'API GitHub : 4939 appels restants
-OK : sortie/2026-12-02_10h49_emission.mp4 (63 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×9, groq ×2, appels = {'gemini': 9, 'groq': 2}, epuisees = [], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 35332, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 274, 'total_usd': 0.085, 'modal_mesure_usd': 0.24}
+⏱️ Temps par étape : Installation de la machine 1.2 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.5 min, Décors 4.6 min, Dessin des images 12.0 min, Contrôle qualité par le jury 0.7 min, Correction des bouches 6.0 min, Contrôle de la vidéo finie 1.2 min, Corrections du compte rendu 23.9 min
+Quota de l'API GitHub : 4629 appels restants
+OK : sortie/2026-12-02_11h00_emission.mp4 (80 s)

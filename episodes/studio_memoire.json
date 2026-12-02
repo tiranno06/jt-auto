@@ -1,45 +1,5 @@
 [
  {
-  "moment": "soir",
-  "lieux": [
-   "restaurant"
-  ],
-  "source": "robot",
-  "duree": 25.1,
-  "plans": {
-   "large": 4,
-   "moyen": 2,
-   "serre": 1
-  },
-  "mouvements": {
-   "fixe": 6,
-   "avance": 1
-  },
-  "costumes": {
-   "envoyee": "tablier",
-   "presentateur": "chemise",
-   "invite": "col_roule"
-  },
-  "figurants": 2,
-  "ambiances": [
-   "poussiere",
-   "vapeur"
-  ],
-  "controle": "Humoriste 6.0/10 : 19.8 s La chute sur la valise manque d'impact comique sans gros plan dramatisé. | Réalisateur 7.0/10 : 10.4 s Manque de dynamisme dans les coupes lors de la révélation du sac de cro",
-  "fichier": "2026-10-16_17h26_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": false,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "jour",
   "lieux": [
    "salon",
@@ -7370,36 +7330,70 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "salon"
+   "caserne"
   ],
   "source": "auteur+image",
-  "duree": 62.4,
+  "duree": 20.8,
   "plans": {
-   "large": 22
+   "large": 6
   },
   "mouvements": {
-   "fixe": 22
+   "fixe": 6
   },
   "costumes": {
-   "presentateur": "chemise",
-   "invite": "polo"
+   "invite": "uniforme"
   },
   "figurants": 0,
   "ambiances": [
-   "pluie",
    "poussiere"
   ],
-  "controle": "Humoriste 7.8/10 : 22.2 s Le gag de la salade manque d'un regard appuyé vers le spectateur. | Réalisateur 7.0/10 :  | Directeur artistique 8.0/10 : 11.7 s Le personnage féminin a des lunettes de solei",
-  "fichier": "2026-12-02_10h49_emission.mp4",
+  "controle": "Humoriste 6.8/10 :  | Réalisateur 7.0/10 : 7.3 s Le personnage reste trop neutre lors de l'évocation de la nourriture. | Directeur artistique 5.0/10 : 0.4 s Le personnage est habillé en policier/milit",
+  "fichier": "2026-12-02_10h28_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": true,
-   "etalonnage": false,
+   "etalonnage": true,
    "profondeur": false,
-   "grain": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 79.4,
+  "plans": {
+   "large": 24
+  },
+  "mouvements": {
+   "fixe": 24
+  },
+  "costumes": {
+   "presentateur": "pull",
+   "invite": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neige",
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 26 s Le jeu d'acteur mériterait un peu plus d'expressivité au moment où le personnage transpire. | Directeur artistique 8.0/10 : 26 s Le changement de pull d",
+  "fichier": "2026-12-02_11h00_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
    "reflets": false,
    "son": true
   },
