@@ -126,7 +126,7 @@ class TestListe23Novembre(unittest.TestCase):
         echec = {"status": "completed", "conclusion": "failure", "created_at": "2026-11-23T11:00:00Z"}
         self.assertIn("échoué", V.etat_robot({}, [echec, echec], m, 6))
         envoyes = []
-        with mock.patch.object(V, "ETAT", os.path.join(tempfile.mkdtemp(), "v.json")), mock.patch.dict(os.environ, {"CONTROLEUR_SOIR": "0"}):
+        with mock.patch.object(V, "ETAT", os.path.join(tempfile.mkdtemp(), "v.json")), mock.patch.dict(os.environ, {"CONTROLEUR_SOIR": "0", "ESSAI_NUIT": "0", "VERIF_ENVOIS": "0"}):
             lire = lambda c: {"updated_at": "2026-11-01T00:00:00Z"} if c.endswith(".yml") else {"workflow_runs": []}
             out = V.verifier(m, lire, lambda t, msg: envoyes.append(msg))
             self.assertEqual(len(out), 3); self.assertEqual(len(envoyes), 1)        # contrôleur coupé : pas surveillé

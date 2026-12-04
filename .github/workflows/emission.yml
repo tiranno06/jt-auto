@@ -63,6 +63,7 @@ permissions:
   actions: write
   statuses: write              # avancement de la fabrication, lu par le site (barre de progression)
   checks: write                # (secours de la barre de progression)
+  models: read                 # GitHub Models : IA de secours sans clé (jeton de la tâche)
 
 jobs:
   planning:
@@ -135,6 +136,7 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_MODELS_TOKEN: ${{ github.token }}        # GitHub Models : IA de secours sans clé (permission models: read)
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
       GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}

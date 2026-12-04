@@ -39,6 +39,12 @@ FOURNISSEURS = {
                  texte=("llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant"),
                  images=("meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct")),
 }
+# GitHub Models (idée reprise de buzz-insolite, choix de l'auteur du 4 décembre 2026) : AUCUNE clé à créer, le jeton de la tâche
+# GitHub suffit (GITHUB_MODELS_TOKEN = github.token, permission « models: read ») ; voit les images ; limites par modèle et par jour.
+FOURNISSEURS["github"] = dict(
+    cle="GITHUB_MODELS_TOKEN", url="https://models.github.ai/inference/chat/completions",
+    texte=("openai/gpt-4.1-mini", "meta/llama-3.3-70b-instruct", "openai/gpt-4o-mini", "openai/gpt-4.1-nano"),
+    images=("openai/gpt-4.1-mini", "openai/gpt-4o-mini", "openai/gpt-4.1-nano"))
 FOURNISSEURS["openrouter"] = dict(                                         # 4e IA gratuite (clé gratuite OPENROUTER_API_KEY) : modèles « :free »
     cle="OPENROUTER_API_KEY", url="https://openrouter.ai/api/v1/chat/completions",
     texte=(), images=())                                                    # liste lue en direct (les modèles gratuits changent souvent)
@@ -136,7 +142,7 @@ def gemini_mort(modele, err):
         except OSError: pass
 
 
-EPUISE = (" 401", " 403", "quota", "exhausted", "billing", "per day", "(tpd)", "(rpd)")   # fournisseur à court pour la journée
+EPUISE = (" 401", " 403", "quota", "exhausted", "billing", "per day", "(tpd)", "(rpd)", "byday")   # fournisseur à court pour la journée
 
 
 def gemini_jour_epuise(txt):
@@ -249,9 +255,9 @@ def _appel_openai(fourn, kw):
                         m_ = re.search(r'retrydelay"\s*:\s*"(\d+)', bas)    # limite à la minute : on attend ce qu'il demande (60 s au plus)
                         time.sleep(min(60.0, float(m_.group(1)) + 1 if m_ else 20.0)); continue
                     if modele != modeles[-1]: d = "suivant"; break          # quota du jour de CE modèle : le modèle suivant a le sien
-                if e.code == 429 and any(m in bas for m in ("per day", "(tpd)", "(rpd)")) and modele != modeles[-1]:
-                    d = "suivant"; break                                    # quota du jour de CE modèle (Groq) : le modèle suivant a le sien
-                if e.code == 429 and not any(m in bas for m in ("quota", "exhausted", "billing", "per day", "(tpd)", "(rpd)")):
+                if e.code == 429 and any(m in bas for m in ("per day", "(tpd)", "(rpd)", "byday")) and modele != modeles[-1]:
+                    d = "suivant"; break                                    # quota du jour de CE modèle (Groq, GitHub) : le suivant a le sien
+                if e.code == 429 and not any(m in bas for m in ("quota", "exhausted", "billing", "per day", "(tpd)", "(rpd)", "byday")):
                     if modele != modeles[-1]: d = "suivant"; break                     # limite à la minute : d'abord le modèle suivant
                     if essai < 2:                                                       # trop de demandes à la minute : on patiente
                         try: att = float(e.headers.get("Retry-After") or 0)
@@ -288,7 +294,7 @@ def _appel_openai(fourn, kw):
 
 _DERNIER = {}
 EN_PAUSE = {}                                                               # fournisseur limité à la minute : sauté jusqu'à cette heure
-PAUSE_MIN = {"mistral": 2.1, "gemini": 0.5, "groq": 2.1, "openrouter": 3.1}   # OpenRouter gratuit : 20 / min                   # Mistral gratuit : ministral-14b = 30 demandes / minute ; Groq 30 / min
+PAUSE_MIN = {"mistral": 2.1, "gemini": 0.5, "groq": 2.1, "openrouter": 3.1, "github": 4.1}   # GitHub Models gratuit : 10-15 / min   # OpenRouter gratuit : 20 / min                   # Mistral gratuit : ministral-14b = 30 demandes / minute ; Groq 30 / min
 
 
 def _attendre(fourn):
@@ -303,7 +309,7 @@ def ordre_ia(images=False, raisonner=False):
     (raisonner) : Groq (gros modèle), Gemini, Mistral."""
     o = [] if os.environ.get("CLAUDE_INDISPONIBLE") == "1" else ["claude"]
     autres = ["gemini", "mistral", "groq"] if images else (["groq", "gemini", "mistral"] if raisonner else ["mistral", "groq", "gemini"])
-    autres += ["openrouter"]                                               # 4e IA gratuite, quand les trois autres sont à court
+    autres += ["github", "openrouter"]                                     # GitHub Models (sans clé) puis OpenRouter, quand les trois autres sont à court
     o += [f for f in autres if os.environ.get(FOURNISSEURS[f]["cle"]) and f not in HORS_SERVICE]
     if os.environ.get("IA_MODAL_PRETE") == "1" and os.environ.get("IA_MODAL", "1") != "0": o.append("modal")   # notre IA sur Modal : tout dernier recours
     return [f for f in o if f not in HORS_SERVICE and EN_PAUSE.get(f, 0) <= time.time()] or [f for f in o if f not in HORS_SERVICE]
@@ -411,6 +417,6 @@ def verifier_credits():
             if etat["elevenlabs"] == "epuise": os.environ["ELEVENLABS"] = "0"
         except Exception as e:
             etat["elevenlabs"] = "ok"                                      # lecture du solde impossible : on tentera quand même
-    print(f"Crédits au départ : Claude {etat['claude']}, Mistral {etat['mistral']}, Gemini {etat['gemini']}, Groq {etat.get('groq')}, OpenRouter {etat.get('openrouter')}, IA Modal {etat.get('modal_ia', 'absent')}, ElevenLabs {etat['elevenlabs']}"
+    print(f"Crédits au départ : Claude {etat['claude']}, Mistral {etat['mistral']}, Gemini {etat['gemini']}, Groq {etat.get('groq')}, GitHub Models {etat.get('github')}, OpenRouter {etat.get('openrouter')}, IA Modal {etat.get('modal_ia', 'absent')}, ElevenLabs {etat['elevenlabs']}"
           f" — IA utilisée : {(ordre_ia() or ['aucune (sketchs de secours)'])[0]}", flush=True)
     return etat

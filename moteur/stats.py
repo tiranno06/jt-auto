@@ -104,8 +104,12 @@ def collecter():
             v["fichier"] = h.get("fichier"); lies += 1
             h["vues"], h["likes"], h["commentaires"], h["partages"] = v["vues"], v["likes"], v["commentaires"], v["partages"]
             h["url_tiktok"] = v["url"]; h["publie"] = True
+    retirees = []
+    try: retirees, _ = __import__("retirees").noter(lire(), videos, hist)  # vidéo vue en ligne puis disparue (4 décembre)
+    except Exception as e: print(f"Vidéos retirées : contrôle impossible ({e})", flush=True)
     os.makedirs(os.path.dirname(FICHIER), exist_ok=True)
-    json.dump({"maj": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"), "compte": nom, "videos": videos, **_suivi_abonnes(nom, lire()), **_suivi_vues(videos, lire())},
+    json.dump({"maj": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"), "compte": nom, "videos": videos, **_suivi_abonnes(nom, lire()), **_suivi_vues(videos, lire()),
+               **({"retirees": retirees} if retirees else {})},
               open(FICHIER, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if hist: json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     try: noter_courbes(videos)                                             # courbe des vues des 48 premières heures (idée 14)
