@@ -951,7 +951,9 @@
   `reseau.FOURNISSEURS["github"]`, IA de secours SANS clé : jeton de la tâche GITHUB_MODELS_TOKEN = github.token + permission
   « models: read » dans emission, pre_ecoute, credits, vitrine, concurrence, essai_nuit ; gpt-4.1-mini / gpt-4o-mini voient les images ;
   passe après Mistral / Groq / Gemini et avant OpenRouter ; limite du jour « UserByModelByDay » = modèle suivant ; voyants et « IA gratuites
-  aujourd'hui » du site) ; **vidéo retirée de TikTok** (2, `moteur/retirees.py` appelé par `stats.collecter` : vidéo vue en ligne puis
+  aujourd'hui » du site ; **essai réel du 4 décembre : toutes les adresses de GitHub Models répondent juste « OK » pour ce compte (même
+  chose chez buzz-insolite) = service pas ouvert** -> `reseau` le met hors service pour la fabrication dès cette réponse (voyant gris
+  « pas ouvert », état « ferme »), retenté à chaque fabrication : il servira tout seul si GitHub l'ouvre) ; **vidéo retirée de TikTok** (2, `moteur/retirees.py` appelé par `stats.collecter` : vidéo vue en ligne puis
   disparue alors que des plus anciennes sont encore là = retirée ; stats.json "retirees", historique "retiree_le", badge « 🚨 Retirée de
   TikTok », notification une fois ; lecture vide ou coupée (< 80 %) = rien de déclaré ; RETIREES=0) ; badge « ↩️ Envoi raté : elle repart »
   (historique "envoi_rate") ; **essai de la nuit** (3, `moteur/essai_nuit.py`, essai_nuit.yml à 2 h 47, bouton « 🩺 Essayer maintenant »

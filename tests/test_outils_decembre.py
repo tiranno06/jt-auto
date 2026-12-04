@@ -15,6 +15,17 @@ class TestGitHubModels(unittest.TestCase):
             self.assertNotIn("github", reseau.ordre_ia())
         self.assertTrue(reseau.FOURNISSEURS["github"]["images"])
 
+    def test_service_ferme_saute(self):
+        class R:
+            status = 200; headers = {}
+            def read(self): return b"OK\r\n"
+        reseau.HORS_SERVICE.discard("github")
+        with mock.patch.dict(os.environ, {"GITHUB_MODELS_TOKEN": "x"}), mock.patch.object(reseau.urllib.request, "urlopen", return_value=R()), \
+             mock.patch.object(reseau, "_attendre", lambda f: None):
+            with self.assertRaises(RuntimeError) as c: reseau._appel_openai("github", {"messages": [{"role": "user", "content": "ok"}], "max_tokens": 5})
+        self.assertIn("service fermé", str(c.exception)); self.assertIn("github", reseau.HORS_SERVICE)
+        reseau.HORS_SERVICE.discard("github")
+
     def test_quota_du_jour_reconnu(self):
         self.assertIn("byday", reseau.EPUISE)
 

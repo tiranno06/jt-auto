@@ -232,7 +232,15 @@ def _appel_openai(fourn, kw):
                                          headers={"Authorization": f"Bearer {cle}", "Content-Type": "application/json",
                                                   "User-Agent": "petitsdramas-robot/1.0", "X-Title": "petitsdramas-robot"})   # Groq refuse les appels sans nom (403)
             try:
-                rep_ = urllib.request.urlopen(req, timeout=240); d = json.loads(rep_.read()); _noter_quota(fourn, getattr(rep_, "headers", None)); break
+                rep_ = urllib.request.urlopen(req, timeout=240); brut_ = rep_.read()
+                try: d = json.loads(brut_)
+                except ValueError:                                          # réponse vide ou pas en JSON
+                    if brut_.strip() in (b"OK", b""):                       # GitHub Models fermé pour ce compte (4 décembre 2026 : toutes ses
+                        HORS_SERVICE.add(fourn)                             # adresses répondent juste « OK ») : sauté pour la fabrication,
+                        raise RuntimeError(f"{fourn} : service fermé pour ce compte (réponse « {brut_.strip().decode(errors='ignore')} »)")   # retenté à la suivante
+                    derniere = f"réponse illisible ({getattr(rep_, 'status', '?')}, {brut_[:200]!r})"
+                    d = "suivant"; break                                    # on passe au modèle suivant
+                _noter_quota(fourn, getattr(rep_, "headers", None)); break
             except urllib.error.HTTPError as e:
                 corps_err = e.read()[:3000].decode("utf-8", "ignore"); bas = corps_err.lower()
                 derniere = f"{e.code} : {corps_err[:300]}"                 # (le texte dit si c'est un quota épuisé : fournisseur sauté ensuite)
@@ -394,7 +402,7 @@ def verifier_credits():
         try:
             _appel_openai(f, {"messages": [{"role": "user", "content": "Réponds juste : ok"}], "max_tokens": 5}); etat[f] = "ok"
         except Exception as e:
-            t = str(e).lower(); etat[f] = ("epuise" if any(m in t for m in ("quota", "exhausted", "billing", "per day", "(tpd)", "(rpd)")) else "cle" if (" 401" in t or " 403" in t)
+            t = str(e).lower(); etat[f] = ("ferme" if "service fermé" in t else "epuise" if any(m in t for m in ("quota", "exhausted", "billing", "per day", "(tpd)", "(rpd)")) else "cle" if (" 401" in t or " 403" in t)
                                          else "limite" if "limite 429" in t else "erreur")
             if f == "gemini" and etat[f] == "epuise" and not gemini_jour_epuise(t): etat[f] = "limite"   # limite à la minute : pas épuisé
             if etat[f] in ("epuise", "cle"): HORS_SERVICE.add(f)                    # erreur passagère : on retentera pendant la fabrication
