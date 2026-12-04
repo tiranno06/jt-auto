@@ -808,7 +808,7 @@ $("#oublier").onclick=()=>{ecrireJeton(""); auto=null; afficherAuto(); majBouton
 const RECHARGE={claude:"https://console.anthropic.com/settings/billing",mistral:"https://console.mistral.ai/usage",gemini:"https://aistudio.google.com/rate-limit",groq:"https://console.groq.com/settings/limits",github:"https://github.com/marketplace/models",
   voix:"https://elevenlabs.io/app/subscription",decors:"https://modal.com/settings/usage"};
 let CRED=null;                                                             // contrôle en direct (episodes/credits.json : bouton « Vérifier maintenant » et chaque vidéo)
-const ETATS={ok:["vert","OK"],epuise:["rouge","quota ou crédit épuisé"],cle:["rouge","clé refusée"],erreur:["rouge","ne répond pas"],limite:["orange","limite par minute atteinte (compte à vérifier)"],absent:["gris","pas de clé"],secours:["rouge","crédit épuisé"]};
+const ETATS={ok:["vert","OK"],epuise:["rouge","quota ou crédit épuisé"],cle:["rouge","clé refusée"],erreur:["rouge","ne répond pas"],limite:["orange","limite par minute atteinte (compte à vérifier)"],absent:["gris","pas de clé"],ferme:["gris","service pas ouvert par GitHub pour ce compte (sauté)"],secours:["rouge","crédit épuisé"]};
 function voyantsDirect(){
   const c=CRED, e=(k,nom,quoi)=>{const x=ETATS[c[k]]||["gris","pas encore vérifié"]; return [k,x[0],`${nom} : ${x[1]}${quoi&&c[k]==="ok"?" — "+quoi:""}`]};
   const l=[e("claude","Claude","écriture et doublage"),e("mistral","Mistral (gratuit)","relais de Claude pour l'écriture"),e("gemini","Gemini (gratuit)","relais de Claude pour les images et le contrôle"),e("groq","Groq (gratuit)","écoute des voix et relecture du dialogue"),e("github","GitHub Models (gratuit, sans clé)","IA de secours")];
@@ -1231,12 +1231,13 @@ function rendreQuotaIA(){
   const credAuj=k=>CRED&&CRED.date&&new Date(CRED.date).toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})===auj&&(CRED[k]==="epuise"||CRED[k]==="cle");
   const nb=Math.max(1,du.length), lig=[["gemini","Gemini","regarde les images","repart vers 9 h"],["mistral","Mistral","écrit et relit","repart chaque minute"],["groq","Groq","relit le dialogue","repart dans la journée"],["github","GitHub Models","secours, sans clé","repart dans la journée"]].map(([k,nom,role,rep])=>{
     if(CRED&&CRED[k]==="absent") return `<div><span class="point gris"></span><b>${nom}</b> : pas de clé</div>`;
+    if(CRED&&CRED[k]==="ferme") return `<div><span class="point gris"></span><b>${nom}</b> : pas ouvert pour ce compte (sauté)</div>`;
     const vide=ep.has(k)||credAuj(k), Q=q[k]||{}, n=appels[k]||0;
     let reste=""; if(Q.reste_jour!=null){const parVid=n/nb; reste=` · reste ${Q.reste_jour}${Q.limite_jour?"/"+Q.limite_jour:""} demandes aujourd'hui`+(parVid>0?` (≈ ${Math.floor(Q.reste_jour/parVid)} vidéo(s))`:"")}
     else if(Q.jetons_mois!=null) reste=` · reste ${Math.round(Q.jetons_mois/1000)} k jetons ce mois`;
     const coul=vide?"rouge":(Q.reste_jour!=null&&Q.limite_jour&&Q.reste_jour<Q.limite_jour*0.15)?"orange":"vert";
     return `<div><span class="point ${coul}"></span><b>${nom}</b> (${role}) : ${vide?"épuisé aujourd'hui, "+rep:n+" appel(s) aujourd'hui"}${reste}</div>`});
-  const tous=["gemini","mistral","groq","github"].every(k=>ep.has(k)||credAuj(k)||(CRED&&CRED[k]==="absent"));
+  const tous=["gemini","mistral","groq","github"].every(k=>ep.has(k)||credAuj(k)||(CRED&&(CRED[k]==="absent"||CRED[k]==="ferme")));
   z.innerHTML=`<div class="t">🤖 IA gratuites aujourd'hui${du.length?" ("+du.length+" vidéo"+(du.length>1?"s":"")+")":""}</div>`+lig.join("")
     +(tous?'<div class="avert">Toutes les IA gratuites sont à court : les prochaines vidéos partiront en mode simple (sans mise en scène).</div>':"");
 }
