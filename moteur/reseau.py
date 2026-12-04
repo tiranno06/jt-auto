@@ -232,7 +232,12 @@ def _appel_openai(fourn, kw):
                                          headers={"Authorization": f"Bearer {cle}", "Content-Type": "application/json",
                                                   "User-Agent": "petitsdramas-robot/1.0", "X-Title": "petitsdramas-robot"})   # Groq refuse les appels sans nom (403)
             try:
-                rep_ = urllib.request.urlopen(req, timeout=240); d = json.loads(rep_.read()); _noter_quota(fourn, getattr(rep_, "headers", None)); break
+                rep_ = urllib.request.urlopen(req, timeout=240); brut_ = rep_.read()
+                try: d = json.loads(brut_)
+                except ValueError:                                          # réponse vide ou pas en JSON (GitHub Models, 4 décembre) :
+                    derniere = f"réponse illisible ({getattr(rep_, 'status', '?')}, {brut_[:200]!r})"   # on note ce qui est arrivé
+                    d = "suivant"; break                                    # et on passe au modèle suivant
+                _noter_quota(fourn, getattr(rep_, "headers", None)); break
             except urllib.error.HTTPError as e:
                 corps_err = e.read()[:3000].decode("utf-8", "ignore"); bas = corps_err.lower()
                 derniere = f"{e.code} : {corps_err[:300]}"                 # (le texte dit si c'est un quota épuisé : fournisseur sauté ensuite)
