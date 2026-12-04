@@ -14,7 +14,9 @@ ETAT = os.path.join(ICI, "..", "episodes", "veille_robots.json")
 ROBOTS = [("garde.yml", "le garde (planning, publication automatique)", 2, None),
           ("pre_ecoute.yml", "la réserve de sons", 6, "PRE_ECOUTE"),
           ("eclaireur.yml", "l'éclaireur", 8, "ECLAIREUR"),
-          ("controleur.yml", "le contrôleur du soir", 27, "CONTROLEUR_SOIR")]
+          ("controleur.yml", "le contrôleur du soir", 27, "CONTROLEUR_SOIR"),
+          ("essai_nuit.yml", "l'essai de la nuit", 27, "ESSAI_NUIT"),
+          ("verif_envois.yml", "la vérification des envois TikTok", 2, "VERIF_ENVOIS")]
 
 
 def _date(s):

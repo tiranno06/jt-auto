@@ -1,0 +1,68 @@
+name: Essai de la nuit
+
+# Chaque nuit, chaque outil du robot est essayé SANS rien fabriquer ni publier (moteur/essai_nuit.py) : IA et crédits, TikTok,
+# Whisper, Buffer, réserve de sons, site. Résultat : episodes/sante.json (Réglages → « 🩺 Essai de la nuit ») ; panne = notification.
+on:
+  schedule:
+    - cron: "47 1 * * *"        # 2 h 47 à Paris (hiver)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read                 # GitHub Models : IA de secours sans clé (jeton de la tâche)
+
+concurrency:
+  group: historique
+  cancel-in-progress: false
+
+jobs:
+  essai:
+    if: (vars.ESSAI_NUIT || '1') != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_MODELS_TOKEN: ${{ github.token }}        # GitHub Models : IA de secours sans clé (permission models: read)
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      BUDGET_MODAL: ${{ vars.BUDGET_MODAL }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TIKTOK_COMPTE: ${{ vars.TIKTOK_COMPTE }}
+      BUFFER_TIKTOK: ${{ vars.BUFFER_TIKTOK }}
+      GH_TOKEN: ${{ github.token }}
+      PROFILS_TIKTOK: ${{ vars.PROFILS_TIKTOK }}
+      PROFILS_INTERDITS: ${{ vars.PROFILS_INTERDITS }}
+      PROFILS_ORIGINE_AJOUTES: ${{ vars.PROFILS_ORIGINE_AJOUTES }}
+      PRE_ECOUTE: ${{ vars.PRE_ECOUTE }}
+      RESERVE_SONS: ${{ vars.RESERVE_SONS }}
+      STOCK_SONS: ${{ vars.STOCK_SONS }}
+      ESSAI_NUIT: ${{ vars.ESSAI_NUIT }}
+      VAPID_PRIVEE: ${{ vars.VAPID_PRIVEE }}
+      VAPID_PUBLIQUE: ${{ vars.VAPID_PUBLIQUE }}
+      PUSH_ABONNEMENTS: ${{ vars.PUSH_ABONNEMENTS }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Installer le nécessaire (léger)
+        timeout-minutes: 10
+        run: |
+          (timeout 240 sudo apt-get update -q && timeout 240 sudo apt-get install -y -q ffmpeg) || echo "ffmpeg indisponible"
+          pip install -q -U yt-dlp
+          pip install -q curl_cffi anthropic modal numpy cryptography -c contraintes.txt
+      - name: Essayer chaque outil
+        run: python -u moteur/essai_nuit.py
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "robot-jt"
+          git config user.email "robot-jt@users.noreply.github.com"
+          git add episodes/sante.json episodes/credits.json episodes/alertes.json 2>/dev/null || true
+          git commit -m "Essai de la nuit" || echo "rien à enregistrer"
+          python moteur/fusion.py

@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  models: read                 # GitHub Models : IA de secours sans clé (jeton de la tâche)
 
 concurrency:
   group: historique
@@ -24,6 +25,7 @@ jobs:
       TIKTOK_COMPTE: ${{ vars.TIKTOK_COMPTE }}
       CONCURRENCE: ${{ vars.CONCURRENCE }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_MODELS_TOKEN: ${{ github.token }}        # GitHub Models : IA de secours sans clé (permission models: read)
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

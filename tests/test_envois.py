@@ -25,7 +25,7 @@ class TestCompteBuffer(unittest.TestCase):
     def test_jamais_au_hasard(self):
         autre = dict(BZ, id="x", name="autre", displayName="autre", externalLink="https://tiktok.com/@autre")
         with self.assertRaises(RuntimeError): publier.choisir_canal([BZ, autre], "tiktok")
-        self.assertEqual(publier.choisir_canal([BZ], "tiktok"), "bz")       # un seul compte : utilisé (nom changé ?)
+        with self.assertRaises(RuntimeError): publier.choisir_canal([BZ], "tiktok")   # un seul compte, au mauvais nom : jamais utilisé
         self.assertIsNone(publier.choisir_canal([BZ], "youtube"))
 
 

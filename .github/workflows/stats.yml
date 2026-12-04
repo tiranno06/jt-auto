@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 20
     env:
       TIKTOK_COMPTE: ${{ vars.TIKTOK_COMPTE }}
+      RETIREES: ${{ vars.RETIREES }}
       PSEUDOS: ${{ inputs.pseudos }}
     steps:
       - uses: actions/checkout@v7
@@ -34,6 +35,16 @@ jobs:
         run: |
           pip install -q -U yt-dlp
           python -u moteur/stats.py 2>&1 | tee episodes/stats.txt
+      - name: Vidéo retirée de TikTok (vue en ligne puis disparue) -> téléphone prévenu
+        if: hashFiles('sortie/retirees_nouvelles.json') != ''
+        continue-on-error: true
+        env:
+          VAPID_PRIVEE: ${{ vars.VAPID_PRIVEE }}
+          VAPID_PUBLIQUE: ${{ vars.VAPID_PUBLIQUE }}
+          PUSH_ABONNEMENTS: ${{ vars.PUSH_ABONNEMENTS }}
+        run: |
+          pip install -q cryptography -c contraintes.txt || true
+          python moteur/retirees.py
       - name: Paliers d'abonnés fêtés (vidéo « merci » à 500, 1 000, 2 000… abonnés)
         continue-on-error: true
         env:
@@ -88,6 +99,8 @@ jobs:
           PRE_ECOUTE: ${{ vars.PRE_ECOUTE }}
           ECLAIREUR: ${{ vars.ECLAIREUR }}
           CONTROLEUR_SOIR: ${{ vars.CONTROLEUR_SOIR }}
+          ESSAI_NUIT: ${{ vars.ESSAI_NUIT }}
+          VERIF_ENVOIS: ${{ vars.VERIF_ENVOIS }}
           VAPID_PRIVEE: ${{ vars.VAPID_PRIVEE }}
           VAPID_PUBLIQUE: ${{ vars.VAPID_PUBLIQUE }}
           PUSH_ABONNEMENTS: ${{ vars.PUSH_ABONNEMENTS }}

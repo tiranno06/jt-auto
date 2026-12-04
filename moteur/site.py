@@ -76,7 +76,8 @@ def fiche(e):
                 voix_secours=("piper" in str(e.get("voix", "")).lower()),
                 source=e.get("source_audio") or "", reps=repliques_de(e), confiance=e.get("confiance"), commentaire=e.get("commentaire") or "",
                 remplace=e.get("remplace"), controles_sautes=e.get("controles_sautes") or [], publier_auto=bool(e.get("publier_auto")),
-                rejoue_de=e.get("rejoue_de"))   # (vidéo refaite : place « À publier » reprise)
+                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"),
+                lien_tiktok=e.get("lien_tiktok"))   # (vidéo refaite : place « À publier » reprise)
 
 
 def construire():
@@ -488,6 +489,10 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
     <p class="note" id="cleExpireEtat"></p>
   </section>
   <p class="note" id="cfgEtat"></p>
+  <details class="groupe"><summary>🩺 Essai de la nuit <span id="resumeSante"></span></summary>
+    <p class="note">Chaque nuit, chaque outil du robot est essayé sans rien fabriquer ni publier : une panne se voit avant la prochaine vidéo.</p>
+    <div id="sante"><p class="note">Pas encore d'essai.</p></div>
+    <button class="second" id="essaiNuit">🩺 Essayer maintenant (2 à 5 min)</button><div id="suiviSante"></div></details>
   <details class="groupe"><summary>🧯 Registre des pannes <span id="resumePannes"></span></summary>
     <p class="note">Les erreurs et replis des fabrications, regroupés : celles qui reviennent le plus ces 30 derniers jours en premier.</p>
     <div id="pannes"><p class="note">Rien de noté pour l'instant.</p></div></details>
@@ -503,7 +508,7 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
   <details class="groupe" open><summary>💳 Crédits et outils <span id="resumeOutils"></span></summary>
     <p class="note" id="outilsDate"></p>
     <div id="voyants"></div>
-    <button class="action" id="verifCredits">🔍 Vérifier maintenant (Claude, Mistral, Gemini, Groq, ElevenLabs, Modal)</button>
+    <button class="action" id="verifCredits">🔍 Vérifier maintenant (Claude, Mistral, Gemini, Groq, GitHub Models, ElevenLabs, Modal)</button>
     <p class="note" id="suiviCredits"></p>
     <div class="auto ancien"><div class="txt"><b>💰 Mode économique</b><small>Garde Claude, ElevenLabs et les décors IA, mais dépense environ 3 à 5 fois moins de crédit Claude : Sonnet au lieu d'Opus, 1 premier jet, 2 réécritures au plus, sans public test ni tendances.</small></div><button class="inter" data-var="MODE_ECO" data-def="0" data-bascule="1"></button></div>
     <div class="auto"><div class="txt"><b>Voix ElevenLabs</b><small>Voix réalistes (rires, colère). Coupé : voix gratuites.</small></div><button class="inter" data-var="ELEVENLABS" data-def="1" data-bascule="1"></button></div>
@@ -800,13 +805,13 @@ $("#inter").onclick=async()=>{
 };
 $("#oublier").onclick=()=>{ecrireJeton(""); auto=null; afficherAuto(); majBoutons(); majBandeau(); chargerReglages(); toast("Régie déconnectée")};
 // ------------------------------------------------ voyants des outils payants (d'après la dernière vidéo de l'historique)
-const RECHARGE={claude:"https://console.anthropic.com/settings/billing",mistral:"https://console.mistral.ai/usage",gemini:"https://aistudio.google.com/rate-limit",groq:"https://console.groq.com/settings/limits",
+const RECHARGE={claude:"https://console.anthropic.com/settings/billing",mistral:"https://console.mistral.ai/usage",gemini:"https://aistudio.google.com/rate-limit",groq:"https://console.groq.com/settings/limits",github:"https://github.com/marketplace/models",
   voix:"https://elevenlabs.io/app/subscription",decors:"https://modal.com/settings/usage"};
 let CRED=null;                                                             // contrôle en direct (episodes/credits.json : bouton « Vérifier maintenant » et chaque vidéo)
 const ETATS={ok:["vert","OK"],epuise:["rouge","quota ou crédit épuisé"],cle:["rouge","clé refusée"],erreur:["rouge","ne répond pas"],limite:["orange","limite par minute atteinte (compte à vérifier)"],absent:["gris","pas de clé"],secours:["rouge","crédit épuisé"]};
 function voyantsDirect(){
   const c=CRED, e=(k,nom,quoi)=>{const x=ETATS[c[k]]||["gris","pas encore vérifié"]; return [k,x[0],`${nom} : ${x[1]}${quoi&&c[k]==="ok"?" — "+quoi:""}`]};
-  const l=[e("claude","Claude","écriture et doublage"),e("mistral","Mistral (gratuit)","relais de Claude pour l'écriture"),e("gemini","Gemini (gratuit)","relais de Claude pour les images et le contrôle"),e("groq","Groq (gratuit)","écoute des voix et relecture du dialogue")];
+  const l=[e("claude","Claude","écriture et doublage"),e("mistral","Mistral (gratuit)","relais de Claude pour l'écriture"),e("gemini","Gemini (gratuit)","relais de Claude pour les images et le contrôle"),e("groq","Groq (gratuit)","écoute des voix et relecture du dialogue"),e("github","GitHub Models (gratuit, sans clé)","IA de secours")];
   const v=c.elevenlabs; l.push(["voix",(ETATS[v]||["gris"])[0],"ElevenLabs : "+((ETATS[v]||[0,"pas encore vérifié"])[1])+(v==="epuise"?", le robot utilise les voix gratuites":"")]);
   const m=c.modal, dep=typeof c.modal_depense==="number"?` — ${c.modal_depense.toFixed(2).replace(".",",")} $ dépensés ce mois sur ${Math.round(c.modal_plafond||30)} $`:"";
   l.push(m==="budget"?["decors","orange","Modal : budget du mois presque atteint, coupé jusqu'au mois prochain (décors dessinés)"+dep]
@@ -849,6 +854,13 @@ function rendreVitrine(v){
     (v.epingles&&v.epingles.length?`<p class="note"><b>Vidéos à épingler</b> (les plus vues, 3 histoires différentes) :</p>`+v.epingles.map(e=>`<div><small>📌 ${esc(e.titre)} · ${Number(e.vues).toLocaleString("fr-FR")} vues ${e.url?`<a style="color:var(--bleu)" href="${esc(e.url)}" target="_blank" rel="noopener">ouvrir ↗</a>`:""}</small></div>`).join(""):"")+
     `<p class="note"><b>Photo de profil</b> : <a style="color:var(--bleu)" href="${esc(v.photo||"logo-512.png")}" download>télécharger le logo ⬇</a></p><p class="note">Préparé le ${esc(v.date)}.</p>`;
   z.querySelectorAll("[data-bio]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(v.bios[+b.dataset.bio]); toast("Bio copiée ✓ : collez-la dans TikTok")}catch(e){toast("Copie impossible : sélectionnez le texte")}});
+}
+// 🩺 essai de la nuit (episodes/sante.json, moteur/essai_nuit.py ; choix de l'auteur du 4 décembre)
+function rendreSante(d){
+  const z=$("#sante"); if(!z||!d||!Array.isArray(d.essais)) return;
+  const ic={ok:"✅",attention:"🟠",panne:"❌"}, p=d.essais.filter(e=>e.etat==="panne").length;
+  $("#resumeSante").textContent=p?`(❌ ${p})`:"✅";
+  z.innerHTML=`<p class="note">Dernier essai : ${new Date(d.date).toLocaleString("fr-FR",{dateStyle:"full",timeStyle:"short"})}</p>`+d.essais.map(e=>`<div class="${e.etat==="panne"?"alerte":""}" style="margin:4px 0">${ic[e.etat]||"?"} <b>${esc(e.outil)}</b> : ${esc(e.detail)}</div>`).join("");
 }
 // 🧯 registre des pannes (episodes/pannes.json, moteur/pannes.py)
 function rendrePannes(p){
@@ -958,7 +970,7 @@ function rendreTemps(h){
 }
 function rendreOutils(){
   const l=voyants();
-  $("#voyants").innerHTML=l.map(([k,coul,t])=>`<div class="voyant"><span class="point ${coul}"></span><span class="t">${t}</span><a href="${RECHARGE[k]}" target="_blank" rel="noopener">${k==="mistral"||k==="gemini"||k==="groq"?"Quotas ↗":"Recharger ↗"}</a></div>`).join("");
+  $("#voyants").innerHTML=l.map(([k,coul,t])=>`<div class="voyant"><span class="point ${coul}"></span><span class="t">${t}</span><a href="${RECHARGE[k]}" target="_blank" rel="noopener">${k==="mistral"||k==="gemini"||k==="groq"||k==="github"?"Quotas ↗":"Recharger ↗"}</a></div>`).join("");
   $("#outilsDate").textContent=CRED&&CRED.date?"Vérifié le "+new Date(CRED.date).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+".":
     OUTILS&&OUTILS.outils&&OUTILS.date?"D'après la dernière vidéo ("+dateFr(OUTILS.date)+").":"Les voyants s'allument après la prochaine vidéo.";
   const rouges=l.filter(x=>x[1]==="rouge");
@@ -981,6 +993,11 @@ $("#chercherConcurrentes").onclick=()=>{
   lancerFlux("concurrence.yml",$("#chercherConcurrentes"),"🔍 Recherche de chaînes concurrentes (10 à 30 min)…",null,$("#suiviConcurrentes"),
     async ok=>{ if(ok){ try{rendreConcurrentes(await lireEpisode("concurrentes_proposees.json"))}catch(e){} toast("Recherche terminée ✓")} });
 };
+$("#essaiNuit").onclick=()=>{                                            // essai de la nuit lancé tout de suite
+  if(!lireJeton()){toast("Connectez d'abord la régie (une seule fois)");return}
+  lancerFlux("essai_nuit.yml",$("#essaiNuit"),"🩺 Essai de chaque outil (2 à 5 min)…",null,$("#suiviSante"),
+    async ok=>{ try{rendreSante(await lireEpisode("sante.json"))}catch(e){} if(ok) toast("Essai terminé ✓") });
+};
 $("#chercherCreateurs").onclick=()=>{                                    // recherche des nouveaux créateurs sans attendre le lundi
   if(!lireJeton()){toast("Connectez d'abord la régie (une seule fois)");return}
   lancerFlux("vitrine.yml",$("#chercherCreateurs"),"🔍 Recherche de nouveaux créateurs (5 à 20 min)…",null,$("#suiviCreateurs"),
@@ -998,6 +1015,8 @@ function badge(v){
   return badge1(v)+deux;
 }
 function badge1(v){
+  if(v.retiree_le) return '<span class="badge ko">🚨 Retirée de TikTok le '+new Date(v.retiree_le).toLocaleDateString("fr-FR")+'</span>';
+  if(v.publie==null&&v.envoi_rate) return '<span class="badge ko" title="'+String(v.envoi_rate.raison||"").replace(/"/g,"&quot;")+'">↩️ Envoi raté : elle repart</span>';
   if(v.publie===true&&v.programmee&&new Date(v.programmee)>new Date()) return '<span class="badge att">🗓️ Programmée le '+new Date(v.programmee).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"})+'</span>';
   if(v.publie===true) return '<span class="badge ok">✓ Publiée sur TikTok</span>'+(v.avis===1?' 👍':v.avis===-1?' 👎':'');
   if(v.publie===false) return '<span class="badge ko">⚠ Échec de publication</span>';
@@ -1020,6 +1039,7 @@ async function actualiserStats(){
     const [h,st,cr,rc,dc,vt,pn]=await Promise.all([lireEpisode("historique.json").catch(()=>null),lireEpisode("stats.json").catch(()=>null),lireEpisode("credits.json").catch(()=>null),lireEpisode("recette.json").catch(()=>null),
       lireEpisode("decouvertes.json").catch(()=>null),lireEpisode("vitrine.json").catch(()=>null),lireEpisode("pannes.json").catch(()=>null)]);
     lireEpisode("profils_etat.json").then(rendreProfilsEtat).catch(()=>{});
+    lireEpisode("sante.json").then(rendreSante).catch(()=>{});
     lireEpisode("concurrentes_proposees.json").then(rendreConcurrentes).catch(()=>{});
     lireEpisode("courbes.json").then(c=>{if(c&&typeof c==="object"){COURBES=c; if(choisie!==null&&DATA[choisie]) rendreCourbe(DATA[choisie])}}).catch(()=>{});
     if(rc&&rc.videos) rendreRecette(rc);
@@ -1028,9 +1048,9 @@ async function actualiserStats(){
     if(pn&&typeof pn==="object") rendrePannes(pn);
     if(cr&&cr.date){CRED=cr; rendreOutils(); rendreQuotaIA()}
     if(Array.isArray(h)){const par={}; h.forEach(e=>{if(e.fichier)par[e.fichier]=e});
-      try{const K=["remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
+      try{const K=["retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
         localStorage.setItem("jt_historique",JSON.stringify(h.filter(e=>e.fichier).map(e=>Object.fromEntries(K.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])))))}catch(e){}   // copie légère pour la prochaine ouverture
-      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
+      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
       ajouterNouvelles(h); rendreTemps(h);
       const faites=h.filter(e=>e.fichier), der=faites[faites.length-1];
       if(der){OUTILS={outils:(der.outils&&typeof der.outils==="object")?der.outils:null,date:der.date||"",titre:der.titre||""}; rendreOutils()}}
@@ -1209,14 +1229,14 @@ function rendreQuotaIA(){
   if(der&&der.outils.quota) q=der.outils.quota;
   if(CRED&&CRED.quota&&CRED.date&&(!der||new Date(CRED.date)>=new Date(quand(der).replace(" ","T")))) q=CRED.quota;
   const credAuj=k=>CRED&&CRED.date&&new Date(CRED.date).toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})===auj&&(CRED[k]==="epuise"||CRED[k]==="cle");
-  const nb=Math.max(1,du.length), lig=[["gemini","Gemini","regarde les images","repart vers 9 h"],["mistral","Mistral","écrit et relit","repart chaque minute"],["groq","Groq","relit le dialogue","repart dans la journée"]].map(([k,nom,role,rep])=>{
+  const nb=Math.max(1,du.length), lig=[["gemini","Gemini","regarde les images","repart vers 9 h"],["mistral","Mistral","écrit et relit","repart chaque minute"],["groq","Groq","relit le dialogue","repart dans la journée"],["github","GitHub Models","secours, sans clé","repart dans la journée"]].map(([k,nom,role,rep])=>{
     if(CRED&&CRED[k]==="absent") return `<div><span class="point gris"></span><b>${nom}</b> : pas de clé</div>`;
     const vide=ep.has(k)||credAuj(k), Q=q[k]||{}, n=appels[k]||0;
     let reste=""; if(Q.reste_jour!=null){const parVid=n/nb; reste=` · reste ${Q.reste_jour}${Q.limite_jour?"/"+Q.limite_jour:""} demandes aujourd'hui`+(parVid>0?` (≈ ${Math.floor(Q.reste_jour/parVid)} vidéo(s))`:"")}
     else if(Q.jetons_mois!=null) reste=` · reste ${Math.round(Q.jetons_mois/1000)} k jetons ce mois`;
     const coul=vide?"rouge":(Q.reste_jour!=null&&Q.limite_jour&&Q.reste_jour<Q.limite_jour*0.15)?"orange":"vert";
     return `<div><span class="point ${coul}"></span><b>${nom}</b> (${role}) : ${vide?"épuisé aujourd'hui, "+rep:n+" appel(s) aujourd'hui"}${reste}</div>`});
-  const tous=["gemini","mistral","groq"].every(k=>ep.has(k)||credAuj(k)||(CRED&&CRED[k]==="absent"));
+  const tous=["gemini","mistral","groq","github"].every(k=>ep.has(k)||credAuj(k)||(CRED&&CRED[k]==="absent"));
   z.innerHTML=`<div class="t">🤖 IA gratuites aujourd'hui${du.length?" ("+du.length+" vidéo"+(du.length>1?"s":"")+")":""}</div>`+lig.join("")
     +(tous?'<div class="avert">Toutes les IA gratuites sont à court : les prochaines vidéos partiront en mode simple (sans mise en scène).</div>':"");
 }

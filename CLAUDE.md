@@ -938,7 +938,7 @@
   le robot prenait « le premier compte TikTok de la liste » -> les vidéos du 24 (22h30) et du 25 (7h30) sont parties sur @buzz.insolite,
   et le robot notait « publiée » dès que Buffer acceptait, sans jamais regarder la suite. Réglé : **bon compte** (`publier.choisir_canal` :
   le compte TikTok qui porte le nom de la chaîne, BUFFER_TIKTOK sinon TIKTOK_COMPTE sinon petitsdramas, `meme_compte` ignore points et
-  « @ » ; plusieurs comptes et aucun au bon nom = rien n'est envoyé, jamais au hasard) ; **chaque envoi vérifié** (numéro Buffer gardé
+  « @ » ; aucun compte au bon nom = rien n'est envoyé, jamais au hasard, même s'il ne reste qu'un compte : corrigé le 4 décembre) ; **chaque envoi vérifié** (numéro Buffer gardé
   dans l'historique "buffer_post" ; `moteur/verif_envois.py`, workflow verif_envois.yml toutes les 30 min, VERIF_ENVOIS=0 pour couper) :
   une fois l'heure passée, Buffer est relu : parti sur @petitsdramas -> "envoi_verifie" ok + "lien_tiktok" ; parti sur un autre compte,
   erreur de TikTok / Buffer, ou pas parti 2 h après l'heure -> la vidéo redevient « à publier » ("erreur" lisible, "envoi_rate"),
@@ -947,6 +947,22 @@
   Diagnostic : workflow « Vérifier Buffer » (entrée « envois » : numéros à examiner ; `publier.py --diagnostic` : comptes connectés,
   état complet de chaque envoi). NB : le seul téléphone abonné aux notifications ne répond plus (« un appareil n'existe plus ») :
   l'auteur doit réactiver les notifications dans Réglages.
+- **Outils repris de l'autre robot, buzz-insolite (choix de l'auteur du 4 décembre 2026 : 1, 2, 3, 5)** : **GitHub Models** (1,
+  `reseau.FOURNISSEURS["github"]`, IA de secours SANS clé : jeton de la tâche GITHUB_MODELS_TOKEN = github.token + permission
+  « models: read » dans emission, pre_ecoute, credits, vitrine, concurrence, essai_nuit ; gpt-4.1-mini / gpt-4o-mini voient les images ;
+  passe après Mistral / Groq / Gemini et avant OpenRouter ; limite du jour « UserByModelByDay » = modèle suivant ; voyants et « IA gratuites
+  aujourd'hui » du site) ; **vidéo retirée de TikTok** (2, `moteur/retirees.py` appelé par `stats.collecter` : vidéo vue en ligne puis
+  disparue alors que des plus anciennes sont encore là = retirée ; stats.json "retirees", historique "retiree_le", badge « 🚨 Retirée de
+  TikTok », notification une fois ; lecture vide ou coupée (< 80 %) = rien de déclaré ; RETIREES=0) ; badge « ↩️ Envoi raté : elle repart »
+  (historique "envoi_rate") ; **essai de la nuit** (3, `moteur/essai_nuit.py`, essai_nuit.yml à 2 h 47, bouton « 🩺 Essayer maintenant »
+  des Réglages ; rien n'est fabriqué ni publié) : IA et crédits (credits.json à jour chaque matin), TikTok (liste d'un créateur suivi +
+  téléchargement), Whisper chez Groq sur cette vidéo, Buffer (@petitsdramas connecté, pas verrouillé, file pas en pause), réserve de
+  sons, site en ligne -> episodes/sante.json, carte « 🩺 Essai de la nuit », notification si un outil est en panne ; ESSAI_NUIT=0 ;
+  essai de la nuit et vérification des envois surveillés par la veille des robots. **Bruitages libres (5) : pas fait** : dans les vidéos
+  sur un son TikTok (`cartoon`, DOUB), le robot n'ajoute ni bruitage ni ambiance (la bande son d'origine a déjà les siens) ; ils ne
+  serviraient qu'aux sketchs, mis de côté. **Corrigé au passage** : `publier.choisir_canal` prenait le seul compte TikTok connecté même
+  au mauvais nom (si @petitsdramas se déconnectait de Buffer, les vidéos seraient parties sur buzz.insolite) : jamais un compte au
+  mauvais nom. Pas repris : 3D, voix de synthèse, dictionnaires de prononciation, cartes (propres aux vidéos d'actualité de buzz-insolite).
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.
@@ -963,8 +979,8 @@
   ministral-8b (188/min) répondent (medium/small = 0/min, large = payant) ; un fournisseur à quota épuisé est sauté pour la fabrication ;
   sans aucune IA : sketchs de secours + studio sans IA. Coût compté à 0 pour Mistral / Gemini. Voyants du site : `moteur/credits.py`
   (episodes/credits.json, bouton « Vérifier maintenant » = workflow credits.yml, et à chaque vidéo).
-- Pistes suivantes si besoin : Groq, OpenRouter `:free`, modèle libre sur Modal (vLLM), LiteLLM. GitHub Models et Cerebras ne sont
-  plus gratuits ; Cohere interdit l'usage commercial.
+- Branchés depuis : Groq, OpenRouter `:free`, IA de secours sur Modal, GitHub Models (sans clé, 4 décembre 2026). Pistes : Cerebras,
+  Cloudflare Workers AI, Z AI (clés gratuites à créer) ; Cohere interdit l'usage commercial.
 
 ## Langue
 - L'auteur parle français : répondre et documenter en français simple.

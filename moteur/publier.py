@@ -35,19 +35,18 @@ def _nom_canal(c):
 def choisir_canal(chaines, service):
     """Le BON compte d'un service parmi ceux connectés à Buffer. TikTok : celui qui porte le nom de la chaîne (leçon du
     25 novembre 2026 : un 2e compte TikTok, « buzz.insolite », branché sur Buffer la veille, passait en premier et recevait nos
-    vidéos). Plusieurs comptes et aucun au bon nom = refus (jamais au hasard)."""
+    vidéos). Aucun compte au bon nom = refus (jamais au hasard, même s'il n'y a qu'un compte)."""
     liste = [c for c in chaines if str(c.get("service", "")).lower() == service]
     if not liste: return None
     if service != "tiktok": return liste[0]["id"]
     voulu = compte_voulu()
     bons = [c for c in liste if any(meme_compte(voulu, n) for n in _nom_canal(c))]
     if bons: return bons[0]["id"]
-    if len(liste) == 1:
-        print(f"Buffer : un seul compte TikTok connecté ({sorted(_nom_canal(liste[0]))}), différent de @{voulu} : il est utilisé "
-              "(nom de la chaîne changé ? régler TIKTOK_COMPTE)")
-        return liste[0]["id"]
-    raise RuntimeError(f"Plusieurs comptes TikTok connectés à Buffer ({', '.join('@' + sorted(_nom_canal(c))[0] for c in liste)}) "
-                       f"et aucun ne s'appelle @{voulu} : rien n'est envoyé (régler TIKTOK_COMPTE)")
+    # (4 décembre 2026 : avant, un seul compte TikTok connecté était pris même s'il n'avait pas le bon nom -> si @petitsdramas se
+    #  déconnectait de Buffer, nos vidéos seraient reparties sur l'autre compte, buzz.insolite. Jamais un compte au mauvais nom.)
+    raise RuntimeError(f"@{voulu} n'est pas connecté à Buffer (compte(s) TikTok connecté(s) : "
+                       f"{', '.join('@' + sorted(_nom_canal(c))[0] for c in liste)}) : rien n'est envoyé. Reconnecter @{voulu} sur "
+                       "publish.buffer.com, ou régler TIKTOK_COMPTE si la chaîne a changé de nom")
 
 def canaux(cle):
     """Comptes connectés à Buffer : {service: id} (tiktok = celui de la chaîne, youtube, instagram…)."""
