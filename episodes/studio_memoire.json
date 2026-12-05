@@ -1,5 +1,50 @@
 [
  {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 66.5,
+  "plans": {
+   "moyen": 8,
+   "epaule": 7,
+   "serre": 4,
+   "contre_plongee": 1,
+   "tres_serre": 1,
+   "plongee": 1
+  },
+  "mouvements": {
+   "fixe": 11,
+   "avance": 6,
+   "zoom_choc": 1,
+   "epaule": 1,
+   "recul": 2,
+   "vertige": 1
+  },
+  "costumes": {
+   "envoyee": "debardeur",
+   "presentateur": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon"
+  ],
+  "controle": "Humoriste 6.0/10 : 32 s Manque de renfort comique sur la détresse de la fille.; 58.4 s La chute finale manque d'intensité visuelle. | Réalisateur 5.0/10 : 0.4 s Le présentateur est tronqué sur le bord",
+  "fichier": "2026-10-17_13h25_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
   "moment": "soir",
   "lieux": [
    "chambre"
@@ -7188,110 +7233,37 @@
  {
   "moment": "jour",
   "lieux": [
-   "classe"
+   "rue"
   ],
   "source": "auteur+image",
-  "duree": 46.6,
+  "duree": 82.6,
   "plans": {
-   "large": 11
+   "large": 31
   },
   "mouvements": {
-   "fixe": 11
+   "fixe": 31
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "capuche",
-   "envoyee": "tshirt"
+   "presentateur": "uniforme",
+   "invite": "maillot"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 6.6/10 :  | Réalisateur 5.8/10 : 8.1 s Le professeur manque d'agacement visuel face à l'élève.; 11.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 4.8/10 : 4",
-  "fichier": "2026-12-05_09h39_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": false,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "soir",
-  "lieux": [
-   "bar"
-  ],
-  "source": "auteur+image",
-  "duree": 60.8,
-  "plans": {
-   "large": 25
-  },
-  "mouvements": {
-   "fixe": 25
-  },
-  "costumes": {
-   "presentateur": "chemise",
-   "envoyee": "debardeur",
-   "invite": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neon",
-   "poussiere"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.8/10 : 26.8 s Les personnages devraient tous marquer un temps d'arrêt réactif en même temps. | Directeur artistique 8.0/10 : 0.4 s Le design du bar et des trois per",
-  "fichier": "2026-12-05_10h21_emission.mp4",
+  "controle": "Humoriste 6.3/10 : 15.9 s Comique visuel absent : la conductrice ne montre aucun maillot de foot. | Réalisateur 5.0/10 : 4.8 s Statisme des personnages face à l'interaction de séduction initiale.; 58.",
+  "fichier": "2026-12-05_10h09_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": true,
    "etalonnage": true,
    "profondeur": false,
-   "grain": true,
-   "reflets": false,
+   "grain": false,
+   "reflets": true,
    "son": true
   },
   "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "voiture"
-  ],
-  "source": "auteur+image",
-  "duree": 63.9,
-  "plans": {
-   "large": 12
-  },
-  "mouvements": {
-   "fixe": 12
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "invite": "debardeur"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 0.4 s La passagère ne réagit pas assez vite à la gêne initiale. | Directeur artistique 6.0/10 : 0.4 s Le décor est un train ou un bus avec des guirlandes de ",
-  "fichier": "2026-12-05_10h43_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "normal"
  },
  {
   "moment": "nuit",
@@ -7301,31 +7273,62 @@
   "source": "auteur+image",
   "duree": 74.4,
   "plans": {
-   "large": 12
+   "large": 17
   },
   "mouvements": {
-   "fixe": 12
+   "fixe": 17
   },
   "costumes": {
    "presentateur": "debardeur",
-   "envoyee": "tshirt"
+   "invite": "chemise"
   },
   "figurants": 0,
-  "ambiances": [
-   "neon"
-  ],
-  "controle": "Humoriste 6.8/10 : 53.5 s L'incompréhension face à l'âge manque d'exagération comique. | Réalisateur 5.8/10 : 36.7 s La réaction à la date de 2018 manque d'intensité visuelle. | Directeur artistique 4",
-  "fichier": "2026-12-05_12h07_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le design des personnages ne correspond pas entièrement au style épuré et stylisé souhaité.; 0.4 s Adapter l'allure de",
+  "fichier": "2026-12-05_11h09_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": false,
-   "etalonnage": false,
+   "tiers": true,
+   "etalonnage": true,
    "profondeur": false,
    "grain": false,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
   "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 62.8,
+  "plans": {
+   "large": 20
+  },
+  "mouvements": {
+   "fixe": 20
+  },
+  "costumes": {
+   "presentateur": "tshirt",
+   "invite": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 9.6/10 :  | Directeur artistique 7.0/10 : 0.4 s Le tablier du présentateur dans l'original est très coloré et texturé, ici il est un peu trop simple.; 10.2 s Les obje",
+  "fichier": "2026-12-05_12h16_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
  }
 ]
