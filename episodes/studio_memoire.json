@@ -1,50 +1,5 @@
 [
  {
-  "moment": "soir",
-  "lieux": [
-   "rue",
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 93.1,
-  "plans": {
-   "large": 10,
-   "moyen": 12,
-   "serre": 22,
-   "tres_serre": 8
-  },
-  "mouvements": {
-   "avance": 17,
-   "recul": 14,
-   "fixe": 11,
-   "zoom_choc": 3,
-   "travelling": 7
-  },
-  "costumes": {
-   "presentateur": "pull",
-   "invite": "capuche"
-  },
-  "figurants": 3,
-  "ambiances": [
-   "neige",
-   "pluie",
-   "poussiere"
-  ],
-  "controle": "Humoriste 7.0/10 : 0.4 s La chute finale manque de punch visuel. Un zoom choc sur le père au moment où il dit 'Tu seras un homme' serait plus efficace.; 62.6 s L'humour pourrait être renforcé par un r",
-  "fichier": "2026-10-16_23h58_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "jour",
   "lieux": [
    "salon"
@@ -7278,30 +7233,68 @@
  {
   "moment": "jour",
   "lieux": [
-   "salon"
+   "classe"
   ],
   "source": "auteur+image",
-  "duree": 60.4,
+  "duree": 46.6,
   "plans": {
-   "large": 28
+   "large": 11
   },
   "mouvements": {
-   "fixe": 28
+   "fixe": 11
   },
   "costumes": {
-   "envoyee": "tshirt",
-   "invite": "chemise"
+   "presentateur": "tshirt",
+   "invite": "capuche",
+   "envoyee": "tshirt"
   },
   "figurants": 0,
   "ambiances": [
-   "neon"
+   "poussiere"
   ],
-  "controle": "Humoriste 8.8/10 : 19.7 s Manque de réaction appuyée sur le \"Bah ouais\". | Réalisateur 8.0/10 : 0.4 s Pas de problème de plan selon le format fixe souhaité. | Directeur artistique 8.0/10 : 54.5 s L'ap",
-  "fichier": "2026-12-05_09h43_emission.mp4",
+  "controle": "Humoriste 6.6/10 :  | Réalisateur 5.8/10 : 8.1 s Le professeur manque d'agacement visuel face à l'élève.; 11.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 4.8/10 : 4",
+  "fichier": "2026-12-05_09h39_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
+   "vertige": true,
    "tiers": false,
+   "etalonnage": false,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "bar"
+  ],
+  "source": "auteur+image",
+  "duree": 60.8,
+  "plans": {
+   "large": 25
+  },
+  "mouvements": {
+   "fixe": 25
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "envoyee": "debardeur",
+   "invite": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.8/10 : 26.8 s Les personnages devraient tous marquer un temps d'arrêt réactif en même temps. | Directeur artistique 8.0/10 : 0.4 s Le design du bar et des trois per",
+  "fichier": "2026-12-05_10h21_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
@@ -7313,33 +7306,32 @@
  {
   "moment": "jour",
   "lieux": [
-   "classe"
+   "voiture"
   ],
   "source": "auteur+image",
-  "duree": 72.1,
+  "duree": 63.9,
   "plans": {
-   "large": 19
+   "large": 12
   },
   "mouvements": {
-   "fixe": 19
+   "fixe": 12
   },
   "costumes": {
-   "presentateur": "col_roule",
-   "envoyee": "capuche",
-   "invite": "pull"
+   "presentateur": "tshirt",
+   "invite": "debardeur"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 7.0/10 : 56.3 s Le personnage au centre ne réagit pas assez fort face à l'interruption agressive. | Réalisateur 8.0/10 : 59 s Le regard du personnage à l'instant 11 manque de scepticisme par",
-  "fichier": "2026-12-05_10h36_emission.mp4",
+  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 0.4 s La passagère ne réagit pas assez vite à la gêne initiale. | Directeur artistique 6.0/10 : 0.4 s Le décor est un train ou un bus avec des guirlandes de ",
+  "fichier": "2026-12-05_10h43_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
+   "vertige": true,
    "tiers": false,
    "etalonnage": true,
-   "profondeur": true,
+   "profondeur": false,
    "grain": true,
    "reflets": false,
    "son": true
