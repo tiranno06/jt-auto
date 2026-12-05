@@ -1,883 +1,1073 @@
 {
- "titre": "ABSENCES EN COURS",
- "sujet": "ABSENCES EN COURS",
- "ecran": "ABSENCES",
+ "titre": "AGE DU DATE",
+ "sujet": "AGE DU DATE",
+ "ecran": "AGE DU DATE",
  "invite_nom": "Hubert Rustine",
  "invite_role": "Expert (fictif)",
  "invite_look": "chauve",
  "lieu_direct": "Assemblée",
- "titre_accroche": "POV : Personne écoute en cours",
- "question": "Team dentiste ou team foot ? 🤔",
+ "titre_accroche": "POV: Âge de ton date",
+ "question": "Vous auriez fait quoi à sa place ?",
  "running_gag": "",
  "verite": "",
  "repliques": [
   {
    "p": "presentateur",
-   "t": "Au fait j'ai oublié de vous dire, demain je serai pas là de 9 à 10 parce que j'ai rendez-vous chez le dentiste.",
-   "_deb": 0.14,
-   "_fin": 4.348,
-   "d": "[neutre] Au fait j'ai oublié de vous dire, demain je serai pas là de 9 à 10 parce que j'ai rendez-vous chez le dentiste.",
+   "t": "Bon je vais pas tarder là il est tard je n'aime même un âge et cours en plus",
+   "_deb": 0.22,
+   "_fin": 3.887,
+   "d": "[panic] bon je vais pas tarder là il est tard je n'aime même un âge et cours en plus",
    "_mots": [
     [
-     "Au",
+     "bon",
+     0.0,
+     0.141
+    ],
+    [
+     "je",
+     0.922,
+     0.982
+    ],
+    [
+     "vais",
+     1.002,
+     1.082
+    ],
+    [
+     "pas",
+     1.082,
+     1.162
+    ],
+    [
+     "tarder",
+     1.182,
+     1.383
+    ],
+    [
+     "là",
+     1.443,
+     1.503
+    ],
+    [
+     "il",
+     1.563,
+     1.623
+    ],
+    [
+     "est",
+     1.683,
+     1.743
+    ],
+    [
+     "tard",
+     1.783,
+     2.004
+    ],
+    [
+     "je",
+     2.184,
+     2.244
+    ],
+    [
+     "n'aime",
+     2.284,
+     2.425
+    ],
+    [
+     "même",
+     2.425,
+     2.525
+    ],
+    [
+     "un",
+     2.525,
+     2.805
+    ],
+    [
+     "âge",
+     2.825,
+     2.945
+    ],
+    [
+     "et",
+     2.986,
+     3.046
+    ],
+    [
+     "cours",
+     3.106,
+     3.306
+    ],
+    [
+     "en",
+     3.366,
+     3.406
+    ],
+    [
+     "plus",
+     3.466,
+     3.667
+    ]
+   ],
+   "objet": "cafe",
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "en hôte à court d'encore à l'école je",
+   "_deb": 4.368,
+   "_fin": 5.41,
+   "d": "[confused] en hôte à court d'encore à l'école je",
+   "_mots": [
+    [
+     "en",
      0.0,
      0.04
     ],
     [
-     "fait",
-     0.1,
-     0.221
-    ],
-    [
-     "j'ai",
-     0.261,
-     0.361
-    ],
-    [
-     "oublié",
-     0.401,
-     0.561
-    ],
-    [
-     "de",
-     0.581,
-     0.661
-    ],
-    [
-     "vous",
-     0.661,
-     0.782
-    ],
-    [
-     "dire,",
-     0.802,
-     0.962
-    ],
-    [
-     "demain",
-     1.323,
-     1.523
-    ],
-    [
-     "je",
-     1.563,
-     1.603
-    ],
-    [
-     "serai",
-     1.603,
-     1.743
-    ],
-    [
-     "pas",
-     1.823,
-     1.904
-    ],
-    [
-     "là",
-     1.924,
-     1.984
-    ],
-    [
-     "de",
-     2.084,
-     2.18
-    ],
-    [
-     "9",
-     2.18,
-     2.4
+     "hôte",
+     0.04,
+     0.22
     ],
     [
      "à",
+     0.28,
+     0.3
+    ],
+    [
+     "court",
+     0.3,
+     0.5
+    ],
+    [
+     "d'encore",
+     0.741,
+     0.961
+    ],
+    [
+     "à",
+     0.961,
+     0.981
+    ],
+    [
+     "l'école",
+     0.981,
+     1.001
+    ],
+    [
+     "je",
+     0.982,
+     1.042
+    ]
+   ],
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "sais bien je savais pas tu fais quoi comme études",
+   "_deb": 6.56,
+   "_fin": 7.875,
+   "d": "[confused] sais bien je savais pas tu fais quoi comme études",
+   "_mots": [
+    [
+     "sais",
+     0.0,
+     0.14
+    ],
+    [
+     "bien",
+     0.153,
+     0.273
+    ],
+    [
+     "je",
+     0.293,
+     0.353
+    ],
+    [
+     "savais",
+     0.373,
+     0.533
+    ],
+    [
+     "pas",
+     0.573,
+     0.654
+    ],
+    [
+     "tu",
+     0.674,
+     0.734
+    ],
+    [
+     "fais",
+     0.754,
+     0.834
+    ],
+    [
+     "quoi",
+     0.854,
+     0.934
+    ],
+    [
+     "comme",
+     0.934,
+     1.074
+    ],
+    [
+     "études",
+     1.094,
+     1.315
+    ]
+   ],
+   "objet": "cafe",
+   "_geste": "volant"
+  },
+  {
+   "p": "presentateur",
+   "t": "je suis en seconde soit",
+   "_deb": 7.875,
+   "_fin": 12.14,
+   "d": "[panique] je suis en seconde soit",
+   "_mots": [
+    [
+     "je",
+     0.0,
+     0.34
+    ],
+    [
+     "suis",
+     0.34,
+     0.421
+    ],
+    [
+     "en",
+     0.421,
+     0.481
+    ],
+    [
+     "seconde",
+     0.541,
+     0.922
+    ],
+    [
+     "soit",
+     1.005,
+     4.265
+    ]
+   ],
+   "objet": "livre",
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "En seconde année de médecine je sais bien pourquoi tu dis pas les trucs comme ça faut dire les trucs.",
+   "_deb": 12.14,
+   "_fin": 17.978,
+   "d": "[choc] en seconde année de médecine je sais bien pourquoi tu dis pas les trucs comme ça faut dire les trucs.",
+   "_mots": [
+    [
+     "en",
+     0.0,
+     0.24
+    ],
+    [
+     "seconde",
+     0.24,
+     1.566
+    ],
+    [
+     "année",
+     1.566,
+     1.706
+    ],
+    [
+     "de",
+     1.726,
+     1.766
+    ],
+    [
+     "médecine",
+     1.786,
+     2.06
+    ],
+    [
+     "je",
+     2.06,
+     3.18
+    ],
+    [
+     "sais",
+     3.209,
+     3.309
+    ],
+    [
+     "bien",
+     3.329,
+     3.429
+    ],
+    [
+     "pourquoi",
+     3.469,
+     3.591
+    ],
+    [
+     "tu",
+     3.591,
+     3.651
+    ],
+    [
+     "dis",
+     3.711,
+     3.812
+    ],
+    [
+     "pas",
+     3.832,
+     3.952
+    ],
+    [
+     "les",
+     3.952,
+     4.032
+    ],
+    [
+     "trucs",
+     4.032,
+     4.173
+    ],
+    [
+     "comme",
+     4.173,
+     4.313
+    ],
+    [
+     "ça",
+     4.313,
+     4.373
+    ],
+    [
+     "faut",
+     4.514,
+     4.634
+    ],
+    [
+     "dire",
+     4.654,
+     4.815
+    ],
+    [
+     "les",
+     4.855,
+     4.915
+    ],
+    [
+     "trucs.",
+     4.935,
+     5.838
+    ]
+   ],
+   "_geste": "volant"
+  },
+  {
+   "p": "presentateur",
+   "t": "Non je suis pas en seconde lycée je ne rentre pas dans le second",
+   "_deb": 17.46,
+   "_fin": 21.489,
+   "d": "[colere] Non je suis pas en seconde lycée je ne rentre pas dans le second",
+   "_mots": [
+    [
+     "Non",
+     0.578,
+     0.679
+    ],
+    [
+     "je",
+     0.799,
+     0.879
+    ],
+    [
+     "suis",
+     0.879,
+     0.899
+    ],
+    [
+     "pas",
+     0.0,
+     0.7
+    ],
+    [
+     "en",
+     1.461,
+     1.521
+    ],
+    [
+     "seconde",
+     1.642,
+     2.123
+    ],
+    [
+     "lycée",
+     2.464,
+     2.705
+    ],
+    [
+     "je",
+     3.267,
+     3.307
+    ],
+    [
+     "ne",
+     3.307,
+     3.347
+    ],
+    [
+     "rentre",
+     3.347,
+     3.488
+    ],
+    [
+     "pas",
+     3.488,
+     3.588
+    ],
+    [
+     "dans",
+     3.588,
+     3.708
+    ],
+    [
+     "le",
+     3.728,
+     3.769
+    ],
+    [
+     "second",
+     3.829,
+     4.029
+    ]
+   ],
+   "objet": "cafe",
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "en route tu redoubles ta seconde depuis 2018 voilà pour eux tu",
+   "_deb": 25.471,
+   "_fin": 30.923,
+   "d": "[sarcastic] en route tu redoubles ta seconde depuis 2018 voilà pour eux tu",
+   "_mots": [
+    [
+     "en",
+     0.0,
+     0.06
+    ],
+    [
+     "route",
+     0.08,
+     0.269
+    ],
+    [
+     "tu",
+     0.269,
+     0.449
+    ],
+    [
+     "redoubles",
+     0.449,
+     1.809
+    ],
+    [
+     "ta",
+     1.884,
+     1.964
+    ],
+    [
+     "seconde",
+     2.024,
+     2.305
+    ],
+    [
+     "depuis",
      2.485,
      2.505
     ],
     [
-     "10",
-     2.48,
-     2.66
+     "2018",
+     2.409,
+     2.789
     ],
     [
-     "parce",
-     2.845,
-     3.005
+     "voilà",
+     2.789,
+     5.129
     ],
     [
-     "que",
-     3.046,
-     3.126
+     "pour",
+     5.191,
+     5.272
     ],
     [
-     "j'ai",
-     3.166,
-     3.266
-    ],
-    [
-     "rendez-vous",
-     3.306,
-     3.606
-    ],
-    [
-     "chez",
-     3.606,
-     3.727
-    ],
-    [
-     "le",
-     3.767,
-     3.807
-    ],
-    [
-     "dentiste.",
-     3.847,
-     4.208
-    ]
-   ],
-   "objet": "verre",
-   "_cible": "autre",
-   "_geste": "explique"
-  },
-  {
-   "p": "envoyee",
-   "t": "Quoi.",
-   "_deb": 4.348,
-   "_fin": 4.508,
-   "d": "[choc] Quoi.",
-   "_mots": [
-    [
-     "Quoi.",
-     0.0,
-     0.16
-    ]
-   ],
-   "_signe": "etoiles"
-  },
-  {
-   "p": "invite",
-   "t": "Non.",
-   "_deb": 4.508,
-   "_fin": 5.77,
-   "d": "[choc] Non.",
-   "_voix_corrigee": true,
-   "_mots": [
-    [
-     "Non.",
-     0.0,
-     1.262
-    ]
-   ],
-   "objet": "verre",
-   "_geste": "desespoir"
-  },
-  {
-   "p": "presentateur",
-   "t": "Non.",
-   "_deb": 5.791,
-   "_fin": 5.971,
-   "d": "[choc] Non.",
-   "_mots": [
-    [
-     "Non.",
-     0.0,
-     0.18
-    ]
-   ],
-   "_cible": "autre",
-   "_geste": "stop"
-  },
-  {
-   "p": "presentateur",
-   "t": "Non.",
-   "_deb": 5.991,
-   "_fin": 6.092,
-   "d": "[choc] Non.",
-   "_mots": [
-    [
-     "Non.",
-     0.0,
-     0.101
-    ]
-   ]
-  },
-  {
-   "p": "invite",
-   "t": "Non.",
-   "_deb": 6.112,
-   "_fin": 6.212,
-   "d": "[choc] Non.",
-   "_mots": [
-    [
-     "Non.",
-     0.0,
-     0.1
-    ]
-   ]
-  },
-  {
-   "p": "envoyee",
-   "t": "Putain.",
-   "_deb": 6.432,
-   "_fin": 6.673,
-   "d": "[colere] Putain.",
-   "_mots": [
-    [
-     "Putain.",
-     0.0,
-     0.241
-    ]
-   ],
-   "_signe": "veine",
-   "_geste": "gratte_tete"
-  },
-  {
-   "p": "presentateur",
-   "t": "Putain. Putain.",
-   "_deb": 7.8,
-   "_fin": 10.08,
-   "d": "[colere] Putain. Putain.",
-   "_voix_corrigee": true,
-   "_mots": [
-    [
-     "Putain.",
-     0.0,
-     0.92
-    ],
-    [
-     "Putain.",
-     0.92,
-     2.28
-    ]
-   ],
-   "objet": "verre",
-   "_signe": "veine",
-   "_geste": "gratte_tete"
-  },
-  {
-   "p": "envoyee",
-   "t": "Désolé. On se calme, on se calme. C'est pas grave, c'est une heure.",
-   "_deb": 10.44,
-   "_fin": 14.126,
-   "d": "[fatigue] Désolé. On se calme, on se calme. C'est pas grave, c'est une heure.",
-   "_mots": [
-    [
-     "Désolé.",
-     0.0,
-     0.48
-    ],
-    [
-     "On",
-     0.981,
-     1.021
-    ],
-    [
-     "se",
-     1.122,
-     1.202
-    ],
-    [
-     "calme,",
-     1.322,
-     1.663
-    ],
-    [
-     "on",
-     1.823,
-     1.863
-    ],
-    [
-     "se",
-     1.943,
-     2.023
-    ],
-    [
-     "calme.",
-     2.123,
-     2.384
-    ],
-    [
-     "C'est",
-     2.564,
-     2.925
-    ],
-    [
-     "pas",
-     2.965,
-     3.045
-    ],
-    [
-     "grave,",
-     3.065,
-     3.286
-    ],
-    [
-     "c'est",
-     3.326,
-     3.406
-    ],
-    [
-     "une",
-     3.426,
-     3.506
-    ],
-    [
-     "heure.",
-     3.526,
-     3.686
-    ]
-   ],
-   "_cible": "autre",
-   "_geste": "bras_ouverts"
-  },
-  {
-   "p": "invite",
-   "t": "Bah monsieur j'en profite, le 27 d'heure l'après-midi je suis pas là.",
-   "_deb": 14.507,
-   "_fin": 16.534,
-   "d": "[neutre] Bah monsieur j'en profite, le 27 d'heure l'après-midi je suis pas là.",
-   "_mots": [
-    [
-     "Bah",
-     0.0,
-     0.16
-    ],
-    [
-     "monsieur",
-     0.16,
-     0.361
-    ],
-    [
-     "j'en",
-     0.361,
-     0.461
-    ],
-    [
-     "profite,",
-     0.501,
-     0.781
-    ],
-    [
-     "le",
-     1.082,
-     1.113
-    ],
-    [
-     "27",
-     1.113,
-     1.143
-    ],
-    [
-     "d'heure",
-     1.143,
-     1.445
-    ],
-    [
-     "l'après-midi",
-     1.485,
-     1.766
-    ],
-    [
-     "je",
-     1.766,
-     1.806
-    ],
-    [
-     "suis",
-     1.806,
-     1.886
-    ],
-    [
-     "pas",
-     1.907,
-     1.967
-    ],
-    [
-     "là.",
-     1.987,
-     2.027
-    ]
-   ],
-   "_geste": "explique"
-  },
-  {
-   "p": "invite",
-   "t": "Ah bon. Ouais je suis pas là, rien à faire.",
-   "_deb": 16.534,
-   "_fin": 18.503,
-   "d": "[neutre] Ah bon. Ouais je suis pas là, rien à faire.",
-   "_mots": [
-    [
-     "Ah",
-     0.0,
-     0.04
-    ],
-    [
-     "bon.",
-     0.382,
-     0.904
-    ],
-    [
-     "Ouais",
-     0.964,
-     1.105
-    ],
-    [
-     "je",
-     1.105,
-     1.145
-    ],
-    [
-     "suis",
-     1.145,
-     1.226
-    ],
-    [
-     "pas",
-     1.246,
-     1.306
-    ],
-    [
-     "là,",
-     1.326,
-     1.647
-    ],
-    [
-     "rien",
-     1.647,
-     1.748
-    ],
-    [
-     "à",
-     1.768,
-     1.828
-    ],
-    [
-     "faire.",
-     1.848,
-     1.969
-    ]
-   ],
-   "_geste": "haussement"
-  },
-  {
-   "p": "invite",
-   "t": "Entraînement de foot à la mosquée je peux pas, j'ai pas décalé.",
-   "_deb": 18.784,
-   "_fin": 20.292,
-   "d": "[neutre] Entraînement de foot à la mosquée je peux pas, j'ai pas décalé.",
-   "_mots": [
-    [
-     "Entraînement",
-     0.0,
-     0.281
-    ],
-    [
-     "de",
-     0.281,
-     0.321
-    ],
-    [
-     "foot",
-     0.321,
-     0.422
-    ],
-    [
-     "à",
-     0.462,
-     0.482
-    ],
-    [
-     "la",
-     0.502,
-     0.542
-    ],
-    [
-     "mosquée",
-     0.563,
-     0.804
-    ],
-    [
-     "je",
-     0.804,
-     0.884
-    ],
-    [
-     "peux",
-     0.884,
-     0.964
-    ],
-    [
-     "pas,",
-     0.984,
-     1.045
-    ],
-    [
-     "j'ai",
-     1.107,
-     1.167
-    ],
-    [
-     "pas",
-     1.187,
-     1.267
-    ],
-    [
-     "décalé.",
-     1.287,
-     1.508
-    ]
-   ],
-   "objet": "telephone",
-   "_geste": "pointe_d"
-  },
-  {
-   "p": "envoyee",
-   "t": "Oh non. Non non non Jawad, non.",
-   "_deb": 20.693,
-   "_fin": 22.919,
-   "d": "[colere] Oh non. Non non non Jawad, non.",
-   "_mots": [
-    [
-     "Oh",
-     0.0,
-     0.06
-    ],
-    [
-     "non.",
-     0.16,
-     0.321
-    ],
-    [
-     "Non",
-     0.943,
-     1.083
-    ],
-    [
-     "non",
-     1.203,
-     1.304
-    ],
-    [
-     "non",
-     1.384,
-     1.524
-    ],
-    [
-     "Jawad,",
-     1.624,
-     1.985
-    ],
-    [
-     "non.",
-     2.066,
-     2.226
-    ]
-   ],
-   "_signe": "fumee_oreilles",
-   "_geste": "stop"
-  },
-  {
-   "p": "presentateur",
-   "t": "Attends tu préviens une semaine à l'avance, non.",
-   "_deb": 23.18,
-   "_fin": 25.185,
-   "d": "[sceptique] Attends tu préviens une semaine à l'avance, non.",
-   "_mots": [
-    [
-     "Attends",
-     0.0,
-     0.461
+     "eux",
+     5.272,
+     5.352
     ],
     [
      "tu",
+     5.392,
+     5.452
+    ]
+   ],
+   "objet": "livre",
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "après c'est vrai que la seconde elle est quand même compliquée à passer mais moi tu la redoubles depuis 2010 8 à ce moment",
+   "_deb": 31.885,
+   "_fin": 36.276,
+   "d": "[sarcastic] après c'est vrai que la seconde elle est quand même compliquée à passer mais moi tu la redouble depuis 2010 8 à ce moment",
+   "_mots": [
+    [
+     "après",
+     0.0,
+     0.181
+    ],
+    [
+     "c'est",
+     0.241,
+     0.341
+    ],
+    [
+     "vrai",
+     0.361,
+     0.441
+    ],
+    [
+     "que",
      0.461,
      0.521
     ],
     [
-     "préviens",
+     "la",
      0.561,
-     0.822
+     0.602
     ],
     [
-     "une",
-     0.822,
-     0.922
+     "seconde",
+     0.662,
+     0.842
     ],
     [
-     "semaine",
-     0.942,
+     "elle",
+     0.862,
+     0.962
+    ],
+    [
+     "est",
+     0.982,
+     1.043
+    ],
+    [
+     "quand",
+     1.043,
      1.143
     ],
     [
+     "même",
+     1.143,
+     1.283
+    ],
+    [
+     "compliquée",
+     1.303,
+     1.584
+    ],
+    [
      "à",
-     1.163,
-     1.203
+     1.644,
+     1.684
     ],
     [
-     "l'avance,",
-     1.243,
-     1.745
+     "passer",
+     1.684,
+     1.704
     ],
     [
-     "non.",
-     1.845,
-     2.005
+     "mais",
+     1.685,
+     2.467
+    ],
+    [
+     "moi",
+     2.487,
+     2.547
+    ],
+    [
+     "tu",
+     2.547,
+     2.667
+    ],
+    [
+     "la",
+     2.707,
+     2.747
+    ],
+    [
+     "redouble",
+     2.868,
+     3.208
+    ],
+    [
+     "depuis",
+     3.229,
+     3.375
+    ],
+    [
+     "2010",
+     3.375,
+     3.675
+    ],
+    [
+     "8",
+     3.675,
+     3.695
+    ],
+    [
+     "à",
+     3.449,
+     3.469
+    ],
+    [
+     "ce",
+     3.469,
+     3.509
+    ],
+    [
+     "moment",
+     3.589,
+     4.391
     ]
    ],
-   "objet": "verre",
-   "_signe": "veine",
+   "_geste": "volant"
+  },
+  {
+   "p": "presentateur",
+   "t": "je n'ai jamais redoublé je suis très forte à l'école j'ai marre d'où mais",
+   "_deb": 36.497,
+   "_fin": 42.32,
+   "d": "[colere] je n'ai jamais redoublé je suis très forte à l'école j'ai marre d'où mais",
+   "_mots": [
+    [
+     "je",
+     0.0,
+     0.461
+    ],
+    [
+     "n'ai",
+     0.521,
+     0.581
+    ],
+    [
+     "jamais",
+     0.641,
+     0.841
+    ],
+    [
+     "redoublé",
+     0.861,
+     1.142
+    ],
+    [
+     "je",
+     1.503,
+     1.543
+    ],
+    [
+     "suis",
+     1.563,
+     1.643
+    ],
+    [
+     "très",
+     1.643,
+     1.763
+    ],
+    [
+     "forte",
+     1.784,
+     1.904
+    ],
+    [
+     "à",
+     1.944,
+     1.984
+    ],
+    [
+     "l'école",
+     2.004,
+     2.183
+    ],
+    [
+     "j'ai",
+     2.183,
+     3.403
+    ],
+    [
+     "marre",
+     3.407,
+     3.588
+    ],
+    [
+     "d'où",
+     3.628,
+     3.688
+    ],
+    [
+     "mais",
+     3.708,
+     5.823
+    ]
+   ],
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "mais taquille",
+   "_deb": 42.32,
+   "_fin": 43.912,
+   "d": "[agace] mais taquille",
+   "_mots": [
+    [
+     "mais",
+     0.0,
+     1.171
+    ],
+    [
+     "taquille",
+     1.171,
+     1.592
+    ]
+   ],
+   "_geste": "volant"
+  },
+  {
+   "p": "presentateur",
+   "t": "l'âge et 16 ans donc toi",
+   "_deb": 44.0,
+   "_fin": 55.1,
+   "d": "[neutre] l'âge et 16 ans donc toi",
+   "_mots": [
+    [
+     "l'âge",
+     0.552,
+     0.572
+    ],
+    [
+     "et",
+     0.0,
+     0.82
+    ],
+    [
+     "16",
+     0.82,
+     1.0
+    ],
+    [
+     "ans",
+     1.0,
+     1.14
+    ],
+    [
+     "donc",
+     1.14,
+     6.48
+    ],
+    [
+     "toi",
+     6.48,
+     11.1
+    ]
+   ],
+   "objet": "livre",
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "la",
+   "_deb": 55.181,
+   "_fin": 55.241,
+   "d": "[neutre] la",
+   "_mots": [
+    [
+     "la",
+     0.0,
+     0.06
+    ]
+   ],
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "toile à un toit ta 16 ans la",
+   "_deb": 56.182,
+   "_fin": 58.644,
+   "d": "[neutre] toile à un toit ta 16 ans la",
+   "_mots": [
+    [
+     "toile",
+     0.0,
+     0.38
+    ],
+    [
+     "à",
+     0.461,
+     0.481
+    ],
+    [
+     "un",
+     0.541,
+     0.621
+    ],
+    [
+     "toit",
+     0.881,
+     1.962
+    ],
+    [
+     "ta",
+     1.982,
+     2.058
+    ],
+    [
+     "16",
+     2.058,
+     2.238
+    ],
+    [
+     "ans",
+     2.302,
+     2.402
+    ],
+    [
+     "la",
+     2.402,
+     2.462
+    ]
+   ],
+   "_geste": "volant"
+  },
+  {
+   "p": "presentateur",
+   "t": "oui",
+   "_deb": 59.185,
+   "_fin": 59.305,
+   "d": "[neutre] oui",
+   "_mots": [
+    [
+     "oui",
+     0.0,
+     0.12
+    ]
+   ],
+   "_geste": "volant"
+  },
+  {
+   "p": "invite",
+   "t": "toi là ta 16 ans tu bois du sperme de taureau tous les matins",
+   "_deb": 60.246,
+   "_fin": 66.12,
+   "d": "[choc] toi la ta 16 ans tu bois du sperme de taureau tous les matins",
+   "_mots": [
+    [
+     "toi",
+     0.0,
+     0.22
+    ],
+    [
+     "la",
+     0.3,
+     0.38
+    ],
+    [
+     "ta",
+     0.46,
+     0.52
+    ],
+    [
+     "16",
+     0.534,
+     0.64
+    ],
+    [
+     "ans",
+     0.64,
+     0.66
+    ],
+    [
+     "tu",
+     0.214,
+     4.674
+    ],
+    [
+     "bois",
+     4.724,
+     4.744
+    ],
+    [
+     "du",
+     4.604,
+     4.664
+    ],
+    [
+     "sperme",
+     4.945,
+     5.186
+    ],
+    [
+     "de",
+     5.206,
+     5.266
+    ],
+    [
+     "taureau",
+     5.327,
+     5.487
+    ],
+    [
+     "tous",
+     5.507,
+     5.607
+    ],
+    [
+     "les",
+     5.628,
+     5.688
+    ],
+    [
+     "matins",
+     5.708,
+     5.874
+    ]
+   ],
+   "objet": "livre",
+   "_cible": "autre",
    "_geste": "pointe_d"
   },
   {
    "p": "presentateur",
-   "t": "Ah ça vous fait rien que Jawad soit pas là demain après-midi.",
-   "_deb": 25.867,
-   "_fin": 27.465,
-   "d": "[sceptique] Ah ça vous fait rien que Jawad soit pas là demain après-midi.",
+   "t": "tu",
+   "_deb": 66.12,
+   "_fin": 67.48,
+   "d": "[choc] tu",
    "_mots": [
     [
-     "Ah",
+     "tu",
      0.0,
-     0.08
-    ],
-    [
-     "ça",
-     0.101,
-     0.161
-    ],
-    [
-     "vous",
-     0.201,
-     0.281
-    ],
-    [
-     "fait",
-     0.301,
-     0.401
-    ],
-    [
-     "rien",
-     0.421,
-     0.562
-    ],
-    [
-     "que",
-     0.562,
-     0.642
-    ],
-    [
-     "Jawad",
-     0.642,
-     0.746
-    ],
-    [
-     "soit",
-     0.746,
-     0.949
-    ],
-    [
-     "pas",
-     0.949,
-     1.03
-    ],
-    [
-     "là",
-     1.05,
-     1.131
-    ],
-    [
-     "demain",
-     1.131,
-     1.314
-    ],
-    [
-     "après-midi.",
-     1.314,
-     1.598
+     1.36
     ]
    ],
-   "objet": "telephone",
-   "_cible": "autre",
-   "_geste": "bras_ouverts"
+   "_geste": "volant"
   },
   {
-   "p": "envoyee",
-   "t": "Ah oui.",
-   "_deb": 29.256,
-   "_fin": 29.521,
-   "d": "[joie] Ah oui.",
+   "p": "invite",
+   "t": "te fais des smoothies à la à la testostérone de minutes autour tous les matins",
+   "_deb": 67.519,
+   "_fin": 70.79,
+   "d": "[choc] te fais des smoothies à la à la testostérone de minutes autour tous les matins",
+   "chute": true,
    "_mots": [
     [
-     "Ah",
-     0.0,
-     0.061
-    ],
-    [
-     "oui.",
-     0.122,
-     0.265
-    ]
-   ],
-   "objet": "telephone",
-   "_geste": "haussement"
-  },
-  {
-   "p": "presentateur",
-   "t": "Oh non.",
-   "_deb": 31.314,
-   "_fin": 31.598,
-   "d": "[choc] Oh non.",
-   "_mots": [
-    [
-     "Oh",
-     0.0,
-     0.041
-    ],
-    [
-     "non.",
-     0.041,
-     0.284
-    ]
-   ],
-   "_signe": "goutte",
-   "_geste": "desespoir"
-  },
-  {
-   "p": "presentateur",
-   "t": "Oh non.",
-   "_deb": 33.512,
-   "_fin": 33.773,
-   "d": "[choc] Oh non.",
-   "_mots": [
-    [
-     "Oh",
+     "te",
      0.0,
      0.04
     ],
     [
-     "non.",
-     0.121,
-     0.261
-    ]
-   ]
-  },
-  {
-   "p": "presentateur",
-   "t": "Et moi j'ai dit que j'allais partir et tout le monde s'en fout.",
-   "_deb": 34.658,
-   "_fin": 36.93,
-   "d": "[colere] Et moi j'ai dit que j'allais partir et tout le monde s'en fout.",
-   "_mots": [
-    [
-     "Et",
-     0.0,
-     0.06
-    ],
-    [
-     "moi",
+     "fais",
      0.08,
-     0.181
+     0.201
     ],
     [
-     "j'ai",
+     "des",
      0.241,
-     0.322
+     0.341
     ],
     [
-     "dit",
-     0.362,
-     0.422
+     "smoothies",
+     0.381,
+     0.883
     ],
     [
-     "que",
-     0.422,
-     0.523
+     "à",
+     1.124,
+     1.144
     ],
     [
-     "j'allais",
-     0.523,
-     0.744
+     "la",
+     1.204,
+     1.244
     ],
     [
-     "partir",
-     0.764,
-     1.005
+     "à",
+     1.465,
+     1.485
     ],
     [
-     "et",
-     1.086,
-     1.146
+     "la",
+     1.545,
+     1.605
     ],
     [
-     "tout",
-     1.166,
-     1.267
+     "testostérone",
+     1.705,
+     2.307
     ],
     [
-     "le",
-     1.287,
-     1.347
+     "de",
+     2.327,
+     2.388
     ],
     [
-     "monde",
-     1.367,
-     1.508
+     "minutes",
+     2.428,
+     2.628
     ],
     [
-     "s'en",
-     1.548,
-     1.649
+     "autour",
+     2.628,
+     2.769
     ],
     [
-     "fout.",
-     1.749,
-     2.272
+     "tous",
+     2.809,
+     2.909
+    ],
+    [
+     "les",
+     2.929,
+     2.99
+    ],
+    [
+     "matins",
+     3.01,
+     3.271
     ]
    ],
-   "_signe": "nuage",
-   "_cible": "autre",
-   "_geste": "haussement",
-   "_calme": true
-  },
-  {
-   "p": "presentateur",
-   "t": "Ah tu pars",
-   "_deb": 37.276,
-   "_fin": 37.724,
-   "d": "[sceptique] Ah tu pars",
-   "chute": true,
-   "_mots": [
-    [
-     "Ah",
-     0.0,
-     0.102
-    ],
-    [
-     "tu",
-     0.102,
-     0.163
-    ],
-    [
-     "pars",
-     0.224,
-     0.448
-    ]
-   ],
-   "_geste": "menton"
+   "objet": "cafe"
   }
  ],
  "bandeau": [],
  "gag": null,
- "legende": "Quand personne n'en a rien à faire des cours...",
+ "legende": "Quand tu réalises l'âge de ton date en pleine voiture.",
  "hashtags": [
   "petitsdramas",
   "humour",
-  "ecole",
-  "skit",
-  "drole"
+  "tendance",
+  "drole",
+  "couple"
  ],
  "sources": [
-  "https://www.tiktok.com/@jawedyoussef/video/7629004248348511510"
+  "https://www.tiktok.com/@yan_animation0/video/7635069843049352470"
  ],
  "decoupage": [
   {
@@ -899,159 +1089,97 @@
     13,
     14,
     15,
-    16,
-    17,
-    18,
-    19
+    16
    ],
    "lieu": "",
    "son": "",
    "duree": 0.0,
-   "decor": "bright modern classroom with wooden desks and student chairs with wooden classroom desks, whiteboard on wall, notebooks and pens",
-   "titre": "Le cours perturbé"
+   "decor": "voiture with steering wheel, rearview mirror",
+   "titre": "Le Date en Voiture"
   }
  ],
- "commentaire": "Vous auriez fait quoi à leur place ? 😂",
+ "commentaire": "Quel âge fait-il vraiment ? 🤔",
  "studio": {
-  "ambiances": [
-   "poussiere"
-  ],
-  "lieux": [
-   "classe"
-  ],
+  "moment": "nuit",
   "plans": [
    {
     "plan": "moyen",
     "mouvement": "fixe",
-    "geste": "explique",
     "replique": 0,
-    "reaction": "sceptique"
-   },
-   {
-    "mouvement": "zoom_choc",
-    "plan": "serre",
-    "geste": "facepalm",
     "reaction": "choc",
-    "replique": 1
-   },
-   {
-    "reaction": "aucune",
-    "replique": 8,
-    "mouvement": "fixe",
-    "geste": "mains_hanches",
-    "plan": "serre"
-   },
-   {
-    "replique": 12,
-    "reaction": "colere",
-    "plan": "serre",
-    "mouvement": "avance",
-    "geste": "pointe_d"
-   },
-   {
-    "plan": "large",
-    "reaction": "rire",
-    "replique": 18,
-    "mouvement": "recul",
-    "geste": "bras_ouverts"
+    "geste": "volant"
    }
   ],
-  "gags": [
-   "POST-IT: 'ABSENT'",
-   "AFFICHE: 'CALENDRIER SCOLAIRE'"
+  "objets": [
+   {
+    "replique": 0,
+    "objet": "volant"
+   }
   ],
-  "metiers": {},
-  "personnages": {
+  "ambiances": [],
+  "cadence": "rapide",
+  "lieux": [
+   "voiture"
+  ],
+  "costumes": {
    "presentateur": {
-    "age": 35,
-    "barbe": "trois_jours",
-    "corpulence": 0.32,
-    "espece": "humain",
-    "genre": "f",
-    "taille": 1.0,
-    "genre_vu": "h",
-    "cheveux": "court"
+    "bas": "pantalon",
+    "c_haut": "rouge",
+    "chaussures": "ville",
+    "cheveux": "tresses",
+    "c_cheveux": "brun",
+    "details": [],
+    "haut": "debardeur",
+    "motif": "uni"
    },
    "invite": {
-    "age": 25,
-    "barbe": "trois_jours",
-    "corpulence": 0.32,
-    "espece": "humain",
-    "genre": "h",
-    "taille": 1.0,
-    "genre_vu": "h",
-    "cheveux": "boucles"
-   },
-   "envoyee": {
-    "age": 28,
+    "bas": "pantalon",
+    "c_haut": "noir",
+    "chaussures": "ville",
+    "cheveux": "court",
+    "c_cheveux": "brun",
+    "details": [],
+    "haut": "chemise",
+    "motif": "uni"
+   }
+  },
+  "personnages": {
+   "presentateur": {
+    "age": 16,
     "barbe": "aucune",
+    "cheveux": "court",
     "corpulence": 0.12,
     "espece": "humain",
     "genre": "f",
     "taille": 1.0,
+    "genre_vu": "f"
+   },
+   "invite": {
+    "age": 25,
+    "barbe": "aucune",
+    "cheveux": "court",
+    "corpulence": 0.32,
+    "espece": "humain",
+    "genre": "h",
+    "taille": 1.0,
     "genre_vu": "h"
    }
   },
-  "costumes": {
-   "presentateur": {
-    "bas": "jean",
-    "c_haut": "noir",
-    "chaussures": "baskets",
-    "cheveux": "long",
-    "chapeau": "aucune",
-    "details": [
-     "collier"
-    ],
-    "haut": "blouson",
-    "motif": "uni"
-   },
-   "invite": {
-    "bas": "jogging",
-    "c_haut": "blanc",
-    "chaussures": "baskets",
-    "cheveux": "court",
-    "chapeau": "casquette",
-    "details": [
-     "lunettes_soleil"
-    ],
-    "haut": "tshirt",
-    "motif": "uni"
-   },
-   "envoyee": {
-    "bas": "pantalon",
-    "c_haut": "bleu",
-    "chaussures": "baskets",
-    "cheveux": "carre",
-    "chapeau": "aucune",
-    "details": [
-     "bracelet"
-    ],
-    "haut": "debardeur",
-    "motif": "uni"
-   }
-  },
-  "cadence": "rapide",
-  "moment": "jour",
+  "gags": [
+   "SOS Secondes"
+  ],
   "tenues_fiche": {
-   "envoyee": {
-    "tenue": "normale",
-    "haut": "blouson",
-    "c_haut": "noir",
-    "c_cheveux": "noir",
-    "lunettes": false,
-    "etats": []
-   },
    "invite": {
     "tenue": "normale",
-    "haut": "blouson",
-    "c_haut": "noir",
+    "haut": "debardeur",
+    "c_haut": "rose",
     "c_cheveux": "noir",
     "lunettes": false,
     "etats": []
    },
    "presentateur": {
     "tenue": "normale",
-    "haut": "col_roule",
+    "haut": "tshirt",
     "c_haut": "noir",
     "c_cheveux": "noir",
     "lunettes": false,
@@ -1061,538 +1189,415 @@
   "jeu": [
    {
     "replique": 0,
-    "emotion": "neutre",
+    "emotion": "fatigue",
     "intensite": 1,
-    "geste": "explique"
+    "geste": "volant"
    },
    {
     "replique": 1,
-    "emotion": "choc",
-    "intensite": 2,
-    "geste": ""
+    "emotion": "sceptique",
+    "intensite": 1,
+    "geste": "volant"
    },
    {
     "replique": 2,
-    "emotion": "cri",
-    "intensite": 3,
-    "geste": "desespoir"
+    "emotion": "reflechit",
+    "intensite": 1,
+    "geste": "volant"
    },
    {
     "replique": 3,
-    "emotion": "cri",
-    "intensite": 2,
-    "geste": "stop"
-   },
-   {
-    "replique": 4,
-    "emotion": "cri",
-    "intensite": 2,
-    "geste": ""
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "volant"
    },
    {
     "replique": 5,
-    "emotion": "cri",
-    "intensite": 3,
-    "geste": ""
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "volant"
    },
    {
     "replique": 6,
-    "emotion": "colere",
+    "emotion": "gene",
     "intensite": 2,
-    "geste": "gratte_tete"
+    "geste": "volant"
    },
    {
     "replique": 7,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "gratte_tete"
+    "emotion": "blase",
+    "intensite": 1,
+    "geste": "volant"
    },
    {
     "replique": 8,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "bras_ouverts"
+    "emotion": "fier",
+    "intensite": 2,
+    "geste": "volant"
    },
    {
     "replique": 9,
-    "emotion": "neutre",
+    "emotion": "reflechit",
     "intensite": 1,
-    "geste": "explique"
+    "geste": "volant"
    },
    {
     "replique": 10,
-    "emotion": "blase",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": "haussement"
+    "geste": "volant"
    },
    {
     "replique": 11,
-    "emotion": "blase",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": "pointe_d"
+    "geste": "volant"
    },
    {
     "replique": 12,
-    "emotion": "colere",
-    "intensite": 3,
-    "geste": "stop"
+    "emotion": "panique",
+    "intensite": 2,
+    "geste": "volant"
    },
    {
     "replique": 13,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "pointe_d"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "volant"
    },
    {
     "replique": 14,
-    "emotion": "sceptique",
-    "intensite": 2,
-    "geste": "bras_ouverts"
+    "emotion": "choc",
+    "intensite": 3,
+    "geste": "pointe_d"
    },
    {
     "replique": 15,
-    "emotion": "sceptique",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": "haussement"
-   },
-   {
-    "replique": 16,
-    "emotion": "panique",
-    "intensite": 2,
-    "geste": "desespoir"
-   },
-   {
-    "replique": 17,
-    "emotion": "panique",
-    "intensite": 2,
-    "geste": ""
-   },
-   {
-    "replique": 18,
-    "emotion": "blase",
-    "intensite": 1,
-    "geste": "haussement"
-   },
-   {
-    "replique": 19,
-    "emotion": "sceptique",
-    "intensite": 1,
-    "geste": "menton"
+    "geste": "volant"
    }
   ],
   "reactions": [
    {
-    "n": 0,
-    "qui": "invite",
-    "mot": "dentiste",
-    "reaction": "choque"
-   },
-   {
-    "n": 9,
+    "n": 4,
     "qui": "presentateur",
-    "mot": "après-midi",
+    "mot": "médecine",
     "reaction": "choque"
    },
    {
-    "n": 12,
-    "qui": "invite",
-    "mot": "Jawad",
-    "reaction": "gene"
+    "n": 14,
+    "qui": "presentateur",
+    "mot": "sperme",
+    "reaction": "yeux_au_ciel"
    }
   ],
   "animations": [],
   "panneaux": [],
   "ecran_tel": "",
-  "lumiere_ambiance": "bright indoor overhead ceiling lights",
+  "lumiere_ambiance": "dim dashboard glow and streetlights",
   "interieur": true,
   "decor_fiche": {
-   "lieu": "classe",
-   "lieu_precis": "bright modern classroom with wooden desks and student chairs",
+   "lieu": "voiture",
+   "lieu_precis": "dark car interior at night with dashboard lights",
    "details": [
-    "wooden classroom desks",
-    "whiteboard on wall",
-    "notebooks and pens"
+    "steering wheel",
+    "car dashboard",
+    "rearview mirror"
    ],
    "niveau": "moyen",
-   "ambiance": "dispute",
+   "ambiance": "gene",
    "occasion": "",
    "meteo": "",
-   "moment": "jour",
+   "moment": "nuit",
    "interieur": true
   }
  },
  "doublage": {
-  "piste": "/tmp/tmpm4m3euqx/p1796463282_7629004248348511510_v4_f0.wav",
-  "duree": 38.8,
-  "source": "https://www.tiktok.com/@jawedyoussef/video/7629004248348511510",
-  "auteur": "jawedyoussef",
-  "contexte": "Une femme annonce son absence en cours pour le dentiste, provoquant une cascade d'absurdes excuses de toute la classe.",
+  "piste": "/tmp/tmpqpyx74nr/p1796462982_7635069843049352470_v4_f0.wav",
+  "duree": 71.07,
+  "source": "https://www.tiktok.com/@yan_animation0/video/7635069843049352470",
+  "auteur": "yan_animation0",
+  "contexte": "Un jeune homme réalise en voiture que son date n'a que seize ans et entre en seconde, ce qui le plonge dans une panique totale.",
   "evenements": [
    [
-    7.0,
-    9.0,
-    "scream"
+    14.0,
+    16.0,
+    "kiss"
    ],
    [
-    9.0,
-    11.0,
+    43.0,
+    45.0,
+    "kiss"
+   ],
+   [
+    47.0,
+    49.0,
     "crying"
    ],
    [
-    30.0,
-    34.0,
+    51.0,
+    54.0,
+    "kiss"
+   ],
+   [
+    60.0,
+    62.0,
+    "crying"
+   ],
+   [
+    61.0,
+    63.0,
     "scream"
+   ],
+   [
+    62.0,
+    65.0,
+    "kiss"
    ]
   ],
   "visuel": {
    "gestes": [
     [
-     5.76,
-     0.87,
-     0.47
+     48.0,
+     0.26,
+     0.34
     ],
     [
-     24.96,
-     0.72,
-     0.37
-    ],
-    [
-     26.4,
-     0.79,
-     0.46
-    ],
-    [
-     32.16,
-     0.6,
-     0.58
+     55.0,
+     0.26,
+     0.33
     ]
    ],
-   "duree": 38.9,
-   "nb_plans": 23,
-   "duree_plan": 1.69,
-   "coupes": [
-    4.32,
-    4.8,
-    6.72,
-    7.68,
-    8.64,
-    10.56,
-    11.52,
-    14.4,
-    20.16,
-    21.12,
-    23.52,
-    25.44,
-    25.92,
-    27.36,
-    27.84,
-    28.32,
-    29.28,
-    31.68,
-    32.64,
-    34.56,
-    36.96,
-    38.4
-   ],
+   "duree": 71.5,
+   "nb_plans": 1,
+   "duree_plan": 71.5,
+   "coupes": [],
    "plans": {
-    "tres_serre": 0.519,
-    "serre": 0.346,
-    "moyen": 0.025,
-    "large": 0.111
+    "tres_serre": 0.0,
+    "serre": 0.0,
+    "moyen": 0.993,
+    "large": 0.007
    },
    "camera": {
-    "fixe": 0.105,
-    "avance": 0.14,
-    "recul": 0.246,
-    "travelling": 0.333,
-    "epaule": 0.175
+    "fixe": 1.0,
+    "avance": 0.0,
+    "recul": 0.0,
+    "travelling": 0.0,
+    "epaule": 0.0
    },
-   "nb_personnes": 1,
+   "nb_personnes": 2,
    "personnes": [
     {
-     "place": "centre",
-     "presence": 0.642,
+     "place": "droite",
+     "presence": 1.0,
      "habit": [
-      36,
-      32,
-      32
+      150,
+      62,
+      74
      ],
      "cheveux": [
       45,
-      33,
-      29
-     ],
-     "sourire": 0.019,
-     "taille": 0.308,
-     "tete_penchee": 8.4,
-     "regard_cote": 0.654
-    },
-    {
-     "place": "droite",
-     "presence": 0.235,
-     "habit": [
-      110,
-      104,
-      79
-     ],
-     "cheveux": [
-      56,
-      44,
-      38
+      30,
+      26
      ],
      "sourire": 0.0,
-     "taille": 0.289,
-     "tete_penchee": 5.0,
-     "regard_cote": 0.579
+     "taille": 0.07,
+     "tete_penchee": 1.3,
+     "regard_cote": 0.0
     },
     {
      "place": "gauche",
-     "presence": 0.16,
+     "presence": 0.895,
      "habit": [
-      48,
-      31,
-      31
+      88,
+      79,
+      77
      ],
      "cheveux": [
-      56,
-      42,
-      36
+      21,
+      15,
+      12
      ],
-     "sourire": 0.077,
-     "taille": 0.322,
-     "tete_penchee": 4.2,
-     "regard_cote": 0.385
+     "sourire": 0.0,
+     "taille": 0.078,
+     "tete_penchee": 1.3,
+     "regard_cote": 0.398
     }
    ],
    "visages": true,
-   "sourires": 0.024,
-   "energie": 1.0,
+   "sourires": 0.0,
+   "energie": 0.023,
    "mur": [
-    38,
-    31,
-    30
+    0,
+    0,
+    0
    ],
    "palette": [
     [
-     33,
-     27,
-     27,
-     0.349
+     0,
+     0,
+     0,
+     0.672
     ],
     [
-     83,
-     63,
-     50,
-     0.177
+     44,
+     39,
+     41,
+     0.126
     ],
     [
-     129,
-     95,
-     78,
-     0.171
+     74,
+     68,
+     74,
+     0.109
     ],
     [
-     166,
-     135,
-     115,
-     0.134
+     127,
+     105,
+     98,
+     0.048
     ],
     [
-     214,
-     170,
-     142,
-     0.115
+     190,
+     148,
+     113,
+     0.032
     ],
     [
-     249,
-     233,
-     206,
-     0.054
+     237,
+     237,
+     237,
+     0.013
     ]
    ],
    "lumiere": {
-    "luminosite": 109.1,
-    "chaleur": 34.6,
-    "saturation": 77.7
+    "luminosite": 30.0,
+    "chaleur": 3.9,
+    "saturation": 18.2
    },
-   "moment": "soir",
-   "postures": [
-    [
-     29.28,
-     30.72,
-     0.34,
-     "menton"
-    ]
-   ]
+   "moment": "nuit",
+   "postures": []
   },
   "audio": {
-   "duree": 38.8,
-   "nb_voix": 8,
+   "duree": 71.1,
+   "nb_voix": 2,
    "voix": [
     {
-     "hz": 329,
+     "hz": 210,
      "genre": "f",
-     "part": 0.11
+     "part": 0.49
     },
     {
-     "hz": null,
-     "genre": null,
-     "part": 0.0
-    },
-    {
-     "hz": 184,
+     "hz": 171,
      "genre": "?",
-     "part": 0.29
-    },
-    {
-     "hz": null,
-     "genre": null,
-     "part": 0.02
-    },
-    {
-     "hz": 299,
-     "genre": "f",
-     "part": 0.23
-    },
-    {
-     "hz": 302,
-     "genre": "f",
-     "part": 0.24
-    },
-    {
-     "hz": 225,
-     "genre": "f",
-     "part": 0.08
-    },
-    {
-     "hz": 356,
-     "genre": "f",
-     "part": 0.03
+     "part": 0.51
     }
    ],
-   "debit": 4.69,
-   "blanc_moyen": 0.66,
-   "coupes": 5,
-   "dynamique_db": 29.0,
-   "cris": 0.066,
-   "musique": 0.41,
-   "impacts": 5,
-   "impacts_10s": 1.29,
-   "graves": 0,
-   "aigus": 5,
+   "debit": 2.81,
+   "blanc_moyen": 0.86,
+   "coupes": 6,
+   "dynamique_db": 32.6,
+   "cris": 0.018,
+   "musique": 0.87,
+   "impacts": 11,
+   "impacts_10s": 1.55,
+   "graves": 1,
+   "aigus": 10,
    "sur_vanne": 3,
    "evenements": {
-    "scream": 2,
-    "crying": 1
+    "kiss": 4,
+    "crying": 2,
+    "scream": 1
    },
    "emotions": {
-    "choc": 7,
+    "choc": 4,
     "neutre": 4,
-    "colere": 4,
-    "sceptique": 3,
-    "fatigue": 1,
-    "joie": 1
+    "confused": 2,
+    "colere": 2,
+    "sarcastic": 2,
+    "panic": 1,
+    "panique": 1,
+    "agace": 1
    }
   },
   "silences": [],
-  "video_origine": "/tmp/tmpm4m3euqx/p1796463282_7629004248348511510_v4_f1.mp4",
-  "debut": 0.0,
-  "titre": "Pourquoi moi tout le monde s'en fout ? 😭😂 #rire #humour #viral #drole...",
-  "lieu_ia": "classe",
+  "video_origine": "/tmp/tmpqpyx74nr/p1796462982_7635069843049352470_v4_f1.mp4",
+  "debut": 1.168,
+  "titre": "Titre: Quand tu oublies de demander l'âge de ton date#animation #pour...",
+  "lieu_ia": "voiture",
   "meme_interprete": false,
-  "etiquettes": [
+  "legende_ecran": "POV: Tu oublies de demander I'age de ton date",
+  "ressemblance": 0.179,
+  "nb_vus": 2,
+  "vue": [
    [
-    2.7,
-    3.9,
-    "10 PARCE"
+    1.14,
+    3.89,
+    0,
+    0.7
    ],
    [
-    2.7,
-    3.9,
-    "QUE J'AI"
+    4.37,
+    5.41,
+    1,
+    1.0
    ],
    [
-    4.5,
-    6.3,
-    "NON NON"
+    6.56,
+    17.98,
+    1,
+    0.77
    ],
    [
-    4.5,
-    6.3,
-    "QUOI. NON"
+    20.73,
+    21.49,
+    0,
+    1.0
    ],
    [
-    8.7,
-    9.9,
-    "PUTAIN"
+    25.47,
+    30.92,
+    1,
+    1.0
    ],
    [
-    10.5,
-    11.7,
-    "SE CALME,"
+    31.89,
+    37.64,
+    1,
+    0.88
    ],
    [
-    10.5,
-    12.3,
-    "DESOLE. ON"
+    38.0,
+    43.91,
+    0,
+    0.47
    ],
    [
-    15.9,
-    16.5,
-    "PAS LA."
+    44.55,
+    55.24,
+    1,
+    1.0
    ],
    [
-    17.7,
-    18.9,
-    "PAS LA."
+    56.18,
+    58.64,
+    1,
+    0.57
    ],
    [
-    20.7,
-    22.5,
-    "AH NON"
+    59.19,
+    59.3,
+    0,
+    1.0
    ],
    [
-    20.7,
-    22.5,
-    "NON NON"
-   ],
-   [
-    22.5,
-    23.7,
-    "NON, JAWED,"
-   ],
-   [
-    24.3,
-    25.5,
-    "L'avance, non?"
-   ],
-   [
-    26.7,
-    27.9,
-    "PAS LA."
-   ],
-   [
-    33.3,
-    35.1,
-    "ET MOI"
-   ],
-   [
-    33.3,
-    35.1,
-    "Oh non."
-   ],
-   [
-    36.3,
-    37.5,
-    "FoUt. AH,"
-   ],
-   [
-    36.3,
-    37.5,
-    "MONDE S'EN"
+    60.25,
+    70.79,
+    1,
+    0.84
    ]
-  ],
-  "nb_vus": 8
+  ]
  },
  "fiche": {
   "note": 0,
@@ -1617,16 +1622,13 @@
      13,
      14,
      15,
-     16,
-     17,
-     18,
-     19
+     16
     ],
     "lieu": "",
     "son": "",
     "duree": 0.0,
-    "decor": "classroom with wooden desks, chairs, blackboard, posters, large window",
-    "titre": "Le cours perturbé"
+    "decor": "car interior with steering wheel, dashboard, rearview mirror and dark night window view",
+    "titre": "Le Date en Voiture"
    }
   ]
  },
@@ -1634,1002 +1636,1792 @@
  "_rhubarb": [
   [
    0.0,
-   0.03,
+   0.14,
    null
   ],
   [
-   0.03,
-   0.34,
-   "T"
-  ],
-  [
-   0.34,
-   0.69,
-   "U"
-  ],
-  [
-   0.69,
-   1.04,
-   "T"
-  ],
-  [
-   1.04,
-   1.32,
-   "E"
-  ],
-  [
-   1.32,
-   1.53,
-   "T"
-  ],
-  [
-   1.53,
-   1.67,
-   "O"
-  ],
-  [
-   1.67,
-   1.81,
-   "T"
-  ],
-  [
-   1.81,
-   1.89,
+   0.14,
+   0.22,
    "M"
   ],
   [
-   1.89,
-   2.11,
-   "E"
+   0.22,
+   0.45,
+   "U"
   ],
   [
-   2.11,
-   2.25,
-   "T"
-  ],
-  [
-   2.25,
-   2.46,
-   "E"
-  ],
-  [
-   2.46,
-   2.6,
+   0.45,
+   0.66,
    "F"
   ],
   [
-   2.6,
-   2.88,
-   "T"
-  ],
-  [
-   2.88,
-   3.04,
-   "M"
-  ],
-  [
-   3.04,
-   3.1,
-   "F"
-  ],
-  [
-   3.1,
-   3.37,
-   "T"
-  ],
-  [
-   3.37,
-   3.44,
+   0.66,
+   0.94,
    "E"
   ],
   [
-   3.44,
-   3.52,
-   "M"
-  ],
-  [
-   3.52,
-   3.86,
-   "T"
-  ],
-  [
-   3.86,
-   4.0,
-   "O"
-  ],
-  [
-   4.0,
-   4.28,
-   "T"
-  ],
-  [
-   4.28,
-   4.73,
-   "M"
-  ],
-  [
-   4.73,
-   5.6,
-   "A"
-  ],
-  [
-   5.6,
-   5.67,
-   "T"
-  ],
-  [
-   5.67,
-   5.81,
-   "U"
-  ],
-  [
-   5.81,
-   5.95,
-   "T"
-  ],
-  [
-   5.95,
-   6.02,
-   "E"
-  ],
-  [
-   6.02,
-   6.37,
-   "A"
-  ],
-  [
-   6.37,
-   6.44,
-   "O"
-  ],
-  [
-   6.44,
-   6.51,
-   "T"
-  ],
-  [
-   6.51,
-   6.93,
-   "A"
-  ],
-  [
-   6.93,
-   7.35,
-   "E"
-  ],
-  [
-   7.35,
-   7.56,
-   "T"
-  ],
-  [
-   7.56,
-   7.7,
-   "U"
-  ],
-  [
-   7.7,
-   7.84,
-   "T"
-  ],
-  [
-   7.84,
-   8.12,
-   "E"
-  ],
-  [
-   8.12,
-   8.33,
-   "T"
-  ],
-  [
-   8.33,
-   8.47,
-   "O"
-  ],
-  [
-   8.47,
-   8.54,
-   "U"
-  ],
-  [
-   8.54,
-   8.77,
+   0.94,
+   1.1,
    null
   ],
   [
-   8.77,
-   9.09,
+   1.1,
+   1.19,
    "T"
   ],
   [
-   9.09,
-   9.16,
-   "O"
+   1.19,
+   1.35,
+   "M"
   ],
   [
-   9.16,
-   9.23,
-   "U"
-  ],
-  [
-   9.23,
-   9.58,
-   "E"
-  ],
-  [
-   9.58,
-   9.79,
+   1.35,
+   1.61,
    "T"
   ],
   [
-   9.79,
-   9.86,
+   1.61,
+   1.68,
    "F"
   ],
   [
-   9.86,
-   9.93,
-   "T"
-  ],
-  [
-   9.93,
-   10.21,
-   "O"
-  ],
-  [
-   10.21,
-   10.28,
-   "U"
-  ],
-  [
-   10.28,
-   10.7,
-   "T"
-  ],
-  [
-   10.7,
-   10.91,
+   1.68,
+   1.75,
    "E"
   ],
   [
-   10.91,
+   1.75,
+   2.17,
+   "T"
+  ],
+  [
+   2.17,
+   2.31,
+   "F"
+  ],
+  [
+   2.31,
+   2.38,
+   "E"
+  ],
+  [
+   2.38,
+   2.45,
+   "T"
+  ],
+  [
+   2.45,
+   2.8,
+   "E"
+  ],
+  [
+   2.8,
+   3.01,
+   "O"
+  ],
+  [
+   3.01,
+   3.08,
+   "E"
+  ],
+  [
+   3.08,
+   3.36,
+   "T"
+  ],
+  [
+   3.36,
+   3.43,
+   "F"
+  ],
+  [
+   3.43,
+   3.57,
+   "O"
+  ],
+  [
+   3.57,
+   3.76,
+   "M"
+  ],
+  [
+   3.76,
+   4.14,
+   "T"
+  ],
+  [
+   4.14,
+   4.31,
+   null
+  ],
+  [
+   4.31,
+   4.38,
+   "T"
+  ],
+  [
+   4.38,
+   4.45,
+   "T"
+  ],
+  [
+   4.45,
+   4.52,
+   "T"
+  ],
+  [
+   4.52,
+   4.6,
+   "M"
+  ],
+  [
+   4.6,
+   4.71,
+   "U"
+  ],
+  [
+   4.71,
+   4.78,
+   "O"
+  ],
+  [
+   4.78,
+   4.87,
+   "M"
+  ],
+  [
+   4.87,
+   4.96,
+   "T"
+  ],
+  [
+   4.96,
+   5.07,
+   "M"
+  ],
+  [
+   5.07,
+   5.14,
+   "T"
+  ],
+  [
+   5.14,
+   5.23,
+   "M"
+  ],
+  [
+   5.23,
+   5.72,
+   "T"
+  ],
+  [
+   5.72,
+   5.89,
+   null
+  ],
+  [
+   5.89,
+   6.3,
+   "T"
+  ],
+  [
+   6.3,
+   6.45,
+   "M"
+  ],
+  [
+   6.45,
+   6.6,
+   "T"
+  ],
+  [
+   6.6,
+   6.67,
+   "E"
+  ],
+  [
+   6.67,
+   6.88,
+   "U"
+  ],
+  [
+   6.88,
+   6.95,
+   "M"
+  ],
+  [
+   6.95,
+   7.02,
+   "E"
+  ],
+  [
+   7.02,
+   7.09,
+   "M"
+  ],
+  [
+   7.09,
+   7.41,
+   "U"
+  ],
+  [
+   7.41,
+   7.55,
+   "T"
+  ],
+  [
+   7.55,
+   7.64,
+   "M"
+  ],
+  [
+   7.64,
+   7.8,
+   "U"
+  ],
+  [
+   7.8,
+   8.01,
+   "T"
+  ],
+  [
+   8.01,
+   8.15,
+   null
+  ],
+  [
+   8.15,
+   8.34,
+   "T"
+  ],
+  [
+   8.34,
+   8.83,
+   "U"
+  ],
+  [
+   8.83,
+   8.9,
+   "T"
+  ],
+  [
+   8.9,
+   10.25,
+   null
+  ],
+  [
+   10.25,
+   10.42,
+   "T"
+  ],
+  [
+   10.42,
    11.09,
-   "T"
+   null
   ],
   [
    11.09,
-   11.27,
-   "O"
+   11.15,
+   "T"
   ],
   [
-   11.27,
-   11.69,
+   11.15,
+   11.49,
    "U"
   ],
   [
-   11.69,
-   11.83,
-   "T"
-  ],
-  [
-   11.83,
-   12.04,
-   "E"
-  ],
-  [
-   12.04,
-   13.25,
-   "T"
-  ],
-  [
-   13.25,
-   13.37,
+   11.49,
+   11.92,
    null
   ],
   [
-   13.37,
-   13.42,
+   11.92,
+   11.99,
    "T"
   ],
   [
-   13.42,
-   13.47,
+   11.99,
+   12.06,
+   "U"
+  ],
+  [
+   12.06,
+   12.13,
+   "T"
+  ],
+  [
+   12.13,
+   12.2,
+   "O"
+  ],
+  [
+   12.2,
+   12.55,
    "E"
   ],
   [
-   13.47,
-   13.61,
-   "A"
-  ],
-  [
-   13.61,
-   14.24,
+   12.55,
+   12.62,
    "T"
   ],
   [
-   14.24,
-   14.48,
+   12.62,
+   13.32,
+   "T"
+  ],
+  [
+   13.32,
+   13.39,
+   "E"
+  ],
+  [
+   13.39,
+   13.53,
+   "U"
+  ],
+  [
+   13.53,
+   13.6,
+   "E"
+  ],
+  [
+   13.6,
+   13.74,
+   "U"
+  ],
+  [
+   13.74,
+   13.88,
+   "T"
+  ],
+  [
+   13.88,
+   14.3,
+   "U"
+  ],
+  [
+   14.3,
+   14.44,
+   "T"
+  ],
+  [
+   14.44,
+   14.76,
    null
   ],
   [
-   14.48,
-   14.61,
+   14.76,
+   14.9,
    "T"
   ],
   [
-   14.61,
-   14.69,
+   14.9,
+   15.04,
+   null
+  ],
+  [
+   15.04,
+   15.08,
+   "T"
+  ],
+  [
+   15.08,
+   15.12,
+   "U"
+  ],
+  [
+   15.12,
+   15.33,
+   "T"
+  ],
+  [
+   15.33,
+   15.41,
    "M"
   ],
   [
-   14.69,
-   14.81,
+   15.41,
+   15.73,
    "U"
   ],
   [
-   14.81,
-   14.88,
-   "T"
-  ],
-  [
-   14.88,
-   14.95,
-   "E"
-  ],
-  [
-   14.95,
-   15.09,
-   "U"
-  ],
-  [
-   15.09,
-   15.16,
-   "T"
-  ],
-  [
-   15.16,
-   15.37,
-   "O"
-  ],
-  [
-   15.37,
-   15.44,
-   "T"
-  ],
-  [
-   15.44,
-   15.79,
-   "U"
-  ],
-  [
-   15.79,
+   15.73,
    15.87,
-   "M"
+   "T"
   ],
   [
    15.87,
-   15.97,
-   "A"
-  ],
-  [
-   15.97,
-   16.1,
+   15.95,
    "M"
   ],
   [
-   16.1,
-   16.34,
+   15.95,
+   16.09,
+   "U"
+  ],
+  [
+   16.09,
+   16.16,
    "T"
   ],
   [
-   16.34,
-   16.45,
+   16.16,
+   16.3,
+   "E"
+  ],
+  [
+   16.3,
+   16.37,
+   "T"
+  ],
+  [
+   16.37,
+   16.58,
+   "U"
+  ],
+  [
+   16.58,
+   16.72,
+   "F"
+  ],
+  [
+   16.72,
+   17.0,
+   "U"
+  ],
+  [
+   17.0,
+   17.21,
+   "T"
+  ],
+  [
+   17.21,
+   17.28,
+   "U"
+  ],
+  [
+   17.28,
+   17.35,
+   "E"
+  ],
+  [
+   17.35,
+   17.49,
+   "O"
+  ],
+  [
+   17.49,
+   17.56,
+   "T"
+  ],
+  [
+   17.56,
+   17.77,
    "M"
   ],
   [
-   16.45,
-   16.65,
+   17.77,
+   18.03,
    "T"
   ],
   [
-   16.65,
-   17.05,
+   18.03,
+   18.1,
+   "U"
+  ],
+  [
+   18.1,
+   18.52,
+   "T"
+  ],
+  [
+   18.52,
+   18.73,
+   "U"
+  ],
+  [
+   18.73,
+   18.87,
+   "T"
+  ],
+  [
+   18.87,
+   18.94,
+   "E"
+  ],
+  [
+   18.94,
+   19.01,
+   "O"
+  ],
+  [
+   19.01,
+   19.22,
+   "T"
+  ],
+  [
+   19.22,
+   19.57,
+   "M"
+  ],
+  [
+   19.57,
+   19.61,
+   "E"
+  ],
+  [
+   19.61,
+   19.72,
+   "O"
+  ],
+  [
+   19.72,
+   20.21,
+   "T"
+  ],
+  [
+   20.21,
+   20.64,
    null
   ],
   [
-   17.05,
-   17.09,
+   20.64,
+   20.81,
    "T"
   ],
   [
-   17.09,
-   17.27,
-   "E"
+   20.81,
+   20.89,
+   "M"
   ],
   [
-   17.27,
-   17.44,
+   20.89,
+   21.02,
    "T"
   ],
   [
-   17.44,
-   17.57,
-   "T"
-  ],
-  [
-   17.57,
-   17.71,
-   "T"
-  ],
-  [
-   17.71,
-   17.78,
+   21.02,
+   21.09,
    "F"
   ],
   [
-   17.78,
-   17.85,
+   21.09,
+   21.16,
    "O"
   ],
   [
-   17.85,
-   18.06,
-   "T"
-  ],
-  [
-   18.06,
-   18.14,
-   "M"
-  ],
-  [
-   18.14,
-   18.32,
-   "E"
-  ],
-  [
-   18.32,
-   18.39,
-   "F"
-  ],
-  [
-   18.39,
-   18.75,
-   "T"
-  ],
-  [
-   18.75,
-   18.98,
-   "M"
-  ],
-  [
-   18.98,
-   19.05,
-   "T"
-  ],
-  [
-   19.05,
-   19.13,
-   "M"
-  ],
-  [
-   19.13,
-   19.28,
-   "O"
-  ],
-  [
-   19.28,
-   19.37,
-   "M"
-  ],
-  [
-   19.37,
-   19.55,
+   21.16,
+   21.23,
    "U"
   ],
   [
-   19.55,
-   19.63,
-   "M"
-  ],
-  [
-   19.63,
-   19.82,
-   "E"
-  ],
-  [
-   19.82,
-   19.89,
+   21.23,
+   21.3,
    "T"
   ],
   [
-   19.89,
-   20.07,
-   "M"
-  ],
-  [
-   20.07,
-   20.26,
-   "O"
-  ],
-  [
-   20.26,
-   20.61,
-   "T"
-  ],
-  [
-   20.61,
-   20.68,
-   "O"
-  ],
-  [
-   20.68,
-   20.75,
-   "U"
-  ],
-  [
-   20.75,
-   21.17,
-   "T"
-  ],
-  [
-   21.17,
-   21.31,
-   "E"
-  ],
-  [
-   21.31,
+   21.3,
    21.38,
-   "O"
+   "M"
   ],
   [
    21.38,
-   21.66,
+   21.42,
+   "U"
+  ],
+  [
+   21.42,
+   21.46,
+   "T"
+  ],
+  [
+   21.46,
+   21.6,
+   "E"
+  ],
+  [
+   21.6,
+   21.69,
    "M"
   ],
   [
-   21.66,
-   21.84,
-   "A"
+   21.69,
+   25.35,
+   null
   ],
   [
-   21.84,
-   21.89,
-   "O"
-  ],
-  [
-   21.89,
-   22.07,
-   "U"
-  ],
-  [
-   22.07,
-   22.28,
-   "A"
-  ],
-  [
-   22.28,
-   22.35,
+   25.35,
+   25.42,
    "T"
   ],
   [
-   22.35,
-   22.42,
-   "O"
-  ],
-  [
-   22.42,
-   22.49,
-   "T"
-  ],
-  [
-   22.49,
-   22.56,
-   "E"
-  ],
-  [
-   22.56,
-   22.7,
-   "T"
-  ],
-  [
-   22.7,
-   22.78,
+   25.42,
+   25.49,
    "M"
   ],
   [
-   22.78,
-   23.06,
-   "A"
-  ],
-  [
-   23.06,
-   23.34,
-   "O"
-  ],
-  [
-   23.34,
-   23.41,
-   "T"
-  ],
-  [
-   23.41,
-   23.55,
+   25.49,
+   25.94,
    "U"
   ],
   [
-   23.55,
-   23.69,
-   "T"
-  ],
-  [
-   23.69,
-   23.76,
-   "F"
-  ],
-  [
-   23.76,
-   23.83,
-   "T"
-  ],
-  [
-   23.83,
-   23.97,
+   25.94,
+   26.01,
    "E"
   ],
   [
-   23.97,
-   24.04,
+   26.01,
+   26.35,
    "T"
   ],
   [
-   24.04,
-   24.11,
-   "F"
-  ],
-  [
-   24.11,
-   24.46,
-   "E"
-  ],
-  [
-   24.46,
-   24.53,
-   "T"
-  ],
-  [
-   24.53,
-   24.88,
-   "A"
-  ],
-  [
-   24.88,
-   24.95,
-   "T"
-  ],
-  [
-   24.95,
-   25.16,
-   "O"
-  ],
-  [
-   25.16,
-   25.3,
-   "U"
-  ],
-  [
-   25.3,
-   25.37,
-   "E"
-  ],
-  [
-   25.37,
-   25.51,
-   "O"
-  ],
-  [
-   25.51,
-   25.86,
-   "M"
-  ],
-  [
-   25.86,
-   25.93,
-   "T"
-  ],
-  [
-   25.93,
-   26.13,
-   "U"
-  ],
-  [
-   26.13,
-   26.2,
-   "T"
-  ],
-  [
-   26.2,
-   26.27,
-   "O"
-  ],
-  [
-   26.27,
-   26.34,
-   "T"
-  ],
-  [
-   26.34,
+   26.35,
    26.41,
-   "O"
+   "F"
   ],
   [
    26.41,
-   26.48,
-   "T"
-  ],
-  [
-   26.48,
-   26.55,
-   "O"
-  ],
-  [
-   26.55,
-   26.62,
-   "U"
-  ],
-  [
-   26.62,
-   26.69,
-   "T"
-  ],
-  [
-   26.69,
-   26.77,
-   "M"
-  ],
-  [
-   26.77,
-   27.15,
-   "E"
-  ],
-  [
-   27.15,
-   27.24,
-   "M"
-  ],
-  [
-   27.24,
-   27.71,
-   "T"
-  ],
-  [
-   27.71,
-   27.98,
+   26.88,
    null
   ],
   [
-   27.98,
-   28.15,
+   26.88,
+   26.95,
    "T"
   ],
   [
-   28.15,
-   28.55,
-   "M"
-  ],
-  [
-   28.55,
-   29.03,
-   "E"
-  ],
-  [
-   29.03,
-   29.15,
-   "M"
-  ],
-  [
-   29.15,
-   29.36,
-   "E"
-  ],
-  [
-   29.36,
-   29.43,
-   "O"
-  ],
-  [
-   29.43,
-   29.85,
-   "T"
-  ],
-  [
-   29.85,
-   30.06,
-   "F"
-  ],
-  [
-   30.06,
-   30.54,
-   "M"
-  ],
-  [
-   30.54,
-   31.16,
-   "T"
-  ],
-  [
-   31.16,
-   31.37,
-   "E"
-  ],
-  [
-   31.37,
-   31.51,
+   26.95,
+   27.22,
    "U"
   ],
   [
-   31.51,
-   32.0,
+   27.22,
+   27.29,
+   "T"
+  ],
+  [
+   27.29,
+   27.43,
+   "E"
+  ],
+  [
+   27.43,
+   27.57,
+   "U"
+  ],
+  [
+   27.57,
+   27.64,
+   "T"
+  ],
+  [
+   27.64,
+   27.71,
+   "U"
+  ],
+  [
+   27.71,
+   27.79,
+   "M"
+  ],
+  [
+   27.79,
+   27.97,
+   "U"
+  ],
+  [
+   27.97,
+   28.05,
+   "M"
+  ],
+  [
+   28.05,
+   28.21,
+   "T"
+  ],
+  [
+   28.21,
+   28.35,
+   "U"
+  ],
+  [
+   28.35,
+   28.98,
+   "T"
+  ],
+  [
+   28.98,
+   29.26,
+   "E"
+  ],
+  [
+   29.26,
+   30.28,
+   "T"
+  ],
+  [
+   30.28,
+   30.53,
+   "U"
+  ],
+  [
+   30.53,
+   30.61,
+   "M"
+  ],
+  [
+   30.61,
+   30.83,
+   "U"
+  ],
+  [
+   30.83,
+   30.97,
+   "T"
+  ],
+  [
+   30.97,
+   31.04,
+   "F"
+  ],
+  [
+   31.04,
+   31.25,
+   "T"
+  ],
+  [
+   31.25,
+   31.44,
+   null
+  ],
+  [
+   31.44,
+   31.49,
+   "T"
+  ],
+  [
+   31.49,
+   31.75,
+   "E"
+  ],
+  [
+   31.75,
+   31.82,
    "A"
   ],
   [
-   32.0,
-   32.28,
-   "E"
-  ],
-  [
-   32.28,
-   32.35,
-   "O"
-  ],
-  [
-   32.35,
-   32.7,
-   "F"
-  ],
-  [
-   32.7,
-   34.41,
-   "T"
-  ],
-  [
-   34.41,
-   34.62,
-   null
-  ],
-  [
-   34.62,
-   34.7,
-   "T"
-  ],
-  [
-   34.7,
-   34.8,
+   31.82,
+   31.9,
    "M"
   ],
   [
-   34.8,
-   34.84,
+   31.9,
+   32.03,
    "E"
   ],
   [
-   34.84,
-   34.95,
+   32.03,
+   32.17,
+   "U"
+  ],
+  [
+   32.17,
+   32.24,
+   "O"
+  ],
+  [
+   32.24,
+   32.31,
    "T"
   ],
   [
-   34.95,
-   35.02,
-   "F"
+   32.31,
+   32.45,
+   "E"
   ],
   [
-   35.02,
+   32.45,
+   32.52,
+   "U"
+  ],
+  [
+   32.52,
+   32.6,
+   "M"
+  ],
+  [
+   32.6,
+   32.78,
+   "T"
+  ],
+  [
+   32.78,
+   32.85,
+   "O"
+  ],
+  [
+   32.85,
+   32.97,
+   "U"
+  ],
+  [
+   32.97,
+   33.02,
+   "O"
+  ],
+  [
+   33.02,
+   33.2,
+   "E"
+  ],
+  [
+   33.2,
+   33.48,
+   "T"
+  ],
+  [
+   33.48,
+   33.58,
+   "M"
+  ],
+  [
+   33.58,
+   33.82,
+   "T"
+  ],
+  [
+   33.82,
+   34.06,
+   null
+  ],
+  [
+   34.06,
+   34.31,
+   "T"
+  ],
+  [
+   34.31,
+   34.39,
+   "M"
+  ],
+  [
+   34.39,
+   34.44,
+   "U"
+  ],
+  [
+   34.44,
+   34.55,
+   "T"
+  ],
+  [
+   34.55,
+   34.62,
+   "O"
+  ],
+  [
+   34.62,
+   34.69,
+   "U"
+  ],
+  [
+   34.69,
+   34.76,
+   "O"
+  ],
+  [
+   34.76,
+   34.84,
+   "M"
+  ],
+  [
+   34.84,
+   34.97,
+   "U"
+  ],
+  [
+   34.97,
+   35.03,
+   "M"
+  ],
+  [
+   35.03,
    35.09,
    "T"
   ],
   [
    35.09,
-   35.16,
-   "F"
+   35.17,
+   "M"
   ],
   [
-   35.16,
-   35.23,
+   35.17,
+   35.27,
+   "T"
+  ],
+  [
+   35.27,
+   35.41,
    "U"
   ],
   [
-   35.23,
-   35.3,
-   "F"
-  ],
-  [
-   35.3,
-   35.42,
+   35.41,
+   35.49,
    "M"
   ],
   [
-   35.42,
-   35.74,
+   35.49,
+   35.77,
    "T"
   ],
   [
-   35.74,
-   35.91,
+   35.77,
+   35.88,
    "M"
   ],
   [
-   35.91,
-   36.22,
+   35.88,
+   35.94,
    "T"
   ],
   [
-   36.22,
-   36.29,
+   35.94,
+   35.99,
+   "A"
+  ],
+  [
+   35.99,
+   36.06,
+   "T"
+  ],
+  [
+   36.06,
+   36.13,
+   "E"
+  ],
+  [
+   36.13,
+   36.34,
+   "U"
+  ],
+  [
+   36.34,
+   36.55,
    "O"
   ],
   [
-   36.29,
-   36.43,
-   "F"
-  ],
-  [
-   36.43,
-   36.64,
-   "T"
-  ],
-  [
-   36.64,
-   37.17,
-   null
-  ],
-  [
-   37.17,
-   37.23,
-   "T"
-  ],
-  [
-   37.23,
-   37.29,
+   36.55,
+   36.69,
    "E"
   ],
   [
-   37.29,
-   37.36,
+   36.69,
+   37.18,
    "T"
   ],
   [
-   37.36,
-   37.44,
-   "M"
-  ],
-  [
-   37.44,
-   37.56,
+   37.18,
+   37.32,
    "E"
   ],
   [
-   37.56,
-   37.73,
+   37.32,
+   37.46,
+   "T"
+  ],
+  [
+   37.46,
+   37.58,
    "M"
   ],
   [
+   37.58,
    37.73,
-   37.86,
    "T"
   ],
   [
-   37.86,
-   38.68,
+   37.73,
+   37.94,
    null
   ],
   [
-   38.68,
-   38.79,
+   37.94,
+   38.06,
    "T"
   ],
   [
-   38.79,
+   38.06,
+   38.27,
+   "E"
+  ],
+  [
+   38.27,
+   38.35,
+   "M"
+  ],
+  [
+   38.35,
+   38.52,
+   "T"
+  ],
+  [
+   38.52,
    38.8,
+   "E"
+  ],
+  [
+   38.8,
+   38.87,
+   "T"
+  ],
+  [
+   38.87,
+   39.76,
+   null
+  ],
+  [
+   39.76,
+   39.84,
+   "T"
+  ],
+  [
+   39.84,
+   39.92,
+   "M"
+  ],
+  [
+   39.92,
+   39.98,
+   "E"
+  ],
+  [
+   39.98,
+   40.03,
+   "O"
+  ],
+  [
+   40.03,
+   40.12,
+   "M"
+  ],
+  [
+   40.12,
+   40.18,
+   "T"
+  ],
+  [
+   40.18,
+   40.31,
+   "F"
+  ],
+  [
+   40.31,
+   40.58,
+   "T"
+  ],
+  [
+   40.58,
+   40.67,
+   "M"
+  ],
+  [
+   40.67,
+   42.25,
+   null
+  ],
+  [
+   42.25,
+   42.3,
+   "T"
+  ],
+  [
+   42.3,
+   42.34,
+   "F"
+  ],
+  [
+   42.34,
+   42.41,
+   "T"
+  ],
+  [
+   42.41,
+   42.69,
+   "M"
+  ],
+  [
+   42.69,
+   43.3,
+   null
+  ],
+  [
+   43.3,
+   43.77,
+   "T"
+  ],
+  [
+   43.77,
+   43.98,
+   "F"
+  ],
+  [
+   43.98,
+   44.12,
+   "T"
+  ],
+  [
+   44.12,
+   44.54,
+   "M"
+  ],
+  [
+   44.54,
+   44.75,
+   "T"
+  ],
+  [
+   44.75,
+   45.03,
+   "F"
+  ],
+  [
+   45.03,
+   45.1,
+   "O"
+  ],
+  [
+   45.1,
+   45.17,
+   "U"
+  ],
+  [
+   45.17,
+   45.63,
+   null
+  ],
+  [
+   45.63,
+   46.15,
+   "T"
+  ],
+  [
+   46.15,
+   46.99,
+   null
+  ],
+  [
+   46.99,
+   47.31,
+   "T"
+  ],
+  [
+   47.31,
+   47.48,
+   null
+  ],
+  [
+   47.48,
+   48.41,
+   "T"
+  ],
+  [
+   48.41,
+   48.67,
+   "M"
+  ],
+  [
+   48.67,
+   48.82,
+   "T"
+  ],
+  [
+   48.82,
+   48.89,
+   "E"
+  ],
+  [
+   48.89,
+   49.0,
+   "M"
+  ],
+  [
+   49.0,
+   49.21,
+   "T"
+  ],
+  [
+   49.21,
+   49.23,
+   "M"
+  ],
+  [
+   49.23,
+   49.3,
+   "T"
+  ],
+  [
+   49.3,
+   49.47,
+   "M"
+  ],
+  [
+   49.47,
+   49.59,
+   "T"
+  ],
+  [
+   49.59,
+   49.78,
+   "M"
+  ],
+  [
+   49.78,
+   49.86,
+   "T"
+  ],
+  [
+   49.86,
+   49.99,
+   null
+  ],
+  [
+   49.99,
+   50.27,
+   "T"
+  ],
+  [
+   50.27,
+   50.48,
+   "O"
+  ],
+  [
+   50.48,
+   50.55,
+   "E"
+  ],
+  [
+   50.55,
+   50.71,
+   "M"
+  ],
+  [
+   50.71,
+   51.17,
+   null
+  ],
+  [
+   51.17,
+   51.38,
+   "T"
+  ],
+  [
+   51.38,
+   51.66,
+   "E"
+  ],
+  [
+   51.66,
+   51.73,
+   "T"
+  ],
+  [
+   51.73,
+   51.8,
+   "E"
+  ],
+  [
+   51.8,
+   51.94,
+   "T"
+  ],
+  [
+   51.94,
+   52.07,
+   "M"
+  ],
+  [
+   52.07,
+   52.29,
+   "T"
+  ],
+  [
+   52.29,
+   52.49,
+   "M"
+  ],
+  [
+   52.49,
+   52.81,
+   "T"
+  ],
+  [
+   52.81,
+   52.94,
+   null
+  ],
+  [
+   52.94,
+   53.51,
+   "T"
+  ],
+  [
+   53.51,
+   54.52,
+   "M"
+  ],
+  [
+   54.52,
+   54.65,
+   "F"
+  ],
+  [
+   54.65,
+   54.86,
+   "T"
+  ],
+  [
+   54.86,
+   55.07,
+   "O"
+  ],
+  [
+   55.07,
+   55.21,
+   "T"
+  ],
+  [
+   55.21,
+   55.28,
+   "O"
+  ],
+  [
+   55.28,
+   55.42,
+   "E"
+  ],
+  [
+   55.42,
+   55.49,
+   "O"
+  ],
+  [
+   55.49,
+   55.98,
+   "T"
+  ],
+  [
+   55.98,
+   56.06,
+   "M"
+  ],
+  [
+   56.06,
+   56.26,
+   "U"
+  ],
+  [
+   56.26,
+   56.4,
+   "O"
+  ],
+  [
+   56.4,
+   56.54,
+   "T"
+  ],
+  [
+   56.54,
+   56.68,
+   "A"
+  ],
+  [
+   56.68,
+   56.75,
+   "E"
+  ],
+  [
+   56.75,
+   56.83,
+   "M"
+  ],
+  [
+   56.83,
+   57.05,
+   "T"
+  ],
+  [
+   57.05,
+   57.12,
+   "E"
+  ],
+  [
+   57.12,
+   57.26,
+   "O"
+  ],
+  [
+   57.26,
+   57.33,
+   "A"
+  ],
+  [
+   57.33,
+   58.03,
+   "T"
+  ],
+  [
+   58.03,
+   58.11,
+   "M"
+  ],
+  [
+   58.11,
+   58.2,
+   "E"
+  ],
+  [
+   58.2,
+   58.41,
+   "U"
+  ],
+  [
+   58.41,
+   58.48,
+   "O"
+  ],
+  [
+   58.48,
+   58.55,
+   "U"
+  ],
+  [
+   58.55,
+   58.62,
+   "T"
+  ],
+  [
+   58.62,
+   58.69,
+   "O"
+  ],
+  [
+   58.69,
+   58.76,
+   "T"
+  ],
+  [
+   58.76,
+   58.92,
+   null
+  ],
+  [
+   58.92,
+   58.98,
+   "T"
+  ],
+  [
+   58.98,
+   59.11,
+   "E"
+  ],
+  [
+   59.11,
+   59.19,
+   "M"
+  ],
+  [
+   59.19,
+   59.56,
+   "T"
+  ],
+  [
+   59.56,
+   59.92,
+   null
+  ],
+  [
+   59.92,
+   60.42,
+   "T"
+  ],
+  [
+   60.42,
+   60.77,
+   "E"
+  ],
+  [
+   60.77,
+   60.84,
+   "F"
+  ],
+  [
+   60.84,
+   60.91,
+   "E"
+  ],
+  [
+   60.91,
+   61.05,
+   "O"
+  ],
+  [
+   61.05,
+   61.19,
+   "U"
+  ],
+  [
+   61.19,
+   61.33,
+   null
+  ],
+  [
+   61.33,
+   61.41,
+   "T"
+  ],
+  [
+   61.41,
+   61.52,
+   "M"
+  ],
+  [
+   61.52,
+   61.61,
+   "U"
+  ],
+  [
+   61.61,
+   61.75,
+   "T"
+  ],
+  [
+   61.75,
+   63.28,
+   null
+  ],
+  [
+   63.28,
+   63.75,
+   "T"
+  ],
+  [
+   63.75,
+   63.89,
+   "E"
+  ],
+  [
+   63.89,
+   64.8,
+   "T"
+  ],
+  [
+   64.8,
+   65.15,
+   "U"
+  ],
+  [
+   65.15,
+   65.23,
+   "M"
+  ],
+  [
+   65.23,
+   65.31,
+   "T"
+  ],
+  [
+   65.31,
+   65.38,
+   "M"
+  ],
+  [
+   65.38,
+   65.47,
+   "U"
+  ],
+  [
+   65.47,
+   65.75,
+   "O"
+  ],
+  [
+   65.75,
+   65.82,
+   "F"
+  ],
+  [
+   65.82,
+   65.89,
+   "T"
+  ],
+  [
+   65.89,
+   66.03,
+   "E"
+  ],
+  [
+   66.03,
+   66.17,
+   "U"
+  ],
+  [
+   66.17,
+   66.24,
+   "F"
+  ],
+  [
+   66.24,
+   66.38,
+   "T"
+  ],
+  [
+   66.38,
+   66.69,
+   null
+  ],
+  [
+   66.69,
+   66.84,
+   "T"
+  ],
+  [
+   66.84,
+   66.96,
+   null
+  ],
+  [
+   66.96,
+   67.02,
+   "T"
+  ],
+  [
+   67.02,
+   67.07,
+   "O"
+  ],
+  [
+   67.07,
+   67.22,
+   "M"
+  ],
+  [
+   67.22,
+   67.46,
+   "T"
+  ],
+  [
+   67.46,
+   67.67,
+   "U"
+  ],
+  [
+   67.67,
+   67.95,
+   "T"
+  ],
+  [
+   67.95,
+   68.05,
+   "M"
+  ],
+  [
+   68.05,
+   68.24,
+   "T"
+  ],
+  [
+   68.24,
+   68.8,
+   "E"
+  ],
+  [
+   68.8,
+   68.88,
+   "M"
+  ],
+  [
+   68.88,
+   69.12,
+   "E"
+  ],
+  [
+   69.12,
+   69.2,
+   "M"
+  ],
+  [
+   69.2,
+   69.52,
+   "U"
+  ],
+  [
+   69.52,
+   69.59,
+   "F"
+  ],
+  [
+   69.59,
+   69.66,
+   "T"
+  ],
+  [
+   69.66,
+   69.73,
+   "U"
+  ],
+  [
+   69.73,
+   69.9,
+   "M"
+  ],
+  [
+   69.9,
+   70.13,
+   "U"
+  ],
+  [
+   70.13,
+   70.15,
+   "M"
+  ],
+  [
+   70.15,
+   70.22,
+   "T"
+  ],
+  [
+   70.22,
+   70.28,
+   "M"
+  ],
+  [
+   70.28,
+   70.38,
+   "U"
+  ],
+  [
+   70.38,
+   70.44,
+   "M"
+  ],
+  [
+   70.44,
+   70.52,
+   "A"
+  ],
+  [
+   70.52,
+   70.62,
+   "M"
+  ],
+  [
+   70.62,
+   70.82,
+   "T"
+  ],
+  [
+   70.82,
+   71.07,
    null
   ]
  ],
@@ -2652,7 +3444,7 @@
    "poste": "ingé son",
    "controle": "mots à une vitesse possible",
    "ok": true,
-   "detail": "4 mot(s) trop courts",
+   "detail": "1 mot(s) trop courts",
    "revoir": false
   },
   {
@@ -2673,28 +3465,28 @@
    "poste": "ingé son",
    "controle": "deux transcriptions d'accord",
    "ok": true,
-   "detail": "84 % de mots identiques, 0 doute(s), 0 corrigé(s)",
-   "revoir": false
-  },
-  {
-   "poste": "ingé son",
-   "controle": "sous-titres écrits par le créateur relus",
-   "ok": true,
-   "detail": "67 % des lettres entendues écrites à l'écran, 1 doute(s), 0 mot(s) corrigé(s)",
+   "detail": "66 % de mots identiques, 6 doute(s), 5 tranché(s) par une 3e écoute, 4 corrigé(s)",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "témoin image (qui parle dans l'original)",
    "ok": true,
-   "detail": "26/26 phrases lisibles (Gemini (vidéo entière), visages, silhouettes (SAM 2), mouvements)",
+   "detail": "14/14 phrases lisibles (Gemini (vidéo entière), silhouettes (SAM 2), mouvements)",
    "revoir": false
   },
   {
    "poste": "casting voix",
-   "controle": "plusieurs personnages joués par la même voix",
+   "controle": "le son et l'image sont d'accord",
    "ok": true,
-   "detail": "8 personnages vus dans l'original",
+   "detail": "14 % de désaccord",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "parole répartie entre les personnages",
+   "ok": true,
+   "detail": "2 voix, la plus bavarde dit 66 %",
    "revoir": false
   },
   {
@@ -2715,7 +3507,7 @@
    "poste": "scripte",
    "controle": "autant de personnages que de voix",
    "ok": true,
-   "detail": "8 voix, 3 personnage(s)",
+   "detail": "2 voix, 2 personnage(s)",
    "revoir": false
   },
   {
@@ -2757,7 +3549,7 @@
    "poste": "casting voix",
    "controle": "dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage)",
    "ok": true,
-   "detail": "2 réplique(s) remise(s) sur la bonne voix (corrigé) : réplique 7 (Putain. Putain.) -> presentateur (écart 0.22) ; réplique 2 (Non.) -> invite (écart 0.13)",
+   "detail": "toutes à leur place (voix 0.19)",
    "revoir": false
   },
   {
@@ -2778,321 +3570,200 @@
    "poste": "fiche de tournage",
    "controle": "contrôle 3 : image de l'original, puis règles",
    "ok": true,
-   "detail": "envoyee genre : f -> h (vu dans la vidéo d'origine) (corrigé)",
+   "detail": "invite genre : f -> h (vu dans la vidéo d'origine); presentateur genre : h -> f (vu dans la vidéo d'origine) (corrigé)",
    "revoir": false
   }
  ],
  "_fiche": {
-  "lieu": "classe",
-  "lieu_precis": "bright modern classroom with wooden desks and student chairs",
+  "lieu": "voiture",
+  "lieu_precis": "dark car interior at night with dashboard lights",
   "interieur": true,
-  "moment": "jour",
+  "moment": "nuit",
   "meteo": "",
   "occasion": "",
-  "ambiance": "dispute",
+  "ambiance": "gene",
   "niveau": "moyen",
   "details": [
-   "wooden classroom desks",
-   "whiteboard on wall",
-   "notebooks and pens"
+   "steering wheel",
+   "car dashboard",
+   "rearview mirror"
   ],
-  "lumiere": "bright indoor overhead ceiling lights",
+  "lumiere": "dim dashboard glow and streetlights",
   "panneaux": [],
   "ecran_tel": "",
   "animations": [],
   "personnages": {
-   "envoyee": {
-    "genre": "h",
-    "age": 28,
-    "corpulence": "mince",
-    "taille": "moyen",
-    "cheveux": "long",
-    "c_cheveux": "noir",
-    "barbe": "aucune",
-    "lunettes": false,
-    "tenue": "normale",
-    "haut": "blouson",
-    "c_haut": "noir",
-    "etat_tenue": []
-   },
    "invite": {
     "genre": "h",
     "age": 25,
     "corpulence": "moyen",
     "taille": "moyen",
-    "cheveux": "boucles",
+    "cheveux": "tresses",
     "c_cheveux": "noir",
-    "barbe": "trois_jours",
+    "barbe": "aucune",
     "lunettes": false,
     "tenue": "normale",
-    "haut": "blouson",
-    "c_haut": "noir",
+    "haut": "debardeur",
+    "c_haut": "rose",
     "etat_tenue": []
    },
    "presentateur": {
-    "genre": "h",
-    "age": 35,
-    "corpulence": "moyen",
+    "genre": "f",
+    "age": 16,
+    "corpulence": "mince",
     "taille": "moyen",
     "cheveux": "court",
     "c_cheveux": "noir",
-    "barbe": "trois_jours",
+    "barbe": "aucune",
     "lunettes": false,
     "tenue": "normale",
-    "haut": "col_roule",
+    "haut": "tshirt",
     "c_haut": "noir",
     "etat_tenue": []
    }
   },
   "repliques": {
    "0": {
-    "emotion": "neutre",
+    "emotion": "fatigue",
     "intensite": 1,
-    "geste": "explique",
-    "cible": "autre"
+    "geste": "volant"
    },
    "1": {
-    "emotion": "choc",
-    "intensite": 2,
-    "signe": "etoiles"
+    "emotion": "sceptique",
+    "intensite": 1,
+    "geste": "volant"
    },
    "2": {
-    "emotion": "cri",
-    "intensite": 3,
-    "geste": "desespoir"
+    "emotion": "reflechit",
+    "intensite": 1,
+    "geste": "volant"
    },
    "3": {
-    "emotion": "cri",
-    "intensite": 2,
-    "geste": "stop",
-    "cible": "autre"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "volant"
    },
    "4": {
-    "emotion": "cri",
-    "intensite": 2
+    "intensite": 2,
+    "geste": "volant"
    },
    "5": {
-    "emotion": "cri",
-    "intensite": 3
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "volant"
    },
    "6": {
-    "emotion": "colere",
+    "emotion": "gene",
     "intensite": 2,
-    "geste": "gratte_tete",
-    "signe": "veine"
+    "geste": "volant"
    },
    "7": {
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "gratte_tete",
-    "signe": "veine"
+    "emotion": "blase",
+    "intensite": 1,
+    "geste": "volant"
    },
    "8": {
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "bras_ouverts",
-    "cible": "autre"
+    "emotion": "fier",
+    "intensite": 2,
+    "geste": "volant"
    },
    "9": {
-    "emotion": "neutre",
+    "emotion": "reflechit",
     "intensite": 1,
-    "geste": "explique"
+    "geste": "volant"
    },
    "10": {
-    "emotion": "blase",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": "haussement"
+    "geste": "volant"
    },
    "11": {
-    "emotion": "blase",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": "pointe_d"
+    "geste": "volant"
    },
    "12": {
-    "emotion": "colere",
-    "intensite": 3,
-    "geste": "stop",
-    "signe": "fumee_oreilles"
+    "emotion": "panique",
+    "intensite": 2,
+    "geste": "volant"
    },
    "13": {
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "pointe_d",
-    "signe": "veine"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "volant"
    },
    "14": {
-    "emotion": "sceptique",
-    "intensite": 2,
-    "geste": "bras_ouverts",
+    "emotion": "choc",
+    "intensite": 3,
+    "geste": "pointe_d",
     "cible": "autre"
    },
    "15": {
-    "emotion": "sceptique",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": "haussement"
-   },
-   "16": {
-    "emotion": "panique",
-    "intensite": 2,
-    "geste": "desespoir",
-    "signe": "goutte"
-   },
-   "17": {
-    "emotion": "panique",
-    "intensite": 2
-   },
-   "18": {
-    "emotion": "blase",
-    "intensite": 1,
-    "geste": "haussement",
-    "signe": "nuage",
-    "cible": "autre"
-   },
-   "19": {
-    "emotion": "sceptique",
-    "intensite": 1,
-    "geste": "menton"
+    "geste": "volant"
    }
   },
   "reactions": [
    {
-    "n": 0,
-    "qui": "invite",
-    "mot": "dentiste",
-    "reaction": "choque"
-   },
-   {
-    "n": 9,
+    "n": 4,
     "qui": "presentateur",
-    "mot": "après-midi",
+    "mot": "médecine",
     "reaction": "choque"
    },
    {
-    "n": 12,
-    "qui": "invite",
-    "mot": "Jawad",
-    "reaction": "gene"
+    "n": 14,
+    "qui": "presentateur",
+    "mot": "sperme",
+    "reaction": "yeux_au_ciel"
    }
   ],
   "source": "video",
-  "controles": 1
+  "controles": 2
  },
  "_decors_semi": [],
- "_decors_cles": {},
  "_voix_hz": {
-  "presentateur": 240,
-  "invite": 171,
-  "envoyee": 279
- },
- "_voix_genre": {
-  "presentateur": "f"
+  "presentateur": 202,
+  "invite": 169
  },
  "_voix_timbre": {
-  "presentateur": 1077,
-  "invite": 957,
-  "envoyee": 1009
+  "presentateur": 927,
+  "invite": 987
  },
  "_voix_mesuree": [
   "presentateur",
-  "invite",
-  "envoyee"
+  "invite"
  ],
  "_voix_ina": {
   "presentateur": "f",
   "invite": "h"
  },
  "_voix_vtl": {
-  "presentateur": 16.14,
-  "invite": 17.92,
-  "envoyee": 16.7
+  "presentateur": 16.75,
+  "invite": 17.12
  },
  "_voix_vtl_genre": {
-  "presentateur": "f",
-  "invite": "h",
-  "envoyee": "h"
+  "presentateur": "h",
+  "invite": "h"
  },
  "_voix_timbre_genre": {
-  "invite": "h",
-  "envoyee": "h"
+  "presentateur": "h",
+  "invite": "h"
+ },
+ "_voix_genre": {
+  "invite": "h"
  },
  "_casting_final": {
   "presentateur": {
    "fiche": {
     "genre": "f",
-    "age": 35,
-    "corpulence": 0.32,
+    "age": 16,
+    "corpulence": 0.12,
     "taille": 0.97,
     "peau": [
-     130,
-     86,
-     58
-    ],
-    "visage": "carre",
-    "iris": [
-     80,
-     130,
-     90
-    ],
-    "yeux": 1.0185047545769381,
-    "nez": "fin",
-    "levres": 1.1411957800819093,
-    "sourcils": 1.1396784096860453,
-    "cheveux": "long",
-    "c_cheveux": [
-     45,
-     33,
-     29
-    ],
-    "barbe": "",
-    "lunettes": "",
-    "maquillage": true
-   },
-   "costume": {
-    "haut": "blouson",
-    "c_haut": [
-     40,
-     40,
+     96,
+     64,
      46
-    ],
-    "motif": "uni",
-    "bas": "jean",
-    "c_bas": [
-     70,
-     100,
-     150
-    ],
-    "chaussures": "baskets",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [
-     "collier"
-    ],
-    "c_motif": [
-     28,
-     28,
-     33
-    ],
-    "cheveux": "long",
-    "c_cheveux": [
-     45,
-     33,
-     29
-    ]
-   }
-  },
-  "envoyee": {
-   "fiche": {
-    "genre": "h",
-    "age": 28,
-    "corpulence": 0.12,
-    "taille": 1.04,
-    "peau": [
-     255,
-     226,
-     200
     ],
     "visage": "rond",
     "iris": [
@@ -3100,26 +3771,26 @@
      120,
      110
     ],
-    "yeux": 0.9124216609758802,
-    "nez": "droit",
-    "levres": 1.1558344356647883,
-    "sourcils": 1.2257069366379396,
-    "cheveux": "raie",
+    "yeux": 0.9184491089565437,
+    "nez": "rond",
+    "levres": 1.1894778871328386,
+    "sourcils": 1.1046712261532707,
+    "cheveux": "tresses",
     "c_cheveux": [
-     56,
-     42,
-     36
+     70,
+     45,
+     32
     ],
-    "barbe": "moustache",
+    "barbe": "",
     "lunettes": "",
     "maquillage": false
    },
    "costume": {
     "haut": "debardeur",
     "c_haut": [
+     220,
      60,
-     110,
-     200
+     60
     ],
     "motif": "uni",
     "bas": "pantalon",
@@ -3128,25 +3799,23 @@
      100,
      150
     ],
-    "chaussures": "baskets",
+    "chaussures": "ville",
     "c_chaussures": [
      240,
      240,
      240
     ],
-    "details": [
-     "bracelet"
-    ],
+    "details": [],
     "c_motif": [
+     158,
      43,
-     79,
-     144
+     43
     ],
-    "cheveux": "carre",
+    "cheveux": "tresses",
     "c_cheveux": [
-     56,
-     42,
-     36
+     70,
+     45,
+     32
     ]
    }
   },
@@ -3157,96 +3826,81 @@
     "corpulence": 0.32,
     "taille": 1.04,
     "peau": [
-     255,
-     226,
-     200
+     234,
+     186,
+     146
     ],
-    "visage": "carre",
+    "visage": "rond",
     "iris": [
-     120,
-     120,
-     110
+     60,
+     110,
+     150
     ],
-    "yeux": 1.043205224483861,
-    "nez": "fort",
-    "levres": 0.9169152195984127,
-    "sourcils": 1.460154102653174,
+    "yeux": 0.9086776661135255,
+    "nez": "rond",
+    "levres": 0.9252711281726893,
+    "sourcils": 1.087362003753273,
     "cheveux": "court",
     "c_cheveux": [
-     56,
-     44,
-     38
+     70,
+     45,
+     32
     ],
     "barbe": "trois_jours",
     "lunettes": "",
     "maquillage": false
    },
    "costume": {
-    "haut": "tshirt",
+    "haut": "chemise",
     "c_haut": [
-     246,
-     246,
-     246
+     40,
+     40,
+     46
     ],
     "motif": "uni",
-    "bas": "jogging",
+    "bas": "pantalon",
     "c_bas": [
      70,
      100,
      150
     ],
-    "chaussures": "baskets",
+    "chaussures": "ville",
     "c_chaussures": [
      240,
      240,
      240
     ],
-    "details": [
-     "lunettes_soleil"
-    ],
-    "chapeau": "casquette",
-    "c_chapeau": [
-     60,
-     60,
-     70
-    ],
+    "details": [],
     "c_motif": [
-     177,
-     177,
-     177
+     28,
+     28,
+     33
     ],
     "cheveux": "court",
     "c_cheveux": [
-     56,
-     44,
-     38
+     70,
+     45,
+     32
     ]
    }
   }
  },
  "_type_couverture": "chute",
  "realisation": {
-  "moment": "jour",
+  "moment": "nuit",
   "lieux": [
-   "classe"
+   "voiture"
   ],
   "gags": [
-   "POST-IT: 'ABSENT'",
-   "AFFICHE: 'CALENDRIER SCOLAIRE'"
+   "SOS Secondes"
   ],
-  "ambiances": [
-   "poussiere"
-  ],
+  "ambiances": [],
   "source": "auteur+image",
   "tenues": {
-   "presentateur": "blouson",
-   "envoyee": "debardeur",
-   "invite": "tshirt"
+   "presentateur": "debardeur",
+   "invite": "chemise"
   },
   "plans": [
-   "large/fixe",
-   "large/fixe",
-   "large/fixe",
    "large/fixe",
    "large/fixe",
    "large/fixe",
@@ -3267,12 +3921,10 @@
   ]
  },
  "_recette": {
-  "lieu": "classe",
+  "lieu": "voiture",
   "animal": false,
-  "persos": 3,
+  "persos": 2,
   "partie": false
  },
- "_controles_sautes": [
-  "qui parle d'après l'image de l'original (image illisible)"
- ]
+ "_controles_sautes": []
 }
