@@ -1,83 +1,121 @@
-Modal : 6.56 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 6.43 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7673546458624232737) : on passe directement à la suite
-Chaîne : vidéo 5/10 lancée
-  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : bar (dimly lit cozy rustic bar counter with drinks and ), soir, chaud, ambiance fete, niveau modeste, bruits entendus : glass
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit)
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7662795224770465057) : on passe directement à la suite
+Chaîne : vidéo 4/10 lancée
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : rue (quiet suburban street roadside next to driver car ), jour, chaud, ambiance dispute, niveau moyen, bruits entendus : glass, scream
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> game console and controllers by the TV (cité dans le dialogue ou entendu); décor : — -> school books and notebooks on a desk (cité dans le dialogue ou entendu) (corrigé)
+    correction : décor : — -> game console and controllers by the TV (cité dans le dialogue ou entendu)
+    correction : décor : — -> school books and notebooks on a desk (cité dans le dialogue ou entendu)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-Sketch : « LA CANICULE EN 2026 », 25 répliques
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 707/978 [00:00<00:00, 6993.87it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7029.84it/s]
-  Grounding DINO : 40 images regardées, jusqu'à 2 personne(s) ensemble
-  décor semi-réaliste 0 (cadré ×1.60, pieds au sol) : [semi] small modest dimly lit cozy rustic bar counter with d
+Essai : sans carton de fin « Abonne-toi »
+Sketch : « CONTRÔLE DE POLICE ET FOOT », 31 répliques
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  80%|████████  | 785/978 [00:00<00:00, 7844.06it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7840.18it/s]
+  Grounding DINO : 54 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 (cadré ×1.20, pieds au sol) : [semi] quiet suburban street roadside next to driver car doo
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796462642.284049    3813 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796461974.842712    3804 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796462643.708870    3813 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796461976.141797    3804 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
 [1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m1523712/6040200[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-montage : 1 plans (0.0:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['bar'], tenues presentateur=chemise, envoyee=debardeur, invite=tshirt, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.8 s, 25 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
-Personnages distingués : invite : coiffure herisse
-Personnages distingués : invite : cheveux d'une autre couleur
-montage : 1 plans (0.0:large>pre/coupe)
+studio : jour, lieux ['rue'], tenues presentateur=uniforme, invite=maillot, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+rembobinage : 1 fois
+cartoon : durée 82.6 s, 31 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['bar'], tenues presentateur=chemise, envoyee=debardeur, invite=tshirt, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.8 s, 25 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~911 images)
-  morceau 2734–3646 reçu d'une machine d'aide
-  morceau 912–1823 reçu d'une machine d'aide
-  morceau 1823–2734 reçu d'une machine d'aide
-  dessin partagé terminé en 4.1 min
+studio : jour, lieux ['rue'], tenues presentateur=uniforme, invite=maillot, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+rembobinage : 1 fois
+cartoon : durée 82.6 s, 31 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1238 images)
+  morceau 1238–2477 reçu d'une machine d'aide
+  morceau 2477–3716 reçu d'une machine d'aide
+  morceau 3716–4954 reçu d'une machine d'aide
+  dessin partagé terminé en 4.3 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 7 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 9.0/10 — Humoriste 9.4/10 :  | Réalisateur 8.8/10 : 26.8 s Les personnages devraient tous marquer un temps d'arrêt réactif en même temps. | Directeur artistique 8.0/10 : 0.4 s Le design du bar et des trois personnages est bien cohérent avec le style BD/aquarelle demandé.; 60.2 s L'écran de fin avec le logo est propre et lisible. | Ingénieur du son 9.6/10 :  | Spectateur TikTok 9.6/10 : 
-Manque par rapport à la vidéo d'origine : Il manque la tenue exacte du personnage principal de l'original (débardeur noir en cuir et éventail). ; Il manque l'homme avec la chemise à carreaux et le chapeau de cow-boy aux moments clés de la climatisation.
+Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 5.7/10 — Humoriste 6.3/10 : 15.9 s Comique visuel absent : la conductrice ne montre aucun maillot de foot. | Réalisateur 5.0/10 : 4.8 s Statisme des personnages face à l'interaction de séduction initiale.; 58.6 s Manque de dynamisme gestuel lors de l'enthousiasme du policier. | Directeur artistique 4.5/10 : 15.9 s Tenue inadaptée : elle garde un t-shirt bleu uni au lieu des maillots successifs.; 0.4 s Incohérence spatiale : la conductrice est debout dans la rue et non au volant. | Ingénieur du son 7.1/10 :  | Spectateur TikTok 5.8/10 : 70.5 s Incompréhension du gag : l'ordre de sortir du véhicule alors qu'elle est déjà debout.
+Manque par rapport à la vidéo d'origine : La conductrice assise dans sa voiture à la portière. ; Les maillots de football successifs (Argentine, Espagne, etc.) enfilés pour influencer l'agent. ; L'attitude accoudée du policier à la vitre du véhicule.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 210 mots
-  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
-  karaoké contrôlé à l'oreille : 138 mots, écart médian 0.10 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 76 %)
+  transcription Groq (Whisper, gratuit) : 263 mots
+  karaoké contrôlé à l'oreille : 223 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 87 %)
+  réponse coupée (limite de 2500 jetons atteinte) pour controle
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · voix et dessin] ✘ chaque réplique sur la bonne voix, homme / femme d'après la voix : 1 écart(s)
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 14.5 s réplique 5 « Qu'est-ce que vous me faites maintenant ? » : c
+Compte rendu (tour 1, confiance 87/100) : corrections demandées au robot :
+- à 15.9 s : Comique visuel absent : la conductrice ne montre aucun maillot de foot.
+- à 4.8 s : Statisme des personnages face à l'interaction de séduction initiale.
+- à 58.6 s : Manque de dynamisme gestuel lors de l'enthousiasme du policier.
+- à 15.9 s : Tenue inadaptée : elle garde un t-shirt bleu uni au lieu des maillots successifs.
+- à 0.4 s : Incohérence spatiale : la conductrice est debout dans la rue et non au volant.
+- à 70.5 s : Incompréhension du gag : l'ordre de sortir du véhicule alors qu'elle est déjà debout.
+Remarque comprise : L'auteur signale plusieurs incohérences visuelles et dynamiques dans la vidéo aux timestamps indiqués, notamment l'absence de maillot de foot, le manque de mouvement, une tenue inadaptée, une incohére
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 5 correction(s) : lieu, jeu, costume, jeu, lieu
+Compte rendu : réplique 5 -> invite (voix) ; jeu plus marqué à la réplique 2 ; tenue de presentateur ; jeu plus marqué à la réplique 23
+montage : 1 plans (0.2:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : jour, lieux ['rue'], tenues presentateur=veste_jean, invite=maillot, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+rembobinage : 1 fois
+cartoon : durée 82.6 s, 31 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  image 300/4954 (4 processeurs)
+  image 600/4954
+  image 900/4954
+  image 1200/4954
+  image 1500/4954
+  image 1800/4954
+  image 2100/4954
+  image 2400/4954
+  image 2700/4954
+  image 3000/4954
+  image 3300/4954
+  image 3600/4954
+  image 3900/4954
+  image 4200/4954
+  image 4500/4954
+  image 4800/4954
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 263 mots
+  karaoké contrôlé à l'oreille : 223 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 87 %)
+  [vidéo finie · contrôle IA] 1 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 13.0 s on entend « un jet privé » sans sous-titre
-Contrôle de la vidéo finie : 2 point(s) à vérifier — 5.0 s sous-titre « Épisode 2 qui t'en cherchent. » mais on entend  ; 23.3 s sous-titre « Je vais me battre sur ça. Je vais vivre. » mais
-Compte rendu (tour 1, confiance 68/100) : corrections demandées au robot :
-- à 5.0 s : sous-titre « Épisode 2 qui t'en cherchent. » mais on entend « Oh la mouche. »
-- à 23.3 s : sous-titre « Je vais me battre sur ça. Je vais vivre. » mais on entend « Toi tu as la haine. »
-- à 26.8 s : Les personnages devraient tous marquer un temps d'arrêt réactif en même temps.
-- à 0.4 s : Le design du bar et des trois personnages est bien cohérent avec le style BD/aquarelle demandé.
-- à 60.2 s : L'écran de fin avec le logo est propre et lisible.
-Remarque comprise : J'ai compris que les sous-titres aux temps 5.0 s et 23.3 s sont incorrects, que le texte de la réplique 5 doit être « Oh la mouche », que la réplique 13 doit être dite par l’invité et contenir « Toi t
-Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 3 correction(s) : reaction, reaction, reaction
-Compte rendu : rien que le robot sache corriger lui-même
+  1 remarque(s) légère(s) gardée(s) au journal seulement : 1.0 s Le personnage 2 (homme) a le visage de la femme (p
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Le présentateur ne porte pas d'uniforme de police mais une t ; 66.0 s Le présentateur complimente la femme sur son collier, mais a
+Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 5.4/10 — Humoriste 5.8/10 : 15.9 s L'incompréhension comique du policier manque d'expressivité visuelle. | Réalisateur 5.0/10 : 15.9 s Absence d'action visuelle montrant ce qui attire le regard du policier.; 67.7 s Le geste de désignation du collier n'est pas représenté. | Directeur artistique 4.0/10 : 0.4 s Le cadre ne figure pas le contrôle routier à la portière comme l'original.; 15.9 s La conductrice ne change pas de tenue alors que le sketch repose sur les maillots. | Ingénieur du son 6.6/10 :  | Spectateur TikTok 5.8/10 : 
+Manque par rapport à la vidéo d'origine : La conductrice assise dans sa voiture au volant montrant successivement différents maillots de foot (Argentine, Espagne, Algérie). ; Le policier en tenue d'intervention accoudé à la portière de la conductrice.
+Compte rendu : la version corrigée n'est pas meilleure (87 → 74) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×5, groq ×2, appels = {'gemini': 5, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 998, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 21268, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 176, 'total_usd': 0.055, 'modal_mesure_usd': 0.12}
-⏱️ Temps par étape : Installation de la machine 1.9 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.4 min, Décors 2.9 min, Dessin des images 5.6 min, Contrôle qualité par le jury 2.5 min, Contrôle de la vidéo finie 0.9 min, Corrections du compte rendu 0.5 min
-Quota de l'API GitHub : 4695 appels restants
-OK : sortie/2026-12-05_10h21_emission.mp4 (61 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×8, groq ×2, appels = {'gemini': 8, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 996, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 35942, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 202, 'total_usd': 0.063, 'modal_mesure_usd': 0.26}
+⏱️ Temps par étape : Installation de la machine 1.3 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.7 min, Décors 3.4 min, Dessin des images 6.1 min, Contrôle qualité par le jury 3.3 min, Contrôle de la vidéo finie 1.5 min, Corrections du compte rendu 15.5 min
+Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : réplique 5 « Qu'est-ce que vous me faites maintenant ? » : c'est la voix de l'invitée, pas du présentateur (hauteur de la voix)
+Quota de l'API GitHub : 4645 appels restants
+OK : sortie/2026-12-05_10h09_emission.mp4 (83 s)
