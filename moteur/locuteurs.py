@@ -612,10 +612,28 @@ def hauteurs_nettes(grave, aigue):
 
 
 CRIS_HZ = 340                                                              # voix aiguë au-delà : des cris, pas une voix de femme
+VOIX_MAX_HZ = 500                                                          # au-delà : sifflet, klaxon, sonnerie, musique — pas une voix qui
+                                                                           # parle (5 décembre : « Qu'est-ce que vous me faites maintenant ? »,
+                                                                           # un policier à 130 Hz : la moitié des trames à 540-740 Hz, un son aigu
+                                                                           # par-dessus ; 500 = la limite haute de f0_trames, garde le banc intact)
+
+
+def parle(f0):
+    """Trames de voix parlée : hauteur entre 60 et VOIX_MAX_HZ."""
+    return (f0 > 60) & (f0 < VOIX_MAX_HZ)
+
+
+def hauteurs_separees(grave, aigue, ressemblance=None):
+    """Deux voix que la hauteur sépare assez pour dire QUI parle (pas homme / femme) : `hauteurs_nettes`, ou (choix de l'auteur du
+    5 décembre 2026, idée 3 : un garçon ado à 165-190 Hz face à une fille à 215-250 Hz ne déclenchait jamais le contrôle) deux
+    empreintes vocales bien distinctes (ressemblance < 0,45 : deux personnes différentes, pas un même doubleur) et une voix 1,22 fois
+    plus haute que l'autre au moins, sans cris."""
+    if hauteurs_nettes(grave, aigue): return True
+    return ressemblance is not None and ressemblance < 0.45 and 80 <= grave and aigue <= CRIS_HZ and aigue >= 1.22 * grave
 MARGE_HAUTEUR = 0.15                                                       # (0,25 avant le 22 novembre : banc « Pire date » 90 % -> 96 %)
 
 
-def temoin_hauteur(mots, sig, sr=SR, journal=print, genres_vus=None):
+def temoin_hauteur(mots, sig, sr=SR, journal=print, genres_vus=None, malgre_empreintes=False):
     """Témoin « hauteur de la voix », phrase par phrase (audit du 21 novembre 2026, « Pire date amoureux » : un homme à 120-150 Hz et
     une femme à 240-300 Hz, mais l'empreinte vocale confondait les deux voix (ressemblance 0,80) : 10 phrases sur le mauvais
     personnage, des répliques qui mélangeaient les deux, et la voix de la femme mesurée « homme »). Quand les phrases forment deux
@@ -631,12 +649,13 @@ def temoin_hauteur(mots, sig, sr=SR, journal=print, genres_vus=None):
     principales = [v for v, _ in Counter(m.get("voix") for m in mots).most_common(2)]
     if len(principales) < 2: return 0
     r_ = ETAT.get("ressemblance")
-    if r_ is not None and r_ < 0.5: return 0                               # empreintes bien distinctes : on les croit
+    if r_ is not None and r_ < 0.5 and not malgre_empreintes: return 0     # empreintes bien distinctes : on les croit
+    if malgre_empreintes: r_ = min(r_ if r_ is not None else 1.0, 0.44)    # (bulles à couper : deux personnes déjà reconnues)
     t, f0 = f0_trames(sig, sr)
     if not len(t): return 0
 
     def mesure(p):
-        k = (t >= mots[p[0]]["s"]) & (t <= mots[p[-1]]["e"]) & (f0 > 0)
+        k = (t >= mots[p[0]]["s"]) & (t <= mots[p[-1]]["e"]) & parle(f0)
         duree = mots[p[-1]]["e"] - mots[p[0]]["s"]                         # assez de voix nette (≥ 0,15 s et ≥ 30 % de la phrase)
         return (float(np.median(np.log(f0[k]))), int(k.sum())) if k.sum() >= max(15, 0.3 * duree / 0.01) else None
     ph = phrases(mots); val = [mesure(p) for p in ph]
@@ -653,7 +672,7 @@ def temoin_hauteur(mots, sig, sr=SR, journal=print, genres_vus=None):
     sd = np.sqrt(np.average((z[~g] - c[0]) ** 2, weights=w[~g])) + np.sqrt(np.average((z[g] - c[1]) ** 2, weights=w[g]))
     tres_nette = np.exp(c[0]) <= 175 and max(230, 1.55 * np.exp(c[0])) <= np.exp(c[1]) <= CRIS_HZ
     peu = min(int(g.sum()), int((~g).sum()))                               # phrases de la voix qui parle le moins (24 novembre : un
-    if not hauteurs_nettes(np.exp(c[0]), np.exp(c[1])) or ecart < 1.2 * sd \
+    if not hauteurs_separees(np.exp(c[0]), np.exp(c[1]), r_) or ecart < 1.2 * sd \
             or not (0.15 <= part <= 0.85 or (tres_nette and peu >= 2 and 0.04 <= part <= 0.96)): return 0   # personnage qui parle peu)
     milieu = (c[0] + c[1]) / 2
     def cout(gr, ai):                                                      # mots à changer si la voix « gr » est la grave

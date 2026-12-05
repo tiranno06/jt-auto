@@ -36,14 +36,19 @@ def cas(nom, ecapa=False, journal=lambda m: None, dossier=None):
     D = json.load(open(os.path.join(dossier, nom + ".json"), encoding="utf-8"))
     sig = son(os.path.join(dossier, nom + ".opus"))
     gen = D.get("genres") or D["roles"]                                     # {rôle: homme / femme} (anciens cas : lettres H / F)
-    sk = {"repliques": copy.deepcopy(D["repliques_robot"]), "doublage": {}, "decoupage": [{"repliques": list(range(len(D["repliques_robot"])))}],
+    sk = {"repliques": copy.deepcopy(D["repliques_robot"]), "doublage": dict(D.get("doublage") or {}), "decoupage": [{"repliques": list(range(len(D["repliques_robot"])))}],
           "studio": {"personnages": {r: {"genre_vu": GENRES.get(str(gen.get(r) or ""), "")} for r in D["roles"]}}}
     avant = score(sk["repliques"], D["verite"], D["roles"])
     j0 = doublage.journal; doublage.journal = journal
     try:
         n_s = doublage.scinder_melangees(sk, sig, 22050)
         if ecapa: n_h = equipe.voix_finales(sk, sig, 22050, None)
-        else: n_h = equipe.hauteur_finale(sk, sk["repliques"], sorted(D["roles"]), sig, 22050, None, bavard=False)[1]
+        else:                                                              # sans empreinte vocale : hauteur + contrôles du 5 décembre
+            import attribution as AT
+            roles_ = sorted({r.get("p") for r in sk["repliques"] if r.get("p") not in (None, "narrateur")})
+            n_h = AT.scinder_role(sk, sig, 22050, None, None)
+            if len(roles_) == 2: n_h += equipe.hauteur_finale(sk, sk["repliques"], roles_, sig, 22050, None, bavard=False)[1]
+            n_h += AT.hauteur_groupes(sk, sig, 22050, None) + AT.passages_inverses(sk, sig, 22050, None, {}) + AT.reponses_doubleur(sk, None)
     finally: doublage.journal = j0
     return {"video": D.get("titre", nom), "avant": round(avant, 3), "apres": round(score(sk["repliques"], D["verite"], D["roles"]), 3),
             "coupees": n_s, "deplacees": n_h, "attendu": D.get("attendu")}

@@ -360,6 +360,17 @@ def bible(sk, roles):
                 l_ in ("restaurant", "salle_a_manger", "cantine", "fast_food", "kebab")
                 or (l_ in ("cuisine", "bar") and re.search(TABLE_MOTS, tout_txt))):
             meubles[k_] = {r: "table" for r in pres_}; assis.pop(k_, None)
+    l_vu_ = ((sk.get("doublage") or {}).get("lieu_ia") or "") if isinstance(sk.get("doublage"), dict) else ""
+    for k_, l_ in enumerate(lieux):                                        # le lieu vu par Gemini (choix de l'auteur du 5 décembre, idée 13) :
+        if k_ in meubles or l_ not in ("rue", "parking") or l_vu_ != "voiture" or sk.get("_separes"): continue   # contrôle routier,
+        pres_ = [r for r in roles if any(i < len(sk.get("repliques", [])) and sk["repliques"][i]["p"] == r   # drive : celui qui
+                                         for i in (dec[k_].get("repliques", []) if k_ < len(dec) else []))]  # conduit est AU VOLANT,
+        if len(pres_) < 2: continue                                        # l'autre debout à la portière
+        dehors = {r: len(re.findall(r"\b(permis|papiers|carte grise|km/?h|v[ée]hicule|sortez|circulez|contr[ôo]le|amende|points?|vitesse|monsieur l'agent)\b",
+                                    " ".join(str(x.get("t") or "") for x in sk.get("repliques") or [] if x.get("p") == r).lower())) for r in pres_}
+        agent = max(pres_, key=lambda r: dehors[r])
+        conducteur = [r for r in pres_ if r != agent]
+        if dehors[agent] >= 2 and conducteur: meubles[k_] = {conducteur[0]: "volant"}; assis.pop(k_, None)
     for k_, l_ in enumerate(lieux):
         if k_ in meubles: continue
         r_ = assis.get(k_)
@@ -970,6 +981,11 @@ def appel_devine(sk):
         if len([p for p in V.get("personnages") or [] if isinstance(p, dict)]) >= 2 and not V.get("meme_interprete") \
                 and not re.search(CONTEXTE_APPEL, str(V.get("resume") or "").lower()): ensemble = True
     except Exception as _e: __import__("pannes").avale(_e)
+    try:                                                                   # Gemini a VU les personnages chacun dans un lieu différent
+        V_ = __import__("video_ia").DERNIER or {}                          # (choix de l'auteur du 5 décembre, idée 12 : « Conseil de
+        if V_.get("appel") is True and not V_.get("meme_interprete") and nb != 1: return True   # père », le père chez lui au téléphone)
+        if V_.get("appel") is False and ensemble: return False
+    except Exception as _e: __import__("pannes").avale(_e)
     if ensemble: return n >= 2                                             # (« conversation téléphonique » dans le résumé ne suffit plus)
     return n >= 2 or bool(re.search(CONTEXTE_APPEL, str(D.get("contexte") or "").lower())) or (bool(fortes) and seul)
 
@@ -1197,13 +1213,30 @@ def une_scene(sk):
     if isinstance(sk.get("fiche"), dict) and "decoupage" in sk["fiche"]: sk["fiche"]["decoupage"] = sk["decoupage"]
     return True
 
+def muets_vus(sk):
+    """Personnes que Gemini a VUES dans l'original sans qu'elles parlent (sk["doublage"]["muets_vus"], 5 décembre, idée 16) : dessinées
+    à côté du personnage principal, en attente ; homme / femme d'après la description. MUETS_VUS=0 pour couper."""
+    if os.environ.get("MUETS_VUS", "1") == "0" or not isinstance(sk.get("doublage"), dict): return []
+    reps = sk.get("repliques") or []
+    principal = next((r for r, _ in __import__("collections").Counter(x.get("p") for x in reps if x.get("p") not in (None, "narrateur")
+                                                                        and not x.get("_hors_champ")).most_common(1)), None)
+    if not principal: return []
+    out = []
+    for m in sk["doublage"].get("muets_vus") or []:
+        d = str(m.get("description") or "").lower()
+        genre = "f" if re.search(r"\b(femme|fille|dame|jeune femme|adolescente|élève fille|elle)\b", d) else \
+            "h" if re.search(r"\b(homme|garçon|gar[cç]on|monsieur|mec|adolescent|il)\b", d) else None
+        out.append({"avec": principal, "genre": genre, "geste": "attend", "description": m.get("description") or ""})
+    return out
+
+
 def compagnons(sk, dec, lieux, moment, graine):
     """Personnages muets qui jouent dans la scène (vus dans la vidéo ou suggérés par l'histoire) : « une femme très apprêtée lui
     fait signe à côté de sa voiture »… Claude : studio → "figurants" : [{"avec": rôle, "genre", "age", "geste": coucou / signe /
     danse / attend / telephone / rit / boit, "haut", "c_haut", "description"}]. Dessinés près du personnage, à sa taille."""
     S = sk.get("studio") if isinstance(sk.get("studio"), dict) else {}
     out = []
-    liste = [f for f in (S.get("figurants") or []) if isinstance(f, dict)] or famille_presentee(sk) or figurants_devines(sk)
+    liste = [f for f in (S.get("figurants") or []) if isinstance(f, dict)] or famille_presentee(sk) or figurants_devines(sk) or muets_vus(sk)
     if liste and sk.get("doublage"):                                       # son TikTok : jamais plus de monde que dans l'original
         D = sk["doublage"]; V = D.get("visuel") if isinstance(D.get("visuel"), dict) else {}
         n_max = D.get("nb_vus") or V.get("nb_personnes")

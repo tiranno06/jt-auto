@@ -965,6 +965,48 @@
   serviraient qu'aux sketchs, mis de côté. **Corrigé au passage** : `publier.choisir_canal` prenait le seul compte TikTok connecté même
   au mauvais nom (si @petitsdramas se déconnectait de Buffer, les vidéos seraient parties sur buzz.insolite) : jamais un compte au
   mauvais nom. Pas repris : 3D, voix de synthèse, dictionnaires de prononciation, cartes (propres aux vidéos d'actualité de buzz-insolite).
+- **Analyse des 12 vidéos du 5 décembre 2026 (choix de l'auteur 1-8, 10-14, 16, 17, 19, 20 ; remarque : « l'attribution des voix
+  démarre bien, puis les voix sont mélangées avec les personnages pour finir par revenir au bon personnage »)** : audit voix par voix
+  (hauteur de chaque réplique de la vidéo finie). **Voix** (`moteur/attribution.py`, appelé par `equipe.voix_finales`) : **passages
+  inversés** (1, `passages_inverses`, PASSAGES=0) : tranches de 4 à 6 répliques comparées « telles quelles » / « échangées » avec la voix
+  moyenne de chaque personnage calculée HORS de la tranche, la hauteur et l'image ; échangées d'un bloc si 75 % des répliques, deux
+  témoins et le dialogue sont d'accord (2 tranches au plus) ; **3 personnages ou plus** (2, `hauteur_groupes`, HAUTEUR_GROUPES=0) :
+  voix graves / aiguës, une phrase d'homme ne reste plus sur une fille (« La canicule en 2026 ») ; **ados** (3,
+  `locuteurs.hauteurs_separees`) : empreintes distinctes (ressemblance < 0,45) + 1,22 fois plus haut suffisent pour dire QUI parle
+  (pas homme / femme) ; **un personnage qui en cache deux** (4, `scinder_role`, SCINDER_ROLE=0) : deux voix nettement différentes
+  sur un même personnage, la nouvelle d'un seul tenant (3 répliques d'affilée), plus de monde vu dans l'original -> personnage en
+  plus (« eleve », 4 au plus : MAX_PERSONNAGES ; « Élection des délégués » : Jawad n'est plus sur Alice) ; **bulles coupées dès la
+  1re fabrication** (5, `doublage.scinder_melangees(couper_seulement=True)` à la fin de `preparer`, BULLES_COUPEES=0 ; jamais à 3
+  personnages) ; **témoin image à plusieurs** (6) : `locuteurs.ETAT["vue_phrases"]` garde toutes les personnes vues (seulement 0 / 1
+  avant : « image illisible » dans les 4 vidéos en classe), `verif_finale.vue_fiable` et `_attribution_n` (3 personnages et plus :
+  point grave au-delà de 30 % de désaccord sur 6 phrases, sans correction automatique), `attribution.carte_image` ; **Light-ASD**
+  (7, `moteur/qui_parle_lasd.py`, LIGHT_ASD=0) : lèvres ET son, image par image, sur les visages suivis par MediaPipe ; témoin de
+  `equipe.casting_voix` (poids 1,0) ; réseau recopié (licence MIT, Liao 2023), poids 4 Mo téléchargés du dépôt officiel, empreinte
+  SHA-256 vérifiée, `torch.load(weights_only=True)`, cache ~/.cache/jt-auto (hf-ecoute-v5) ; MFCC recalculés à l'identique de
+  python_speech_features ; essai « Élection » : 12/13 phrases lisibles, ~40 s ; **même doubleur** (8, `reponses_doubleur`,
+  REPONSES_DOUBLEUR=0, ressemblance > 0,6) : réponse courte (« Donc j'y vais », « Oui, dis-moi ») après une question ou un ordre du
+  même personnage -> l'autre ; + deux modèles Gemini qui ÉCOUTENT (`video_ia.qui_dit`, `generer(sauf=…)` : 2e avis d'un autre
+  modèle, seulement quand ils sont d'accord ; QUI_DIT=0) ; **plus d'écart à tort** (10) : trames au-delà de 500 Hz ignorées
+  (`locuteurs.parle`, VOIX_MAX_HZ : un son aigu par-dessus « Qu'est-ce que vous me faites maintenant ? » faisait d'un policier une
+  femme et avait recalé la vidéo) + 2e mesure dans `verif_finale.voix_dessin` (la MAJORITÉ des trames doit être du côté de l'autre
+  voix) ; **banc d'essai** (11) : tests/banc_voix/canicule et election (vérité phrase par phrase, 3 et 4 personnes ; « F » / « H »
+  pour les groupes) : 77 % -> 90 % et 86 % -> 100 % au bon personnage, « Pire date » 96 % inchangé ; `banc_voix.cas` lance aussi
+  les contrôles du 5 décembre. Écoute refaite (`pre_ecoute.VERSION_ECOUTE` 5) et vidéos non publiées revues (`controleur_soir.VERSION` 5).
+  **Scène** : **appel vu par Gemini** (12, champ « appel » de `video_ia.CONSIGNE` -> `studio.appel_devine`) ; **lieu vu** (13) : contrôle
+  routier ou drive (Gemini voit une voiture, la scène est dans la rue, l'un dit « permis / km/h / circulez… ») -> le conducteur est
+  AU VOLANT (meuble "volant"), l'agent debout à côté ; **objets et tenues du gag** (14, `moteur/gag_visuel.py`, GAG_VISUEL=0) : champ
+  « gag_visuel » de Gemini [{t, qui, objet, tenue}] -> sk["_gag_visuel"], objet donné à la réplique de cet instant, tenue (haut +
+  couleur) changée à partir de cet instant (`costume_au`, appelé par `cartoon.pose` ; jamais un costume de métier) : les maillots de
+  foot enfilés l'un après l'autre ; **personnes vues sans parler dessinées** (16, sk["doublage"]["muets_vus"] -> `studio.muets_vus` ->
+  compagnons ; MUETS_VUS=0) et **personne ne se chevauche** (`semi_realiste.places(n)` : à 4 personnes et plus, réparties de 120 à
+  960 px et dessinées plus petites, même marge entre les têtes qu'à 3 ; utilisé par `cartoon.position` et le cadrage semi-réaliste) ;
+  **corrections de fidélité gardées** (17, `compte_rendu.meilleure(…, pts_avant, pts_apres)` : à confiance égale, moins d'écarts
+  « fidélité à l'audio » = meilleure) ; **continuité des objets** (19, `cartoon.CONTINUITE`, CONTINUITE=0) : l'objet pris reste en main
+  jusqu'à ce qu'on le range, le donne (l'autre le garde) ou en prenne un autre. **Sons** (20) : jamais deux fois le même : EVITER lu
+  en numéros OU en liens (la vidéo de remplacement recevait un lien, ignoré), la remplaçante reçoit aussi les sons de la chaîne, et
+  **registre partagé** (`profils_tiktok.marquer_pris` / `pris_ailleurs` : petit fichier « pris_<numéro>_<heure> » dans la release
+  « sons-prets », lu 12 h par toutes les fabrications et la réserve ; SONS_PRIS=0). Pas fait (non choisis) : 9, 15, 18, 21, 22.
+  Tests : tests/test_decembre5.py.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

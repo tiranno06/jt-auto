@@ -76,6 +76,11 @@ def casting_voix(mots, video, B, relire, scinder, nb_ecran=None):
             v_, n_v = visages.temoin(video, mots, ph, k=n_vus if n_vus >= 2 else None)
             if v_: sources.append(("visages", v_, 0.9)); n_vus = max(n_vus, n_v)
         except Exception as e: journal(f"  témoin visages impossible ({str(e)[:100]})")
+        try:                                                               # 2 ter) lèvres ET son ensemble (Light-ASD, 5 décembre, idée 7)
+            import qui_parle_lasd
+            a_, n_a = qui_parle_lasd.temoin(video, mots, ph, k=n_vus if n_vus >= 2 else None)
+            if a_: sources.append(("qui parle à l'image (Light-ASD)", a_, 1.0)); n_vus = max(n_vus, n_a)
+        except Exception as e: journal(f"  témoin Light-ASD impossible ({str(e)[:100]})")
         try:                                                               # 2 bis) ce qui bouge DANS chaque silhouette (Grounding DINO + SAM 2)
             import personnes_vues
             s_ = personnes_vues.temoin(video, mots, ph)
@@ -94,12 +99,14 @@ def casting_voix(mots, video, B, relire, scinder, nb_ecran=None):
         mots = trois_personnages(mots, ph, vue)
         B.note("casting voix", "plusieurs personnages joués par la même voix", True, f"{n_vus} personnages vus dans l'original")
         return mots
+    # qui parle d'après l'IMAGE de l'original, phrase par phrase : gardé pour le contrôle final « attribution »
+    # (verif_finale.attribution_image, audit du 22 novembre : « Pire date » notée 22/22 avec 43 % de la parole au mauvais personnage).
+    # Toutes les personnes vues, pas seulement deux (choix de l'auteur du 5 décembre, idée 6 : dans les 4 vidéos en classe de
+    # @jawedyoussef, 3 personnes ou plus à l'image, rien n'était gardé : « image illisible », contrôle sauté).
+    locuteurs.ETAT["vue_phrases"] = [[round(float(mots[p[0]]["s"]), 2), round(float(mots[p[-1]]["e"]), 2), int(c), round(float(w), 2)]
+                                     for p, (c, w) in zip(ph, vue or []) if c is not None and w >= 0.3] or None
     if vue and len({c for c, _ in vue if c is not None}) > 2:              # (le reste du contrôle compare deux personnes)
         vue = [(c, w) if c in (0, 1) else (None, 0.0) for c, w in vue]
-    # qui parle d'après l'IMAGE de l'original, phrase par phrase : gardé pour le contrôle final « attribution »
-    # (verif_finale.attribution_image, audit du 22 novembre : « Pire date » notée 22/22 avec 43 % de la parole au mauvais personnage)
-    locuteurs.ETAT["vue_phrases"] = [[round(float(mots[p[0]]["s"]), 2), round(float(mots[p[-1]]["e"]), 2), int(c), round(float(w), 2)]
-                                     for p, (c, w) in zip(ph, vue or []) if c in (0, 1) and w >= 0.3] or None
     if r_ is not None: journal(f"  ressemblance des deux voix : {r_:.2f} (au-delà de {locuteurs.DOUTE} : le dialogue décide avec le son)")
     raison = None
     if seule: raison = "une seule voix entendue"
@@ -402,7 +409,36 @@ def _arbitrer(mots, doutes):
 VOIX_FIN_MARGE = 0.12                                                     # écart d'empreinte pour changer de personnage (voix distinctes)
 
 
+EMPREINTES = {}                                                            # empreintes vocales du dernier contrôle (n° de réplique -> vecteur)
+
+
 def voix_finales(sk, sig, sr, B=None, embed=None):
+    """Dernier contrôle des voix (voir `_voix_finales_base`) puis, choix de l'auteur du 5 décembre 2026 (moteur/attribution.py) :
+    un personnage qui en cache deux, 3 personnages ou plus départagés par la hauteur, passages entiers inversés, réponses courtes
+    d'un même doubleur. Renvoie le nombre de répliques changées."""
+    import attribution as AT
+    n = 0
+    EMPREINTES.clear()
+    emb = embed
+    if emb is None and sig is not None and os.environ.get("VOIX_FINALES", "1") != "0":
+        try:
+            import locuteurs, torch
+            enc = locuteurs._ecapa()
+            if enc is not None:
+                def emb(x):
+                    with torch.no_grad(): return enc.encode_batch(torch.tensor(x, dtype=torch.float32)[None]).squeeze().numpy()
+        except Exception as e: __import__("pannes").avale(e); emb = None
+    for nom, f in (("personnage qui en cache deux", lambda: AT.scinder_role(sk, sig, sr, B, emb)),
+                   ("dernier contrôle des voix", lambda: _voix_finales_base(sk, sig, sr, B, emb)),
+                   ("hauteur à plusieurs personnages", lambda: AT.hauteur_groupes(sk, sig, sr, B)),
+                   ("passages inversés", lambda: AT.passages_inverses(sk, sig, sr, B, dict(EMPREINTES))),
+                   ("réponses d'un même doubleur", lambda: AT.reponses_doubleur(sk, B))):
+        try: n += int(f() or 0)
+        except Exception as e: journal(f"  {nom} impossible ({str(e)[:120]})")
+    return n
+
+
+def _voix_finales_base(sk, sig, sr, B=None, embed=None):
     """Dernier contrôle des voix, une fois toutes les répliques rangées (remarque de l'auteur du 20 novembre : « une ou deux répliques
     passent sur le même personnage au lieu d'alterner »). Chaque réplique de 0,6 s ou plus est comparée à la voix MOYENNE de chaque
     personnage (calculée sur ses autres répliques : la grande majorité est juste, la moyenne est donc fiable) ; une réplique
@@ -434,6 +470,7 @@ def voix_finales(sk, sig, sr, B=None, embed=None):
         if b - a < int(0.6 * 16000): continue
         e = np.asarray(embed(s16[a:b]), np.float64); n = np.linalg.norm(e)
         if n > 0: E[i] = e / n
+    EMPREINTES.update(E)
     def centre(ro, sauf=None):
         m = [E[j] for j in E if reps[j]["p"] == ro and j != sauf]
         if len(m) < 2: return None
@@ -492,7 +529,7 @@ def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True):
     for i, r in enumerate(reps):
         if r.get("p") not in roles or r.get("_hors_champ") or r.get("_auteur"): continue   # (jamais contre l'auteur)
         a, b = float(r.get("_deb") or 0), float(r.get("_fin") or 0)
-        k = (t >= a) & (t <= b) & (f0 > 0)
+        k = (t >= a) & (t <= b) & locuteurs.parle(f0)
         if k.sum() >= max(15, 0.3 * (b - a) / 0.01): Z[i] = (float(np.median(np.log(f0[k]))), int(k.sum()))
     if len(Z) < 6: return set(), 0
     z = np.array([v[0] for v in Z.values()]); w = np.array([v[1] for v in Z.values()], float)
@@ -505,7 +542,9 @@ def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True):
     sd = np.sqrt(np.average((z[~g] - c[0]) ** 2, weights=w[~g])) + np.sqrt(np.average((z[g] - c[1]) ** 2, weights=w[g]))
     tres_nette = np.exp(c[0]) <= 175 and max(230, 1.55 * np.exp(c[0])) <= np.exp(c[1]) <= locuteurs.CRIS_HZ   # un homme et une femme (24 novembre)
     peu = min(int(g.sum()), int((~g).sum()))                               # répliques de la voix qui parle le moins
-    if not locuteurs.hauteurs_nettes(np.exp(c[0]), np.exp(c[1])) or ecart < 1.2 * sd \
+    ress_ = ((sk.get("doublage") or {}).get("ressemblance") if isinstance(sk.get("doublage"), dict) else None)
+    if ress_ is None: ress_ = locuteurs.ETAT.get("ressemblance")
+    if not locuteurs.hauteurs_separees(np.exp(c[0]), np.exp(c[1]), ress_) or ecart < 1.2 * sd \
             or not (0.15 <= part <= 0.85 or (tres_nette and peu >= 2 and 0.04 <= part <= 0.96)): return set(), 0
     milieu, marge = (c[0] + c[1]) / 2, __import__("locuteurs").MARGE_HAUTEUR * ecart
     nets = {i: (zi > milieu) for i, (zi, _) in Z.items() if abs(zi - milieu) >= marge}   # True = côté aigu
