@@ -1,50 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "rue",
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 93.1,
-  "plans": {
-   "large": 8,
-   "serre": 23,
-   "moyen": 9,
-   "tres_serre": 12
-  },
-  "mouvements": {
-   "fixe": 13,
-   "recul": 10,
-   "avance": 23,
-   "travelling": 5,
-   "zoom_choc": 1
-  },
-  "costumes": {
-   "invite": "chemise",
-   "presentateur": "debardeur"
-  },
-  "figurants": 3,
-  "ambiances": [
-   "neige",
-   "pluie",
-   "poussiere"
-  ],
-  "controle": "Humoriste 8.6/10 : 88.9 s la chute finale mérite un zoom choc sur celui qui la dit | Réalisateur 8.9/10 : 17.8 s 4 plans trop courts (moins d'une demi-seconde) | Directeur artistique 10.0/10 :  | Ingé",
-  "fichier": "2026-10-16_23h24_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
   "moment": "soir",
   "lieux": [
    "rue",
@@ -7323,36 +7278,72 @@
  {
   "moment": "jour",
   "lieux": [
-   "rue"
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 82.6,
+  "duree": 60.4,
   "plans": {
-   "large": 31
+   "large": 28
   },
   "mouvements": {
-   "fixe": 31
+   "fixe": 28
   },
   "costumes": {
-   "presentateur": "uniforme",
-   "invite": "maillot"
+   "envoyee": "tshirt",
+   "invite": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon"
+  ],
+  "controle": "Humoriste 8.8/10 : 19.7 s Manque de réaction appuyée sur le \"Bah ouais\". | Réalisateur 8.0/10 : 0.4 s Pas de problème de plan selon le format fixe souhaité. | Directeur artistique 8.0/10 : 54.5 s L'ap",
+  "fichier": "2026-12-05_09h43_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "classe"
+  ],
+  "source": "auteur+image",
+  "duree": 72.1,
+  "plans": {
+   "large": 19
+  },
+  "mouvements": {
+   "fixe": 19
+  },
+  "costumes": {
+   "presentateur": "col_roule",
+   "envoyee": "capuche",
+   "invite": "pull"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 6.3/10 : 15.9 s Comique visuel absent : la conductrice ne montre aucun maillot de foot. | Réalisateur 5.0/10 : 4.8 s Statisme des personnages face à l'interaction de séduction initiale.; 58.",
-  "fichier": "2026-12-05_10h09_emission.mp4",
+  "controle": "Humoriste 7.0/10 : 56.3 s Le personnage au centre ne réagit pas assez fort face à l'interruption agressive. | Réalisateur 8.0/10 : 59 s Le regard du personnage à l'instant 11 manque de scepticisme par",
+  "fichier": "2026-12-05_10h36_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": true,
-   "tiers": true,
+   "vertige": false,
+   "tiers": false,
    "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": true,
+   "profondeur": true,
+   "grain": true,
+   "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]
