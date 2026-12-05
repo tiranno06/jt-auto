@@ -1,116 +1,89 @@
-Modal : 6.76 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 6.85 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@yan_animation0/video/7649654721422150945) : on passe directement à la suite
-Chaîne : vidéo 7/10 lancée
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7629004248348511510) : on passe directement à la suite
+Chaîne : vidéo 8/10 lancée
   fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : voiture (interior of a moving car with dark dashboard and s), jour, temps normal, ambiance gene, niveau moyen, bruits entendus : crying, dog, glass, laughter, scream
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> dog bed and toys (cité dans le dialogue ou entendu) (corrigé)
-    correction : décor : — -> dog bed and toys (cité dans le dialogue ou entendu)
+  fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : classe (bright modern classroom with wooden desks and stud), jour, temps normal, ambiance dispute, niveau moyen, bruits entendus : crying, scream
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
-  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-  jeu du dessin animé lu par Gemini : invite 9 expression(s), presentateur 9 expression(s)
-Sketch : « PREMIER PET EN VOITURE », 12 répliques
+  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles : envoyee genre : f -> h (vu dans la vidéo d'origine) (corrigé)
+    correction : envoyee genre : f -> h (vu dans la vidéo d'origine)
+  jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)
+Sketch : « ABSENCES EN COURS », 20 répliques
+Personnages distingués : envoyee : coiffure court
+Personnages distingués : envoyee : cheveux d'une autre couleur
+Personnages distingués : invite : coiffure herisse
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 557/978 [00:00<00:00, 5556.65it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 5569.40it/s]
+  Grounding DINO : 26 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] bright modern classroom with wooden desks and student
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796463811.100943    3824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796466127.822533    4282 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796463812.425157    3824 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796466129.308953    4282 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
 [1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
 [1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (0.0:large>pre/coupe)
+montage : 1 plans (0.1:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['voiture'], tenues presentateur=tshirt, invite=debardeur, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 63.9 s, 12 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-montage : 1 plans (0.0:large>pre/coupe)
+studio : jour, lieux ['classe'], tenues presentateur=blouson, envoyee=debardeur, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 41.3 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+montage : 1 plans (0.1:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['voiture'], tenues presentateur=tshirt, invite=debardeur, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 63.9 s, 12 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~958 images)
-  morceau 1918–2876 reçu d'une machine d'aide
-  morceau 959–1918 reçu d'une machine d'aide
-  morceau 2876–3835 reçu d'une machine d'aide
-  dessin partagé terminé en 4.7 min
+studio : jour, lieux ['classe'], tenues presentateur=blouson, envoyee=debardeur, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 41.3 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+  dessin partagé : 1 machine(s) d'aide + celle-ci (2 morceaux de ~1239 images)
+  morceau 1240–2479 reçu d'une machine d'aide
+  dessin partagé terminé en 4.2 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.5/10 — Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 0.4 s La passagère ne réagit pas assez vite à la gêne initiale. | Directeur artistique 6.0/10 : 0.4 s Le décor est un train ou un bus avec des guirlandes de Noël au lieu d'une voiture comme dans l'original.; 2.9 s Le vêtement de la passagère ne correspond pas au haut rouge de l'original. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.8/10 : 
-Manque par rapport à la vidéo d'origine : La vidéo originale se déroule dans une voiture (on voit le pare-brise et les essuie-glaces), pas dans un train. ; Les personnages de l'original sont un homme au volant et une femme assise à côté, pas deux personnages debout dans un transport en commun.
-Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (10) : redessinées (celui qui écoute reste calme)
-montage : 1 plans (0.0:large>pre/coupe)
+Jury qualité (ia) : 7.8/10 — Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 5 s Le plan est fixe comme demandé, mais le personnage de l'envoyée pourrait avoir une posture plus dynamique. | Directeur artistique 7.0/10 : 1 s Le style des personnages est respecté mais le décor de classe manque de quelques détails par rapport à l'original. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.0/10 : 36 s La fin arrive un peu brusquement, le dernier plan méritait une expression encore plus dépitée du présentateur.
+Manque par rapport à la vidéo d'origine : L'ambiance générale de la classe de l'original avec les élèves en arrière-plan est un peu trop épurée dans le dessin.
+Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (19) : redessinées (celui qui écoute reste calme)
+montage : 1 plans (0.1:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['voiture'], tenues presentateur=tshirt, invite=debardeur, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 63.9 s, 12 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  redessin partiel : 1079/3835 images à redessiner (1 passage(s)), le reste repris tel quel
+studio : jour, lieux ['classe'], tenues presentateur=blouson, envoyee=debardeur, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 41.3 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+  redessin partiel : 360/2479 images à redessiner (1 passage(s)), le reste repris tel quel
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 Bouches corrigées : 1 → 0 réplique(s) à revoir
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 154 mots
-  karaoké contrôlé à l'oreille : 90 mots, écart médian 0.08 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 87 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.0 s Il y a un sapin de Noël décoré dans la voiture, ce qui contr
-Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
-- à 0.0 s : Il y a un sapin de Noël décoré dans la voiture, ce qui contredit le fait qu'il n'y ait aucun objet.
-- à 0.4 s : La passagère ne réagit pas assez vite à la gêne initiale.
-- à 0.4 s : Le décor est un train ou un bus avec des guirlandes de Noël au lieu d'une voiture comme dans l'original.
-- à 2.9 s : Le vêtement de la passagère ne correspond pas au haut rouge de l'original.
-Remarque comprise : L'auteur signale quatre problèmes : un sapin de Noël dans la voiture à 0.0 s, la passagère réagit trop lentement à 0.4 s, le décor est un train ou un bus avec guirlandes au lieu d’une voiture à 0.4 s,
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : lieu, reaction, lieu, costume
-Compte rendu : tenue de invite
-montage : 1 plans (0.0:large>pre/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['voiture'], tenues presentateur=tshirt, invite=capuche, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 63.9 s, 12 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/3835 (4 processeurs)
-  image 600/3835
-  image 900/3835
-  image 1200/3835
-  image 1500/3835
-  image 1800/3835
-  image 2100/3835
-  image 2400/3835
-  image 2700/3835
-  image 3000/3835
-  image 3300/3835
-  image 3600/3835
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 171 mots
-  karaoké contrôlé à l'oreille : 96 mots, écart médian 0.08 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 89 %)
-  réponse coupée (limite de 2500 jetons atteinte) pour controle
+  transcription Groq (Whisper, gratuit) : 113 mots
+  sous-titre « Ah ça vous fait rien que Jawad soit pas  » confirmé par Gemini (la 2e transcription s'était trompée)
+  karaoké contrôlé à l'oreille : 100 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 86 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  2 remarque(s) légère(s) gardée(s) au journal seulement : 6.1 s on entend « Non Putain Putain » sans sous-titre ; 30.0 s on entend « Oh non Oh non » sans sous-titre
 Contrôle de la vidéo finie : 0 point(s) à vérifier
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.6/10 — Humoriste 7.0/10 : 3 s Le gag du pet manque de visibilité claire sur le personnage qui émet le pet.; 3 s Manque d'une réaction marquée au moment de l'incident. | Réalisateur 8.8/10 : 1 s Le décor de métro/train diffère de la voiture d'origine. | Directeur artistique 6.0/10 : 1 s Les personnages ne correspondent pas aux rôles et décors de la voiture d'origine.; Le décor est un métro au lieu d'une voiture comme dans l'original. | Ingénieur du son 9.6/10 :  | Spectateur TikTok 7.8/10 : 14 s La fin de l'image de fin ne reprend pas exactement l'ambiance de l'original.
-Manque par rapport à la vidéo d'origine : Le décor de la vidéo d'origine est une voiture, pas un métro. ; Les personnages et leurs tenues diffèrent de l'original (homme en chemise/veston, femme en haut rouge à franges).
-Compte rendu corrigé : confiance 88 → 100/100, jury 7.6/10
+Compte rendu (tour 1, confiance 90/100) : corrections demandées au robot :
+- à 1.0 s : Le style des personnages est respecté mais le décor de classe manque de quelques détails par rapport à l'original.
+- à 36.0 s : La fin arrive un peu brusquement, le dernier plan méritait une expression encore plus dépitée du présentateur.
+Remarque comprise : L'auteur signale deux problèmes : le décor de classe manque de détails à 1 s, et la fin est trop brusque, il faudrait que le présentateur ait une expression plus dépitée autour de 36 s.
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 2 correction(s) : lieu, reaction
+Compte rendu : rien que le robot sache corriger lui-même
+  LanguageTool indisponible (HTTP Error 503: Service Unavailable)
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×9, groq ×2, appels = {'gemini': 9, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 33403, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.09}
-⏱️ Temps par étape : Installation de la machine 2.0 min, Démarrage du robot 0.1 min, Écoute du son TikTok 1.0 min, Décors 0.0 min, Dessin des images 6.7 min, Contrôle qualité par le jury 0.5 min, Correction des bouches 6.6 min, Contrôle de la vidéo finie 0.9 min, Corrections du compte rendu 17.8 min
-Quota de l'API GitHub : 4812 appels restants
-OK : sortie/2026-12-05_10h43_emission.mp4 (65 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×6, groq ×2, appels = {'gemini': 6, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 17374, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 171, 'total_usd': 0.053, 'modal_mesure_usd': 0.09}
+⏱️ Temps par étape : Installation de la machine 1.4 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.7 min, Décors 2.9 min, Dessin des images 5.3 min, Contrôle qualité par le jury 0.4 min, Correction des bouches 2.7 min, Contrôle de la vidéo finie 0.8 min, Corrections du compte rendu 0.3 min
+Quota de l'API GitHub : 4647 appels restants
+OK : sortie/2026-12-05_11h19_emission.mp4 (42 s)

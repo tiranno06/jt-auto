@@ -1,5 +1,50 @@
 [
  {
+  "moment": "soir",
+  "lieux": [
+   "rue",
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 93.1,
+  "plans": {
+   "large": 10,
+   "moyen": 12,
+   "serre": 22,
+   "tres_serre": 8
+  },
+  "mouvements": {
+   "avance": 17,
+   "recul": 14,
+   "fixe": 11,
+   "zoom_choc": 3,
+   "travelling": 7
+  },
+  "costumes": {
+   "presentateur": "pull",
+   "invite": "capuche"
+  },
+  "figurants": 3,
+  "ambiances": [
+   "neige",
+   "pluie",
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.0/10 : 0.4 s La chute finale manque de punch visuel. Un zoom choc sur le père au moment où il dit 'Tu seras un homme' serait plus efficace.; 62.6 s L'humour pourrait être renforcé par un r",
+  "fichier": "2026-10-16_23h58_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": null
+ },
+ {
   "moment": "jour",
   "lieux": [
    "salon"
@@ -7233,72 +7278,34 @@
  {
   "moment": "jour",
   "lieux": [
-   "classe"
+   "rue"
   ],
   "source": "auteur+image",
-  "duree": 46.6,
+  "duree": 82.6,
   "plans": {
-   "large": 11
+   "large": 31
   },
   "mouvements": {
-   "fixe": 11
+   "fixe": 31
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "capuche",
-   "envoyee": "tshirt"
+   "presentateur": "uniforme",
+   "invite": "maillot"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 6.6/10 :  | Réalisateur 5.8/10 : 8.1 s Le professeur manque d'agacement visuel face à l'élève.; 11.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 4.8/10 : 4",
-  "fichier": "2026-12-05_09h39_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": false,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "soir",
-  "lieux": [
-   "bar"
-  ],
-  "source": "auteur+image",
-  "duree": 60.8,
-  "plans": {
-   "large": 25
-  },
-  "mouvements": {
-   "fixe": 25
-  },
-  "costumes": {
-   "presentateur": "chemise",
-   "envoyee": "debardeur",
-   "invite": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neon",
-   "poussiere"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.8/10 : 26.8 s Les personnages devraient tous marquer un temps d'arrêt réactif en même temps. | Directeur artistique 8.0/10 : 0.4 s Le design du bar et des trois per",
-  "fichier": "2026-12-05_10h21_emission.mp4",
+  "controle": "Humoriste 6.3/10 : 15.9 s Comique visuel absent : la conductrice ne montre aucun maillot de foot. | Réalisateur 5.0/10 : 4.8 s Statisme des personnages face à l'interaction de séduction initiale.; 58.",
+  "fichier": "2026-12-05_10h09_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": true,
    "etalonnage": true,
    "profondeur": false,
-   "grain": true,
-   "reflets": false,
+   "grain": false,
+   "reflets": true,
    "son": true
   },
   "cadence": "rapide"
@@ -7306,36 +7313,37 @@
  {
   "moment": "jour",
   "lieux": [
-   "voiture"
+   "classe"
   ],
   "source": "auteur+image",
-  "duree": 63.9,
+  "duree": 41.3,
   "plans": {
-   "large": 12
+   "large": 20
   },
   "mouvements": {
-   "fixe": 12
+   "fixe": 20
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "debardeur"
+   "presentateur": "blouson",
+   "envoyee": "debardeur",
+   "invite": "tshirt"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere"
   ],
-  "controle": "Humoriste 7.8/10 :  | Réalisateur 8.0/10 : 0.4 s La passagère ne réagit pas assez vite à la gêne initiale. | Directeur artistique 6.0/10 : 0.4 s Le décor est un train ou un bus avec des guirlandes de ",
-  "fichier": "2026-12-05_10h43_emission.mp4",
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 5 s Le plan est fixe comme demandé, mais le personnage de l'envoyée pourrait avoir une posture plus dynamique. | Directeur artistique 7.0/10 : 1 s Le style d",
+  "fichier": "2026-12-05_11h19_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": false,
    "etalonnage": true,
    "profondeur": false,
-   "grain": true,
+   "grain": false,
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  }
 ]
