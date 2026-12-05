@@ -131,7 +131,7 @@ def lancer_suivante(source):
     if c.startswith("suite:") or not os.environ.get("GH_TOKEN") or os.path.exists("sortie/.suivante_lancee"): return False
     m = _re.fullmatch(r"(\d+)/(\d+)", c)
     if not m or int(m.group(1)) >= int(m.group(2)): return False
-    ids = [x for x in (os.environ.get("EVITER") or "").split(",") if x]
+    ids = _re.findall(r"\d{12,}", os.environ.get("EVITER") or "")        # (numéros ou liens)
     m2 = _re.search(r"/video/(\d+)", str(source or ""))
     if m2: ids.append(m2.group(1))
     r = _sp.run(["gh", "workflow", "run", "emission.yml", "--ref", "main", "-f", "filiere=tiktok", "-f", f"chaine={int(m.group(1)) + 1}/{m.group(2)}",
@@ -231,7 +231,7 @@ def corriger_compte_rendu(sk, base, audios, mots, decors, fmt, points, modal_ok,
             for f_ in (base + "_c.mp4", base + "_c_avant_boucle.mp4"):
                 if os.path.exists(f_): os.remove(f_)
             print(f"Compte rendu : version corrigée impossible ({str(e)[:120]}) : on garde la vidéo", flush=True); break
-        if CR.meilleure(conf, conf4, Q.get("note"), Q4.get("note"), sk, sk4):
+        if CR.meilleure(conf, conf4, Q.get("note"), Q4.get("note"), sk, sk4, points, pts4):
             os.replace(base + "_c.mp4", base + ".mp4"); os.replace(base + "_c_avant_boucle.mp4", base + "_avant_boucle.mp4")
             sk.clear(); sk.update(sk4); decors = dec4; points = pts4; QUALITE["Q"] = Q = Q4; QUALITE["corrigees"] += faits
             print(f"Compte rendu corrigé : confiance {conf} → {conf4}/100, jury {Q.get('note')}/10", flush=True); conf = conf4
@@ -327,6 +327,7 @@ def main():
             if time.time() - t_v > 25 * 60: break                          # pas plus de 25 min de recherche
         if PROFIL_PREP is None and garde_v:                                # que des voix proches : la plus nette (contrôle questions-réponses)
             PROFIL_PREP = garde_v[1:]; print(f"  aucune vidéo aux voix bien différentes : on garde {garde_v[1]} (ressemblance {garde_v[0]:.2f})", flush=True)
+        if PROFIL_PREP is not None: profils_tiktok.marquer_pris(PROFIL_PREP[0])   # registre partagé : personne d'autre ne le prendra
         if PROFIL_PREP is not None and __import__("file_attente").en_meme_temps() > 1:   # plusieurs vidéos à la fois : la suivante part
             lancer_suivante(PROFIL_PREP[0])                                # dès que notre son est choisi (elle attend une place libre)
         if PROFIL_PREP is None:                                            # jamais de sketch à la place : les deux filières sont séparées

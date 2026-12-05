@@ -104,14 +104,16 @@ jobs:
           path: |
             ~/.cache/huggingface
             ~/.cache/torch
+            ~/.cache/jt-auto
             outils/emotion_voix
             outils/pose_landmarker_lite.task
             outils/face_landmarker.task
             outils/gesture_recognizer.task
             outils/rhubarb
             outils/wespeaker
-          key: hf-ecoute-v4
+          key: hf-ecoute-v5
           restore-keys: |
+            hf-ecoute-v4
             hf-ecoute-v3
             hf-ecoute-v2
             hf-whisper-turbo-v1

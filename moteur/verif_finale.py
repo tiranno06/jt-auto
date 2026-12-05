@@ -413,8 +413,16 @@ def voix_dessin(video, sk):
     son, sr = _son(video)
     sk2 = copy.deepcopy(sk); _c, n = equipe.hauteur_finale(sk2, sk2["repliques"], sorted(roles), son, sr, None, bavard=False)
     out = []
+    H0 = sk2.get("_hauteurs_roles") or {}
+    import locuteurs as _LO
+    t_, f_ = _LO.f0_trames(son, sr) if len(H0) == 2 else (None, None)
     for i, (a, b) in enumerate(zip(reps0, sk2["repliques"])):
         if a.get("p") != b.get("p"):
+            if t_ is not None and len(t_) and a.get("_deb") is not None:  # 2e mesure (choix de l'auteur du 5 décembre, idée 10 : « Contrôle de
+                k_ = (t_ >= float(a["_deb"])) & (t_ <= float(a["_fin"])) & _LO.parle(f_)   # police » recalé à tort) : la MAJORITÉ des trames
+                if k_.sum() >= 10 and b["p"] in H0 and a["p"] in H0:      # de voix doit être plus près de la voix entendue que de l'autre
+                    lz = np.log(f_[k_]); cb, ca = np.log(H0[b["p"]]), np.log(H0[a["p"]])
+                    if float(np.mean(np.abs(lz - cb) < np.abs(lz - ca))) < 0.6: continue
             d_ = _defaut(a.get("_deb"), "voix et dessin", f"réplique {i + 1} « {str(a.get('t') or '')[:50]} » : c'est la voix "
                          f"{DE_ROLES.get(b['p'], b['p'])}, pas {DE_ROLES.get(a['p'], a['p'])} (hauteur de la voix)")
             d_["qui"] = {"replique": i, "role": b["p"]}; out.append(d_)
@@ -455,11 +463,12 @@ def vue_fiable(sk):
     sw_v = sum(1 for x, y in zip(v, v[1:]) if x != y)
     from collections import Counter
     reps = sk.get("repliques") or []
-    roles = [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common(2)]
+    n_ = 2 if len(set(v)) <= 2 else None                                   # (5 décembre : 3 personnes ou plus à l'image)
+    roles = [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common(n_)]
     rp = [r.get("p") for r in reps if r.get("p") in roles]
     sw_r = sum(1 for x, y in zip(rp, rp[1:]) if x != y)
     mini = min(Counter(v).values()) / len(v) if len(Counter(v)) >= 2 else 0
-    return sw_v >= 2 and sw_v >= 0.33 * max(1, sw_r) and mini >= 0.15
+    return sw_v >= 2 and sw_v >= 0.33 * max(1, sw_r) and mini >= (0.15 if n_ == 2 else 0.05)
 
 
 def attribuer_par_image(sk, appliquer=True, journal=print):
@@ -592,7 +601,10 @@ def attribution_image(sk):
     if os.environ.get("ATTRIBUTION", "1") == "0": return []
     vue = ((sk or {}).get("doublage") or {}).get("vue") or []
     reps = sk.get("repliques") or []
-    roles = [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common(2)]
+    tous = [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common()]
+    if len(tous) >= 3: return _attribution_n(sk, vue, reps, tous)          # 3 personnages ou plus (5 décembre, idée 6)
+    vue = [x for x in vue if x[2] is not None and int(x[2]) in (0, 1)]
+    roles = tous[:2]
     if len(roles) != 2 or len(vue) < 4: return []
     if not vue_fiable(sk): return []                                       # l'image montre qui est là, pas qui parle (23 novembre)
     paires = []
@@ -619,6 +631,39 @@ def attribution_image(sk):
     import copy                                                            # correction directe possible (un acteur, image fiable)
     q = attribuer_par_image(copy.deepcopy(sk), appliquer=False, journal=lambda *_: None)
     if q: d_["qui_liste"] = {str(i): r_ for i, r_ in q.items()}
+    return [d_]
+
+
+ATTRIB_MAX_N = 0.3
+
+
+def _attribution_n(sk, vue, reps, tous):
+    """Contrôle « attribution » à 3 personnages ou plus : chaque personne vue dans l'original est rattachée au personnage avec qui elle
+    est le plus d'accord (attribution.carte_image) ; plus de 30 % de phrases en désaccord sur 6 au moins = point grave (sans
+    correction automatique : à plusieurs, l'image seule ne suffit pas à dire à qui rendre la phrase)."""
+    if len(vue) < 6 or not vue_fiable(sk): return []
+    import attribution as AT
+    carte = AT.carte_image(reps, vue, tous)
+    paires = []
+    for a, b, c, w in vue:
+        if c is None or int(c) not in carte: continue
+        best, k_ = 0.0, None
+        for i, r in enumerate(reps):
+            if r.get("p") not in tous or r.get("_deb") is None: continue
+            o = min(float(b), float(r["_fin"])) - max(float(a), float(r["_deb"]))
+            if o > best: best, k_ = o, i
+        if k_ is None or best < 0.5 * (float(b) - float(a)): continue
+        r = reps[k_]
+        if r.get("_hauteur_ok") or r.get("_auteur"): continue
+        paires.append((carte[int(c)] == r["p"], k_))
+    if len(paires) < 6: return []
+    contre = sorted({k for ok, k in paires if not ok})
+    part = len([1 for ok, _ in paires if not ok]) / len(paires)
+    if part <= ATTRIB_MAX_N: return []
+    d_ = _defaut(reps[contre[0]].get("_deb") if contre else None, "attribution",
+                 f"l'image de l'original montre une autre personne parler pendant {round(100 * part)} % des phrases "
+                 f"(répliques {', '.join(str(k + 1) for k in contre[:6])})")
+    d_["repliques_douteuses"] = contre
     return [d_]
 
 

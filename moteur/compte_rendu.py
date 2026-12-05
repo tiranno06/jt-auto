@@ -57,10 +57,15 @@ def parlants(sk):
     return len({r.get("p") for r in (sk or {}).get("repliques") or [] if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")})
 
 
-def meilleure(c_avant, c_apres, n_avant=None, n_apres=None, sk_avant=None, sk_apres=None):
-    """La version corrigée est-elle meilleure ? Confiance plus haute, ou égale avec une meilleure note du jury. Jamais une version
-    qui a PERDU un personnage qui parle (audit du 24 novembre : « un seul personnage » faisait monter la confiance de 26 à 98)."""
+def meilleure(c_avant, c_apres, n_avant=None, n_apres=None, sk_avant=None, sk_apres=None, pts_avant=None, pts_apres=None):
+    """La version corrigée est-elle meilleure ? Confiance plus haute, ou égale avec une meilleure note du jury — ou (choix de l'auteur
+    du 5 décembre, idée 17 : tablier absent, jus d'orange invisible… corrigés puis jetés car « pas meilleure ») égale avec MOINS
+    d'écarts « fidélité à l'audio ». Jamais une version qui a PERDU un personnage qui parle (audit du 24 novembre : « un seul
+    personnage » faisait monter la confiance de 26 à 98)."""
     if c_apres is None or c_avant is None: return False
     if sk_avant is not None and sk_apres is not None and parlants(sk_apres) < parlants(sk_avant): return False
     if c_apres != c_avant: return c_apres > c_avant
+    if pts_avant is not None and pts_apres is not None:
+        fid = lambda P: sum(1 for p in P or [] if "fidélité" in str(p.get("poste") or ""))
+        if fid(pts_apres) < fid(pts_avant): return True
     return n_apres is not None and n_avant is not None and n_apres > n_avant

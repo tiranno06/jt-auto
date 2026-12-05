@@ -880,6 +880,16 @@ def preparer(url):
         audios.append(np.asarray(sig[a0:a1], np.float32))
         mots.append([(x["w"], float(x["s"] - s["deb"]), float(x["e"] - s["deb"])) for x in s["mots"]])
     for r, m_ in zip(sk["repliques"], mots): r["_mots"] = [[w, round(a, 3), round(b, 3)] for w, a, b in m_]   # gardés : « Corriger qui parle »
+    try:                                                                   # bulles de deux personnes coupées DÈS la 1re fabrication (choix de
+        n_c = scinder_melangees(sk, sig, SR, couper_seulement=True) if os.environ.get("BULLES_COUPEES", "1") != "0" else 0   # l'auteur, 5 déc.)
+        if n_c:
+            journal(f"  [équipe · casting voix] ✔ {n_c} bulle(s) qui mélangeaient deux personnes coupée(s) en deux répliques (hauteur de la voix)")
+            audios, mots = [], []
+            for r in sk["repliques"]:
+                a0 = int(float(r["_deb"]) * SR); a1 = max(int(float(r["_fin"]) * SR) + int(0.05 * SR), a0 + int(0.2 * SR))
+                audios.append(np.asarray(sig[a0:a1], np.float32))
+                mots.append([(str(w), float(a), float(b)) for w, a, b in r.get("_mots") or []])
+    except Exception as e: journal(f"  bulles mélangées non vérifiées ({str(e)[:120]})")
     try:                                                                   # jeu copié sur l'original : expressions, tête, doigts (idées 1, 3)
         j_ = __import__("jeu_original").extraire(info.get("_fichier") or "", sk["repliques"])
         if j_: sk["_jeu_original"] = j_
@@ -888,6 +898,18 @@ def preparer(url):
         rh_ = __import__("rhubarb").analyser(sig, SR)
         if rh_: sk["_rhubarb"] = rh_; journal(f"  Rhubarb : {len(rh_)} formes de bouche lues dans la voix")
     except Exception as e: journal(f"  Rhubarb impossible ({str(e)[:100]})")
+    try:                                                                   # personnes VUES dans l'original qui ne parlent jamais (5 décembre,
+        V_ = __import__("video_ia").DERNIER or {}                          # idée 16 : l'homme musclé qui surgit, les élèves au fond)
+        parlent = {str(x.get("qui") or "").strip().upper()[:1] for x in V_.get("phrases") or [] if isinstance(x, dict)}
+        muets = [{"description": str(p_.get("description") or "")[:160], "cote": p_.get("cote")} for p_ in V_.get("personnages") or []
+                 if isinstance(p_, dict) and p_.get("visible") is not False and str(p_.get("id") or "").strip().upper()[:1] not in parlent
+                 and str(p_.get("espece") or "humain").lower() in ("humain", "")]
+        if muets:
+            sk["doublage"]["muets_vus"] = muets[:3]
+            journal(f"  personnes vues sans parler dans l'original : {len(muets)} (" + " ; ".join(m["description"][:50] for m in muets[:3]) + ")")
+    except Exception as _e: __import__("pannes").avale(_e)
+    try: __import__("gag_visuel").preparer(sk, journal=journal)            # objets et tenues du gag au bon moment (5 décembre, idée 14)
+    except Exception as e: journal(f"  gag visuel non lu ({str(e)[:120]})")
     try: __import__("objets_vus").appliquer(info.get("_fichier") or "", sk["repliques"])   # objets vus dans l'original (idée 4)
     except Exception as e: journal(f"  objets de l'original non cherchés ({str(e)[:120]})")
     sk["equipe"] = B.lignes
@@ -917,7 +939,7 @@ def renumeroter(sk, carte):
         if k != "repliques": marche(v)
 
 
-def scinder_melangees(sk, sig, sr=SR):
+def scinder_melangees(sk, sig, sr=SR, couper_seulement=False):
     """Vidéo refaite (idée 14 du 21 novembre) : les mots gardés dans chaque réplique (r["_mots"]) repassent par le témoin « hauteur de la
     voix » ; une réplique dont les phrases sont de deux voix (« C'est vrai ? / Pas du tout… ») est coupée en deux répliques, chacune au
     bon personnage (texte coupé au même mot, numéros renumérotés partout). Jamais une réplique choisie par l'auteur. Renvoie le nombre
@@ -925,8 +947,9 @@ def scinder_melangees(sk, sig, sr=SR):
     import locuteurs
     reps = sk.get("repliques") or []
     from collections import Counter
-    roles = [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common(2)]
-    if len(roles) != 2: return 0
+    tous_ = [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common()]
+    roles = tous_[:2]
+    if len(roles) != 2 or len(tous_) > 2: return 0                         # (3 personnages : deux groupes de hauteur ne suffisent pas, 5 déc.)
     mots = []
     for k, r in enumerate(reps):
         if r.get("p") not in roles or r.get("_auteur") or not r.get("_mots"): continue
@@ -935,14 +958,14 @@ def scinder_melangees(sk, sig, sr=SR):
     if len(mots) < 12: return 0
     P_ = ((sk.get("studio") or {}).get("personnages") or {}) if isinstance(sk.get("studio"), dict) else {}
     vus = [{"homme": "h", "h": "h", "femme": "f", "f": "f"}.get(str((P_.get(r_) or {}).get("genre_vu") or "").lower()) for r_ in roles]
-    if locuteurs.temoin_hauteur(mots, sig, sr, journal, genres_vus=[v for v in vus if v]) == 0: return 0
+    if locuteurs.temoin_hauteur(mots, sig, sr, journal, genres_vus=[v for v in vus if v], malgre_empreintes=couper_seulement) == 0: return 0
     par_rep = {}
     for m in mots: par_rep.setdefault(m["_k"], []).append(m)
     nouv, carte, n = [], {}, 0
     for k, r in enumerate(reps):
         ms = par_rep.get(k)
         if not ms or len({m["voix"] for m in ms}) == 1:
-            if ms and ms[0]["voix"] != r["p"] and not r.get("_auteur"): r = dict(r, p=ms[0]["voix"], _voix_corrigee=True)
+            if ms and ms[0]["voix"] != r["p"] and not r.get("_auteur") and not couper_seulement: r = dict(r, p=ms[0]["voix"], _voix_corrigee=True)
             carte[k] = [len(nouv)]; nouv.append(r); continue
         morceaux = []                                                      # suites de mots d'une même voix
         for m in ms:

@@ -17,6 +17,18 @@ PIED_Y = 1500                                                              # lig
 PIEDS_X = (165, 260, 540, 820, 915)                                        # places des personnages (1, 2 ou 3 à l'image)
 
 
+def places(n):
+    """(abscisses des pieds, échelle) pour n personnes à l'image. 1 à 3 : les places d'avant. 4 et plus (choix de l'auteur du 5 décembre,
+    idée 16 : « personne ne doit se chevaucher ou être l'un sur l'autre, quitte à faire un plan bien plus large ») : réparties de 120 à
+    960 px et dessinées plus petites, dans le même rapport que l'écart entre deux places (3 personnes : 375 px pour l'échelle 0,86)."""
+    n = max(1, int(n))
+    if n == 1: return (540,), 1.35
+    if n == 2: return (260, 820), 1.08
+    if n == 3: return (165, 540, 915), 0.86
+    ecart = 840 / (n - 1)
+    return tuple(int(round(120 + k * ecart)) for k in range(n)), round(0.86 * ecart / 375, 3)
+
+
 def actif():
     return (os.environ.get("STYLE_DECOR") or "semi_realiste").strip().lower().replace("-", "_") in ("semi_realiste", "semi", "peinture")
 
@@ -87,7 +99,7 @@ def cadrer(im, prof, n_persos=2):
     if prof.shape[:2] != (h, w): prof = cv2.resize(prof, (w, h), interpolation=cv2.INTER_LINEAR)
     obs = obstacles(prof)
     if obstacles.pente < 20: return None                                   # pas de sol en bas de l'image (meuble, mur, gros plan)
-    xs = {1: (540,), 2: (260, 820), 3: (165, 540, 915)}.get(n_persos, PIEDS_X)
+    xs = places(n_persos)[0]
     ww0 = min(w, h * W / H)                                                # plus grande fenêtre 9:16
     for z in np.arange(1.0, 1.71, 0.05):
         ww = ww0 / z; hh = ww * H / W

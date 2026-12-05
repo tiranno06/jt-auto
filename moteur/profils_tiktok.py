@@ -104,8 +104,50 @@ def deja_utilisees(historique):
         for s in (h.get("sources") or []) + [h.get("source_audio") or ""]:
             m = re.search(r"/video/(\d+)", str(s))
             if m: ids.add(m.group(1))
-    ids.update(x for x in (os.environ.get("EVITER") or "").replace(",", " ").split() if x.isdigit())   # chaîne : sons des vidéos encore en fabrication
+    ids.update(re.findall(r"\d{12,}", os.environ.get("EVITER") or ""))   # chaîne : sons des vidéos encore en fabrication (numéros OU liens :
+    ids.update(pris_ailleurs())                                            # la vidéo de remplacement recevait un lien, ignoré : doublons du 5 décembre)
     return ids
+
+
+# Registre des sons pris (5 décembre 2026 : deux paires de vidéos sur le même son, fabriquées en même temps ou par une vidéo de
+# remplacement) : chaque fabrication qui choisit un son dépose un petit fichier « pris_<numéro>_<heure> » dans la release « sons-prets » ;
+# toutes les autres le lisent avant de choisir (12 h). SONS_PRIS=0 pour couper.
+PRIS_H = 12
+
+
+def _registre_actif():
+    return (os.environ.get("SONS_PRIS") or "1") != "0" and (bool(os.environ.get("DESSIN_LOCAL")) or bool(
+        os.environ.get("GITHUB_REPOSITORY") and (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))))
+
+
+def pris_ailleurs():
+    """Numéros des sons pris par une autre fabrication depuis moins de PRIS_H heures."""
+    if not _registre_actif(): return set()
+    try:
+        import pre_ecoute, time as _t
+        out = set()
+        for a in pre_ecoute.DP.fichiers(pre_ecoute._release()):
+            m = re.match(r"^pris_(\d+)_(\d+)\.txt$", a.get("name", ""))
+            if m and _t.time() - int(m.group(2)) < PRIS_H * 3600: out.add(m.group(1))
+        return out
+    except Exception as e:
+        print(f"  registre des sons pris illisible ({str(e)[:100]})", flush=True); return set()
+
+
+def marquer_pris(url):
+    """Note le son comme pris (registre partagé) et efface les marques de plus de 24 h."""
+    m = re.search(r"/video/(\d+)", str(url or ""))
+    if not m or not _registre_actif(): return False
+    try:
+        import pre_ecoute, tempfile, time as _t
+        rel = pre_ecoute._release(); now = int(_t.time())
+        for a in pre_ecoute.DP.fichiers(rel):
+            x = re.match(r"^pris_\d+_(\d+)\.txt$", a.get("name", ""))
+            if x and now - int(x.group(1)) > 24 * 3600: pre_ecoute.DP.effacer(a)
+        f = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False); f.write(str(url)); f.close()
+        pre_ecoute.DP.envoyer(rel, f.name, f"pris_{m.group(1)}_{now}.txt"); return True
+    except Exception as e:
+        print(f"  registre des sons pris : marque impossible ({str(e)[:100]})", flush=True); return False
 
 
 VARIANTES = (["--impersonate", "chrome"], ["--extractor-args", "tiktok:api_hostname=api16-normal-c-useast1a.tiktokv.com"], [])

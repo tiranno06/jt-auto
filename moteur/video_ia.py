@@ -25,7 +25,7 @@ PASSAGERES = ("503", "429", "500", "502", "504", "overloaded", "unavailable", "t
 DERNIERE_ERREUR = [""]
 
 
-def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=None, journal=None, quoi="Gemini"):
+def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=None, journal=None, quoi="Gemini", sauf=None):
     """Appel PATIENT à Gemini (audit du 23 novembre 2026 : sur 10 vidéos, Gemini « surchargé » (503) ou « trop de demandes » (429) a
     privé 5 vidéos du témoin qui regarde l'original et du contrôle « fidélité » ; on abandonnait après un seul essai rapide). Chaque
     modèle est essayé ; si TOUS ont refusé pour une raison passagère, on attend (20 s, puis 40 s) et on refait un tour (3 tours au
@@ -38,7 +38,8 @@ def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=No
     except ValueError: pass
     err = ""
     for tour in range(tours):
-        modeles = list(MODELES)[:max_modeles] if max_modeles else list(MODELES)
+        modeles = [m_ for m_ in MODELES if m_ != sauf]                     # (sauf : un 2e avis par un AUTRE modèle)
+        modeles = modeles[:max_modeles] if max_modeles else modeles
         passager = False
         for modele in modeles:
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modele}:generateContent",
@@ -91,9 +92,15 @@ Dis-moi :
 - "phrases" : pour CHAQUE numéro de phrase, la lettre du personnage qui la DIT (celui dont la bouche bouge à ce moment, ou que
   l'on voit parler ; dans un dessin animé, le personnage dont la bouche est animée), et "sur" de 0 à 1 (ta certitude) ;
 - "lieu" : un mot parmi {lieux} ;
+- "appel" : true si les personnages qui se parlent ne sont PAS au même endroit (téléphone, visio, message vocal : chacun filmé dans
+  un lieu différent), false s'ils sont ensemble ;
+- "gag_visuel" : ce qu'on VOIT qui fait rire ou qui compte pour l'histoire et qui CHANGE pendant la vidéo (un vêtement qu'on enfile,
+  un objet qu'on sort, montre, donne, boit…) : [{{"t": instant en secondes, "qui": "A", "objet": "objet tenu ou montré" ou "",
+  "tenue": "vêtement porté à partir de ce moment (avec sa couleur, ex. « maillot de foot bleu et blanc de l'Argentine »)" ou ""}}]
+  (liste vide s'il n'y a rien) ;
 - "resume" : l'histoire en 2 phrases (qui fait quoi, la chute).
 Réponds UNIQUEMENT en JSON : {{"personnages": [{{"id": "A", "description": "...", "cote": "...", "espece": "...", "visible": true}}], "meme_interprete": false,
-"phrases": [{{"n": 0, "qui": "A", "sur": 0.9}}], "lieu": "...", "resume": "..."}}"""
+"phrases": [{{"n": 0, "qui": "A", "sur": 0.9}}], "lieu": "...", "appel": false, "gag_visuel": [], "resume": "..."}}"""
 
 
 def analyser(chemin, mots, ph):
@@ -289,3 +296,51 @@ def lire_ecoute(txt, n):
             if 0 <= k < n and isinstance(x.get("texte"), str): out[k] = x["texte"].strip()
         except (AttributeError, TypeError, ValueError): pass
     return out
+
+
+QUI_DIT = """Écoute ce dialogue (un même comédien fait peut-être toutes les voix, en changeant sa voix). Voici le texte, réplique par
+réplique :
+{lignes}
+Il y a deux personnages : A (celui qui dit la réplique {ra}) et B (celui qui dit la réplique {rb}). Pour CHAQUE réplique, dis qui la
+dit, d'après la voix, le ton ET le sens du dialogue (une réponse vient de celui à qui on a parlé). Réponds en JSON :
+{{"repliques": [{{"n": numéro, "qui": "A" ou "B"}}]}}"""
+
+
+def qui_dit(chemin, reps, roles):
+    """Deux modèles Gemini ÉCOUTENT le son et disent qui dit chaque réplique (choix de l'auteur du 5 décembre, idée 8 : dessins animés
+    à un seul doubleur). -> {n° de réplique: rôle} pour les répliques où les DEUX avis sont d'accord ; {} si impossible.
+    QUI_DIT=0 pour couper."""
+    if os.environ.get("QUI_DIT", "1") == "0" or not os.environ.get("GEMINI_API_KEY") or not chemin or not os.path.exists(str(chemin)): return {}
+    import reseau
+    if "gemini" in reseau.HORS_SERVICE or len(roles) != 2: return {}
+    idx = [i for i, r in enumerate(reps) if r.get("p") in roles][:60]
+    if len(idx) < 4: return {}
+    ra = next(i for i in idx if reps[i]["p"] == roles[0]); rb = next((i for i in idx if reps[i]["p"] == roles[1]), None)
+    if rb is None: return {}
+    d = tempfile.mkdtemp(); son = os.path.join(d, "s.mp3")
+    fin = max(float(reps[i].get("_fin") or 0) for i in idx) + 0.5
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(chemin), "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k", "-t", f"{min(fin, 200):.1f}", son],
+                       capture_output=True)
+    if r.returncode or not os.path.exists(son): return {}
+    lignes = "\n".join(f"{i}. ({float(reps[i]['_deb']):.1f} s) « {str(reps[i].get('t') or '')[:120]} »" for i in idx)
+    corps = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(open(son, "rb").read()).decode()}},
+                                     {"text": QUI_DIT.format(lignes=lignes, ra=ra, rb=rb)}]}],
+             "generationConfig": {"temperature": 0.0, "response_mime_type": "application/json"}}
+    ok = lambda x: isinstance(x.get("repliques"), list)
+    avis = []
+    r1 = generer(corps, timeout=90, tours=2, valide=ok, quoi="qui dit chaque réplique")
+    if not r1: return {}
+    avis.append(r1)
+    r2 = generer(corps, timeout=90, tours=1, valide=ok, quoi="qui dit chaque réplique (2e avis)", sauf=r1.get("_modele"))
+    if not r2: return {}
+    avis.append(r2)
+    lu = []
+    for a in avis:
+        m = {}
+        for x in a.get("repliques") or []:
+            try:
+                k = int(x.get("n")); q = str(x.get("qui") or "").strip().upper()[:1]
+                if k in idx and q in ("A", "B"): m[k] = roles[0] if q == "A" else roles[1]
+            except (TypeError, ValueError): continue
+        lu.append(m)
+    return {k: v for k, v in lu[0].items() if lu[1].get(k) == v}

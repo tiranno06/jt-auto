@@ -295,14 +295,16 @@ jobs:
           path: |
             ~/.cache/huggingface
             ~/.cache/torch
+            ~/.cache/jt-auto
             outils/emotion_voix
             outils/pose_landmarker_lite.task
             outils/face_landmarker.task
             outils/gesture_recognizer.task
             outils/rhubarb
             outils/wespeaker
-          key: hf-ecoute-v4
+          key: hf-ecoute-v5
           restore-keys: |
+            hf-ecoute-v4
             hf-ecoute-v3
             hf-ecoute-v2
             hf-whisper-turbo-v1
@@ -400,7 +402,7 @@ jobs:
           fi
           if [ -s sortie/.remplacante ]; then                          # barrière de qualité : vidéo recalée -> une autre sur un autre son
             N_R="$(sed -n 1p sortie/.remplacante)"; SON_R="$(sed -n 2p sortie/.remplacante)"
-            gh workflow run emission.yml --ref main -f filiere=tiktok -f recale="$N_R" -f eviter="$SON_R" && echo "Vidéo de remplacement $N_R lancée"
+            gh workflow run emission.yml --ref main -f filiere=tiktok -f recale="$N_R" -f eviter="$SON_R,$EVITER" && echo "Vidéo de remplacement $N_R lancée"
           fi
           if [ -s sortie/.deuxieme_chance ]; then
             gh workflow run emission.yml --ref main -f filiere=tiktok -f theme="$(cat sortie/.deuxieme_chance)" && echo "2e chance lancée"

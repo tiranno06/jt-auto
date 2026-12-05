@@ -498,6 +498,11 @@ def _bande_son(APPEL, B, CINE, DEBUT_SCENE, DECOUPE, DOUB, FIN_CARTE, GEL, REMB,
     return wav
 
 
+import gag_visuel as GAG
+from semi_realiste import places as SR_PLACES
+CONTINUITE = os.environ.get("CONTINUITE", "1") != "0"                  # objets gardés en main d'une réplique à l'autre (5 décembre, idée 19)
+
+
 def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False, reprise=None, limite=None, plage=None, deja=None, plans_seuls=False):
     import dessin_partage as DP
     args0 = None                                                           # pour le dessin partagé : les arguments tels qu'au départ
@@ -633,9 +638,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     COMP = {}                                                              # personnages muets voulus par l'histoire, par scène (bible)
     def position(scene, role):
         ps = places[scene] + [f"@{j}" for j in range(len(COMP.get(scene, [])))]; n = len(ps); k = ps.index(role) if role in ps else 0
-        if n == 1: return (540, 1500, 1.35)
-        if n == 2: return ((260, 820)[k], 1500, 1.08)                     # (audit du 20 novembre : deux « petits » à grosse tête se touchaient)
-        return ((165, 540, 915)[min(k, 2)], 1500, 0.86)                   # (audit du 20 novembre : 3 grosses têtes se touchaient au bar)
+        xs_, s_ = SR_PLACES(n)                                             # (audit du 20 novembre : têtes qui se touchaient à 2 et 3 ;
+        return (xs_[min(k, len(xs_) - 1)], 1500, s_)                      # 5 décembre : à 4 et plus, plan plus large, personne l'un sur l'autre)
     # caméra : plan large au début de chaque scène, puis plans serrés alternés sur celui qui parle (comme sur TikTok)
     for j, q in enumerate(ph):
         nouvelle = j == 0 or ph[j - 1]["scene"] != q["scene"]
@@ -1035,7 +1039,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         yeux, sour, forme, bg, bd, eff, roug, trem = STYLE.get(emo, STYLE["neutre"])
         p.update(yeux=yeux, sourcils=sour, forme=forme, effets=eff, rougeur=roug, tremble=trem, joues=emo in ("rire", "joie"), emo=emo)
         if B:                                                              # rendu détaillé : costume, lumière, visage, mains
-            p.update(costume=B["costumes"].get(role), reflets=True, lumiere=B["lumiere"], ombre=B["ombre"], mains=True,
+            p.update(costume=GAG.costume_au(B["costumes"].get(role), sk.get("_gag_visuel"), role, tm), reflets=True, lumiere=B["lumiere"], ombre=B["ombre"], mains=True,
                      balance=0.7 * math.sin(tm * 2.3 + len(role)) + (0.5 * math.sin(tm * 9) if emo in ("rire", "joie", "cri") else 0))
             p.update(DETAILS_EMO.get(emo, {})); p.update(EXPRESSIF.get(emo, {}))
             if p.get("penche"):                                            # on se penche vers l'autre (ou on recule, si négatif)
@@ -1213,13 +1217,24 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             p["regard"] = (0.15 * (p.get("tq") or 0), 0.7)
         # outil du métier (moteur/metiers.py) : tenu dans la main gauche quand aucun autre objet n'est en main
         obj_q = mien if (mien and mien.get("objet") and mien.get("action") != "donner") else None   # (« donner » : géré par le geste à deux)
+        if obj_q is None and B and CONTINUITE and not (mien and mien.get("objet")):   # continuité des objets (choix de l'auteur du 5 décembre,
+            for z in reversed(ph):                                         # idée 19) : l'objet pris reste en main jusqu'à ce qu'on le range,
+                if z["scene"] != scene or z["deb"] - 0.25 > tm or not z.get("objet"): continue   # le donne ou prenne autre chose ; celui
+                if z["p"] == role:                                         # à qui on l'a donné le garde
+                    if z.get("action") not in ("poche", "donner", "telephone_oreille", "pianoter") and z["objet"] != "telephone" and tm > z["fin"]:
+                        obj_q = dict(z, action="tenir", _garde=True)
+                    break
+                if z.get("action") == "donner" and len(places.get(scene, [])) == 2 and tm > z["fin"] + 0.6:
+                    obj_q = dict(z, p=role, action="tenir", _garde=True); break
         en_main, act = False, None
-        if obj_q:                                                          # idée 19 : l'objet arrive quand on en parle, sert, puis repart
+        if obj_q and obj_q.get("_garde"): en_main, act = True, "tenir"
+        elif obj_q:                                                        # idée 19 : l'objet arrive quand on en parle, sert, puis repart
             act = obj_q.get("action") or ("telephone_oreille" if obj_q["objet"] == "telephone" else "tenir")
             t_o = t_mot(obj_q, obj_q.get("mot_objet"))
             debut_o = (t_o - 0.35) if (t_o is not None and t_o > obj_q["deb"] + 0.4) else obj_q["deb"] - 0.25
             fin_o = obj_q["fin"] + (2.5 if act in ("boire", "manger", "tenir", "montrer", "pianoter") else 0.3)
             if act == "poche": fin_o = obj_q["fin"] - 0.15
+            elif CONTINUITE and B and act in ("tenir", "montrer", "boire", "manger") and obj_q["objet"] != "telephone": fin_o = 1e9   # (gardé)
             en_main = debut_o <= tm <= fin_o
         c_m = (B["costumes"].get(role) or {}) if B else {}
         if c_m.get("outil") and p.get("main_g") is None and p.get("main_d") is None and not en_main:

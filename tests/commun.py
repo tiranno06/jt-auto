@@ -7,7 +7,7 @@ import numpy as np
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, "..", "moteur"))
 os.environ.setdefault("LONGUEUR", "pro")
-for _k in ("ORTHOGRAPHE", "PERSONNES_VUES", "TRANSNET", "RHUBARB", "INA_GENRE", "EMOTION2VEC", "WESPEAKER", "BEAUTE", "VAD"):
+for _k in ("ORTHOGRAPHE", "PERSONNES_VUES", "TRANSNET", "RHUBARB", "INA_GENRE", "EMOTION2VEC", "WESPEAKER", "BEAUTE", "VAD", "LIGHT_ASD", "QUI_DIT", "SONS_PRIS"):
     os.environ.setdefault(_k, "0")                 # outils libres du 11 novembre : ni réseau ni gros modèle pendant les tests
 import actu, ecrire, voix_banque, planning  # noqa: E402
 os.environ.setdefault("FORCER_FABRICATION", "1")   # les anciens tests vérifient l'écriture, pas le seuil de fabrication
