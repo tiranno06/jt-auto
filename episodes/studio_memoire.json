@@ -1,50 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 66.5,
-  "plans": {
-   "moyen": 8,
-   "epaule": 7,
-   "serre": 4,
-   "contre_plongee": 1,
-   "tres_serre": 1,
-   "plongee": 1
-  },
-  "mouvements": {
-   "fixe": 11,
-   "avance": 6,
-   "zoom_choc": 1,
-   "epaule": 1,
-   "recul": 2,
-   "vertige": 1
-  },
-  "costumes": {
-   "envoyee": "debardeur",
-   "presentateur": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neon"
-  ],
-  "controle": "Humoriste 6.0/10 : 32 s Manque de renfort comique sur la détresse de la fille.; 58.4 s La chute finale manque d'intensité visuelle. | Réalisateur 5.0/10 : 0.4 s Le présentateur est tronqué sur le bord",
-  "fichier": "2026-10-17_13h25_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
   "moment": "soir",
   "lieux": [
    "chambre"
@@ -7331,6 +7286,42 @@
    "profondeur": true,
    "grain": true,
    "reflets": false,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "restaurant"
+  ],
+  "source": "auteur+image",
+  "duree": 65.3,
+  "plans": {
+   "large": 18
+  },
+  "mouvements": {
+   "fixe": 18
+  },
+  "costumes": {
+   "presentateur": "costume",
+   "invite": "debardeur"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere",
+   "vapeur"
+  ],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 1 s Le plan est fixe mais l'interaction visuelle pourrait être renforcée | Directeur artistique 7.0/10 : 1 s Le style graphique est cohérent mais les personn",
+  "fichier": "2026-12-08_00h13_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
+   "reflets": true,
    "son": true
   },
   "cadence": "normal"
