@@ -11,7 +11,7 @@
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:\"Rate limit exceeded: free-models-per-day. Add N credits to unlock N free model requests per day: <lie": {
-  "n": 5,
+  "n": 6,
   "premiere": "2026-11-26",
   "derniere": "2026-12-08",
   "exemple": "openrouter : openrouter 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai",
@@ -19,17 +19,18 @@
   "jours": {
    "2026-11-26": 3,
    "2026-12-07": 1,
-   "2026-12-08": 1
+   "2026-12-08": 2
   }
  },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
-  "n": 3,
+  "n": 4,
   "premiere": "2026-11-26",
-  "derniere": "2026-11-26",
+  "derniere": "2026-12-08",
   "exemple": "contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)",
   "etape": "casting voix",
   "jours": {
-   "2026-11-26": 3
+   "2026-11-26": 3,
+   "2026-12-08": 1
   }
  },
  "ElevenLabs indisponible (crédit ou accès) : passage aux voix gratuites": {
@@ -75,15 +76,16 @@
   }
  },
  "contrôles qui n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
-  "n": 15,
+  "n": 16,
   "premiere": "2026-12-01",
-  "derniere": "2026-12-05",
+  "derniere": "2026-12-08",
   "exemple": "contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)",
   "etape": "fiche de tournage",
   "jours": {
    "2026-12-01": 4,
    "2026-12-02": 7,
-   "2026-12-05": 4
+   "2026-12-05": 4,
+   "2026-12-08": 1
   }
  },
  "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)": {

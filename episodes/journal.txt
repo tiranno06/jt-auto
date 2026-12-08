@@ -1,112 +1,196 @@
-Modal : 9.35 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 8.75 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
-Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
+  openrouter : openrouter 429 : {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai
+Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter epuise, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@aguerin30/video/7709211314245078304) : on passe directement à la suite
-Chaîne : vidéo 6/10 lancée
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@yan_animation0/video/7657305776096054561) : on passe directement à la suite
+Chaîne : vidéo 2/10 lancée
   fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : bureau (modern office workplace with laptop on desk and fl), jour, temps normal, ambiance gene, niveau moyen
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : réplique 0 signe : goutte -> — (pas cohérent avec l'émotion « fatigue »); réplique 1 signe : goutte -> — (pas cohérent avec l'émotion « fatigue »); réplique 2 signe : goutte -> — (pas cohére (corrigé)
-    correction : réplique 0 signe : goutte -> — (pas cohérent avec l'émotion « fatigue »)
-    correction : réplique 1 signe : goutte -> — (pas cohérent avec l'émotion « fatigue »)
-    correction : réplique 2 signe : goutte -> — (pas cohérent avec l'émotion « fatigue »)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (small messy living room with red sofa and wall clo), soir, temps normal, ambiance tristesse, niveau modeste, bruits entendus : crying
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : réplique 2 objet : — -> telephone (« je t'appelle » est dit) (corrigé)
+    correction : réplique 2 objet : — -> telephone (« je t'appelle » est dit)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
 Essai : sans carton de fin « Abonne-toi »
-Sketch : « SIMULATION MALADIE BUREAU », 3 répliques
-Son TikTok : une seule scène, un seul décor (pas de changement inutile)
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 720/978 [00:00<00:00, 7174.06it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7256.81it/s]
-  Grounding DINO : 14 images regardées, jusqu'à 1 personne(s) ensemble
-  décor semi-réaliste 0 (cadré ×1.45, pieds au sol) : [semi] modern office workplace with laptop on desk and floor
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796690568.970405    3868 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796690570.717534    3868 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Sketch : « JOURNÉE POISSEUSE EN GAMING », 54 répliques
+Personnages distingués : envoyee : haut d'une autre couleur
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 386/978 [00:00<00:00, 3853.22it/s]Loading weights:  79%|███████▉  | 772/978 [00:00<00:00, 3749.35it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 3765.89it/s]
+  Grounding DINO : 75 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small messy living room with red sofa and wall clock 
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
 [1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
 [1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (6.8:large>pre/coupe)
+Personnages distingués : envoyee : haut d'une autre couleur
+montage : 1 plans (0.3:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['bureau'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe
-cartoon : durée 20.4 s, 3 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-montage : 1 plans (6.8:large>pre/coupe)
+studio : soir, lieux ['salon'], tenues presentateur=tshirt, envoyee=polo, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 113.6 s, 54 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+Personnages distingués : envoyee : haut d'une autre couleur
+montage : 1 plans (0.3:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['bureau'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe
-cartoon : durée 20.4 s, 3 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 1 machine(s) d'aide + celle-ci (2 morceaux de ~612 images)
-  morceau 612–1225 reçu d'une machine d'aide
-  dessin partagé terminé en 2.3 min
+studio : soir, lieux ['salon'], tenues presentateur=tshirt, envoyee=polo, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 113.6 s, 54 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1703 images)
+  morceau 1704–3408 reçu d'une machine d'aide
+  morceau 3408–5111 reçu d'une machine d'aide
+  morceau 5111–6815 reçu d'une machine d'aide
+  dessin partagé terminé en 11.1 min
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.8/10 — Humoriste 6.0/10 : 77 s Manque de réaction exagérée face à la perte du pénis; 106 s Le personnage en arrière-plan ne réagit pas assez fort au cumul des drames | Réalisateur 6.0/10 : 6 s Le personnage qui appelle n'est pas dans un décor séparé; 41 s La mère devrait apparaître dans un décor de cuisine ou de téléphone distinct | Directeur artistique 5.8/10 : 1 s Les personnages ne correspondent pas au style minimaliste de l'original (deux personnages sur un canapé); 6 s Présence de trois personnages au lieu de deux dans l'original; ils se parlent au téléphone : chacun devrait être dans son propre décor | Ingénieur du son 8.6/10 :  | Spectateur TikTok 7.6/10 : 
+Manque par rapport à la vidéo d'origine : Le décor original comporte uniquement un canapé et une horloge sur fond uni, sans fioritures ; Il n'y a que deux personnages sur le canapé dans l'original, pas trois
+Corrections du jury (tour 1) : un décor pour chaque personnage (lieux séparés)
+  lieux séparés proposés par l'IA refusés : rien dans le son ne dit qu'ils se parlent à distance
+Personnages distingués : envoyee : haut d'une autre couleur
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small messy living room with red sofa and wall clock 
+Personnages distingués : envoyee : haut d'une autre couleur
+montage : 1 plans (0.3:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=tshirt, envoyee=polo, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 113.6 s, 54 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+  redessin partiel : 1440/6815 images à redessiner (2 passage(s)), le reste repris tel quel
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 Jury : 2 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
 Jury : 5 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.2/10 — Humoriste 5.8/10 : 0.4 s Absence du contexte de la sortie de GTA 6 qui créait le gag initial. | Réalisateur 6.8/10 : 15.9 s Le geste du personnage manque d'exagération physique. | Directeur artistique 5.8/10 : 0.4 s Les deux personnages sont visuellement quasi identiques et le bureau avec ordinateur est absent. | Ingénieur du son 7.6/10 :  | Spectateur TikTok 5.6/10 : 
-Manque par rapport à la vidéo d'origine : L'original comporte un personnage seul devant son ordinateur portable au bureau. ; Texte d'accroche POV précisant le contexte comique (GTA 6) présent dans l'original mais absent ici. ; Présence d'un laptop et disposition de travail de bureau non reproduite.
+Jury qualité (ia) : 5.0/10 — Humoriste 4.8/10 : 20.6 s La presence de 3 personnages au lieu de 2 brouille la dynamique comique et on ne comprend pas qui est l'invite qui repond. | Réalisateur 4.6/10 :  | Directeur artistique 3.8/10 : 0.4 s Trois personnages presents sur la scene au lieu de deux, et absence des manettes de jeu video tenues en main.; 66.4 s Textes parasites inscrits dans le decor ('Horloge bloquee a 9h00') au lieu d'une horloge murale simple comme l'original.; ils se parlent au téléphone : chacun devrait être dans son propre décor | Ingénieur du son 7.6/10 :  | Spectateur TikTok 4.8/10 : 31 s Le bogue de split-screen donne l'impression d'une video mal montee et donne envie de scroller.
+Manque par rapport à la vidéo d'origine : Dans l'original, il n'y a que 2 personnages (le gars en t-shirt noir au telephone et Mateo en t-shirt jaune), alors qu'il y en a 3 dans notre video. ; Dans l'original, les deux personnages jouent a la console de jeu video avec des manettes en main, assis sur le canape devant une table basse avec le telephone p
+La version corrigée n'est pas meilleure : on garde la première.
+Bouches : 7 réplique(s) où un autre personnage bougeait plus que celui qui parle (17, 19, 21, 23, 35, 43, 53) : redessinées (celui qui écoute reste calme)
+Personnages distingués : envoyee : haut d'une autre couleur
+montage : 1 plans (0.3:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=tshirt, envoyee=polo, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 113.6 s, 54 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+  redessin partiel : 1823/6815 images à redessiner (4 passage(s)), le reste repris tel quel
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+Bouches corrigées : 7 → 0 réplique(s) à revoir
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré +0.25 s (mesure seulement : le son n'est jamais déplacé)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✘ sauts, clignotements, personnages (4 remarque(s))
+  transcription Groq (Whisper, gratuit) : 519 mots
+  karaoké contrôlé à l'oreille : 483 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 82 %)
+  réponse coupée (limite de 2500 jetons atteinte) pour controle
+  liste de contrôle : réponse inexploitable de l'IA (réponse inexploitable : «  »), 2e essai avec une autre IA
+  réponse coupée (limite de 2500 jetons atteinte) pour controle
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  4 remarque(s) légère(s) gardée(s) au journal seulement : 42.0 s on entend « mon chéri. Bon, écoute, ça fait un mom ; 69.3 s on entend « monsieur Fiac J'ai reçu les résultats  ; 83.4 s on entend « millième consultation et vous avez gag ; 86.7 s on entend « pardon, c'était la personne qui était 
+Contrôle de la vidéo finie : 5 point(s) à vérifier — 0.0 s Le présentateur décroche un smartphone mais aucun téléphone  ; 42.4 s saut d'image hors d'une coupe prévue ; 62.8 s saut d'image hors d'une coupe prévue ; 66.8 s saut d'image hors d'une coupe prévue ; 84.8 s saut d'image hors d'une coupe prévue
+Compte rendu (tour 1, confiance 34/100) : corrections demandées au robot :
+- à 0.0 s : Le présentateur décroche un smartphone mais aucun téléphone n'est visible sur lui.
+- à 77.0 s : Manque de réaction exagérée face à la perte du pénis
+- à 106.0 s : Le personnage en arrière-plan ne réagit pas assez fort au cumul des drames
+- à 6.0 s : Le personnage qui appelle n'est pas dans un décor séparé
+- à 41.0 s : La mère devrait apparaître dans un décor de cuisine ou de téléphone distinct
+- à 1.0 s : Les personnages ne correspondent pas au style minimaliste de l'original (deux personnages sur un canapé)
+- à 6.0 s : Présence de trois personnages au lieu de deux dans l'original
+- ils se parlent au téléphone : chacun devrait être dans son propre décor
+Remarque comprise : L'auteur signale plusieurs incohérences de mise en scène, de décor, de nombre de personnages, de style visuel et d'exagération des réactions dans la vidéo.
+Remarque de l'auteur : 2 réplique(s) à rendre à un autre personnage, 9 correction(s) : casting, reaction, reaction, lieux_separes, lieu, costume, costume, casting, lieux_separes
+Compte rendu : smartphone : telephone ; casting de smartphone : age None, taille None, barbe None ; tenue de presentateur ; tenue de invite ; casting de extra : age None, taille None, barbe None
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small messy living room with red sofa and wall clock 
+montage : 1 plans (0.3:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=pull, envoyee=polo, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 113.6 s, 54 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+  image 300/6815 (4 processeurs)
+  image 600/6815
+  image 900/6815
+  image 1200/6815
+  image 1500/6815
+  image 1800/6815
+  image 2100/6815
+  image 2400/6815
+  image 2700/6815
+  image 3000/6815
+  image 3300/6815
+  image 3600/6815
+  image 3900/6815
+  image 4200/6815
+  image 4500/6815
+  image 4800/6815
+  image 5100/6815
+  image 5400/6815
+  image 5700/6815
+  image 6000/6815
+  image 6300/6815
+  image 6600/6815
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 17 mots
-  karaoké contrôlé à l'oreille : 17 mots, écart médian 0.06 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 97 %)
+  transcription Groq (Whisper, gratuit) : 519 mots
+  karaoké contrôlé à l'oreille : 483 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 82 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
+  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 40 s (tour 3/3)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  4 remarque(s) légère(s) gardée(s) au journal seulement : 42.0 s on entend « mon chéri. Bon, écoute, ça fait un mom ; 69.3 s on entend « monsieur Fiac J'ai reçu les résultats  ; 83.4 s on entend « millième consultation et vous avez gag ; 86.7 s on entend « pardon, c'était la personne qui était 
+Contrôle de la vidéo finie : 0 point(s) à vérifier
   IA gemini indisponible (gemini 429 : [{
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please check your plan an) : on passe à la suivante
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu) (note de confiance plafonnée)
-Contrôle de la vidéo finie : 0 point(s) à vérifier
-Compte rendu (tour 1, confiance 90/100) : corrections demandées au robot :
-- à 0.4 s : Absence du contexte de la sortie de GTA 6 qui créait le gag initial.
-- à 15.9 s : Le geste du personnage manque d'exagération physique.
-- à 0.4 s : Les deux personnages sont visuellement quasi identiques et le bureau avec ordinateur est absent.
-Remarque comprise : L'auteur signale que la vidéo manque du contexte GTA 6, que le geste du personnage à 15.9 s n'est pas assez exagéré, et que les deux personnages se ressemblent trop ainsi que l'absence du bureau avec 
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 5 correction(s) : reaction, jeu, casting, casting, lieu
-Compte rendu : jeu plus marqué à la réplique 3 ; casting de presentateur : age 28, taille 1, barbe moustache ; casting de invite : age 30, taille 1, barbe trois_jours
-montage : 1 plans (6.8:large>pre/coupe)
+Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 11 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.8/10 — Humoriste 9.4/10 :  | Réalisateur 10.0/10 :  | Directeur artistique 6.8/10 : 20 s Les décors ne sont pas toujours adaptés aux situations. Par exemple, lors d'un appel téléphonique, les personnages devraient être dans des lieux séparés.; 67 s Le personnage du docteur devrait avoir une apparence plus distincte pour être facilement identifiable.; ils se parlent au téléphone : chacun devrait être dans son propre décor | Ingénieur du son 9.4/10 :  | Spectateur TikTok 9.6/10 : 114 s La fin est percutante, mais un dernier gag visuel pourrait renforcer l'envie de partager.
+Compte rendu corrigé : confiance 34 → 88/100, jury 8.8/10
+Compte rendu (tour 2, confiance 88/100) : corrections demandées au robot :
+- à 20.0 s : Les décors ne sont pas toujours adaptés aux situations. Par exemple, lors d'un appel téléphonique, les personnages devraient être dans des lieux séparés.
+- à 67.0 s : Le personnage du docteur devrait avoir une apparence plus distincte pour être facilement identifiable.
+- ils se parlent au téléphone : chacun devrait être dans son propre décor
+Remarque comprise : L'auteur signale que les décors ne sont pas adaptés pendant les appels téléphoniques (ex. à 20 s) et que le personnage du docteur doit être visuellement distinct (autour de 67 s).
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 2 correction(s) : lieux_separes, casting
+Compte rendu : docteur : humain ; casting de docteur : age None, taille None, barbe aucune
+  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small messy living room with red sofa and wall clock 
+montage : 1 plans (0.3:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['bureau'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe
-cartoon : durée 20.4 s, 3 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/1225 (4 processeurs)
-  image 600/1225
-  image 900/1225
-  image 1200/1225
+studio : soir, lieux ['salon'], tenues presentateur=pull, envoyee=polo, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 113.6 s, 54 répliques, 1 scène(s), personnages ['presentateur', 'envoyee', 'invite']
+  redessin partiel : 0/6815 images à redessiner (0 passage(s)), le reste repris tel quel
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré +0.25 s (mesure seulement : le son n'est jamais déplacé)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 17 mots
-  karaoké contrôlé à l'oreille : 17 mots, écart médian 0.06 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 97 %)
-  [vidéo finie · contrôle IA] 1 remarque(s)
+  transcription Groq (Whisper, gratuit) : 519 mots
+  karaoké contrôlé à l'oreille : 483 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 82 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu) (note de confiance plafonnée)
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 5.0 s Les personnages ne montrent toujours aucune réacti
+  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  4 remarque(s) légère(s) gardée(s) au journal seulement : 42.0 s on entend « mon chéri. Bon, écoute, ça fait un mom ; 69.3 s on entend « monsieur Fiac J'ai reçu les résultats  ; 83.4 s on entend « millième consultation et vous avez gag ; 86.7 s on entend « pardon, c'était la personne qui était 
 Contrôle de la vidéo finie : 0 point(s) à vérifier
-Jury : 4 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.7/10 — Humoriste 8.4/10 :  | Réalisateur 8.6/10 : 19.8 s Aucun faux raccord visible, mais les personnages pourraient être légèrement ajustés pour éviter les têtes coupées par les bords de l'image. | Directeur artistique 5.0/10 : 0 s Les personnages ont une allure cohérente avec le style 'croquis', mais leur design (têtes rondes et proportions) pourrait être légèrement ajusté pour coller davantage à l'esprit cartoon et exagéré de ; 0 s Les décors (bureau) sont simples et fonctionnels, mais manquent de détails visuels qui pourraient renforcer l'ambiance humoristique (ex. : objets comiques ou éléments de décor absents dans l'original); 0 s Aucun élément visuel ne rappelle l'originalité de l'histoire (ex. : un chat ou un steak haché comme personnage principal). Cela pourrait être intégré pour renforcer le thème. | Ingénieur du son 10.0/10 :  | Spectateur TikTok 7.6/10 : 19.8 s La fin est satisfaisa
-Manque par rapport à la vidéo d'origine : Absence d'un chat comme personnage comique dans la vidéo originale. ; Manque de détails visuels comiques dans le décor (ex. : objets ou éléments absents dans l'original). ; Pas de réactions physiques exagérées des personnages comme dans l'original (ex. : gestes ou expressions plus marquées).
-Compte rendu corrigé : confiance 90 → 90/100, jury 7.7/10
+Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 9 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.8/10 — Humoriste 8.6/10 : 20.6 s La réaction de l'invité (image 8) est trop neutre. Il manque une exagération dans le geste ou l'expression pour renforcer le côté dramatique et humoristique de la situation. | Réalisateur 9.6/10 : 43.4 s L'invité (image 8) devrait être mieux positionné pour montrer une réaction plus claire face à la situation du présentateur. | Directeur artistique 6.8/10 : 24.3 s Les personnages ne sont pas toujours bien séparés dans les décors différents (ex. : appel téléphonique).; ils se parlent au téléphone : chacun devrait être dans son propre décor | Ingénieur du son 10.0/10 :  | Spectateur TikTok 10.0/10 : 
+Compte rendu : la version corrigée n'est pas meilleure (88 → 88) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×2, groq ×2, mistral ×3, appels = {'gemini': 2, 'groq': 2, 'mistral': 3}, epuisees = ['gemini', 'github'], quota = {'groq': {'reste_jour': 998, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 31290, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 86, 'total_usd': 0.027, 'modal_mesure_usd': 0.16}
-⏱️ Temps par étape : Installation de la machine 2.5 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.6 min, Décors 1.4 min, Dessin des images 2.9 min, Contrôle qualité par le jury 1.2 min, Contrôle de la vidéo finie 0.4 min, Corrections du compte rendu 5.4 min
-Quota de l'API GitHub : 4464 appels restants
-OK : sortie/2026-12-08_01h41_emission.mp4 (21 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×9, groq ×3, mistral ×3, appels = {'gemini': 9, 'groq': 3, 'mistral': 3}, epuisees = ['gemini', 'github', 'openrouter'], quota = {'groq': {'reste_jour': 996, 'limite_jour': 1000}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 94913, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 444, 'total_usd': 0.138, 'modal_mesure_usd': 0.76}
+⏱️ Étapes plus lentes que d'habitude : Décors 7 min (d'habitude 2 min), Dessin des images 16 min (d'habitude 7 min), Correction des bouches 16 min (d'habitude 4 min), Contrôle de la vidéo finie 3 min (d'habitude 1 min), Corrections du compte rendu 49 min (d'habitude 14 min)
+⏱️ Temps par étape : Installation de la machine 2.1 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.6 min, Décors 7.4 min, Dessin des images 16.0 min, Contrôle qualité par le jury 1.1 min, Nouvelle version corrigée par le jury 9.9 min, Correction des bouches 16.5 min, Contrôle de la vidéo finie 4.0 min, Corrections du compte rendu 49.8 min
+Quota de l'API GitHub : 4439 appels restants
+OK : sortie/2026-12-08_00h08_emission.mp4 (114 s)
