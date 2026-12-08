@@ -11,14 +11,15 @@
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:\"Rate limit exceeded: free-models-per-day. Add N credits to unlock N free model requests per day: <lie": {
-  "n": 4,
+  "n": 5,
   "premiere": "2026-11-26",
-  "derniere": "2026-12-07",
+  "derniere": "2026-12-08",
   "exemple": "openrouter : openrouter 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai",
   "etape": "",
   "jours": {
    "2026-11-26": 3,
-   "2026-12-07": 1
+   "2026-12-07": 1,
+   "2026-12-08": 1
   }
  },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
@@ -98,13 +99,14 @@
   }
  },
  "erreur avalée dans cartoon.pose : ValueError «…»": {
-  "n": 1,
+  "n": 2,
   "premiere": "2026-12-02",
-  "derniere": "2026-12-02",
+  "derniere": "2026-12-08",
   "exemple": "erreur avalée dans cartoon.pose : ValueError « The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() »",
   "etape": "fiche de tournage",
   "jours": {
-   "2026-12-02": 1
+   "2026-12-02": 1,
+   "2026-12-08": 1
   }
  },
  "IA groq indisponible (groq N : {«…»:{«…»:\"Rate limit reached for model `openai/gpt-oss-Nb` in organization `org_NmNdngNejgrqN) : on passe à ": {

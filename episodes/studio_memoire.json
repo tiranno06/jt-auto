@@ -7291,37 +7291,38 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "restaurant"
+   "rue",
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 65.3,
+  "duree": 30.5,
   "plans": {
-   "large": 18
+   "large": 12
   },
   "mouvements": {
-   "fixe": 18
+   "fixe": 12
   },
   "costumes": {
-   "presentateur": "costume",
-   "invite": "debardeur"
+   "invite": "pull",
+   "presentateur": "survetement"
   },
   "figurants": 0,
   "ambiances": [
-   "poussiere",
-   "vapeur"
+   "neon",
+   "poussiere"
   ],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 1 s Le plan est fixe mais l'interaction visuelle pourrait être renforcée | Directeur artistique 7.0/10 : 1 s Le style graphique est cohérent mais les personn",
-  "fichier": "2026-12-08_00h13_emission.mp4",
+  "controle": "Humoriste 5.5/10 : 5.3 s Manque de caricature expressive sur la réaction du personnage principal. | Réalisateur 6.0/10 : 17.6 s Incompréhension dramatique mal mise en valeur au moment clé. | Directeur",
+  "fichier": "2026-12-08_00h36_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
+   "vertige": true,
    "tiers": false,
    "etalonnage": true,
    "profondeur": false,
-   "grain": false,
-   "reflets": true,
+   "grain": true,
+   "reflets": false,
    "son": true
   },
   "cadence": "normal"
