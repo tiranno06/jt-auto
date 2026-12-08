@@ -1,84 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 65.6,
-  "plans": {
-   "moyen": 6,
-   "large": 4,
-   "epaule": 4,
-   "serre": 4,
-   "tres_serre": 2
-  },
-  "mouvements": {
-   "fixe": 10,
-   "travelling": 4,
-   "zoom_choc": 3,
-   "avance": 2,
-   "recul": 1
-  },
-  "costumes": {
-   "envoyee": "debardeur",
-   "presentateur": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 8.6/10 : 60.8 s la chute finale mérite un zoom choc sur celui qui la dit | Réalisateur 2.0/10 : 0.2 s tête de presentateur coupée par le bord de l'image (moyen); 11.2 s tête de envoyee coupé",
-  "fichier": "2026-10-17_18h26_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "hall",
-   "hall"
-  ],
-  "source": "auteur",
-  "duree": 32.5,
-  "plans": {
-   "serre": 7,
-   "moyen": 2
-  },
-  "mouvements": {
-   "fixe": 9
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "invite": "pyjama",
-   "envoyee": "chemise"
-  },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 5.5/10 : 24.3 s La chute manque de punch et de complicité avec le public.; 15.4 s Réaction de surprise trop molle. | Réalisateur 4.5/10 : 0.4 s Têtes entièrement hors champ sous le texte d'i",
-  "fichier": "2026-10-18_13h10_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
   "moment": "soir",
   "lieux": [
    "hall",
@@ -7246,29 +7167,62 @@
   "cadence": "normal"
  },
  {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
-   "salon"
+   "restaurant"
   ],
   "source": "auteur+image",
-  "duree": 113.6,
+  "duree": 65.3,
   "plans": {
-   "large": 54
+   "large": 18
   },
   "mouvements": {
-   "fixe": 54
+   "fixe": 18
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "envoyee": "polo",
-   "invite": "tshirt"
+   "presentateur": "costume",
+   "invite": "debardeur"
   },
   "figurants": 0,
   "ambiances": [
-   "poussiere"
+   "poussiere",
+   "vapeur"
   ],
-  "controle": "Humoriste 6.0/10 : 77 s Manque de réaction exagérée face à la perte du pénis; 106 s Le personnage en arrière-plan ne réagit pas assez fort au cumul des drames | Réalisateur 6.0/10 : 6 s Le personnage ",
-  "fichier": "2026-12-08_00h08_emission.mp4",
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 1 s Le plan est fixe mais l'interaction visuelle pourrait être renforcée | Directeur artistique 7.0/10 : 1 s Le style graphique est cohérent mais les personn",
+  "fichier": "2026-12-08_00h13_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salle_a_manger"
+  ],
+  "source": "auteur+image",
+  "duree": 48.7,
+  "plans": {
+   "large": 20
+  },
+  "mouvements": {
+   "fixe": 20
+  },
+  "costumes": {
+   "invite": "pull",
+   "envoyee": "capuche"
+  },
+  "figurants": 0,
+  "ambiances": [],
+  "controle": "Humoriste 6.5/10 : 42 s La réaction lors de l'annonce du permis manqué d'exagération. | Réalisateur 7.6/10 :  | Directeur artistique 6.2/10 : 0 s Le visage réaliste en arrière-plan casse le style cart",
+  "fichier": "2026-12-08_01h22_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7279,40 +7233,76 @@
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": null
  },
  {
-  "moment": "jour",
+  "moment": "nuit",
   "lieux": [
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 66.3,
+  "duree": 56.1,
   "plans": {
-   "large": 27
+   "large": 24
   },
   "mouvements": {
-   "fixe": 27
+   "fixe": 24
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "tshirt",
-   "envoyee": "tshirt"
+   "invite": "chemise"
   },
   "figurants": 0,
   "ambiances": [
-   "vapeur"
+   "neon"
   ],
-  "controle": "Humoriste 6.8/10 :  | Réalisateur 5.8/10 : 9.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 5.0/10 : 0.4 s Design des personnages éloigné des caractéristiques physiqu",
-  "fichier": "2026-12-08_02h46_emission.mp4",
+  "controle": "Humoriste 7.8/10 : 13 s Manque une réaction exagérée du présentateur face à l'énervement. | Réalisateur 8.8/10 :  | Directeur artistique 8.0/10 : 1 s Le décor du salon est un peu trop générique par ra",
+  "fichier": "2026-12-08_01h57_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
+   "vertige": true,
    "tiers": true,
    "etalonnage": true,
    "profondeur": false,
+   "grain": false,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "nuit",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 64.6,
+  "plans": {
+   "large": 29
+  },
+  "mouvements": {
+   "fixe": 29
+  },
+  "costumes": {
+   "envoyee": "chemise",
+   "presentateur": "robe",
+   "invite": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "pluie"
+  ],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 6.8/10 : 0.4 s Les personnages sont bien placés, mais les expressions faciales ne sont pas assez exagérées pour un style cartoon.; 17.2 s L’invite et le présentateur ",
+  "fichier": "2026-12-08_03h37_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
    "grain": true,
-   "reflets": true,
+   "reflets": false,
    "son": true
   },
   "cadence": "rapide"
