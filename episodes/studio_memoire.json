@@ -1,41 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "hall",
-   "hall"
-  ],
-  "source": "auteur",
-  "duree": 32.5,
-  "plans": {
-   "serre": 7,
-   "moyen": 2
-  },
-  "mouvements": {
-   "fixe": 9
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "invite": "pyjama",
-   "envoyee": "chemise"
-  },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 5.5/10 : 24.3 s La chute manque de punch et de complicité avec le public.; 15.4 s Réaction de surprise trop molle. | Réalisateur 4.5/10 : 0.4 s Têtes entièrement hors champ sous le texte d'i",
-  "fichier": "2026-10-18_13h10_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
   "moment": "soir",
   "lieux": [
    "hall",
@@ -7239,40 +7203,76 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "salon"
+   "bureau"
   ],
   "source": "auteur+image",
-  "duree": 66.3,
+  "duree": 123.0,
   "plans": {
-   "large": 27
+   "large": 52
   },
   "mouvements": {
-   "fixe": 27
+   "fixe": 52
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "tshirt",
-   "envoyee": "tshirt"
+   "presentateur": "costume",
+   "envoyee": "col_roule"
   },
   "figurants": 0,
   "ambiances": [
-   "vapeur"
+   "pluie",
+   "poussiere"
   ],
-  "controle": "Humoriste 6.8/10 :  | Réalisateur 5.8/10 : 9.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 5.0/10 : 0.4 s Design des personnages éloigné des caractéristiques physiqu",
-  "fichier": "2026-12-08_02h46_emission.mp4",
+  "controle": "Humoriste 8.6/10 : 122.4 s La dernière image avec le personnage souriant manque de cohérence avec le ton dramatique de la scène. Un ajustement pour renforcer le contraste (ex. : un regard sombre ou un",
+  "fichier": "2026-12-08_02h36_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
-   "tiers": true,
+   "vertige": true,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
    "reflets": true,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "pose"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "chambre"
+  ],
+  "source": "auteur+image",
+  "duree": 58.1,
+  "plans": {
+   "large": 24
+  },
+  "mouvements": {
+   "fixe": 24
+  },
+  "costumes": {
+   "envoyee": "tshirt",
+   "presentateur": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 : 17.2 s La réaction de l'envoyée ('Jawed') à l'instant 17.2 s pourrait être plus expressive pour marquer un changement de ton. | Réalisateur 10.0/10 :  | Directeur artistique 8.6/10 ",
+  "fichier": "2026-12-08_04h23_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "normal"
  },
  {
   "moment": "soir",
@@ -7280,24 +7280,24 @@
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 84.5,
+  "duree": 60.3,
   "plans": {
-   "large": 30
+   "large": 21
   },
   "mouvements": {
-   "fixe": 30
+   "fixe": 21
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "tshirt"
+   "invite": "debardeur",
+   "presentateur": "tshirt"
   },
   "figurants": 0,
   "ambiances": [
    "poussiere",
    "vapeur"
   ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 9.6/10 : 83.9 s L’image finale avec le logo manque de fluidité dans le passage entre les personnages et le fond coloré. | Directeur artistique 6.8/10 : 16 s L’arrière",
-  "fichier": "2026-12-08_04h19_emission.mp4",
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.8/10 : 28.9 s Le personnage qui écoute devrait avoir une réaction plus visible pour montrer qu'il est en train d'écouter attentivement.; 12.3 s Les sous-titres sont",
+  "fichier": "2026-12-08_04h49_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7308,6 +7308,6 @@
    "reflets": true,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]
