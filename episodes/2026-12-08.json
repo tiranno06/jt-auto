@@ -1,637 +1,1000 @@
 {
- "titre": "OUBLI D'APPEL",
- "sujet": "OUBLI D'APPEL",
- "ecran": "OUBLI D'APPEL",
+ "titre": "LE TUPPERWARE DE MAMAN",
+ "sujet": "LE TUPPERWARE DE MAMAN",
+ "ecran": "LE TUPPERWARE",
  "invite_nom": "Hubert Rustine",
  "invite_role": "Expert (fictif)",
  "invite_look": "chauve",
  "lieu_direct": "Assemblée",
- "titre_accroche": "POV : T'as oublié ta meuf",
- "question": "Elle a bien fait ou elle exagère ?",
+ "titre_accroche": "POV : Tu as perdu son Tupperware",
+ "question": "Votre mère fait aussi toute une histoire quand vous perdez une boîte ?",
  "running_gag": "",
  "verite": "",
  "repliques": [
   {
    "p": "invite",
-   "t": "Allô bébé, ça va ?",
+   "t": "Hum, mais c'est super bon ça par contre.",
    "_deb": 0.04,
-   "_fin": 0.746,
-   "d": "[friendly] Allô bébé, ça va ?",
-   "objet": "bouteille",
-   "_voix_corrigee": true,
+   "_fin": 2.545,
+   "d": "[happy] Hum, mais c'est super bon ça par contre.",
    "_hauteur_ok": true,
    "_mots": [
     [
-     "Allo",
+     "Hum,",
      0.0,
-     0.182
+     0.18
     ],
     [
-     "bébé,",
-     0.262,
-     0.424
+     "mais",
+     1.002,
+     1.102
+    ],
+    [
+     "c'est",
+     1.142,
+     1.283
+    ],
+    [
+     "super",
+     1.403,
+     1.744
+    ],
+    [
+     "bon",
+     1.764,
+     1.924
     ],
     [
      "ça",
-     0.525,
-     0.565
+     2.024,
+     2.104
     ],
     [
-     "va",
-     0.646,
-     0.706
+     "par",
+     2.185,
+     2.265
+    ],
+    [
+     "contre.",
+     2.305,
+     2.505
     ]
    ],
-   "_action": "tenir",
-   "_geste": "telephone"
+   "objet": "cafe"
+  },
+  {
+   "p": "envoyee",
+   "t": "Tu aimes.",
+   "_deb": 2.966,
+   "_fin": 3.467,
+   "d": "[satisfied] Tu aimes.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Tu",
+     0.0,
+     0.08
+    ],
+    [
+     "aimes.",
+     0.14,
+     0.501
+    ]
+   ],
+   "objet": "verre"
   },
   {
    "p": "invite",
-   "t": "Allô, oui, on se connaît ?",
-   "_deb": 1.952,
-   "_fin": 3.485,
-   "d": "[polite] Allô, oui, on se connaît ?",
+   "t": "Ah ouais, de fou, ouais.",
+   "_deb": 3.868,
+   "_fin": 4.85,
+   "d": "[enthusiastic] Ah ouais, de fou, ouais.",
    "_hauteur_ok": true,
    "_mots": [
     [
-     "Allo,",
+     "Ah",
      0.0,
-     0.242
+     0.1
     ],
     [
-     "oui,",
-     0.645,
-     0.746
+     "ouais,",
+     0.1,
+     0.22
     ],
     [
-     "on",
-     0.988,
-     1.029
+     "de",
+     0.261,
+     0.321
     ],
     [
-     "se",
-     1.109,
-     1.17
+     "fou,",
+     0.381,
+     0.501
     ],
     [
-     "connaît.",
-     1.25,
-     1.533
+     "ouais.",
+     0.501,
+     0.982
     ]
    ],
-   "objet": "cafe",
-   "_action": "telephone_oreille",
-   "_geste": "telephone"
+   "objet": "verre"
   },
   {
-   "p": "presentateur",
-   "t": "Oh, t'as bu, ça y est.",
-   "_deb": 4.675,
-   "_fin": 5.91,
-   "d": "[annoyed] Oh, t'as bu, ça y est.",
+   "p": "envoyee",
+   "t": "Dis-moi, au fait, il est où le tupperware que je t'ai prêté ?",
+   "_deb": 5.652,
+   "_fin": 8.187,
+   "d": "[curious] Dis-moi, au fait, il est où le tupperware que je t'ai prêté ?",
    "_hauteur_ok": true,
    "_mots": [
     [
-     "Oh,",
+     "Dis-moi,",
+     0.0,
+     0.282
+    ],
+    [
+     "au",
+     0.422,
+     0.463
+    ],
+    [
+     "fait,",
+     0.523,
+     0.744
+    ],
+    [
+     "il",
+     0.986,
+     1.046
+    ],
+    [
+     "est",
+     1.086,
+     1.187
+    ],
+    [
+     "où",
+     1.207,
+     1.247
+    ],
+    [
+     "le",
+     1.308,
+     1.368
+    ],
+    [
+     "tupperware",
+     1.428,
+     1.931
+    ],
+    [
+     "que",
+     1.972,
+     2.072
+    ],
+    [
+     "je",
+     2.092,
+     2.133
+    ],
+    [
+     "t'ai",
+     2.153,
+     2.274
+    ],
+    [
+     "prêté.",
+     2.294,
+     2.535
+    ]
+   ]
+  },
+  {
+   "p": "invite",
+   "t": "Ah, je sais pas où il est. Je l'ai perdu, j'arrive pas à le retrouver.",
+   "_deb": 9.792,
+   "_fin": 12.168,
+   "d": "[hesitant] Ah, je sais pas où il est. Je l'ai perdu, j'arrive pas à le retrouver.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Ah,",
+     0.0,
+     0.061
+    ],
+    [
+     "je",
+     0.121,
+     0.181
+    ],
+    [
+     "sais",
+     0.181,
+     0.302
+    ],
+    [
+     "pas",
+     0.302,
+     0.383
+    ],
+    [
+     "où",
+     0.423,
+     0.463
+    ],
+    [
+     "il",
+     0.463,
+     0.544
+    ],
+    [
+     "est.",
+     0.564,
+     1.208
+    ],
+    [
+     "Je",
+     1.228,
+     1.268
+    ],
+    [
+     "l'ai",
+     1.268,
+     1.369
+    ],
+    [
+     "perdu,",
+     1.409,
+     1.591
+    ],
+    [
+     "j'arrive",
+     1.631,
+     1.872
+    ],
+    [
+     "pas",
+     1.872,
+     1.953
+    ],
+    [
+     "à",
+     1.973,
+     1.993
+    ],
+    [
+     "le",
+     2.013,
+     2.074
+    ],
+    [
+     "retrouver.",
+     2.074,
+     2.376
+    ]
+   ],
+   "objet": "telephone",
+   "_geste": "gratte_tete"
+  },
+  {
+   "p": "invite",
+   "t": "Tu te fous de ma",
+   "_deb": 12.911,
+   "_fin": 13.312,
+   "_voix_corrigee": true,
+   "_mots": [
+    [
+     "Tu",
+     0.0,
+     0.04
+    ],
+    [
+     "te",
+     0.1,
+     0.14
+    ],
+    [
+     "soules",
+     0.16,
+     0.32
+    ],
+    [
+     "ma",
+     0.341,
+     0.401
+    ]
+   ]
+  },
+  {
+   "p": "envoyee",
+   "t": "gueule, là ?",
+   "_deb": 13.372,
+   "_fin": 13.693,
+   "_voix_corrigee": true,
+   "_mots": [
+    [
+     "gueule,",
+     0.0,
+     0.22
+    ],
+    [
+     "là.",
+     0.26,
+     0.321
+    ]
+   ],
+   "_signe": "veine"
+  },
+  {
+   "p": "invite",
+   "t": "Non, mais après, je peux t'en racheter un autre, si tu veux.",
+   "_deb": 14.374,
+   "_fin": 16.619,
+   "d": "[conciliatory] Non, mais après, je peux t'en racheter un autre, si tu veux.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Non,",
+     0.0,
+     0.12
+    ],
+    [
+     "mais",
+     0.561,
+     0.662
+    ],
+    [
+     "après,",
+     0.682,
+     0.922
+    ],
+    [
+     "je",
+     1.143,
+     1.183
+    ],
+    [
+     "peux",
+     1.203,
+     1.303
+    ],
+    [
+     "t'en",
+     1.323,
+     1.383
+    ],
+    [
+     "racheter",
+     1.423,
+     1.644
+    ],
+    [
+     "un",
+     1.684,
+     1.724
+    ],
+    [
+     "autre,",
+     1.784,
+     1.904
+    ],
+    [
+     "si",
+     1.904,
+     1.985
+    ],
+    [
+     "tu",
+     2.005,
+     2.065
+    ],
+    [
+     "veux.",
+     2.085,
+     2.245
+    ]
+   ],
+   "objet": "telephone"
+  },
+  {
+   "p": "envoyee",
+   "t": "Non, je veux le mien, je veux mon tupperware.",
+   "_deb": 17.362,
+   "_fin": 19.88,
+   "d": "[angry] Non, je veux le mien, je veux mon tupperware.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Non,",
      0.0,
      0.121
     ],
     [
-     "tabu,",
-     0.141,
-     0.405
+     "je",
+     0.282,
+     0.363
     ],
     [
-     "ça",
-     0.526,
-     0.567
+     "veux",
+     0.423,
+     0.564
     ],
     [
-     "y",
-     0.648,
-     0.668
+     "le",
+     0.584,
+     0.645
     ],
     [
-     "est.",
-     0.931,
-     1.235
+     "mien,",
+     0.725,
+     0.866
+    ],
+    [
+     "je",
+     1.047,
+     1.108
+    ],
+    [
+     "veux",
+     1.189,
+     1.309
+    ],
+    [
+     "mon",
+     1.41,
+     1.531
+    ],
+    [
+     "tupperware.",
+     1.712,
+     2.518
     ]
    ],
-   "objet": "verre",
-   "_action": "tenir",
+   "objet": "telephone",
    "_geste": "mains_hanches"
   },
   {
    "p": "invite",
-   "t": "Vous êtes qui ? Désolée, je ne sais pas qui vous êtes.",
-   "_deb": 6.631,
-   "_fin": 9.06,
-   "d": "[distant] Vous êtes qui ? Désolée, je ne sais pas qui vous êtes.",
-   "_hauteur_ok": true,
-   "_mots": [
-    [
-     "Vous",
-     0.0,
-     0.121
-    ],
-    [
-     "êtes",
-     0.181,
-     0.341
-    ],
-    [
-     "qui.",
-     0.382,
-     0.482
-    ],
-    [
-     "Désolée,",
-     1.024,
-     1.385
-    ],
-    [
-     "je",
-     1.426,
-     1.486
-    ],
-    [
-     "ne",
-     1.506,
-     1.546
-    ],
-    [
-     "sais",
-     1.566,
-     1.666
-    ],
-    [
-     "pas",
-     1.687,
-     1.807
-    ],
-    [
-     "qui",
-     1.827,
-     1.907
-    ],
-    [
-     "vous",
-     1.988,
-     2.108
-    ],
-    [
-     "êtes.",
-     2.188,
-     2.429
-    ]
-   ],
-   "objet": "verre",
-   "_action": "telephone_oreille",
-   "_geste": "telephone"
-  },
-  {
-   "p": "presentateur",
-   "t": "Ça va, juste parce que je ne t'ai pas appelée hier, tu me fais tout ce cinéma là.",
-   "_deb": 9.622,
-   "_fin": 12.064,
-   "d": "[defensive] Ça va, juste parce que je ne t'ai pas appelée hier, tu me fais tout ce cinéma là.",
+   "t": "Ça va, c'est rien, c'est juste un tupperware, je peux t'en racheter un autre en magasin.",
+   "_deb": 21.121,
+   "_fin": 24.011,
+   "d": "[defensive] Ça va, c'est rien, c'est juste un tupperware, je peux t'en racheter un autre en magasin.",
    "_hauteur_ok": true,
    "_mots": [
     [
      "Ça",
      0.0,
-     0.061
+     0.06
     ],
     [
      "va,",
-     0.141,
-     0.201
+     0.121,
+     0.181
+    ],
+    [
+     "c'est",
+     0.261,
+     0.361
+    ],
+    [
+     "rien,",
+     0.381,
+     0.462
+    ],
+    [
+     "c'est",
+     0.462,
+     0.622
     ],
     [
      "juste",
-     0.322,
-     0.482
+     0.622,
+     0.763
     ],
     [
-     "parce",
-     0.502,
-     0.623
+     "un",
+     0.763,
+     0.823
     ],
     [
-     "que",
-     0.643,
-     0.743
+     "tupperware,",
+     0.883,
+     1.285
     ],
     [
      "je",
-     0.763,
-     0.803
+     1.666,
+     1.706
     ],
     [
-     "ne",
-     0.803,
-     0.844
+     "peux",
+     1.746,
+     1.827
     ],
     [
-     "t'ai",
-     0.844,
-     0.924
+     "t'en",
+     1.847,
+     1.947
     ],
     [
-     "pas",
-     0.984,
-     1.064
+     "racheter",
+     1.987,
+     2.188
     ],
     [
-     "appelée",
-     1.105,
-     1.265
+     "un",
+     2.208,
+     2.248
     ],
     [
-     "hier,",
-     1.346,
-     1.486
+     "autre",
+     2.288,
+     2.429
     ],
     [
-     "tu",
-     1.546,
-     1.606
+     "en",
+     2.449,
+     2.489
     ],
     [
-     "me",
-     1.647,
-     1.707
-    ],
-    [
-     "fais",
-     1.727,
-     1.853
-    ],
-    [
-     "tout",
-     1.853,
-     1.975
-    ],
-    [
-     "ce",
-     1.995,
-     2.036
-    ],
-    [
-     "cinéma",
-     2.077,
-     2.341
-    ],
-    [
-     "là.",
-     2.402,
-     2.442
+     "magasin.",
+     2.549,
+     2.89
     ]
    ],
-   "objet": "cafe",
-   "_action": "tenir",
-   "_geste": "explique"
+   "objet": "verre"
   },
   {
-   "p": "invite",
-   "t": "Vous avez dû vous tromper de numéro, monsieur, désolée.",
-   "_deb": 13.232,
-   "_fin": 15.847,
-   "d": "[polite] Vous avez dû vous tromper de numéro, monsieur, désolée.",
+   "p": "envoyee",
+   "t": "Mais je veux pas un autre tupperware, je veux celui que je t'ai prêté.",
+   "_deb": 24.453,
+   "_fin": 27.276,
+   "d": "[furious] Mais je veux pas un autre tupperware, je veux celui que je t'ai prêté.",
    "_hauteur_ok": true,
    "_mots": [
     [
-     "Vous",
+     "Mais",
      0.0,
      0.1
     ],
     [
-     "avez",
-     0.161,
-     0.362
+     "je",
+     0.14,
+     0.201
     ],
     [
-     "dû",
-     0.402,
-     0.483
-    ],
-    [
-     "vous",
-     0.583,
-     0.704
-    ],
-    [
-     "tromper",
-     0.724,
-     1.006
-    ],
-    [
-     "de",
-     1.046,
-     1.106
-    ],
-    [
-     "numéro,",
-     1.187,
-     1.488
-    ],
-    [
-     "monsieur,",
-     1.649,
-     1.991
-    ],
-    [
-     "désolée.",
-     2.213,
-     2.615
-    ]
-   ],
-   "objet": "bouteille",
-   "_action": "telephone_oreille",
-   "_geste": "telephone"
-  },
-  {
-   "p": "presentateur",
-   "t": "Attends, mais t'es sérieuse là ?",
-   "_deb": 17.074,
-   "_fin": 18.045,
-   "d": "[shocked] Attends, mais t'es sérieuse là ?",
-   "_hauteur_ok": true,
-   "_mots": [
-    [
-     "Attends,",
-     0.0,
-     0.223
-    ],
-    [
-     "mais",
-     0.223,
-     0.304
-    ],
-    [
-     "t'es",
-     0.304,
-     0.364
-    ],
-    [
-     "sérieuse",
-     0.364,
-     0.425
-    ],
-    [
-     "là",
-     0.486,
-     0.87
-    ],
-    [
-     "?",
-     0.91,
-     0.971
-    ]
-   ],
-   "objet": "cafe",
-   "_action": "tenir",
-   "_geste": "mains_hanches"
-  },
-  {
-   "p": "invite",
-   "t": "Je ne parle pas aux inconnus, merci, au",
-   "_deb": 19.132,
-   "_fin": 21.006,
-   "_hauteur_ok": true,
-   "_voix_corrigee": true,
-   "_mots": [
-    [
-     "Je",
-     0.0,
-     0.061
-    ],
-    [
-     "ne",
-     0.101,
-     0.141
-    ],
-    [
-     "parle",
-     0.162,
-     0.343
+     "veux",
+     0.241,
+     0.381
     ],
     [
      "pas",
-     0.363,
-     0.565
+     0.421,
+     0.502
     ],
     [
-     "aux",
-     0.565,
-     0.645
+     "un",
+     0.562,
+     0.662
     ],
     [
-     "inconnus,",
-     0.685,
-     1.068
+     "autre",
+     0.682,
+     0.843
     ],
     [
-     "merci,",
-     1.229,
-     1.612
+     "tupperware,",
+     0.883,
+     1.445
     ],
     [
-     "au",
-     1.814,
-     1.874
+     "je",
+     1.505,
+     1.566
+    ],
+    [
+     "veux",
+     1.626,
+     1.791
+    ],
+    [
+     "celui",
+     1.791,
+     2.013
+    ],
+    [
+     "que",
+     2.074,
+     2.175
+    ],
+    [
+     "je",
+     2.215,
+     2.276
+    ],
+    [
+     "t'ai",
+     2.317,
+     2.398
+    ],
+    [
+     "prêté.",
+     2.479,
+     2.823
     ]
    ],
-   "objet": "verre",
-   "_action": "telephone_oreille",
-   "_geste": "telephone"
-  },
-  {
-   "p": "presentateur",
-   "t": "revoir.",
-   "_deb": 21.066,
-   "_fin": 21.449,
-   "_hauteur_ok": true,
-   "_voix_corrigee": true,
-   "_mots": [
-    [
-     "revoir.",
-     0.0,
-     0.383
-    ]
-   ],
-   "objet": "bouteille",
-   "_action": "telephone_oreille",
-   "_geste": "telephone"
-  },
-  {
-   "p": "presentateur",
-   "t": "Tu fais vraiment la gueule ?",
-   "_deb": 22.194,
-   "_fin": 23.145,
-   "d": "[annoyed] Tu fais vraiment la gueule ?",
-   "_mots": [
-    [
-     "Tu",
-     0.0,
-     0.061
-    ],
-    [
-     "fais",
-     0.101,
-     0.202
-    ],
-    [
-     "vraiment",
-     0.223,
-     0.486
-    ],
-    [
-     "la",
-     0.506,
-     0.627
-    ],
-    [
-     "gueule.",
-     0.708,
-     0.951
-    ]
-   ],
-   "objet": "verre",
-   "_action": "tenir",
-   "_geste": "desespoir"
+   "objet": "cafe"
   },
   {
    "p": "invite",
-   "t": "Merci, au revoir.",
-   "_deb": 24.691,
-   "_fin": 26.117,
-   "d": "[firm] Merci, au revoir.",
+   "t": "Ah mais je sais pas où il est maman.",
+   "_deb": 28.502,
+   "_fin": 29.547,
+   "d": "[desperate] Ah mais je sais pas où il est maman.",
    "_hauteur_ok": true,
    "_mots": [
     [
-     "Merci,",
-     0.0,
-     0.362
-    ],
-    [
-     "au",
-     0.763,
-     0.803
-    ],
-    [
-     "revoir.",
-     0.904,
-     1.426
-    ]
-   ],
-   "objet": "cafe",
-   "_action": "telephone_oreille",
-   "_geste": "telephone"
-  },
-  {
-   "p": "presentateur",
-   "t": "Oh là là, mais qu'est-ce que vous êtes chiantes, c'est un truc de fou.",
-   "_deb": 26.719,
-   "_fin": 29.048,
-   "d": "[exasperated] Oh là là, mais qu'est-ce que vous êtes chiantes, c'est un truc de fou.",
-   "chute": true,
-   "_hauteur_ok": true,
-   "_mots": [
-    [
-     "Oh",
+     "Ah",
      0.0,
      0.06
     ],
     [
-     "là",
-     0.121,
-     0.201
+     "mais",
+     0.14,
+     0.221
     ],
     [
-     "là,",
-     0.261,
+     "je",
+     0.241,
      0.362
     ],
     [
-     "mais",
-     0.442,
-     0.542
+     "sais",
+     0.362,
+     0.482
     ],
     [
-     "qu'est-ce",
-     0.582,
-     0.803
+     "pas",
+     0.502,
+     0.583
     ],
     [
-     "que",
-     0.843,
-     0.944
+     "où",
+     0.583,
+     0.643
     ],
     [
-     "vous",
-     0.964,
-     1.044
+     "il",
+     0.663,
+     0.723
     ],
     [
-     "êtes",
-     1.104,
-     1.245
+     "est",
+     0.744,
+     0.824
     ],
     [
-     "sciante",
-     1.285,
-     1.566
+     "maman.",
+     0.844,
+     1.045
+    ]
+   ]
+  },
+  {
+   "p": "envoyee",
+   "t": "Tu vas me le retrouver de suite.",
+   "_deb": 30.05,
+   "_fin": 31.719,
+   "d": "[authoritative] Tu vas me le retrouver de suite.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Tu",
+     0.0,
+     0.06
     ],
     [
-     "c,",
-     1.566,
-     1.586
+     "vas",
+     0.121,
+     0.221
     ],
     [
-     "'est",
-     1.586,
-     1.667
+     "me",
+     0.282,
+     0.342
     ],
     [
-     "un",
-     1.727,
-     1.787
+     "le",
+     0.382,
+     0.442
     ],
     [
-     "truc",
-     1.807,
-     1.968
+     "retrouver",
+     0.543,
+     0.945
     ],
     [
      "de",
-     2.028,
-     2.088
+     1.106,
+     1.186
     ],
     [
-     "fou.",
-     2.209,
-     2.329
+     "suite.",
+     1.347,
+     1.669
+    ]
+   ]
+  },
+  {
+   "p": "invite",
+   "t": "Ben quand je rentre chez moi je vais chercher.",
+   "_deb": 32.702,
+   "_fin": 34.439,
+   "d": "[reluctant] Ben quand je rentre chez moi je vais chercher.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Ben",
+     0.0,
+     0.101
+    ],
+    [
+     "quand",
+     0.626,
+     0.747
+    ],
+    [
+     "je",
+     0.788,
+     0.848
+    ],
+    [
+     "rentre",
+     0.868,
+     1.03
+    ],
+    [
+     "chez",
+     1.05,
+     1.151
+    ],
+    [
+     "moi",
+     1.171,
+     1.232
+    ],
+    [
+     "je",
+     1.272,
+     1.353
+    ],
+    [
+     "vais",
+     1.353,
+     1.474
+    ],
+    [
+     "chercher.",
+     1.474,
+     1.737
+    ]
+   ]
+  },
+  {
+   "p": "envoyee",
+   "t": "T'as intérêt à me le ramener, hein.",
+   "_deb": 35.043,
+   "_fin": 36.337,
+   "d": "[threatening] T'as intérêt à me le ramener, hein.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "T'as",
+     0.0,
+     0.081
+    ],
+    [
+     "intérêt",
+     0.182,
+     0.485
+    ],
+    [
+     "à",
+     0.505,
+     0.526
+    ],
+    [
+     "me",
+     0.546,
+     0.607
+    ],
+    [
+     "le",
+     0.627,
+     0.667
+    ],
+    [
+     "ramener,",
+     0.708,
+     1.092
+    ],
+    [
+     "hein.",
+     1.173,
+     1.294
     ]
    ],
-   "objet": "bouteille",
-   "_action": "tenir",
-   "_geste": "facepalm"
+   "objet": "cafe"
+  },
+  {
+   "p": "invite",
+   "t": "Ouais ouais c'est bon.",
+   "_deb": 37.263,
+   "_fin": 38.317,
+   "d": "[resigned] Ouais ouais c'est bon.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Ouais",
+     0.0,
+     0.122
+    ],
+    [
+     "ouais",
+     0.608,
+     0.73
+    ],
+    [
+     "c'est",
+     0.77,
+     0.892
+    ],
+    [
+     "bon.",
+     0.952,
+     1.054
+    ]
+   ],
+   "objet": "cafe"
+  },
+  {
+   "p": "invite",
+   "t": "D'ailleurs en fait...",
+   "_deb": 40.045,
+   "_fin": 40.555,
+   "d": "[hesitant] D'ailleurs en fait...",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "D'ailleurs",
+     0.0,
+     0.286
+    ],
+    [
+     "en",
+     0.306,
+     0.347
+    ],
+    [
+     "fait...",
+     0.367,
+     0.51
+    ]
+   ]
+  },
+  {
+   "p": "invite",
+   "t": "On m'a suspendu mon permis.",
+   "_deb": 41.922,
+   "_fin": 42.808,
+   "d": "[awkward] On m'a suspendu mon permis.",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "On",
+     0.0,
+     0.04
+    ],
+    [
+     "m'a",
+     0.061,
+     0.161
+    ],
+    [
+     "suspendu",
+     0.242,
+     0.584
+    ],
+    [
+     "mon",
+     0.644,
+     0.765
+    ],
+    [
+     "permis.",
+     0.805,
+     0.886
+    ]
+   ]
+  },
+  {
+   "p": "envoyee",
+   "t": "M'en fous, retrouve-moi mon tupperware !",
+   "_deb": 42.808,
+   "_fin": 44.217,
+   "d": "[screaming] M'en fous, retrouve-moi mon tupperware !",
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "M'en",
+     0.0,
+     0.06
+    ],
+    [
+     "fout",
+     0.181,
+     0.342
+    ],
+    [
+     "retrouve",
+     0.443,
+     0.725
+    ],
+    [
+     "moi",
+     0.785,
+     0.866
+    ],
+    [
+     "mon",
+     0.946,
+     1.027
+    ],
+    [
+     "petit",
+     1.067,
+     1.188
+    ],
+    [
+     "père.",
+     1.248,
+     1.409
+    ]
+   ],
+   "_signe": "veine"
+  },
+  {
+   "p": "envoyee",
+   "t": "Ouais.",
+   "_deb": 44.237,
+   "_fin": 44.68,
+   "d": "[defeated] Ouais.",
+   "chute": true,
+   "_voix_corrigee": true,
+   "_hauteur_ok": true,
+   "_mots": [
+    [
+     "Ouais.",
+     0.0,
+     0.443
+    ]
+   ]
   }
  ],
  "bandeau": [],
  "gag": null,
- "legende": "Quand tu oublies de rappeler ta copine et qu'elle applique la punition ultime.",
+ "legende": "Il n'y a rien de plus précieux pour une mère que son fameux boîtier en plastique...",
  "hashtags": [
   "petitsdramas",
-  "couple",
   "humour",
   "drole",
-  "telephone",
-  "embrouille"
+  "maman",
+  "tupperware",
+  "famille",
+  "relatable"
  ],
  "sources": [
-  "https://www.tiktok.com/@aguerin30/video/7711427844957588769"
+  "https://www.tiktok.com/@aguerin30/video/7701761919216110881"
  ],
  "decoupage": [
   {
@@ -639,142 +1002,58 @@
    "repliques": [
     0,
     1,
-    3,
-    5,
-    7,
-    10
-   ],
-   "lieu": "",
-   "son": "",
-   "duree": 0,
-   "decor": "quiet city street at dusk, parked car at the curb, sidewalk, street lamps, shop fronts"
-  },
-  {
-   "scene": "2",
-   "repliques": [
     2,
+    3,
     4,
+    5,
     6,
+    7,
     8,
     9,
-    11
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
    ],
    "lieu": "",
    "son": "",
-   "duree": 0,
-   "decor": "cozy living room, sofa, posters on the wall, coffee table, lamp, television"
+   "duree": 0.0,
+   "decor": "small modest cozy cluttered french dining room with table plates and food with green plate with pasta, white sweatshirt, open door background"
   }
  ],
- "commentaire": "Team pardon direct ou team vengeance ? 😂",
  "studio": {
-  "metiers": {},
-  "objets": [
-   {
-    "objet": "telephone",
-    "replique": 0
-   },
-   {
-    "replique": 0,
-    "objet": "bouteille"
-   }
-  ],
-  "cadence": "normal",
-  "gags": [
-   "Règle N°1 : Toujours rappeler à l'heure",
-   "Copine en colère = Inconnu au bataillon"
-  ],
-  "lieux": [
-   "rue",
-   "rue"
-  ],
-  "plans": [
-   {
-    "geste": "telephone",
-    "reaction": "aucune",
-    "replique": 0,
-    "mouvement": "fixe",
-    "plan": "moyen"
-   },
-   {
-    "plan": "serre",
-    "replique": 4,
-    "geste": "expliquer",
-    "mouvement": "avance",
-    "reaction": "sceptique"
-   },
-   {
-    "plan": "serre",
-    "geste": "facepalm",
-    "replique": 11,
-    "reaction": "aucune",
-    "mouvement": "fixe"
-   }
-  ],
-  "ambiances": [
-   "neon"
-  ],
-  "costumes": {
-   "presentateur": {
-    "haut": "caleçon",
-    "c_haut": [
-     200,
-     200,
-     200
-    ],
-    "motif": "uni",
-    "bas": "jogging",
-    "chaussures": "baskets",
-    "details": [
-     "moustache"
-    ]
-   },
-   "invite": {
-    "haut": "pull",
-    "c_haut": "rose",
-    "motif": "uni",
-    "bas": "jean",
-    "chaussures": "ballerines",
-    "details": [
-     "rouge_levres"
-    ]
-   }
-  },
-  "moment": "soir",
   "personnages": {
-   "presentateur": {
-    "genre": "h",
-    "age": 28,
-    "taille": 1.0,
-    "corpulence": 0.32,
-    "cheveux": "court",
-    "c_cheveux": "brun",
-    "barbe": "moustache",
-    "genre_vu": "h"
-   },
    "invite": {
-    "genre": "f",
-    "age": 25,
-    "taille": 1.0,
+    "genre_vu": "h",
+    "genre": "homme",
+    "age": 28,
     "corpulence": 0.32,
-    "cheveux": "long",
-    "c_cheveux": "chatain",
-    "barbe": "aucune",
+    "taille": 1.0,
+    "cheveux": "court",
+    "barbe": "moustache"
+   },
+   "envoyee": {
     "genre_vu": "f"
    }
   },
+  "moment": "jour",
+  "lieux": [
+   "salle_a_manger"
+  ],
   "tenues_fiche": {
-   "invite": {
-    "tenue": "normale",
-    "haut": "tshirt",
-    "c_haut": "blanc",
-    "c_cheveux": "brun",
-    "lunettes": false,
+   "envoyee": {
     "etats": []
    },
-   "presentateur": {
-    "tenue": "survetement",
-    "haut": "survetement",
-    "c_haut": "noir",
+   "invite": {
+    "tenue": "normale",
+    "haut": "pull",
+    "c_haut": "blanc",
     "c_cheveux": "brun",
     "lunettes": false,
     "etats": []
@@ -783,164 +1062,232 @@
   "jeu": [
    {
     "replique": 0,
-    "emotion": "neutre",
+    "emotion": "joie",
     "intensite": 2,
-    "geste": "telephone"
+    "geste": ""
    },
    {
     "replique": 1,
-    "emotion": "sceptique",
-    "intensite": 2,
-    "geste": "telephone"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": ""
    },
    {
     "replique": 2,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "mains_hanches"
+    "emotion": "joie",
+    "intensite": 3,
+    "geste": ""
    },
    {
     "replique": 3,
-    "emotion": "gene",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": "telephone"
+    "geste": ""
    },
    {
     "replique": 4,
-    "emotion": "colere",
+    "emotion": "panique",
     "intensite": 2,
-    "geste": "explique"
+    "geste": "gratte_tete"
    },
    {
     "replique": 5,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 7,
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 8,
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 9,
     "emotion": "colere",
-    "intensite": 3,
-    "geste": "desespoir"
-   },
-   {
-    "replique": 10,
-    "emotion": "blase",
     "intensite": 2,
-    "geste": "telephone"
+    "geste": ""
    },
    {
     "replique": 6,
-    "emotion": "confusion",
-    "geste": "haussement d'épaules",
-    "intensite": "forte"
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": ""
+   },
+   {
+    "replique": 7,
+    "emotion": "gene",
+    "intensite": 1,
+    "geste": ""
+   },
+   {
+    "replique": 8,
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": "mains_hanches"
+   },
+   {
+    "replique": 9,
+    "emotion": "neutre",
+    "intensite": 2,
+    "geste": ""
+   },
+   {
+    "replique": 10,
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": ""
    },
    {
     "replique": 11,
-    "emotion": "dépit",
-    "geste": "geste fort de dépit",
-    "intensite": "haute"
+    "emotion": "gene",
+    "intensite": 2,
+    "geste": ""
+   },
+   {
+    "replique": 12,
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": ""
+   },
+   {
+    "replique": 13,
+    "emotion": "reflechit",
+    "intensite": 1,
+    "geste": ""
+   },
+   {
+    "replique": 14,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": ""
+   },
+   {
+    "replique": 15,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": ""
+   },
+   {
+    "replique": 16,
+    "emotion": "reflechit",
+    "intensite": 1,
+    "geste": ""
+   },
+   {
+    "replique": 17,
+    "emotion": "choc",
+    "intensite": 3,
+    "geste": ""
+   },
+   {
+    "replique": 18,
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": ""
+   },
+   {
+    "replique": 19,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": ""
    }
   ],
   "reactions": [],
+  "ambiances": [],
   "animations": [],
   "panneaux": [],
   "ecran_tel": "",
-  "lumiere_ambiance": "warm indoor living room lighting",
+  "lumiere_ambiance": "soft natural daylight from side window",
   "interieur": true,
   "decor_fiche": {
-   "lieu": "rue",
-   "lieu_precis": "modern living room with sofa, desk, chair, and curtains",
+   "lieu": "salle_a_manger",
+   "lieu_precis": "cozy cluttered french dining room with table plates and food",
    "details": [
-    "plastic water bottle",
-    "desk chair",
-    "framed picture on wall",
-    "floor lamp"
+    "green plate with pasta",
+    "white sweatshirt",
+    "open door background"
    ],
-   "niveau": "moyen",
+   "niveau": "modeste",
    "ambiance": "dispute",
    "occasion": "",
    "meteo": "",
-   "moment": "soir",
+   "moment": "jour",
    "interieur": true
-  },
-  "lieux_de": {
-   "invite": "rue",
-   "presentateur": "salon"
   }
  },
  "doublage": {
-  "piste": "/tmp/tmpkmi1mb8i/p1796508983_7711427844957588769_v5_f0.wav",
-  "duree": 29.75,
-  "source": "https://www.tiktok.com/@aguerin30/video/7711427844957588769",
+  "piste": "/tmp/tmpq6hcvd8n/p1796509402_7701761919216110881_v5_f0.wav",
+  "duree": 46.28,
+  "source": "https://www.tiktok.com/@aguerin30/video/7701761919216110881",
   "auteur": "aguerin30",
-  "contexte": "Un jeune homme appelle sa copine après avoir oublié de lui téléphoner hier. Vexée, elle feint de ne pas le connaître et lui répond très poliment comme à un inconnu.",
-  "evenements": [
-   [
-    2.0,
-    4.0,
-    "scream"
-   ],
-   [
-    24.0,
-    26.0,
-    "crying"
-   ]
-  ],
+  "contexte": "Un jeune homme mange à table chez sa mère quand celle-ci lui demande où est passé le Tupperware qu'elle lui a prêté.",
+  "evenements": [],
   "visuel": {
    "gestes": [
     [
-     4.0,
+     1.5,
+     0.36,
+     0.44
+    ],
+    [
+     2.5,
+     0.44,
+     0.41
+    ],
+    [
+     5.51,
+     0.33,
+     0.4
+    ],
+    [
+     8.01,
+     0.41,
+     0.39
+    ],
+    [
+     15.52,
+     0.44,
+     0.82
+    ],
+    [
+     16.52,
+     0.43,
+     0.44
+    ],
+    [
+     21.52,
+     0.44,
+     0.86
+    ],
+    [
+     23.52,
+     0.42,
+     0.92
+    ],
+    [
+     24.52,
+     0.43,
+     0.74
+    ],
+    [
+     34.03,
+     0.43,
+     0.58
+    ],
+    [
+     35.04,
      0.4,
      0.39
     ],
     [
-     6.51,
-     0.56,
-     0.43
+     36.04,
+     0.46,
+     0.34
     ],
     [
-     16.52,
-     0.37,
-     0.36
-    ],
-    [
-     27.03,
-     0.49,
-     0.4
-    ],
-    [
-     28.03,
-     0.42,
-     0.57
-    ],
-    [
-     29.03,
-     0.87,
-     0.74
+     42.54,
+     0.43,
+     0.34
     ]
    ],
-   "duree": 30.0,
+   "duree": 46.5,
    "nb_plans": 1,
-   "duree_plan": 30.03,
+   "duree_plan": 46.55,
    "coupes": [],
    "plans": {
     "tres_serre": 0.0,
-    "serre": 0.033,
-    "moyen": 0.95,
-    "large": 0.017
+    "serre": 1.0,
+    "moyen": 0.0,
+    "large": 0.0
    },
    "camera": {
     "fixe": 1.0,
@@ -953,236 +1300,291 @@
    "personnes": [
     {
      "place": "centre",
-     "presence": 0.733,
+     "presence": 0.892,
      "habit": [
-      45,
-      43,
-      44
+      163,
+      144,
+      107
      ],
      "cheveux": [
-      47,
-      38,
-      32
+      29,
+      18,
+      15
      ],
-     "sourire": 0.023,
-     "taille": 0.136,
-     "tete_penchee": 1.8,
-     "regard_cote": 0.205
+     "sourire": 0.072,
+     "taille": 0.231,
+     "tete_penchee": 2.1,
+     "regard_cote": 0.169
     },
     {
      "place": "gauche",
-     "presence": 0.233,
+     "presence": 0.108,
      "habit": [
-      36,
-      37,
-      39
+      170,
+      151,
+      134
      ],
      "cheveux": [
-      43,
-      37,
-      34
+      30,
+      20,
+      20
      ],
      "sourire": 0.0,
-     "taille": 0.144,
-     "tete_penchee": 1.7,
-     "regard_cote": 0.214
+     "taille": 0.22,
+     "tete_penchee": 3.8,
+     "regard_cote": 0.2
     }
    ],
    "visages": true,
-   "sourires": 0.017,
-   "energie": 0.398,
+   "sourires": 0.065,
+   "energie": 0.331,
    "mur": [
-    178,
-    156,
-    126
+    144,
+    123,
+    106
    ],
    "palette": [
     [
-     169,
-     149,
-     126,
-     0.316
+     148,
+     134,
+     123,
+     0.259
     ],
     [
-     34,
-     33,
-     31,
-     0.227
+     188,
+     172,
+     156,
+     0.19
     ],
     [
-     201,
-     171,
-     130,
-     0.182
+     55,
+     45,
+     37,
+     0.166
     ],
     [
-     75,
-     69,
-     62,
+     214,
+     208,
+     203,
+     0.141
+    ],
+    [
+     180,
+     136,
+     94,
      0.132
     ],
     [
-     131,
-     114,
-     97,
-     0.083
-    ],
-    [
-     211,
-     215,
-     202,
-     0.06
+     119,
+     96,
+     81,
+     0.112
     ]
    ],
    "lumiere": {
-    "luminosite": 132.0,
-    "chaleur": 32.1,
-    "saturation": 61.6
+    "luminosite": 154.8,
+    "chaleur": 33.3,
+    "saturation": 66.2
    },
    "moment": "soir",
-   "postures": [
-    [
-     28.03,
-     29.03,
-     0.36,
-     "menton"
-    ]
-   ]
+   "postures": []
   },
   "audio": {
-   "duree": 29.7,
+   "duree": 46.3,
    "nb_voix": 2,
    "voix": [
     {
-     "hz": 182,
-     "genre": "?",
-     "part": 0.46
+     "hz": 141,
+     "genre": "h",
+     "part": 0.55
     },
     {
-     "hz": 324,
+     "hz": 290,
      "genre": "f",
-     "part": 0.54
+     "part": 0.45
     }
    ],
-   "debit": 4.75,
-   "blanc_moyen": 1.01,
-   "coupes": 0,
-   "dynamique_db": 28.7,
-   "cris": 0.007,
-   "musique": 0.43,
-   "impacts": 22,
-   "impacts_10s": 7.4,
+   "debit": 5.0,
+   "blanc_moyen": 0.85,
+   "coupes": 2,
+   "dynamique_db": 24.6,
+   "cris": 0.031,
+   "musique": 1.05,
+   "impacts": 15,
+   "impacts_10s": 3.24,
    "graves": 0,
-   "aigus": 22,
-   "sur_vanne": 1,
-   "evenements": {
-    "scream": 1,
-    "crying": 1
-   },
+   "aigus": 15,
+   "sur_vanne": 7,
+   "evenements": {},
    "emotions": {
-    "polite": 2,
-    "annoyed": 2,
-    "friendly": 1,
-    "distant": 1,
-    "defensive": 1,
-    "shocked": 1,
-    "cold": 1,
-    "firm": 1
+    "hesitant": 2,
+    "happy": 1,
+    "satisfied": 1,
+    "enthusiastic": 1,
+    "curious": 1,
+    "annoyed": 1,
+    "conciliatory": 1,
+    "angry": 1
    }
   },
-  "silences": [],
-  "video_origine": "/tmp/tmpkmi1mb8i/p1796508983_7711427844957588769_v5_f1.mp4",
+  "silences": [
+   [
+    14.105,
+    14.895
+   ]
+  ],
+  "video_origine": "/tmp/tmpq6hcvd8n/p1796509402_7701761919216110881_v5_f1.mp4",
   "debut": 0.0,
-  "titre": "C’est à cause de GTA ",
-  "lieu_ia": "salon",
+  "titre": "C’est toute sa vie",
+  "lieu_ia": "cuisine",
   "meme_interprete": false,
-  "legende_ecran": "Pov: tu devais appeler ta meuf mais t'as oublie",
-  "ressemblance": 0.042,
+  "legende_ecran": "Pov:tu as perdu le Tupperware de ta mere",
+  "ressemblance": 0.182,
   "nb_vus": 1,
   "vue": [
    [
     0.04,
-    0.75,
+    0.22,
     0,
-    0.33
-   ],
-   [
-    1.95,
-    2.19,
-    1,
     1.0
    ],
    [
-    2.6,
-    3.48,
-    1,
+    1.04,
+    2.54,
+    0,
     1.0
    ],
    [
-    4.67,
-    5.91,
+    2.97,
+    3.47,
     0,
-    0.38
+    0.6
    ],
    [
-    6.63,
-    7.11,
-    1,
+    3.87,
+    4.85,
+    0,
     1.0
    ],
    [
-    7.66,
-    9.06,
-    1,
-    0.89
-   ],
-   [
-    9.62,
-    12.06,
+    5.65,
+    8.19,
     0,
-    0.38
+    0.62
    ],
    [
-    13.23,
-    15.85,
-    1,
+    9.79,
+    11.0,
+    0,
     1.0
    ],
    [
-    17.07,
-    18.05,
+    11.02,
+    12.17,
     0,
-    0.33
+    1.0
    ],
    [
-    19.13,
-    21.45,
-    1,
-    0.8
-   ],
-   [
-    22.19,
-    23.14,
+    12.91,
+    13.69,
     0,
-    0.38
+    0.62
    ],
    [
-    24.69,
-    25.05,
+    14.37,
+    14.49,
+    0,
+    1.0
+   ],
+   [
+    14.94,
+    16.62,
+    0,
+    1.0
+   ],
+   [
+    17.36,
+    19.88,
+    0,
+    0.32
+   ],
+   [
+    21.12,
+    22.41,
+    0,
+    1.0
+   ],
+   [
+    22.79,
+    24.01,
+    0,
+    1.0
+   ],
+   [
+    24.45,
+    27.28,
+    0,
+    0.42
+   ],
+   [
+    28.5,
+    29.55,
+    0,
+    1.0
+   ],
+   [
+    30.05,
+    31.72,
     1,
-    0.61
+    0.34
    ],
    [
-    25.45,
-    26.12,
+    32.7,
+    32.8,
+    0,
+    1.0
+   ],
+   [
+    33.33,
+    34.44,
+    0,
+    1.0
+   ],
+   [
+    35.04,
+    36.34,
+    0,
+    0.66
+   ],
+   [
+    37.26,
+    37.38,
+    0,
+    1.0
+   ],
+   [
+    37.87,
+    38.32,
+    0,
+    0.65
+   ],
+   [
+    40.05,
+    40.55,
+    0,
+    0.85
+   ],
+   [
+    42.81,
+    44.22,
     1,
     0.57
    ],
    [
-    26.72,
-    29.05,
+    44.24,
+    44.68,
     0,
-    0.56
+    0.6
    ]
   ]
  },
@@ -1204,895 +1606,2460 @@
      8,
      9,
      10,
-     11
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
     ],
     "lieu": "",
     "son": "",
     "duree": 0.0,
-    "decor": "Modern living room with dark curtains, grey sofa and lamp",
-    "titre": "L'appel de la vengeance"
+    "decor": "Bright dining room with a table, plate of pasta, glass of water, and kitchen counter in background"
    }
   ]
  },
  "_monte": true,
  "_hauteurs_roles": {
-  "presentateur": 174,
-  "invite": 305
+  "invite": 165,
+  "envoyee": 291
  },
  "_jeu_original": {
   "expr": {
-   "presentateur": [
+   "invite": [
     [
      0.0,
      0.0,
-     0.05,
-     0.05,
-     0.43,
-     0.02,
-     0.1,
+     0.03,
+     0.32,
+     0.57,
+     0.0,
+     0.01,
      0.0,
      0.0,
-     0.34,
-     -1.16,
-     0.4
+     0.63,
+     1.28,
+     0.46
     ],
     [
      0.27,
      0.0,
-     0.06,
-     0.1,
-     0.29,
-     0.05,
+     0.01,
+     0.45,
+     0.61,
+     0.0,
      0.01,
      0.0,
      0.0,
-     0.5,
-     -3.27,
-     0.46
+     0.72,
+     -1.63,
+     0.48
     ],
     [
      0.53,
      0.0,
-     0.04,
-     0.1,
-     0.35,
-     0.03,
      0.01,
+     0.48,
+     0.76,
+     0.0,
+     0.31,
      0.0,
      0.0,
-     0.42,
-     -1.28,
-     0.45
+     0.6,
+     -4.46,
+     0.42
     ],
     [
      0.8,
      0.0,
-     0.02,
-     0.19,
-     0.55,
      0.01,
-     0.06,
+     0.17,
+     0.56,
+     0.01,
+     0.02,
      0.0,
      0.0,
-     0.19,
-     4.25,
-     0.42
+     0.49,
+     -5.11,
+     0.39
     ],
     [
      1.07,
      0.0,
-     0.04,
-     0.07,
-     0.36,
-     0.03,
-     0.03,
+     0.01,
+     0.37,
+     0.8,
+     0.0,
+     0.08,
      0.0,
      0.0,
-     0.27,
-     2.82,
-     0.43
+     0.52,
+     -6.95,
+     0.37
     ],
     [
      1.33,
      0.0,
-     0.03,
-     0.1,
-     0.37,
-     0.03,
-     0.03,
+     0.02,
+     0.17,
+     0.61,
+     0.0,
+     0.04,
      0.0,
      0.0,
-     0.29,
-     3.35,
-     0.42
+     0.89,
+     -12.32,
+     0.4
     ],
     [
      1.6,
      0.0,
-     0.03,
-     0.1,
-     0.35,
-     0.04,
      0.02,
+     0.26,
+     0.62,
+     0.0,
+     0.01,
      0.0,
      0.0,
-     0.31,
-     2.94,
-     0.43
+     0.9,
+     -9.8,
+     0.46
     ],
     [
      1.87,
      0.0,
-     0.03,
-     0.09,
-     0.4,
-     0.03,
-     0.02,
-     0.0,
-     0.0,
+     0.01,
      0.31,
-     3.08,
-     0.43
+     0.62,
+     0.0,
+     0.03,
+     0.0,
+     0.0,
+     0.64,
+     -6.62,
+     0.49
     ],
     [
      2.14,
      0.0,
-     0.02,
-     0.13,
-     0.41,
-     0.03,
-     0.04,
+     0.28,
+     0.01,
+     0.15,
+     0.05,
+     0.25,
      0.0,
      0.0,
-     0.26,
-     3.48,
-     0.43
+     0.53,
+     -2.38,
+     0.37
     ],
     [
      2.4,
      0.0,
-     0.02,
-     0.12,
-     0.42,
+     0.14,
      0.03,
-     0.03,
+     0.18,
+     0.06,
+     0.04,
      0.0,
      0.0,
-     0.27,
-     3.01,
-     0.42
+     0.46,
+     0.21,
+     0.38
     ],
     [
      2.67,
      0.0,
-     0.02,
      0.15,
-     0.44,
-     0.03,
-     0.03,
+     0.1,
+     0.2,
+     0.06,
+     0.4,
      0.0,
      0.0,
-     0.28,
-     3.44,
-     0.42
+     0.4,
+     0.18,
+     0.38
     ],
     [
      2.94,
      0.0,
      0.03,
-     0.13,
-     0.32,
-     0.05,
-     0.04,
+     0.17,
+     0.58,
+     0.01,
+     0.01,
      0.0,
      0.0,
-     0.29,
-     2.64,
-     0.42
+     0.48,
+     -3.5,
+     0.5
     ],
     [
      3.2,
      0.0,
-     0.04,
-     0.1,
-     0.31,
-     0.05,
-     0.04,
+     0.06,
+     0.16,
+     0.6,
+     0.01,
+     0.17,
      0.0,
      0.0,
-     0.3,
-     2.66,
-     0.42
+     0.4,
+     -2.85,
+     0.47
     ],
     [
      3.47,
      0.0,
-     0.03,
-     0.11,
-     0.58,
+     0.08,
+     0.05,
+     0.31,
+     0.02,
      0.01,
-     0.03,
      0.0,
      0.0,
-     0.32,
-     2.6,
-     0.42
+     0.4,
+     -0.37,
+     0.45
     ],
     [
      3.74,
      0.0,
-     0.18,
-     0.06,
-     0.49,
+     0.08,
+     0.16,
+     0.73,
      0.0,
-     0.01,
+     0.04,
      0.0,
      0.0,
-     1.0,
-     -2.2,
-     0.39
+     0.51,
+     -1.29,
+     0.44
     ],
     [
      4.0,
      0.0,
-     0.13,
-     0.16,
+     0.18,
+     0.21,
      0.46,
-     0.01,
      0.0,
      0.01,
+     0.0,
      0.0,
      1.0,
-     -8.0,
-     0.36
+     -10.49,
+     0.46
     ],
     [
      4.27,
      0.0,
+     0.03,
+     0.23,
+     0.6,
+     0.0,
      0.05,
-     0.06,
-     0.51,
-     0.01,
-     0.02,
      0.0,
      0.0,
-     1.0,
-     -9.2,
-     0.32
+     0.11,
+     -1.86,
+     0.53
     ],
     [
      4.54,
      0.0,
-     0.03,
-     0.08,
-     0.4,
      0.01,
-     0.03,
+     0.41,
+     0.68,
+     0.0,
+     0.4,
      0.0,
      0.0,
-     0.64,
-     -14.08,
-     0.32
+     0.28,
+     -4.72,
+     0.53
     ],
     [
      4.8,
      0.0,
      0.02,
-     0.15,
-     0.62,
+     0.29,
+     0.59,
      0.0,
-     0.03,
+     0.01,
      0.0,
      0.0,
-     0.49,
-     -14.5,
-     0.28
+     0.94,
+     -9.66,
+     0.46
     ],
     [
      5.07,
      0.0,
      0.01,
-     0.22,
-     0.52,
+     0.57,
+     0.72,
      0.0,
+     0.17,
      0.0,
-     0.0,
-     0.0,
-     1.0,
-     -6.11,
-     0.3
-    ],
-    [
-     15.75,
-     0.0,
-     0.38,
      0.0,
      0.48,
-     0.03,
-     0.04,
-     0.0,
-     0.0,
-     1.0,
-     -9.91,
-     0.36
+     -7.65,
+     0.53
     ],
     [
-     16.02,
+     5.34,
+     0.0,
+     0.01,
+     0.46,
+     0.58,
+     0.0,
+     0.1,
+     0.0,
+     0.0,
+     0.34,
+     -7.17,
+     0.57
+    ],
+    [
+     5.61,
+     0.0,
+     0.02,
+     0.41,
+     0.55,
+     0.0,
+     0.2,
+     0.0,
+     0.0,
+     0.42,
+     -8.52,
+     0.61
+    ],
+    [
+     5.87,
+     0.0,
+     0.01,
+     0.36,
+     0.56,
      0.0,
      0.05,
-     0.07,
-     0.52,
-     0.02,
-     0.11,
      0.0,
      0.0,
      0.47,
-     -0.26,
+     -10.75,
+     0.61
+    ],
+    [
+     6.14,
+     0.0,
+     0.02,
+     0.4,
+     0.54,
+     0.0,
+     0.17,
+     0.0,
+     0.0,
+     0.44,
+     -9.89,
+     0.62
+    ],
+    [
+     6.41,
+     0.0,
+     0.01,
+     0.4,
+     0.57,
+     0.0,
+     0.01,
+     0.0,
+     0.0,
+     0.69,
+     -14.23,
+     0.6
+    ],
+    [
+     6.67,
+     0.0,
+     0.01,
+     0.52,
+     0.62,
+     0.0,
+     0.05,
+     0.0,
+     0.0,
+     0.74,
+     -14.89,
+     0.6
+    ],
+    [
+     6.94,
+     0.0,
+     0.01,
+     0.57,
+     0.63,
+     0.0,
+     0.02,
+     0.0,
+     0.0,
+     0.73,
+     -12.97,
+     0.58
+    ],
+    [
+     7.21,
+     0.0,
+     0.01,
+     0.43,
+     0.59,
+     0.0,
+     0.02,
+     0.0,
+     0.0,
+     0.55,
+     -12.07,
+     0.6
+    ],
+    [
+     7.47,
+     0.0,
+     0.01,
+     0.46,
+     0.58,
+     0.0,
+     0.03,
+     0.0,
+     0.0,
+     0.5,
+     -10.64,
+     0.6
+    ],
+    [
+     7.74,
+     0.0,
+     0.01,
+     0.41,
+     0.59,
+     0.0,
+     0.06,
+     0.0,
+     0.0,
+     0.43,
+     -9.65,
+     0.61
+    ],
+    [
+     8.01,
+     0.0,
+     0.07,
+     0.11,
+     0.44,
+     0.01,
+     0.22,
+     0.0,
+     0.0,
+     0.35,
+     -6.49,
+     0.51
+    ],
+    [
+     8.27,
+     0.0,
+     0.3,
+     0.02,
+     0.29,
+     0.03,
+     0.23,
+     0.0,
+     0.0,
+     0.37,
+     -1.74,
+     0.42
+    ],
+    [
+     8.54,
+     0.0,
+     0.38,
+     0.01,
+     0.19,
+     0.06,
+     0.21,
+     0.0,
+     0.0,
+     0.42,
+     -0.17,
+     0.38
+    ],
+    [
+     8.81,
+     0.0,
+     0.41,
+     0.0,
+     0.15,
+     0.08,
+     0.2,
+     0.0,
+     0.0,
+     0.4,
+     0.29,
+     0.38
+    ],
+    [
+     9.08,
+     0.0,
+     0.44,
+     0.0,
+     0.18,
+     0.07,
+     0.18,
+     0.0,
+     0.0,
+     0.38,
+     0.14,
      0.37
     ],
     [
-     16.28,
+     9.34,
+     0.0,
+     0.42,
+     0.01,
+     0.22,
+     0.07,
+     0.16,
+     0.0,
+     0.0,
+     0.4,
+     0.14,
+     0.37
+    ],
+    [
+     9.61,
+     0.0,
+     0.41,
+     0.01,
+     0.29,
+     0.05,
+     0.12,
+     0.0,
+     0.0,
+     0.41,
+     0.03,
+     0.38
+    ],
+    [
+     9.88,
+     0.0,
+     0.44,
+     0.0,
+     0.32,
+     0.03,
+     0.21,
+     0.0,
+     0.0,
+     0.46,
+     -0.18,
+     0.38
+    ],
+    [
+     10.14,
+     0.0,
+     0.33,
+     0.01,
+     0.68,
+     0.0,
+     0.08,
+     0.0,
+     0.0,
+     0.15,
+     3.76,
+     0.35
+    ],
+    [
+     10.41,
+     0.0,
+     0.39,
      0.0,
      0.17,
-     0.05,
+     0.04,
+     0.15,
+     0.0,
+     0.0,
+     0.26,
+     3.0,
+     0.34
+    ],
+    [
+     10.68,
+     0.0,
+     0.33,
+     0.0,
+     0.16,
+     0.03,
+     0.01,
+     0.0,
+     0.0,
+     0.27,
+     3.11,
+     0.36
+    ],
+    [
+     10.94,
+     0.0,
+     0.39,
+     0.0,
+     0.2,
+     0.03,
+     0.13,
+     0.0,
+     0.0,
+     0.29,
+     2.51,
+     0.35
+    ],
+    [
+     11.21,
+     0.0,
+     0.32,
+     0.0,
+     0.51,
+     0.01,
+     0.02,
+     0.0,
+     0.0,
+     0.15,
+     2.23,
+     0.36
+    ],
+    [
+     11.48,
+     0.0,
+     0.35,
+     0.0,
+     0.48,
+     0.01,
+     0.09,
+     0.0,
+     0.0,
+     0.34,
+     0.77,
+     0.35
+    ],
+    [
+     11.75,
+     0.0,
+     0.32,
+     0.0,
+     0.28,
+     0.02,
+     0.16,
+     0.0,
+     0.0,
+     0.23,
+     0.12,
+     0.36
+    ],
+    [
+     12.01,
+     0.0,
+     0.3,
+     0.01,
+     0.19,
+     0.04,
+     0.06,
+     0.0,
+     0.0,
+     0.32,
+     -1.31,
+     0.37
+    ],
+    [
+     12.28,
+     0.0,
+     0.25,
+     0.01,
+     0.48,
+     0.0,
+     0.01,
+     0.0,
+     0.0,
+     0.34,
+     -1.59,
+     0.41
+    ],
+    [
+     12.55,
+     0.0,
+     0.21,
+     0.13,
+     0.6,
+     0.0,
+     0.18,
+     0.0,
+     0.0,
+     0.47,
+     -5.64,
+     0.46
+    ],
+    [
+     12.81,
+     0.0,
+     0.13,
+     0.16,
+     0.54,
+     0.0,
+     0.12,
+     0.0,
+     0.0,
+     0.37,
+     -5.59,
+     0.49
+    ],
+    [
+     13.08,
+     0.0,
+     0.09,
+     0.1,
+     0.6,
+     0.0,
+     0.02,
+     0.0,
+     0.0,
+     0.48,
+     -8.42,
+     0.53
+    ],
+    [
+     13.35,
+     0.0,
+     0.2,
+     0.12,
+     0.58,
+     0.0,
+     0.25,
+     0.0,
+     0.0,
+     0.43,
+     -9.34,
+     0.54
+    ],
+    [
+     13.61,
+     0.0,
+     0.35,
+     0.01,
+     0.22,
+     0.02,
+     0.16,
+     0.0,
+     0.0,
      0.4,
+     -7.63,
+     0.48
+    ],
+    [
+     13.88,
+     0.0,
+     0.5,
+     0.0,
+     0.21,
      0.03,
      0.09,
      0.0,
      0.0,
-     0.3,
-     -4.02,
+     0.36,
+     -4.76,
+     0.45
+    ],
+    [
+     14.15,
+     0.0,
+     0.5,
+     0.0,
+     0.26,
+     0.03,
+     0.03,
+     0.0,
+     0.0,
+     0.36,
+     -3.44,
+     0.45
+    ],
+    [
+     14.41,
+     0.0,
+     0.46,
+     0.0,
+     0.21,
+     0.03,
+     0.02,
+     0.0,
+     0.0,
+     0.35,
+     -3.4,
+     0.45
+    ],
+    [
+     14.68,
+     0.0,
+     0.31,
+     0.0,
+     0.25,
+     0.02,
+     0.02,
+     0.0,
+     0.0,
+     0.32,
+     -2.2,
+     0.43
+    ],
+    [
+     14.95,
+     0.0,
+     0.41,
+     0.0,
+     0.21,
+     0.03,
+     0.01,
+     0.0,
+     0.0,
+     0.34,
+     -2.44,
+     0.43
+    ],
+    [
+     15.22,
+     0.0,
+     0.32,
+     0.0,
+     0.24,
+     0.02,
+     0.03,
+     0.0,
+     0.0,
+     0.43,
+     -1.54,
+     0.39
+    ],
+    [
+     15.48,
+     0.0,
+     0.45,
+     0.0,
+     0.09,
+     0.06,
+     0.14,
+     0.0,
+     0.0,
+     0.45,
+     0.41,
+     0.36
+    ],
+    [
+     15.75,
+     0.0,
+     0.34,
+     0.0,
+     0.14,
+     0.05,
+     0.09,
+     0.0,
+     0.0,
+     0.38,
+     0.06,
      0.37
+    ],
+    [
+     16.02,
+     0.0,
+     0.4,
+     0.0,
+     0.39,
+     0.01,
+     0.27,
+     0.0,
+     0.0,
+     0.37,
+     -0.62,
+     0.34
+    ],
+    [
+     16.28,
+     0.0,
+     0.45,
+     0.0,
+     0.25,
+     0.02,
+     0.09,
+     0.0,
+     0.0,
+     0.4,
+     -1.0,
+     0.35
     ],
     [
      16.55,
      0.0,
-     0.1,
-     0.03,
-     0.48,
-     0.01,
-     0.14,
+     0.44,
+     0.0,
+     0.15,
+     0.04,
+     0.05,
      0.0,
      0.0,
-     0.31,
-     -5.99,
-     0.38
+     0.32,
+     -1.22,
+     0.36
     ],
     [
      16.82,
-     0.0,
-     0.1,
-     0.02,
-     0.53,
      0.01,
-     0.15,
+     0.33,
+     0.0,
+     0.31,
+     0.02,
+     0.01,
      0.0,
      0.0,
-     0.34,
-     -8.73,
+     0.27,
+     -1.69,
      0.39
     ],
     [
      17.08,
      0.0,
-     0.1,
-     0.03,
-     0.53,
+     0.28,
+     0.0,
+     0.32,
+     0.02,
      0.01,
-     0.15,
+     0.01,
      0.0,
-     0.0,
-     0.35,
-     -9.23,
-     0.4
+     0.26,
+     -1.65,
+     0.41
     ],
     [
      17.35,
-     0.03,
-     0.05,
-     0.3,
-     0.61,
      0.0,
-     0.0,
+     0.23,
+     0.01,
+     0.28,
+     0.02,
      0.01,
      0.0,
-     1.0,
-     -9.07,
-     0.32
+     0.0,
+     0.22,
+     0.01,
+     0.44
     ],
     [
      17.62,
-     0.32,
-     0.01,
-     0.34,
-     0.55,
+     0.0,
+     0.3,
+     0.0,
+     0.21,
+     0.03,
+     0.04,
      0.0,
      0.0,
-     0.0,
-     0.0,
-     1.0,
-     -7.59,
-     0.32
+     0.26,
+     0.56,
+     0.44
     ],
     [
      17.88,
      0.0,
+     0.32,
      0.0,
-     0.5,
-     0.69,
+     0.26,
+     0.03,
+     0.05,
      0.0,
-     0.14,
      0.0,
-     0.0,
-     0.18,
-     -2.2,
+     0.25,
+     0.05,
      0.42
     ],
     [
      18.15,
-     0.18,
      0.0,
-     0.57,
-     0.66,
+     0.29,
      0.0,
-     0.15,
-     0.0,
-     0.0,
-     0.17,
-     -1.2,
-     0.4
-    ],
-    [
-     18.42,
-     0.43,
-     0.0,
-     0.43,
-     0.67,
-     0.0,
-     0.11,
-     0.0,
-     0.0,
-     0.16,
-     -1.75,
-     0.39
-    ],
-    [
-     18.69,
-     0.35,
-     0.0,
-     0.33,
-     0.64,
-     0.0,
-     0.18,
-     0.0,
-     0.0,
-     0.14,
-     -2.03,
-     0.39
-    ],
-    [
-     18.95,
-     0.09,
-     0.01,
-     0.25,
-     0.57,
-     0.01,
-     0.15,
-     0.0,
-     0.0,
-     0.13,
-     -3.63,
-     0.39
-    ],
-    [
-     19.22,
-     0.1,
-     0.01,
-     0.22,
-     0.58,
-     0.01,
-     0.15,
-     0.0,
-     0.0,
-     0.18,
-     -2.78,
-     0.4
-    ],
-    [
-     19.49,
-     0.04,
-     0.01,
-     0.18,
-     0.65,
-     0.01,
-     0.13,
-     0.0,
-     0.0,
-     0.2,
-     -2.95,
-     0.42
-    ],
-    [
-     19.75,
-     0.01,
-     0.01,
-     0.14,
-     0.6,
-     0.01,
-     0.11,
-     0.0,
-     0.0,
-     0.23,
-     -3.33,
-     0.41
-    ],
-    [
-     20.02,
-     0.0,
-     0.01,
-     0.14,
-     0.63,
-     0.01,
-     0.08,
-     0.0,
-     0.0,
-     0.24,
-     -3.02,
-     0.42
-    ],
-    [
-     20.29,
-     0.0,
+     0.21,
      0.02,
-     0.12,
-     0.52,
-     0.01,
-     0.03,
-     0.0,
-     0.0,
-     0.25,
-     -4.65,
-     0.42
-    ],
-    [
-     20.55,
-     0.0,
-     0.03,
-     0.1,
-     0.53,
-     0.01,
-     0.03,
-     0.0,
-     0.0,
-     0.27,
-     -4.09,
-     0.44
-    ],
-    [
-     20.82,
-     0.0,
-     0.03,
-     0.09,
-     0.57,
-     0.01,
-     0.03,
-     0.0,
-     0.0,
-     0.25,
-     -4.9,
-     0.44
-    ],
-    [
-     21.09,
-     0.0,
-     0.05,
-     0.07,
-     0.48,
-     0.01,
-     0.03,
-     0.0,
-     0.0,
-     0.24,
-     -4.11,
-     0.43
-    ],
-    [
-     21.35,
-     0.0,
-     0.03,
-     0.1,
-     0.47,
-     0.01,
      0.03,
      0.0,
      0.0,
      0.28,
-     -5.63,
-     0.44
+     0.32,
+     0.42
+    ],
+    [
+     18.42,
+     0.0,
+     0.28,
+     0.0,
+     0.27,
+     0.02,
+     0.03,
+     0.0,
+     0.0,
+     0.29,
+     0.49,
+     0.41
+    ],
+    [
+     18.69,
+     0.0,
+     0.3,
+     0.0,
+     0.23,
+     0.02,
+     0.03,
+     0.0,
+     0.0,
+     0.3,
+     0.47,
+     0.41
+    ],
+    [
+     18.95,
+     0.0,
+     0.32,
+     0.0,
+     0.2,
+     0.03,
+     0.03,
+     0.0,
+     0.0,
+     0.3,
+     0.75,
+     0.4
+    ],
+    [
+     19.22,
+     0.0,
+     0.4,
+     0.0,
+     0.22,
+     0.03,
+     0.02,
+     0.0,
+     0.0,
+     0.31,
+     0.42,
+     0.39
+    ],
+    [
+     19.49,
+     0.0,
+     0.35,
+     0.0,
+     0.18,
+     0.04,
+     0.02,
+     0.0,
+     0.0,
+     0.31,
+     0.26,
+     0.4
+    ],
+    [
+     19.75,
+     0.0,
+     0.3,
+     0.0,
+     0.19,
+     0.04,
+     0.02,
+     0.0,
+     0.0,
+     0.31,
+     0.31,
+     0.4
+    ],
+    [
+     20.02,
+     0.0,
+     0.34,
+     0.0,
+     0.17,
+     0.05,
+     0.02,
+     0.0,
+     0.0,
+     0.3,
+     0.26,
+     0.41
+    ],
+    [
+     20.29,
+     0.0,
+     0.31,
+     0.0,
+     0.26,
+     0.03,
+     0.02,
+     0.0,
+     0.0,
+     0.35,
+     -0.07,
+     0.41
+    ],
+    [
+     20.55,
+     0.0,
+     0.29,
+     0.0,
+     0.26,
+     0.02,
+     0.02,
+     0.0,
+     0.0,
+     0.35,
+     0.21,
+     0.4
+    ],
+    [
+     20.82,
+     0.0,
+     0.29,
+     0.0,
+     0.29,
+     0.02,
+     0.02,
+     0.0,
+     0.0,
+     0.34,
+     0.5,
+     0.4
+    ],
+    [
+     21.09,
+     0.0,
+     0.29,
+     0.0,
+     0.2,
+     0.03,
+     0.15,
+     0.0,
+     0.0,
+     0.35,
+     0.28,
+     0.4
+    ],
+    [
+     21.35,
+     0.0,
+     0.36,
+     0.0,
+     0.41,
+     0.01,
+     0.04,
+     0.0,
+     0.0,
+     0.17,
+     0.52,
+     0.38
     ],
     [
      21.62,
+     0.01,
+     0.24,
      0.0,
-     0.07,
-     0.09,
-     0.37,
+     0.47,
+     0.01,
+     0.11,
      0.0,
      0.0,
+     0.24,
+     0.58,
+     0.39
+    ],
+    [
+     21.89,
+     0.0,
+     0.32,
+     0.0,
+     0.49,
+     0.01,
+     0.01,
      0.0,
      0.0,
-     1.0,
-     -7.59,
+     0.6,
+     -2.41,
+     0.39
+    ],
+    [
+     22.16,
+     0.0,
+     0.33,
+     0.01,
+     0.22,
+     0.03,
+     0.01,
+     0.0,
+     0.0,
+     0.64,
+     -1.43,
      0.38
     ],
     [
      22.42,
      0.0,
-     0.49,
+     0.35,
      0.0,
-     0.47,
-     0.01,
-     0.02,
+     0.21,
+     0.03,
+     0.13,
      0.0,
      0.0,
-     0.54,
-     -1.09,
-     0.36
+     0.62,
+     -1.16,
+     0.37
     ],
     [
      22.69,
      0.0,
-     0.58,
+     0.25,
+     0.01,
+     0.3,
+     0.02,
+     0.04,
      0.0,
-     0.59,
      0.0,
-     0.15,
-     0.0,
-     0.0,
-     0.06,
-     1.43,
-     0.39
+     0.62,
+     -0.7,
+     0.38
     ],
     [
      22.96,
      0.0,
-     0.54,
-     0.0,
-     0.52,
+     0.26,
      0.01,
-     0.09,
+     0.2,
+     0.03,
+     0.01,
      0.0,
      0.0,
-     0.05,
-     2.53,
-     0.43
+     0.71,
+     -0.95,
+     0.4
     ],
     [
      23.22,
      0.0,
-     0.6,
+     0.32,
      0.0,
-     0.52,
-     0.01,
-     0.17,
+     0.21,
+     0.03,
+     0.23,
      0.0,
      0.0,
-     0.07,
-     3.01,
-     0.43
+     0.57,
+     -1.35,
+     0.38
     ],
     [
      23.49,
      0.0,
-     0.63,
+     0.37,
      0.0,
-     0.36,
-     0.02,
+     0.48,
+     0.01,
      0.17,
      0.0,
      0.0,
-     0.13,
-     3.17,
-     0.43
+     0.41,
+     -1.27,
+     0.37
     ],
     [
      23.76,
+     0.03,
+     0.34,
      0.0,
-     0.65,
-     0.0,
-     0.37,
-     0.02,
-     0.25,
+     0.21,
+     0.03,
+     0.16,
      0.0,
      0.0,
-     0.18,
-     2.86,
-     0.43
+     0.47,
+     -0.51,
+     0.38
     ],
     [
      24.02,
      0.0,
-     0.55,
+     0.32,
      0.0,
-     0.34,
+     0.23,
      0.02,
-     0.13,
+     0.11,
      0.0,
      0.0,
-     0.15,
-     3.76,
-     0.43
+     0.41,
+     0.4,
+     0.38
     ],
     [
      24.29,
      0.0,
-     0.62,
-     0.0,
      0.24,
-     0.04,
-     0.21,
+     0.03,
+     0.61,
+     0.0,
+     0.03,
      0.0,
      0.0,
-     0.19,
-     1.96,
-     0.42
+     0.47,
+     -1.65,
+     0.44
     ],
     [
      24.56,
      0.0,
-     0.56,
+     0.06,
+     0.12,
+     0.62,
      0.0,
-     0.31,
      0.02,
-     0.2,
      0.0,
      0.0,
-     0.16,
-     2.87,
-     0.42
+     0.43,
+     -5.7,
+     0.49
     ],
     [
      24.82,
      0.0,
-     0.61,
+     0.14,
+     0.07,
+     0.63,
      0.0,
-     0.28,
      0.03,
-     0.21,
      0.0,
      0.0,
-     0.19,
-     2.38,
-     0.42
+     0.38,
+     -7.05,
+     0.52
     ],
     [
      25.09,
      0.0,
-     0.55,
+     0.18,
+     0.04,
+     0.6,
      0.0,
-     0.31,
-     0.03,
-     0.21,
+     0.02,
      0.0,
      0.0,
-     0.13,
-     3.72,
-     0.44
+     0.46,
+     -6.45,
+     0.51
     ],
     [
      25.36,
      0.0,
-     0.58,
-     0.0,
-     0.41,
-     0.02,
      0.21,
+     0.01,
+     0.45,
+     0.01,
+     0.03,
      0.0,
      0.0,
-     0.18,
-     2.88,
-     0.44
+     0.5,
+     -6.56,
+     0.48
     ],
     [
      25.63,
      0.0,
-     0.6,
+     0.35,
      0.0,
-     0.58,
-     0.01,
-     0.18,
+     0.16,
+     0.02,
+     0.04,
      0.0,
      0.0,
-     0.22,
-     1.94,
-     0.42
+     0.47,
+     -2.81,
+     0.41
     ],
     [
      25.89,
      0.0,
-     0.19,
-     0.01,
-     0.38,
+     0.4,
+     0.0,
+     0.15,
+     0.03,
+     0.07,
      0.0,
      0.0,
-     0.04,
-     0.0,
-     1.0,
-     -5.37,
+     0.43,
+     -1.89,
      0.39
     ],
     [
-     26.56,
+     26.16,
      0.0,
+     0.38,
+     0.0,
+     0.19,
      0.03,
-     0.09,
+     0.07,
+     0.0,
+     0.0,
+     0.46,
+     -0.83,
+     0.38
+    ],
+    [
+     26.43,
+     0.0,
+     0.38,
+     0.0,
+     0.14,
+     0.03,
+     0.03,
+     0.0,
+     0.0,
+     0.53,
+     -0.06,
+     0.38
+    ],
+    [
+     26.69,
+     0.0,
+     0.37,
+     0.0,
+     0.16,
+     0.04,
+     0.06,
+     0.0,
+     0.0,
+     0.55,
+     -0.48,
+     0.37
+    ],
+    [
+     26.96,
+     0.0,
+     0.4,
+     0.0,
+     0.18,
+     0.03,
+     0.05,
+     0.0,
+     0.0,
+     0.54,
+     -0.51,
+     0.37
+    ],
+    [
+     27.23,
+     0.0,
+     0.41,
+     0.0,
+     0.19,
+     0.03,
+     0.06,
+     0.0,
+     0.0,
+     0.53,
+     -0.57,
+     0.38
+    ],
+    [
+     27.49,
+     0.0,
+     0.42,
+     0.0,
+     0.16,
+     0.04,
+     0.03,
+     0.0,
+     0.0,
+     0.51,
+     0.22,
+     0.37
+    ],
+    [
+     27.76,
+     0.0,
+     0.41,
+     0.0,
+     0.13,
+     0.06,
+     0.02,
+     0.0,
+     0.0,
+     0.56,
+     0.25,
+     0.38
+    ],
+    [
+     28.03,
+     0.0,
+     0.44,
+     0.0,
+     0.14,
+     0.05,
+     0.02,
+     0.0,
+     0.0,
+     0.61,
+     -0.53,
+     0.39
+    ],
+    [
+     28.29,
+     0.0,
+     0.43,
+     0.0,
+     0.13,
+     0.06,
+     0.02,
+     0.01,
+     0.0,
+     0.63,
+     -0.42,
+     0.39
+    ],
+    [
+     28.56,
+     0.0,
+     0.47,
+     0.0,
+     0.21,
+     0.04,
+     0.16,
+     0.0,
+     0.0,
+     0.72,
+     -0.74,
+     0.37
+    ],
+    [
+     28.83,
+     0.0,
+     0.12,
+     0.02,
+     0.31,
+     0.02,
+     0.0,
+     0.01,
+     0.0,
+     1.0,
+     -1.79,
+     0.37
+    ],
+    [
+     29.1,
+     0.0,
+     0.5,
+     0.0,
+     0.18,
+     0.03,
+     0.02,
+     0.0,
+     0.0,
+     0.63,
+     0.45,
+     0.38
+    ],
+    [
+     29.36,
+     0.0,
+     0.33,
+     0.0,
+     0.16,
+     0.03,
+     0.04,
+     0.0,
+     0.0,
+     0.37,
+     1.31,
+     0.38
+    ],
+    [
+     29.63,
+     0.0,
+     0.36,
+     0.0,
+     0.12,
+     0.05,
+     0.05,
+     0.0,
+     0.0,
+     0.39,
+     1.38,
+     0.39
+    ],
+    [
+     29.9,
+     0.0,
+     0.28,
+     0.0,
+     0.15,
+     0.03,
+     0.03,
+     0.0,
+     0.0,
+     0.4,
+     1.7,
+     0.39
+    ],
+    [
+     30.16,
+     0.0,
+     0.27,
+     0.0,
+     0.17,
+     0.03,
+     0.02,
+     0.0,
+     0.0,
+     0.39,
+     1.34,
+     0.39
+    ],
+    [
+     30.43,
+     0.0,
+     0.26,
+     0.0,
+     0.14,
+     0.04,
+     0.02,
+     0.0,
+     0.0,
+     0.4,
+     1.13,
+     0.39
+    ],
+    [
+     30.7,
+     0.0,
+     0.26,
+     0.0,
+     0.14,
+     0.04,
+     0.02,
+     0.0,
+     0.0,
+     0.39,
+     0.92,
+     0.39
+    ],
+    [
+     30.96,
+     0.0,
+     0.31,
+     0.0,
+     0.14,
+     0.04,
+     0.02,
+     0.0,
+     0.0,
+     0.39,
+     1.04,
+     0.39
+    ],
+    [
+     31.23,
+     0.0,
+     0.24,
+     0.0,
+     0.19,
+     0.03,
+     0.02,
+     0.0,
+     0.0,
+     0.42,
+     0.41,
+     0.39
+    ],
+    [
+     31.5,
+     0.0,
+     0.27,
+     0.0,
+     0.16,
+     0.03,
+     0.02,
+     0.0,
+     0.0,
+     0.42,
+     0.64,
+     0.39
+    ],
+    [
+     31.77,
+     0.0,
+     0.28,
+     0.0,
+     0.15,
+     0.04,
+     0.01,
+     0.0,
+     0.0,
+     0.42,
+     0.88,
+     0.39
+    ],
+    [
+     32.03,
+     0.0,
+     0.34,
+     0.0,
+     0.19,
+     0.04,
+     0.02,
+     0.0,
+     0.0,
+     0.44,
+     0.44,
+     0.39
+    ],
+    [
+     32.3,
+     0.0,
+     0.36,
+     0.0,
+     0.19,
+     0.04,
+     0.01,
+     0.0,
+     0.0,
      0.48,
+     0.86,
+     0.39
+    ],
+    [
+     32.57,
+     0.0,
+     0.41,
+     0.0,
+     0.17,
+     0.06,
+     0.01,
+     0.0,
+     0.0,
+     0.46,
+     -0.09,
+     0.4
+    ],
+    [
+     32.83,
+     0.0,
+     0.39,
+     0.0,
+     0.16,
+     0.06,
+     0.06,
+     0.0,
+     0.0,
+     0.5,
+     0.1,
+     0.39
+    ],
+    [
+     33.1,
+     0.0,
+     0.52,
+     0.0,
+     0.2,
+     0.08,
+     0.07,
+     0.01,
+     0.0,
+     0.69,
+     -1.0,
+     0.4
+    ],
+    [
+     33.37,
+     0.0,
+     0.37,
+     0.0,
+     0.15,
+     0.05,
+     0.0,
+     0.02,
+     0.0,
+     1.0,
+     -2.49,
+     0.41
+    ],
+    [
+     33.63,
+     0.0,
+     0.36,
+     0.0,
+     0.3,
+     0.03,
      0.01,
      0.03,
      0.0,
-     0.0,
      1.0,
      -1.44,
-     0.36
+     0.39
     ],
     [
-     26.83,
+     33.9,
+     0.0,
+     0.27,
+     0.0,
+     0.33,
+     0.02,
+     0.1,
+     0.0,
+     0.0,
+     0.55,
+     -0.4,
+     0.39
+    ],
+    [
+     34.17,
+     0.0,
+     0.29,
+     0.0,
+     0.35,
+     0.01,
+     0.07,
+     0.0,
+     0.0,
+     0.39,
+     -0.51,
+     0.4
+    ],
+    [
+     34.43,
+     0.0,
+     0.12,
+     0.04,
+     0.58,
+     0.0,
+     0.15,
+     0.0,
+     0.0,
+     0.4,
+     -3.02,
+     0.45
+    ],
+    [
+     34.7,
+     0.0,
+     0.08,
+     0.12,
+     0.61,
+     0.0,
      0.02,
      0.0,
-     0.37,
-     0.73,
+     0.0,
+     0.43,
+     -6.6,
+     0.51
+    ],
+    [
+     34.97,
+     0.0,
+     0.07,
+     0.13,
+     0.61,
      0.0,
      0.05,
      0.0,
      0.0,
-     0.41,
-     -1.95,
-     0.34
+     0.48,
+     -10.24,
+     0.56
     ],
     [
-     27.09,
+     35.24,
+     0.0,
      0.06,
-     0.0,
-     0.88,
-     0.76,
-     0.0,
-     0.2,
-     0.0,
+     0.12,
+     0.56,
      0.0,
      0.03,
-     -2.36,
-     0.34
+     0.0,
+     0.0,
+     0.55,
+     -12.83,
+     0.57
     ],
     [
-     27.36,
+     35.5,
+     0.0,
+     0.17,
+     0.34,
+     0.46,
+     0.0,
+     0.24,
+     0.0,
+     0.0,
+     0.77,
+     -14.67,
+     0.59
+    ],
+    [
+     35.9,
+     0.0,
+     0.14,
+     0.02,
+     0.24,
+     0.01,
      0.06,
      0.0,
-     0.79,
-     0.69,
+     0.0,
+     0.81,
+     -6.06,
+     0.48
+    ],
+    [
+     36.17,
+     0.0,
+     0.39,
+     0.0,
+     0.21,
+     0.04,
+     0.06,
+     0.0,
+     0.0,
+     0.65,
+     -5.32,
+     0.48
+    ],
+    [
+     36.44,
+     0.0,
+     0.51,
+     0.0,
+     0.25,
+     0.02,
+     0.04,
+     0.0,
+     0.0,
+     0.66,
+     -4.17,
+     0.46
+    ],
+    [
+     36.7,
+     0.0,
+     0.38,
      0.0,
      0.18,
+     0.06,
+     0.04,
+     0.0,
+     0.0,
+     0.77,
+     -4.57,
+     0.46
+    ],
+    [
+     36.97,
+     0.0,
+     0.35,
+     0.0,
+     0.22,
+     0.04,
+     0.06,
+     0.0,
+     0.0,
+     0.74,
+     -5.32,
+     0.47
+    ],
+    [
+     37.24,
+     0.0,
+     0.34,
+     0.0,
+     0.26,
+     0.04,
+     0.05,
+     0.0,
+     0.0,
+     0.73,
+     -4.61,
+     0.46
+    ],
+    [
+     37.5,
+     0.0,
+     0.36,
+     0.0,
+     0.25,
+     0.03,
+     0.03,
+     0.0,
+     0.0,
+     0.78,
+     -5.53,
+     0.47
+    ],
+    [
+     37.77,
+     0.0,
+     0.43,
+     0.0,
+     0.22,
+     0.03,
+     0.02,
+     0.01,
+     0.0,
+     0.65,
+     -1.85,
+     0.45
+    ],
+    [
+     38.04,
+     0.0,
+     0.43,
+     0.0,
+     0.09,
+     0.07,
+     0.02,
+     0.01,
+     0.0,
+     0.53,
+     -0.31,
+     0.44
+    ],
+    [
+     38.3,
+     0.0,
+     0.47,
+     0.0,
+     0.11,
+     0.06,
+     0.01,
+     0.0,
+     0.0,
+     0.53,
+     0.31,
+     0.41
+    ],
+    [
+     38.57,
+     0.0,
+     0.44,
+     0.0,
+     0.1,
+     0.06,
+     0.02,
+     0.0,
+     0.0,
+     0.57,
+     1.56,
+     0.39
+    ],
+    [
+     38.84,
+     0.0,
+     0.38,
+     0.0,
+     0.14,
+     0.04,
+     0.03,
+     0.0,
+     0.0,
+     0.62,
+     2.78,
+     0.37
+    ],
+    [
+     39.11,
+     0.0,
+     0.35,
+     0.0,
+     0.2,
+     0.03,
+     0.1,
+     0.0,
+     0.0,
+     0.54,
+     4.94,
+     0.36
+    ],
+    [
+     39.37,
+     0.0,
+     0.45,
+     0.0,
+     0.43,
+     0.01,
+     0.02,
+     0.0,
+     0.0,
+     0.7,
+     5.46,
+     0.38
+    ],
+    [
+     39.64,
+     0.0,
+     0.34,
+     0.0,
+     0.42,
+     0.01,
+     0.0,
+     0.0,
+     0.0,
+     0.79,
+     4.98,
+     0.41
+    ],
+    [
+     39.91,
+     0.0,
+     0.32,
+     0.01,
+     0.38,
+     0.01,
+     0.0,
+     0.01,
+     0.0,
+     0.84,
+     5.17,
+     0.42
+    ],
+    [
+     40.17,
+     0.0,
+     0.36,
+     0.0,
+     0.43,
+     0.01,
+     0.0,
+     0.0,
+     0.0,
+     0.82,
+     4.82,
+     0.43
+    ],
+    [
+     40.44,
+     0.0,
+     0.33,
+     0.01,
+     0.42,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.76,
+     5.46,
+     0.42
+    ],
+    [
+     40.71,
+     0.0,
+     0.37,
+     0.01,
+     0.58,
+     0.0,
+     0.01,
+     0.0,
+     0.0,
+     0.21,
+     4.73,
+     0.5
+    ],
+    [
+     40.97,
+     0.0,
+     0.28,
+     0.02,
+     0.55,
+     0.0,
+     0.08,
+     0.0,
+     0.0,
+     -0.02,
+     3.07,
+     0.56
+    ],
+    [
+     41.24,
+     0.0,
+     0.21,
+     0.02,
+     0.54,
+     0.0,
+     0.06,
+     0.0,
+     0.0,
+     0.06,
+     1.62,
+     0.57
+    ],
+    [
+     41.51,
+     0.0,
+     0.23,
+     0.03,
+     0.5,
+     0.0,
+     0.06,
+     0.0,
+     0.0,
+     0.13,
+     -0.11,
+     0.55
+    ],
+    [
+     41.78,
+     0.0,
+     0.27,
+     0.02,
+     0.52,
+     0.0,
+     0.04,
+     0.0,
+     0.0,
+     0.2,
+     -1.8,
+     0.54
+    ],
+    [
+     42.04,
+     0.0,
+     0.35,
+     0.01,
+     0.54,
+     0.0,
+     0.09,
+     0.0,
+     0.0,
+     0.29,
+     -2.37,
+     0.53
+    ],
+    [
+     42.31,
+     0.0,
+     0.52,
+     0.0,
+     0.58,
+     0.0,
+     0.07,
      0.0,
      0.0,
      0.28,
-     -4.4,
-     0.34
+     -4.43,
+     0.4
+    ],
+    [
+     42.58,
+     0.0,
+     0.5,
+     0.0,
+     0.18,
+     0.03,
+     0.09,
+     0.0,
+     0.0,
+     0.44,
+     -5.7,
+     0.38
+    ],
+    [
+     42.84,
+     0.0,
+     0.28,
+     0.0,
+     0.57,
+     0.0,
+     0.05,
+     0.0,
+     0.0,
+     0.53,
+     -6.93,
+     0.46
+    ],
+    [
+     43.11,
+     0.0,
+     0.35,
+     0.0,
+     0.43,
+     0.0,
+     0.03,
+     0.0,
+     0.0,
+     0.46,
+     -7.29,
+     0.44
+    ],
+    [
+     43.38,
+     0.0,
+     0.47,
+     0.0,
+     0.24,
+     0.02,
+     0.1,
+     0.0,
+     0.0,
+     0.46,
+     -6.73,
+     0.41
+    ],
+    [
+     43.64,
+     0.0,
+     0.45,
+     0.0,
+     0.2,
+     0.03,
+     0.11,
+     0.0,
+     0.0,
+     0.44,
+     -5.97,
+     0.4
+    ],
+    [
+     43.91,
+     0.0,
+     0.46,
+     0.0,
+     0.21,
+     0.03,
+     0.11,
+     0.0,
+     0.0,
+     0.45,
+     -5.81,
+     0.4
+    ],
+    [
+     44.18,
+     0.0,
+     0.44,
+     0.0,
+     0.18,
+     0.04,
+     0.12,
+     0.0,
+     0.0,
+     0.46,
+     -5.48,
+     0.4
+    ],
+    [
+     44.44,
+     0.0,
+     0.5,
+     0.0,
+     0.18,
+     0.04,
+     0.15,
+     0.0,
+     0.0,
+     0.49,
+     -5.85,
+     0.4
+    ],
+    [
+     44.71,
+     0.0,
+     0.45,
+     0.0,
+     0.2,
+     0.03,
+     0.13,
+     0.0,
+     0.0,
+     0.49,
+     -5.27,
+     0.4
+    ],
+    [
+     44.98,
+     0.0,
+     0.44,
+     0.0,
+     0.2,
+     0.03,
+     0.13,
+     0.0,
+     0.0,
+     0.48,
+     -5.29,
+     0.4
+    ],
+    [
+     45.25,
+     0.0,
+     0.47,
+     0.0,
+     0.17,
+     0.04,
+     0.14,
+     0.0,
+     0.0,
+     0.49,
+     -5.51,
+     0.4
+    ],
+    [
+     45.51,
+     0.0,
+     0.45,
+     0.0,
+     0.22,
+     0.03,
+     0.12,
+     0.0,
+     0.0,
+     0.47,
+     -5.48,
+     0.4
+    ],
+    [
+     45.78,
+     0.0,
+     0.43,
+     0.0,
+     0.23,
+     0.03,
+     0.12,
+     0.0,
+     0.0,
+     0.49,
+     -5.43,
+     0.4
+    ],
+    [
+     46.05,
+     0.0,
+     0.45,
+     0.0,
+     0.24,
+     0.03,
+     0.13,
+     0.0,
+     0.0,
+     0.49,
+     -5.51,
+     0.4
     ]
    ]
   },
   "mains": {
-   "presentateur": [
+   "invite": [
     [
-     17.35,
-     18.28,
-     "pouce"
-    ],
-    [
-     18.69,
-     21.75,
-     "pouce"
-    ],
-    [
-     23.76,
-     25.75,
+     19.49,
+     20.95,
      "pouce"
     ]
    ]
@@ -2101,746 +4068,821 @@
  "_rhubarb": [
   [
    0.0,
-   0.11,
+   0.05,
    "T"
   ],
   [
-   0.11,
-   0.32,
+   0.05,
+   0.51,
    "U"
   ],
   [
-   0.32,
-   0.6,
+   0.51,
+   1.0,
    "T"
   ],
   [
-   0.6,
-   0.74,
-   "O"
-  ],
-  [
-   0.74,
-   0.81,
-   "U"
-  ],
-  [
-   0.81,
-   0.9,
+   1.0,
+   1.08,
    "M"
   ],
   [
-   0.9,
-   1.42,
-   null
+   1.08,
+   1.53,
+   "U"
   ],
   [
-   1.42,
-   1.47,
+   1.53,
+   1.64,
+   "M"
+  ],
+  [
+   1.64,
+   1.69,
    "T"
   ],
   [
-   1.47,
-   1.65,
-   "F"
+   1.69,
+   1.73,
+   "E"
   ],
   [
-   1.65,
-   1.72,
-   "T"
-  ],
-  [
-   1.72,
+   1.73,
    1.81,
    "M"
   ],
   [
    1.81,
-   2.01,
+   1.91,
    "E"
   ],
   [
-   2.01,
-   2.06,
+   1.91,
+   2.05,
+   "T"
+  ],
+  [
+   2.05,
+   2.12,
    "O"
   ],
   [
-   2.06,
-   2.24,
+   2.12,
+   2.19,
    "U"
   ],
   [
-   2.24,
-   2.38,
+   2.19,
+   2.33,
    "O"
   ],
   [
-   2.38,
-   2.52,
+   2.33,
+   2.4,
    "U"
   ],
   [
-   2.52,
-   2.59,
-   "T"
-  ],
-  [
-   2.59,
-   2.65,
-   "O"
-  ],
-  [
-   2.65,
-   2.86,
-   "T"
-  ],
-  [
-   2.86,
-   3.0,
-   "A"
-  ],
-  [
-   3.0,
-   3.28,
-   "T"
-  ],
-  [
-   3.28,
-   3.49,
+   2.4,
+   2.47,
    "E"
   ],
   [
-   3.49,
-   3.98,
+   2.47,
+   2.68,
    "T"
   ],
   [
-   3.98,
-   4.46,
+   2.68,
+   2.88,
    null
   ],
   [
-   4.46,
-   4.58,
+   2.88,
+   2.96,
    "T"
   ],
   [
-   4.58,
-   4.72,
+   2.96,
+   3.15,
+   "E"
+  ],
+  [
+   3.15,
+   3.2,
    "O"
   ],
   [
-   4.72,
-   4.86,
+   3.2,
+   3.45,
+   "U"
+  ],
+  [
+   3.45,
+   3.52,
    "T"
   ],
   [
-   4.86,
+   3.52,
+   3.66,
+   "M"
+  ],
+  [
+   3.66,
+   3.82,
+   "T"
+  ],
+  [
+   3.82,
+   3.89,
+   "O"
+  ],
+  [
+   3.89,
+   4.17,
+   "T"
+  ],
+  [
+   4.17,
+   4.31,
+   "F"
+  ],
+  [
+   4.31,
+   4.45,
+   "U"
+  ],
+  [
+   4.45,
+   4.59,
+   "O"
+  ],
+  [
+   4.59,
+   4.66,
+   "T"
+  ],
+  [
+   4.66,
    4.93,
-   "E"
+   null
   ],
   [
    4.93,
-   5.0,
-   "F"
-  ],
-  [
-   5.0,
-   5.07,
+   5.45,
    "T"
   ],
   [
-   5.07,
-   5.28,
-   "U"
-  ],
-  [
-   5.28,
-   5.42,
-   "T"
-  ],
-  [
-   5.42,
-   5.63,
-   "U"
-  ],
-  [
-   5.63,
-   6.07,
-   "T"
-  ],
-  [
-   6.07,
-   6.24,
-   null
-  ],
-  [
-   6.24,
-   6.44,
-   "T"
-  ],
-  [
-   6.44,
-   6.56,
-   "M"
-  ],
-  [
-   6.56,
-   6.72,
-   "U"
-  ],
-  [
-   6.72,
-   7.54,
-   "T"
-  ],
-  [
-   7.54,
-   8.16,
-   "U"
-  ],
-  [
-   8.16,
-   8.23,
-   "F"
-  ],
-  [
-   8.23,
-   8.32,
-   "M"
-  ],
-  [
-   8.32,
-   8.7,
-   "U"
-  ],
-  [
-   8.7,
-   8.77,
-   "F"
-  ],
-  [
-   8.77,
-   8.84,
+   5.45,
+   5.52,
    "E"
   ],
   [
-   8.84,
-   9.12,
-   "T"
+   5.52,
+   5.6,
+   "M"
   ],
   [
-   9.12,
-   9.34,
-   null
+   5.6,
+   5.83,
+   "U"
   ],
   [
-   9.34,
-   9.65,
-   "T"
-  ],
-  [
-   9.65,
-   9.72,
+   5.83,
+   5.97,
    "O"
   ],
   [
-   9.72,
-   9.79,
-   "E"
-  ],
-  [
-   9.79,
-   10.07,
-   "T"
-  ],
-  [
-   10.07,
-   10.21,
-   "A"
-  ],
-  [
-   10.21,
-   10.35,
-   "T"
-  ],
-  [
-   10.35,
-   10.42,
-   "M"
-  ],
-  [
-   10.42,
-   10.48,
+   5.97,
+   6.11,
    "U"
   ],
   [
-   10.48,
-   10.56,
-   "M"
+   6.11,
+   6.18,
+   "T"
   ],
   [
-   10.56,
-   10.66,
+   6.18,
+   6.39,
    "E"
   ],
   [
-   10.66,
-   10.74,
-   "M"
-  ],
-  [
-   10.74,
-   11.18,
+   6.39,
+   6.46,
    "T"
   ],
   [
-   11.18,
-   11.26,
-   "M"
+   6.46,
+   6.6,
+   "E"
   ],
   [
-   11.26,
-   11.37,
+   6.6,
+   6.74,
    "T"
   ],
   [
-   11.37,
+   6.74,
+   6.95,
+   "U"
+  ],
+  [
+   6.95,
+   7.01,
+   "M"
+  ],
+  [
+   7.01,
+   7.07,
+   "T"
+  ],
+  [
+   7.07,
+   7.15,
+   "M"
+  ],
+  [
+   7.15,
+   7.35,
+   "E"
+  ],
+  [
+   7.35,
+   7.49,
+   "U"
+  ],
+  [
+   7.49,
+   7.56,
+   "E"
+  ],
+  [
+   7.56,
+   7.77,
+   "T"
+  ],
+  [
+   7.77,
+   7.84,
+   "E"
+  ],
+  [
+   7.84,
+   8.4,
+   "T"
+  ],
+  [
+   8.4,
+   9.75,
+   null
+  ],
+  [
+   9.75,
+   9.8,
+   "T"
+  ],
+  [
+   9.8,
+   9.84,
+   "E"
+  ],
+  [
+   9.84,
+   9.98,
+   "U"
+  ],
+  [
+   9.98,
+   10.06,
+   "M"
+  ],
+  [
+   10.06,
+   10.23,
+   "O"
+  ],
+  [
+   10.23,
+   10.3,
+   "U"
+  ],
+  [
+   10.3,
+   10.72,
+   "T"
+  ],
+  [
+   10.72,
+   10.92,
+   null
+  ],
+  [
+   10.92,
+   10.98,
+   "T"
+  ],
+  [
+   10.98,
+   11.03,
+   "U"
+  ],
+  [
+   11.03,
+   11.1,
+   "T"
+  ],
+  [
+   11.1,
+   11.31,
+   "O"
+  ],
+  [
+   11.31,
+   11.38,
+   "U"
+  ],
+  [
+   11.38,
    11.45,
-   "M"
+   "F"
   ],
   [
    11.45,
-   11.85,
-   "T"
-  ],
-  [
-   11.85,
-   11.92,
-   "U"
-  ],
-  [
-   11.92,
-   11.99,
-   "E"
-  ],
-  [
-   11.99,
-   12.06,
-   "T"
-  ],
-  [
-   12.06,
-   12.19,
-   "M"
-  ],
-  [
-   12.19,
-   12.74,
-   null
-  ],
-  [
-   12.74,
-   12.87,
-   "T"
-  ],
-  [
-   12.87,
-   13.08,
-   "E"
-  ],
-  [
-   13.08,
-   13.2,
-   "M"
-  ],
-  [
-   13.2,
-   13.44,
-   "E"
-  ],
-  [
-   13.44,
-   13.58,
-   "T"
-  ],
-  [
-   13.58,
-   13.93,
-   "U"
-  ],
-  [
-   13.93,
-   14.0,
-   "T"
-  ],
-  [
-   14.0,
-   14.08,
-   "M"
-  ],
-  [
-   14.08,
-   14.18,
-   "E"
-  ],
-  [
-   14.18,
-   14.6,
-   "T"
-  ],
-  [
-   14.6,
-   14.67,
+   11.52,
    "O"
   ],
   [
-   14.67,
-   14.74,
+   11.52,
+   11.59,
    "U"
   ],
   [
-   14.74,
-   14.81,
-   "A"
-  ],
-  [
-   14.81,
-   14.89,
-   "M"
-  ],
-  [
-   14.89,
-   14.96,
-   "U"
-  ],
-  [
-   14.96,
-   15.1,
-   "T"
-  ],
-  [
-   15.1,
-   15.17,
-   "E"
-  ],
-  [
-   15.17,
-   15.24,
-   "U"
-  ],
-  [
-   15.24,
-   15.73,
-   "T"
-  ],
-  [
-   15.73,
-   15.94,
-   "E"
-  ],
-  [
-   15.94,
-   16.01,
-   "T"
-  ],
-  [
-   16.01,
-   17.0,
-   null
-  ],
-  [
-   17.0,
-   17.04,
-   "E"
-  ],
-  [
-   17.04,
-   17.12,
-   "M"
-  ],
-  [
-   17.12,
-   17.21,
-   "O"
-  ],
-  [
-   17.21,
-   17.29,
-   "M"
-  ],
-  [
-   17.29,
-   17.61,
-   "T"
-  ],
-  [
-   17.61,
-   17.68,
-   "O"
-  ],
-  [
-   17.68,
-   17.75,
-   "U"
-  ],
-  [
-   17.75,
-   17.82,
-   "O"
-  ],
-  [
-   17.82,
-   17.96,
-   "U"
-  ],
-  [
-   17.96,
-   18.31,
-   "T"
-  ],
-  [
-   18.31,
-   18.65,
-   null
-  ],
-  [
-   18.65,
-   18.7,
-   "T"
-  ],
-  [
-   18.7,
-   18.89,
-   "E"
-  ],
-  [
-   18.89,
-   19.03,
-   "T"
-  ],
-  [
-   19.03,
-   19.24,
-   "U"
-  ],
-  [
-   19.24,
-   19.34,
-   "A"
-  ],
-  [
-   19.34,
-   19.38,
-   "E"
-  ],
-  [
-   19.38,
-   19.46,
-   "M"
-  ],
-  [
-   19.46,
-   19.63,
-   "O"
-  ],
-  [
-   19.63,
-   19.77,
-   "U"
-  ],
-  [
-   19.77,
-   19.98,
-   "E"
-  ],
-  [
-   19.98,
-   20.33,
-   "T"
-  ],
-  [
-   20.33,
-   20.41,
-   "M"
-  ],
-  [
-   20.41,
-   20.46,
-   "E"
-  ],
-  [
-   20.46,
-   20.86,
-   "T"
-  ],
-  [
-   20.86,
-   21.0,
-   "O"
-  ],
-  [
-   21.0,
-   21.07,
-   "U"
-  ],
-  [
-   21.07,
-   21.15,
-   "M"
-  ],
-  [
-   21.15,
-   21.25,
-   "U"
-  ],
-  [
-   21.25,
-   21.39,
-   "A"
-  ],
-  [
-   21.39,
-   21.46,
-   "E"
-  ],
-  [
-   21.46,
-   21.53,
+   11.59,
+   11.66,
    "F"
   ],
   [
-   21.53,
-   21.74,
-   "T"
-  ],
-  [
-   21.74,
-   22.16,
-   null
-  ],
-  [
-   22.16,
-   22.23,
-   "T"
-  ],
-  [
-   22.23,
-   22.29,
-   "F"
-  ],
-  [
-   22.29,
-   22.36,
-   "U"
-  ],
-  [
-   22.36,
-   22.71,
+   11.66,
+   11.8,
    "O"
   ],
   [
-   22.71,
+   11.8,
+   11.88,
+   "M"
+  ],
+  [
+   11.88,
+   12.15,
+   "U"
+  ],
+  [
+   12.15,
+   12.43,
+   "T"
+  ],
+  [
+   12.43,
+   12.57,
+   null
+  ],
+  [
+   12.57,
+   12.77,
+   "T"
+  ],
+  [
+   12.77,
+   13.26,
+   "U"
+  ],
+  [
+   13.26,
+   13.33,
+   "T"
+  ],
+  [
+   13.33,
+   13.54,
+   "E"
+  ],
+  [
+   13.54,
+   13.68,
+   "U"
+  ],
+  [
+   13.68,
+   13.82,
+   "E"
+  ],
+  [
+   13.82,
+   13.89,
+   "O"
+  ],
+  [
+   13.89,
+   14.31,
+   null
+  ],
+  [
+   14.31,
+   14.37,
+   "T"
+  ],
+  [
+   14.37,
+   14.42,
+   "E"
+  ],
+  [
+   14.42,
+   14.56,
+   "O"
+  ],
+  [
+   14.56,
+   14.63,
+   "U"
+  ],
+  [
+   14.63,
+   14.93,
+   "T"
+  ],
+  [
+   14.93,
+   15.0,
+   "M"
+  ],
+  [
+   15.0,
+   15.06,
+   "O"
+  ],
+  [
+   15.06,
+   15.26,
+   "U"
+  ],
+  [
+   15.26,
+   15.33,
+   "F"
+  ],
+  [
+   15.33,
+   15.47,
+   "E"
+  ],
+  [
+   15.47,
+   15.75,
+   "T"
+  ],
+  [
+   15.75,
+   15.82,
+   "T"
+  ],
+  [
+   15.82,
+   15.89,
+   "A"
+  ],
+  [
+   15.89,
+   15.96,
+   "T"
+  ],
+  [
+   15.96,
+   16.03,
+   "O"
+  ],
+  [
+   16.03,
+   16.1,
+   "U"
+  ],
+  [
+   16.1,
+   16.24,
+   "E"
+  ],
+  [
+   16.24,
+   16.59,
+   "U"
+  ],
+  [
+   16.59,
+   16.66,
+   "T"
+  ],
+  [
+   16.66,
+   17.26,
+   null
+  ],
+  [
+   17.26,
+   17.33,
+   "T"
+  ],
+  [
+   17.33,
+   17.4,
+   "E"
+  ],
+  [
+   17.4,
+   17.47,
+   "O"
+  ],
+  [
+   17.47,
+   17.61,
+   "U"
+  ],
+  [
+   17.61,
+   17.75,
+   "T"
+  ],
+  [
+   17.75,
+   17.83,
+   "M"
+  ],
+  [
+   17.83,
+   17.95,
+   "E"
+  ],
+  [
+   17.95,
+   18.16,
+   "U"
+  ],
+  [
+   18.16,
+   18.44,
+   "T"
+  ],
+  [
+   18.44,
+   18.51,
+   "E"
+  ],
+  [
+   18.51,
+   18.58,
+   "F"
+  ],
+  [
+   18.58,
+   18.65,
+   "T"
+  ],
+  [
+   18.65,
+   18.79,
+   "E"
+  ],
+  [
+   18.79,
+   18.93,
+   "O"
+  ],
+  [
+   18.93,
+   19.21,
+   "U"
+  ],
+  [
+   19.21,
+   19.35,
+   "T"
+  ],
+  [
+   19.35,
+   19.42,
+   "F"
+  ],
+  [
+   19.42,
+   19.49,
+   "T"
+  ],
+  [
+   19.49,
+   19.7,
+   "E"
+  ],
+  [
+   19.7,
+   19.77,
+   "F"
+  ],
+  [
+   19.77,
+   20.97,
+   null
+  ],
+  [
+   20.97,
+   21.27,
+   "T"
+  ],
+  [
+   21.27,
+   21.34,
+   "E"
+  ],
+  [
+   21.34,
+   21.55,
+   "T"
+  ],
+  [
+   21.55,
+   21.62,
+   "E"
+  ],
+  [
+   21.62,
+   21.97,
+   "U"
+  ],
+  [
+   21.97,
+   22.05,
+   "M"
+  ],
+  [
+   22.05,
+   22.57,
+   "O"
+  ],
+  [
+   22.57,
    22.78,
-   "T"
+   "U"
   ],
   [
    22.78,
-   22.85,
-   "E"
-  ],
-  [
-   22.85,
-   23.41,
+   22.92,
    "T"
   ],
   [
-   23.41,
-   24.08,
-   null
-  ],
-  [
-   24.08,
-   24.47,
-   "T"
-  ],
-  [
-   24.47,
-   24.75,
-   "E"
-  ],
-  [
-   24.75,
-   25.24,
-   "T"
-  ],
-  [
-   25.24,
-   25.45,
-   "U"
-  ],
-  [
-   25.45,
-   25.52,
+   22.92,
+   23.06,
    "O"
   ],
   [
-   25.52,
-   25.73,
+   23.06,
+   23.13,
    "U"
   ],
   [
-   25.73,
-   25.8,
-   "F"
-  ],
-  [
-   25.8,
-   25.87,
+   23.13,
+   23.55,
    "T"
   ],
   [
-   25.87,
-   26.14,
+   23.55,
+   23.69,
+   "U"
+  ],
+  [
+   23.69,
+   23.83,
+   "E"
+  ],
+  [
+   23.83,
+   24.04,
+   "T"
+  ],
+  [
+   24.04,
+   24.11,
+   "O"
+  ],
+  [
+   24.11,
+   24.39,
+   "T"
+  ],
+  [
+   24.39,
+   24.47,
+   "M"
+  ],
+  [
+   24.47,
+   24.54,
+   "E"
+  ],
+  [
+   24.54,
+   24.6,
+   "T"
+  ],
+  [
+   24.6,
+   24.67,
+   "E"
+  ],
+  [
+   24.67,
+   24.75,
+   "M"
+  ],
+  [
+   24.75,
+   24.95,
+   "E"
+  ],
+  [
+   24.95,
+   25.09,
+   "T"
+  ],
+  [
+   25.09,
+   25.17,
+   "M"
+  ],
+  [
+   25.17,
+   25.27,
+   "T"
+  ],
+  [
+   25.27,
+   25.35,
+   "M"
+  ],
+  [
+   25.35,
+   25.58,
+   "T"
+  ],
+  [
+   25.58,
+   25.79,
    "A"
   ],
   [
-   26.14,
-   26.22,
+   25.79,
+   25.93,
+   "T"
+  ],
+  [
+   25.93,
+   26.0,
    "E"
   ],
   [
-   26.22,
-   26.34,
+   26.0,
+   26.08,
    "M"
   ],
   [
-   26.34,
-   26.52,
-   "O"
+   26.08,
+   26.33,
+   "T"
   ],
   [
-   26.52,
-   26.8,
-   "U"
+   26.33,
+   26.4,
+   "F"
   ],
   [
-   26.8,
-   26.88,
+   26.4,
+   26.54,
+   "T"
+  ],
+  [
+   26.54,
+   26.61,
+   "E"
+  ],
+  [
+   26.61,
+   26.68,
+   "T"
+  ],
+  [
+   26.68,
+   26.78,
    "M"
   ],
   [
-   26.88,
-   26.91,
-   "O"
-  ],
-  [
-   26.91,
-   26.99,
-   "M"
-  ],
-  [
-   26.99,
+   26.78,
    27.07,
    "T"
   ],
@@ -2851,79 +4893,517 @@
   ],
   [
    27.15,
-   27.56,
+   27.33,
+   "E"
+  ],
+  [
+   27.33,
+   27.54,
    "T"
   ],
   [
-   27.56,
-   27.76,
-   "M"
+   27.54,
+   28.38,
+   null
   ],
   [
-   27.76,
-   27.87,
-   "O"
-  ],
-  [
-   27.87,
-   28.01,
+   28.38,
+   28.42,
    "T"
   ],
   [
-   28.01,
-   28.22,
-   "O"
+   28.42,
+   28.6,
+   "E"
   ],
   [
-   28.22,
-   28.36,
+   28.6,
+   28.81,
+   "T"
+  ],
+  [
+   28.81,
+   28.88,
    "U"
   ],
   [
-   28.36,
-   28.5,
+   28.88,
+   28.96,
+   "M"
+  ],
+  [
+   28.96,
+   29.09,
+   "O"
+  ],
+  [
+   29.09,
+   29.23,
+   "U"
+  ],
+  [
+   29.23,
+   29.31,
+   "M"
+  ],
+  [
+   29.31,
+   29.39,
+   "U"
+  ],
+  [
+   29.39,
+   29.46,
+   "M"
+  ],
+  [
+   29.46,
+   29.77,
+   "T"
+  ],
+  [
+   29.77,
+   29.91,
+   null
+  ],
+  [
+   29.91,
+   30.1,
+   "T"
+  ],
+  [
+   30.1,
+   30.15,
+   "M"
+  ],
+  [
+   30.15,
+   30.2,
+   "E"
+  ],
+  [
+   30.2,
+   30.27,
+   "M"
+  ],
+  [
+   30.27,
+   30.46,
+   "U"
+  ],
+  [
+   30.46,
+   30.53,
+   "O"
+  ],
+  [
+   30.53,
+   30.62,
+   "M"
+  ],
+  [
+   30.62,
+   30.75,
+   "O"
+  ],
+  [
+   30.75,
+   30.82,
+   "U"
+  ],
+  [
+   30.82,
+   30.91,
+   "M"
+  ],
+  [
+   30.91,
+   30.96,
+   "E"
+  ],
+  [
+   30.96,
+   31.01,
+   "T"
+  ],
+  [
+   31.01,
+   31.29,
+   "U"
+  ],
+  [
+   31.29,
+   31.71,
+   "T"
+  ],
+  [
+   31.71,
+   31.85,
+   "O"
+  ],
+  [
+   31.85,
+   32.65,
+   null
+  ],
+  [
+   32.65,
+   32.9,
+   "T"
+  ],
+  [
+   32.9,
+   32.97,
+   "E"
+  ],
+  [
+   32.97,
+   33.04,
+   "T"
+  ],
+  [
+   33.04,
+   33.32,
+   "U"
+  ],
+  [
+   33.32,
+   33.46,
+   "O"
+  ],
+  [
+   33.46,
+   33.88,
+   "U"
+  ],
+  [
+   33.88,
+   33.95,
+   "O"
+  ],
+  [
+   33.95,
+   34.23,
+   "T"
+  ],
+  [
+   34.23,
+   34.72,
+   "U"
+  ],
+  [
+   34.72,
+   34.98,
+   null
+  ],
+  [
+   34.98,
+   35.03,
+   "T"
+  ],
+  [
+   35.03,
+   35.15,
+   "E"
+  ],
+  [
+   35.15,
+   35.22,
+   "M"
+  ],
+  [
+   35.22,
+   35.38,
+   "E"
+  ],
+  [
+   35.38,
+   35.45,
+   "F"
+  ],
+  [
+   35.45,
+   35.52,
+   "E"
+  ],
+  [
+   35.52,
+   35.73,
+   "O"
+  ],
+  [
+   35.73,
+   36.02,
+   "M"
+  ],
+  [
+   36.02,
+   36.24,
+   "T"
+  ],
+  [
+   36.24,
+   36.38,
+   "E"
+  ],
+  [
+   36.38,
+   36.45,
+   "T"
+  ],
+  [
+   36.45,
+   37.2,
+   null
+  ],
+  [
+   37.2,
+   37.25,
+   "T"
+  ],
+  [
+   37.25,
+   37.3,
+   "T"
+  ],
+  [
+   37.3,
+   37.51,
+   "E"
+  ],
+  [
+   37.51,
+   37.81,
+   "T"
+  ],
+  [
+   37.81,
+   38.06,
+   "U"
+  ],
+  [
+   38.06,
+   38.14,
+   "O"
+  ],
+  [
+   38.14,
+   38.21,
+   "T"
+  ],
+  [
+   38.21,
+   38.28,
+   "E"
+  ],
+  [
+   38.28,
+   38.35,
+   "O"
+  ],
+  [
+   38.35,
+   38.42,
+   "U"
+  ],
+  [
+   38.42,
+   38.77,
+   "T"
+  ],
+  [
+   38.77,
+   38.91,
+   null
+  ],
+  [
+   38.91,
+   39.23,
+   "T"
+  ],
+  [
+   39.23,
+   39.4,
+   "M"
+  ],
+  [
+   39.4,
+   40.1,
+   "T"
+  ],
+  [
+   40.1,
+   40.17,
+   "E"
+  ],
+  [
+   40.17,
+   40.31,
+   "O"
+  ],
+  [
+   40.31,
+   40.52,
+   "U"
+  ],
+  [
+   40.52,
+   40.59,
+   "T"
+  ],
+  [
+   40.59,
+   40.73,
+   "O"
+  ],
+  [
+   40.73,
+   41.35,
+   null
+  ],
+  [
+   41.35,
+   41.94,
+   "T"
+  ],
+  [
+   41.94,
+   42.03,
+   "M"
+  ],
+  [
+   42.03,
+   42.24,
+   "U"
+  ],
+  [
+   42.24,
+   42.31,
+   "F"
+  ],
+  [
+   42.31,
+   42.38,
+   "T"
+  ],
+  [
+   42.38,
+   42.52,
+   "U"
+  ],
+  [
+   42.52,
+   42.59,
+   "T"
+  ],
+  [
+   42.59,
+   42.79,
    "A"
   ],
   [
-   28.5,
-   28.57,
+   42.79,
+   42.87,
+   "E"
+  ],
+  [
+   42.87,
+   43.01,
+   "F"
+  ],
+  [
+   43.01,
+   43.08,
+   "O"
+  ],
+  [
+   43.08,
+   43.15,
    "T"
   ],
   [
-   28.57,
-   28.65,
+   43.15,
+   43.22,
+   "T"
+  ],
+  [
+   43.22,
+   43.29,
+   "E"
+  ],
+  [
+   43.29,
+   43.5,
+   "T"
+  ],
+  [
+   43.5,
+   43.61,
    "M"
   ],
   [
-   28.65,
-   28.79,
-   "O"
+   43.61,
+   43.66,
+   "A"
   ],
   [
-   28.79,
-   28.96,
+   43.66,
+   43.74,
    "M"
   ],
   [
-   28.96,
-   29.01,
-   "O"
+   43.74,
+   43.79,
+   "E"
   ],
   [
-   29.01,
-   29.13,
+   43.79,
+   43.91,
+   "T"
+  ],
+  [
+   43.91,
+   43.99,
+   "M"
+  ],
+  [
+   43.99,
+   44.2,
+   "E"
+  ],
+  [
+   44.2,
+   44.27,
    "U"
   ],
   [
-   29.13,
-   29.27,
+   44.27,
+   44.48,
+   "E"
+  ],
+  [
+   44.48,
+   44.62,
    "T"
   ],
   [
-   29.27,
-   29.74,
+   44.62,
+   46.23,
    null
   ]
+ ],
+ "_gag_visuel": [
+  {
+   "t": 0.0,
+   "role": "invite",
+   "texte": "fourchette sweat blanc",
+   "haut": "capuche",
+   "c_haut": [
+    246,
+    246,
+    246
+   ]
+  }
  ],
  "equipe": [
   {
@@ -2944,7 +5424,7 @@
    "poste": "ingé son",
    "controle": "mots à une vitesse possible",
    "ok": true,
-   "detail": "2 mot(s) trop courts",
+   "detail": "",
    "revoir": false
   },
   {
@@ -2965,35 +5445,35 @@
    "poste": "ingé son",
    "controle": "deux transcriptions d'accord",
    "ok": true,
-   "detail": "88 % de mots identiques, 3 doute(s), 2 tranché(s) par une 3e écoute, 1 corrigé(s)",
+   "detail": "85 % de mots identiques, 3 doute(s), 2 tranché(s) par une 3e écoute, 2 corrigé(s)",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "témoin image (qui parle dans l'original)",
    "ok": true,
-   "detail": "14/14 phrases lisibles (Gemini (vidéo entière), visages, qui parle à l'image (Light-ASD), silhouettes (SAM 2), mouvements)",
+   "detail": "25/25 phrases lisibles (Gemini (vidéo entière), visages, qui parle à l'image (Light-ASD), silhouettes (SAM 2), mouvements)",
    "revoir": false
   },
   {
    "poste": "casting voix",
-   "controle": "le son et l'image sont d'accord",
+   "controle": "fil du dialogue repris (son + texte + image)",
    "ok": true,
-   "detail": "0 % de désaccord",
+   "detail": "l'image contredit le son sur 32 % des phrases",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "parole répartie entre les personnages",
    "ok": true,
-   "detail": "2 voix, la plus bavarde dit 59 %",
+   "detail": "2 voix, la plus bavarde dit 58 %",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "témoin hauteur de la voix (phrase par phrase)",
    "ok": true,
-   "detail": "voix à [170, 253] Hz : rien à changer",
+   "detail": "voix à [181, 312] Hz : rien à changer",
    "revoir": false
   },
   {
@@ -3056,14 +5536,14 @@
    "poste": "casting voix",
    "controle": "contrôle par la hauteur de la voix (réplique par réplique)",
    "ok": true,
-   "detail": "{'presentateur': 174, 'invite': 305} Hz : 1 réplique(s) remise(s) sur la bonne voix (corrigé)",
+   "detail": "{'invite': 165, 'envoyee': 291} Hz : 1 réplique(s) remise(s) sur la bonne voix (corrigé)",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage)",
    "ok": true,
-   "detail": "toutes à leur place (voix 0.15)",
+   "detail": "toutes à leur place (voix 0.14)",
    "revoir": false
   },
   {
@@ -3077,7 +5557,7 @@
    "poste": "fiche de tournage",
    "controle": "contrôle 2 : 2e IA (autre fournisseur)",
    "ok": true,
-   "detail": "repliques.0.emotion : colere -> neutre (Le texte de la réplique 0 (« Allô bébé, ça va ? ») est un salut neutre et ne reflète pas de colère, contrairement à l'ém) (corrigé)",
+   "detail": "",
    "revoir": false
   },
   {
@@ -3089,40 +5569,28 @@
   }
  ],
  "_fiche": {
-  "lieu": "rue",
-  "lieu_precis": "modern living room with sofa, desk, chair, and curtains",
+  "lieu": "salle_a_manger",
+  "lieu_precis": "cozy cluttered french dining room with table plates and food",
   "interieur": true,
-  "moment": "soir",
+  "moment": "jour",
   "meteo": "",
   "occasion": "",
   "ambiance": "dispute",
-  "niveau": "moyen",
+  "niveau": "modeste",
   "details": [
-   "plastic water bottle",
-   "desk chair",
-   "framed picture on wall",
-   "floor lamp"
+   "green plate with pasta",
+   "white sweatshirt",
+   "open door background"
   ],
-  "lumiere": "warm indoor living room lighting",
+  "lumiere": "soft natural daylight from side window",
   "panneaux": [],
   "ecran_tel": "",
   "animations": [],
   "personnages": {
-   "invite": {
-    "genre": "f",
-    "age": 25,
-    "corpulence": "moyen",
-    "taille": "moyen",
-    "cheveux": "long",
-    "c_cheveux": "brun",
-    "barbe": "aucune",
-    "lunettes": false,
-    "tenue": "normale",
-    "haut": "tshirt",
-    "c_haut": "blanc",
+   "envoyee": {
     "etat_tenue": []
    },
-   "presentateur": {
+   "invite": {
     "genre": "h",
     "age": 28,
     "corpulence": "moyen",
@@ -3131,252 +5599,255 @@
     "c_cheveux": "brun",
     "barbe": "moustache",
     "lunettes": false,
-    "tenue": "survetement",
-    "haut": "survetement",
-    "c_haut": "noir",
+    "tenue": "normale",
+    "haut": "pull",
+    "c_haut": "blanc",
     "etat_tenue": []
    }
   },
   "repliques": {
    "0": {
-    "emotion": "neutre",
-    "intensite": 2,
-    "geste": "telephone",
-    "objet": "bouteille",
-    "action": "tenir"
+    "emotion": "joie",
+    "intensite": 2
    },
    "1": {
-    "emotion": "sceptique",
-    "intensite": 2,
-    "geste": "telephone",
-    "action": "telephone_oreille"
+    "emotion": "neutre",
+    "intensite": 1
    },
    "2": {
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "mains_hanches",
-    "objet": "bouteille",
-    "action": "tenir"
+    "emotion": "joie",
+    "intensite": 3
    },
    "3": {
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": "telephone",
-    "action": "telephone_oreille"
+    "emotion": "neutre",
+    "intensite": 1
    },
    "4": {
-    "emotion": "colere",
+    "emotion": "panique",
     "intensite": 2,
-    "geste": "explique",
-    "objet": "bouteille",
-    "action": "tenir"
+    "geste": "gratte_tete"
    },
    "5": {
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": "telephone",
-    "action": "telephone_oreille"
+    "emotion": "colere",
+    "intensite": 2
    },
    "6": {
-    "emotion": "choc",
+    "emotion": "colere",
     "intensite": 3,
-    "geste": "mains_hanches",
-    "objet": "bouteille",
-    "action": "tenir"
+    "signe": "veine"
    },
    "7": {
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone",
-    "action": "telephone_oreille"
+    "emotion": "gene",
+    "intensite": 1
    },
    "8": {
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone",
-    "action": "telephone_oreille"
+    "emotion": "colere",
+    "intensite": 3,
+    "geste": "mains_hanches"
    },
    "9": {
-    "emotion": "colere",
-    "intensite": 3,
-    "geste": "desespoir",
-    "objet": "bouteille",
-    "action": "tenir"
+    "emotion": "neutre",
+    "intensite": 2
    },
    "10": {
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone",
-    "action": "telephone_oreille"
+    "emotion": "colere",
+    "intensite": 3
    },
    "11": {
+    "emotion": "gene",
+    "intensite": 2
+   },
+   "12": {
+    "emotion": "colere",
+    "intensite": 3
+   },
+   "13": {
+    "emotion": "reflechit",
+    "intensite": 1
+   },
+   "14": {
+    "emotion": "colere",
+    "intensite": 2
+   },
+   "15": {
+    "emotion": "neutre",
+    "intensite": 1
+   },
+   "16": {
+    "emotion": "reflechit",
+    "intensite": 1
+   },
+   "17": {
+    "emotion": "choc",
+    "intensite": 3
+   },
+   "18": {
     "emotion": "colere",
     "intensite": 3,
-    "geste": "facepalm",
-    "objet": "bouteille",
-    "action": "tenir"
+    "signe": "veine"
+   },
+   "19": {
+    "emotion": "colere",
+    "intensite": 2
    }
   },
   "reactions": [],
-  "source": "video"
+  "source": "video",
+  "controles": 0
  },
- "_sans_fin": true,
- "_separes": true,
  "_decors_semi": [
-  0,
-  1
+  0
  ],
  "_decors_cles": {
-  "0": "5530cb669aa5cf71",
-  "1": "a9b89036fff1cca3"
+  "0": "974439e67175f85f"
  },
  "_voix_hz": {
-  "presentateur": 181,
-  "invite": 324
+  "envoyee": 294,
+  "invite": 146
  },
  "_voix_genre": {
-  "presentateur": "h",
-  "invite": "f"
+  "envoyee": "f",
+  "invite": "h"
  },
  "_voix_timbre": {
-  "presentateur": 963,
-  "invite": 987
+  "envoyee": 1085,
+  "invite": 962
  },
  "_voix_mesuree": [
-  "presentateur",
+  "envoyee",
   "invite"
  ],
  "_voix_ina": {
-  "presentateur": "h"
+  "envoyee": "f",
+  "invite": "h"
  },
  "_voix_vtl": {
-  "presentateur": 17.74,
-  "invite": 16.91
+  "envoyee": 16.37,
+  "invite": 17.62
  },
  "_voix_vtl_genre": {
-  "presentateur": "h",
+  "envoyee": "h",
   "invite": "h"
  },
  "_voix_timbre_genre": {
-  "presentateur": "h",
   "invite": "h"
  },
  "_casting_final": {
   "invite": {
-   "fiche": {
-    "genre": "f",
-    "age": 25,
-    "corpulence": 0.32,
-    "taille": 0.97,
-    "peau": [
-     214,
-     160,
-     118
-    ],
-    "visage": "ovale",
-    "iris": [
-     120,
-     120,
-     110
-    ],
-    "yeux": 1.0742666473317908,
-    "nez": "fin",
-    "levres": 0.8993864756786726,
-    "sourcils": 0.9667916159201418,
-    "cheveux": "long",
-    "c_cheveux": [
-     43,
-     37,
-     34
-    ],
-    "barbe": "",
-    "lunettes": "",
-    "maquillage": true
-   },
-   "costume": {
-    "haut": "pull",
-    "c_haut": [
-     240,
-     150,
-     180
-    ],
-    "motif": "uni",
-    "bas": "jean",
-    "c_bas": [
-     70,
-     100,
-     150
-    ],
-    "chaussures": "ballerines",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [
-     "rouge_levres"
-    ],
-    "c_motif": [
-     172,
-     108,
-     129
-    ],
-    "c_cheveux": [
-     43,
-     37,
-     34
-    ]
-   }
-  },
-  "presentateur": {
    "fiche": {
     "genre": "h",
     "age": 28,
     "corpulence": 0.32,
     "taille": 1.04,
     "peau": [
-     246,
-     205,
-     172
+     130,
+     86,
+     58
     ],
-    "visage": "ovale",
+    "visage": "rond",
     "iris": [
      120,
      120,
      110
     ],
-    "yeux": 0.9315075214694857,
-    "nez": "fin",
-    "levres": 0.9812219389186061,
-    "sourcils": 0.9892516558300104,
+    "yeux": 1.055335498857502,
+    "nez": "rond",
+    "levres": 1.1529690764696885,
+    "sourcils": 1.3000237395631324,
     "cheveux": "court",
     "c_cheveux": [
-     47,
-     38,
-     32
+     29,
+     18,
+     15
     ],
     "barbe": "moustache",
     "lunettes": "",
     "maquillage": false
    },
    "costume": {
-    "haut": "doudoune",
+    "haut": "pull",
     "c_haut": [
-     200,
-     200,
-     205
+     163,
+     144,
+     107
     ],
     "motif": "uni",
     "c_motif": [
-     144,
-     144,
-     147
+     117,
+     103,
+     77
     ],
-    "bas": "pantalon",
+    "bas": "jogging",
     "c_bas": [
-     40,
-     40,
-     48
+     90,
+     90,
+     100
+    ],
+    "chaussures": "ville",
+    "c_chaussures": [
+     50,
+     35,
+     25
+    ],
+    "details": [
+     "montre"
+    ],
+    "c_cheveux": [
+     29,
+     18,
+     15
+    ]
+   }
+  },
+  "envoyee": {
+   "fiche": {
+    "genre": "f",
+    "age": 46,
+    "corpulence": 0.6152801866806507,
+    "taille": 0.9941316390951273,
+    "peau": [
+     96,
+     64,
+     46
+    ],
+    "visage": "carre",
+    "iris": [
+     110,
+     75,
+     45
+    ],
+    "yeux": 0.9505772012906183,
+    "nez": "fin",
+    "levres": 1.3248492734987114,
+    "sourcils": 0.832273869143541,
+    "cheveux": "mi_long",
+    "c_cheveux": [
+     30,
+     20,
+     20
+    ],
+    "barbe": "",
+    "lunettes": "",
+    "maquillage": false
+   },
+   "costume": {
+    "haut": "capuche",
+    "c_haut": [
+     60,
+     120,
+     200
+    ],
+    "motif": "uni",
+    "c_motif": [
+     43,
+     86,
+     144
+    ],
+    "bas": "jogging",
+    "c_bas": [
+     120,
+     100,
+     80
     ],
     "chaussures": "baskets",
     "c_chaussures": [
@@ -3384,36 +5855,41 @@
      200,
      205
     ],
-    "details": [],
+    "details": [
+     "boucles_oreilles",
+     "logo",
+     "collier"
+    ],
     "c_cheveux": [
-     47,
-     38,
-     32
+     30,
+     20,
+     20
     ]
    }
   }
  },
  "_type_couverture": "chute",
  "realisation": {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
-   "rue",
-   "salon"
+   "salle_a_manger"
   ],
-  "gags": [
-   "Règle N°1 : Toujours rappeler à l'heure",
-   "Copine en colère = Inconnu au bataillon"
-  ],
-  "ambiances": [
-   "neon",
-   "poussiere"
-  ],
+  "gags": [],
+  "ambiances": [],
   "source": "auteur+image",
   "tenues": {
    "invite": "pull",
-   "presentateur": "survetement"
+   "envoyee": "capuche"
   },
   "plans": [
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
    "large/fixe",
    "large/fixe",
    "large/fixe",
@@ -3429,323 +5905,10 @@
   ]
  },
  "_recette": {
-  "lieu": "rue",
+  "lieu": "salle_a_manger",
   "animal": false,
   "persos": 2,
   "partie": false
  },
- "_controles_sautes": [],
- "_bible": {
-  "graine": 190480749,
-  "moment": "soir",
-  "lieux": [
-   "rue",
-   "rue"
-  ],
-  "gags": [
-   "Règle N°1 : Toujours rappeler à l'heure",
-   "Copine en colère = Inconnu au bataillon"
-  ],
-  "costumes": {
-   "invite": {
-    "haut": "pull",
-    "c_haut": [
-     240,
-     150,
-     180
-    ],
-    "motif": "uni",
-    "bas": "jean",
-    "c_bas": [
-     70,
-     100,
-     150
-    ],
-    "chaussures": "ballerines",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [
-     "rouge_levres"
-    ],
-    "c_motif": [
-     172,
-     108,
-     129
-    ],
-    "c_cheveux": [
-     43,
-     37,
-     34
-    ]
-   },
-   "presentateur": {
-    "haut": "doudoune",
-    "c_haut": [
-     200,
-     200,
-     205
-    ],
-    "motif": "uni",
-    "c_motif": [
-     144,
-     144,
-     147
-    ],
-    "bas": "pantalon",
-    "c_bas": [
-     40,
-     40,
-     48
-    ],
-    "chaussures": "baskets",
-    "c_chaussures": [
-     200,
-     200,
-     205
-    ],
-    "details": [],
-    "c_cheveux": [
-     47,
-     38,
-     32
-    ]
-   }
-  },
-  "figurants": [],
-  "ambiances": [
-   "neon"
-  ],
-  "lumiere": -1,
-  "ombre": 0.24,
-  "etalonnage": [
-   1.03,
-   0.99,
-   0.94
-  ],
-  "heure": [
-   19,
-   40
-  ],
-  "style_ia": "warm golden evening light, lamps on",
-  "plans": [
-   {
-    "geste": "telephone",
-    "reaction": "aucune",
-    "replique": 0,
-    "mouvement": "fixe",
-    "plan": "moyen"
-   },
-   {
-    "plan": "serre",
-    "replique": 4,
-    "geste": "expliquer",
-    "mouvement": "avance",
-    "reaction": "sceptique"
-   },
-   {
-    "plan": "serre",
-    "geste": "facepalm",
-    "replique": 11,
-    "reaction": "aucune",
-    "mouvement": "fixe"
-   }
-  ],
-  "jeu": [
-   {
-    "replique": 0,
-    "emotion": "neutre",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 1,
-    "emotion": "sceptique",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 2,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "mains_hanches"
-   },
-   {
-    "replique": 3,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 4,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "explique"
-   },
-   {
-    "replique": 5,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 7,
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 8,
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 9,
-    "emotion": "colere",
-    "intensite": 3,
-    "geste": "desespoir"
-   },
-   {
-    "replique": 10,
-    "emotion": "blase",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 6,
-    "emotion": "confusion",
-    "geste": "haussement d'épaules",
-    "intensite": "forte"
-   },
-   {
-    "replique": 11,
-    "emotion": "dépit",
-    "geste": "geste fort de dépit",
-    "intensite": "haute"
-   }
-  ],
-  "source": "auteur+image",
-  "c_mur": [
-   188,
-   186,
-   181
-  ],
-  "rythme": {
-   "serre": 0.033,
-   "large": 0.017,
-   "tres_serre": 0.0,
-   "camera": {
-    "fixe": 1.0,
-    "avance": 0.0,
-    "recul": 0.0,
-    "travelling": 0.0,
-    "epaule": 0.0
-   },
-   "energie": 0.398,
-   "sourires": 0.017,
-   "duree_plan": 30.03
-  },
-  "fiches": {
-   "invite": {
-    "genre": "f",
-    "age": 25,
-    "corpulence": 0.32,
-    "taille": 0.97,
-    "peau": [
-     214,
-     160,
-     118
-    ],
-    "visage": "ovale",
-    "iris": [
-     120,
-     120,
-     110
-    ],
-    "yeux": 1.0742666473317908,
-    "nez": "fin",
-    "levres": 0.8993864756786726,
-    "sourcils": 0.9667916159201418,
-    "cheveux": "long",
-    "c_cheveux": [
-     43,
-     37,
-     34
-    ],
-    "barbe": "",
-    "lunettes": "",
-    "maquillage": true
-   },
-   "presentateur": {
-    "genre": "h",
-    "age": 28,
-    "corpulence": 0.32,
-    "taille": 1.04,
-    "peau": [
-     246,
-     205,
-     172
-    ],
-    "visage": "ovale",
-    "iris": [
-     120,
-     120,
-     110
-    ],
-    "yeux": 0.9315075214694857,
-    "nez": "fin",
-    "levres": 0.9812219389186061,
-    "sourcils": 0.9892516558300104,
-    "cheveux": "court",
-    "c_cheveux": [
-     47,
-     38,
-     32
-    ],
-    "barbe": "moustache",
-    "lunettes": "",
-    "maquillage": false
-   }
-  },
-  "cadence": "normal",
-  "assis": {},
-  "meubles": {},
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "decoupe": {},
-  "coupes_origine": [],
-  "gestes_origine": [
-   4.0,
-   6.51,
-   16.52,
-   27.03,
-   28.03,
-   29.03
-  ],
-  "postures_origine": [
-   [
-    28.03,
-    29.03,
-    0.36,
-    "menton"
-   ]
-  ],
-  "reactions": [],
-  "animations": [],
-  "panneaux": [],
-  "ecran_tel": "",
-  "lumiere_ambiance": "warm indoor living room lighting",
-  "interieur": true
- }
+ "_controles_sautes": []
 }

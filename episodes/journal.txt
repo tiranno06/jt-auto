@@ -1,163 +1,67 @@
-Modal : 9.13 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 9.26 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
-  openrouter : openrouter 429 : {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai
-Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter epuise, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
+Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@aguerin30/video/7711427844957588769) : on passe directement à la suite
-Chaîne : vidéo 4/10 lancée
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@aguerin30/video/7701761919216110881) : on passe directement à la suite
+Chaîne : vidéo 5/10 lancée
   fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (modern living room with sofa, desk, chair, and cur), soir, temps normal, ambiance dispute, niveau moyen, bruits entendus : crying, scream
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : salle_a_manger (cozy cluttered french dining room with table plate), jour, temps normal, ambiance dispute, niveau modeste
   [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit)
-  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur) : repliques.0.emotion : colere -> neutre (Le texte de la réplique 0 (« Allô bébé, ça va ? ») est un salut neutre et ne reflète pas de colère, contrairement à l'ém) (corrigé)
-    correction : repliques.0.emotion : colere -> neutre (Le texte de la réplique 0 (« Allô bébé, ça va ? ») est un salut neutre et ne reflète pas de colère, contrairement à l'ém)
+  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-Essai : sans carton de fin « Abonne-toi »
-Sketch : « OUBLI D'APPEL », 12 répliques
-Lieux séparés : chaque personnage a son propre décor (appel, visio, l'un ailleurs)
-  décor semi-réaliste 0 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
-  décor semi-réaliste 1 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 711/978 [00:00<00:00, 7108.65it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7157.65it/s]
-  Grounding DINO : 20 images regardées, jusqu'à 2 personne(s) ensemble
-  décor semi-réaliste 0 (cadré ×1.60, pieds au sol) : [semi] quiet city street at dusk, parked car at the curb, si
-  décor 1 : tirage 1/2 choisi par Gemini (fiche de tournage)
-  décor 1 : notes de beauté des tirages [6.968, 6.328]
-  décor semi-réaliste 1 (cadré ×1.60, pieds au sol) : [semi] cozy living room, sofa, posters on the wall, coffee t
+Sketch : « LE TUPPERWARE DE MAMAN », 20 répliques
+Personnages distingués : envoyee : haut d'une autre couleur
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 754/978 [00:00<00:00, 7538.95it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7611.11it/s]
+  Grounding DINO : 31 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 (cadré ×1.45, pieds au sol) : [semi] small modest cozy cluttered french dining room with t
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796686707.431511    3831 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796689478.454680    3848 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1796686709.229448    3831 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796689480.248246    3848 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2269184/3244808[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m4718592/6040200[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 10 plans (0.0:large>inv/coupe 4.7:large>pre/coupe 6.6:large>inv/coupe 9.6:large>pre/coupe 13.2:large>inv/coupe 17.1:large>pre/coupe 19.1:large>inv/coupe 21.1:large>pre/coupe 24.7:large>inv/coupe 26.7:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3391488/6040200[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+Personnages distingués : envoyee : haut d'une autre couleur
+montage : 1 plans (0.0:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['rue', 'salon'], tenues invite=pull, presentateur=survetement, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
-cartoon : durée 30.5 s, 12 répliques, 2 scène(s), personnages ['invite', 'presentateur']
-  erreur avalée dans cartoon.pose : ValueError « The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() »
-montage : 10 plans (0.0:large>inv/coupe 4.7:large>pre/coupe 6.6:large>inv/coupe 9.6:large>pre/coupe 13.2:large>inv/coupe 17.1:large>pre/coupe 19.1:large>inv/coupe 21.1:large>pre/coupe 24.7:large>inv/coupe 26.7:large>pre/coupe)
+studio : jour, lieux ['salle_a_manger'], tenues invite=pull, envoyee=capuche, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 48.7 s, 20 répliques, 1 scène(s), personnages ['invite', 'envoyee']
+Personnages distingués : envoyee : haut d'une autre couleur
+montage : 1 plans (0.0:large>inv/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['rue', 'salon'], tenues invite=pull, presentateur=survetement, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
-cartoon : durée 30.5 s, 12 répliques, 2 scène(s), personnages ['invite', 'presentateur']
-  dessin partagé : 1 machine(s) d'aide + celle-ci (2 morceaux de ~916 images)
-  morceau 916–1832 reçu d'une machine d'aide
-  dessin partagé terminé en 5.0 min
+studio : jour, lieux ['salle_a_manger'], tenues invite=pull, envoyee=capuche, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 48.7 s, 20 répliques, 1 scène(s), personnages ['invite', 'envoyee']
+  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~973 images)
+  morceau 973–1947 reçu d'une machine d'aide
+  morceau 1947–2920 reçu d'une machine d'aide
+  dessin partagé terminé en 4.8 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 5.7/10 — Humoriste 5.5/10 : 5.3 s Manque de caricature expressive sur la réaction du personnage principal. | Réalisateur 6.0/10 : 17.6 s Incompréhension dramatique mal mise en valeur au moment clé. | Directeur artistique 5.0/10 : 0.4 s Style de décor légèrement générique par rapport au ton. | Ingénieur du son 6.3/10 :  | Spectateur TikTok 5.8/10 : 
-Manque par rapport à la vidéo d'origine : L'original est joué par une seule personne tenant une bouteille d'eau dans un appartement. ; L'original repose sur un format POV direct sans séparation d'écran deux tiers/un tiers.
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.0/10 — Humoriste 6.5/10 : 42 s La réaction lors de l'annonce du permis manqué d'exagération. | Réalisateur 7.6/10 :  | Directeur artistique 6.2/10 : 0 s Le visage réaliste en arrière-plan casse le style cartoon et ressemble à un 3e personnage. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 7.2/10 : 
+Manque par rapport à la vidéo d'origine : Dans l'original, le comédien est seul à table et mange des pâtes en simulant l'échange.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 91 mots
-  karaoké contrôlé à l'oreille : 74 mots, écart médian 0.08 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 84 %)
+  transcription Groq (Whisper, gratuit) : 151 mots
+  karaoké contrôlé à l'oreille : 134 mots, écart médian 0.03 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 90 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
+  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s L'invitée se trouve dans la rue en extérieur plutôt que dans ; 0.0 s Le présentateur porte un t-shirt et un caleçon au lieu d'un 
-Compte rendu (tour 1, confiance 75/100) : corrections demandées au robot :
-- à 0.0 s : L'invitée se trouve dans la rue en extérieur plutôt que dans un salon.
-- à 0.0 s : Le présentateur porte un t-shirt et un caleçon au lieu d'un survêtement.
-- à 5.3 s : Manque de caricature expressive sur la réaction du personnage principal.
-- à 17.6 s : Incompréhension dramatique mal mise en valeur au moment clé.
-- à 0.4 s : Style de décor légèrement générique par rapport au ton.
-Remarque comprise : L'auteur signale que la scène doit se passer dans la rue, que le présentateur doit porter un survêtement, que la réaction du présentateur à 5.3 s doit être plus caricaturale, que le moment dramatique 
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 5 correction(s) : lieu, lieu, costume, reaction, jeu
-Compte rendu : décor de la scène 1 : rue ; décor de la scène 2 : rue ; tenue de presentateur ; jeu plus marqué à la réplique 7
-  décor semi-réaliste 0 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
-  décor semi-réaliste 0 : lieu déjà montré cette semaine, nouveau tirage
-  décor semi-réaliste 1 (lieu ressemblant de la banque) : [semi] cozy living room, sofa, posters on the wall, coffee t
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] quiet city street at dusk, parked car at the curb, si
-montage : 10 plans (0.0:large>inv/coupe 4.7:large>pre/coupe 6.6:large>inv/coupe 9.6:large>pre/coupe 13.2:large>inv/coupe 17.1:large>pre/coupe 19.1:large>inv/coupe 21.1:large>pre/coupe 24.7:large>inv/coupe 26.7:large>pre/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['rue', 'rue'], tenues invite=pull, presentateur=doudoune, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
-cartoon : durée 30.5 s, 12 répliques, 2 scène(s), personnages ['invite', 'presentateur']
-  image 300/1832 (4 processeurs)
-  image 600/1832
-  image 900/1832
-  image 1200/1832
-  image 1500/1832
-  image 1800/1832
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 91 mots
-  karaoké contrôlé à l'oreille : 74 mots, écart médian 0.08 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 84 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 2 point(s) à vérifier — None s Le présentateur est en sous-vêtements (caleçon) alors que la ; None s L'invitée est à l'extérieur (dans la rue) et non dans le sal
-Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.9/10 — Humoriste 6.8/10 : 6 s Le garçon manque d'exagération comique quand il s'énerve parce qu'il a oublié d'appeler hier. | Réalisateur 6.5/10 : 5 s Les sous-titres de la fille apparaissent en bas sur le personnage du garçon, ce qui crée une confusion sur qui parle.; 14 s Le personnage du garçon reste immobile à la fin au lieu d'avoir un geste fort de dépit. | Directeur artistique 6.0/10 : 1 s Le garçon est torse nu alors que dans la vidéo d'origine le personnage porte un survêtement noir.; 1 s Les lieux en métadonnées indiquent deux fois la rue alors que la scène du bas se déroule dans un salon. | Ingénieur du son 8.6/10 :  | Spectateur TikTok 6.8/10 : 
-Manque par rapport à la vidéo d'origine : Dans l'original, le créateur joue en solo avec le texte explicatif 'POV: tu devais appeler ta meuf mais t'as oublié'. ; Le personnage d'origine porte une veste de survêtement noire et tient une bouteille d'eau verte à la main. ; Le personnage d'origine fait des gestes appuyés avec sa bouteille au lieu d'être torse nu.
-Compte rendu corrigé : confiance 75 → 76/100, jury 6.9/10
-Compte rendu (tour 2, confiance 76/100) : corrections demandées au robot :
-- Le présentateur est en sous-vêtements (caleçon) alors que la fiche indique un survêtement.
-- L'invitée est à l'extérieur (dans la rue) et non dans le salon.
-- à 6.0 s : Le garçon manque d'exagération comique quand il s'énerve parce qu'il a oublié d'appeler hier.
-- à 5.0 s : Les sous-titres de la fille apparaissent en bas sur le personnage du garçon, ce qui crée une confusion sur qui parle.
-- à 14.0 s : Le personnage du garçon reste immobile à la fin au lieu d'avoir un geste fort de dépit.
-- à 1.0 s : Le garçon est torse nu alors que dans la vidéo d'origine le personnage porte un survêtement noir.
-- à 1.0 s : Les lieux en métadonnées indiquent deux fois la rue alors que la scène du bas se déroule dans un salon.
-Remarque comprise : L'auteur signale plusieurs incohérences : le présentateur porte un caleçon au lieu d'un survêtement, il est torse nu au début, l'invitée est à l'extérieur alors que la scène devrait être dans le salon
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 7 correction(s) : costume, costume, lieu, lieu, reaction, jeu, lieux_separes
-Compte rendu : fiche de tournage : lieu : salon -> rue (L'invitée est à l'extérieur (dans la rue) et non dans le salon.) ; tenue de presentateur ; tenue de presentateur ; jeu plus marqué à la réplique 12
-  images : Gemini surchargé, nouvel essai dans 20 s (tour 2/2)
-  décor semi-réaliste 0 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
-  décor semi-réaliste 0 : lieu déjà montré cette semaine, nouveau tirage
-  décor semi-réaliste 1 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] quiet city street at dusk, parked car at the curb, si
-  décor semi-réaliste 1 (cadré ×1.35, pieds au sol) : [semi] cozy living room, sofa, posters on the wall, coffee t
-montage : 10 plans (0.0:large>inv/coupe 4.7:large>pre/coupe 6.6:large>inv/coupe 9.6:large>pre/coupe 13.2:large>inv/coupe 17.1:large>pre/coupe 19.1:large>inv/coupe 21.1:large>pre/coupe 24.7:large>inv/coupe 26.7:large>pre/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['rue', 'rue'], tenues invite=pull, presentateur=doudoune, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
-cartoon : durée 30.5 s, 12 répliques, 2 scène(s), personnages ['invite', 'presentateur']
-  image 300/1832 (4 processeurs)
-  image 600/1832
-  image 900/1832
-  image 1200/1832
-  image 1500/1832
-  image 1800/1832
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 91 mots
-  karaoké contrôlé à l'oreille : 74 mots, écart médian 0.08 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 84 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.0 s La fiche indique une bouteille en plastique qui n'apparaît n
-Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.6/10 — Humoriste 6.8/10 : 7.9 s La fille ne réagit pas avec une expression assez exagérée lorsqu'elle feint de ne pas le connaître au téléphone. | Réalisateur 5.8/10 : 0.4 s Les sous-titres attribués à l'invitée (panneau du haut) s'affichent systématiquement sur le panneau du bas (présentateur), créant un contre-sens visuel sur l'émetteur de la parole. | Directeur artistique 6.0/10 : 0.4 s Le présentateur apparaît torse nu / en boxer alors que le personnage d'origine porte une veste de survêtement noire.; 0.4 s Le présentateur ne tient pas de bouteille d'eau en plastique dans la main comme le comédien de la vidéo originale. | Ingénieur du son 8.6/10 :  | Spectateur TikTok 6.0/10 : 0.4 s Le placement des sous-titres de la fille sur le personnage du bas désoriente le spectateur dès les premières secondes.; 29.9 s L'image 14 de fin n'a pas de sous-titre et manque d'un élément visuel fort pour conc
-Manque par rapport à la vidéo d'origine : Le comédien de la vidéo TikTok d'origine porte un haut de survêtement noir zippé à col montant, alors que notre présentateur est torse nu. ; Dans l'original, le comédien tient constamment une petite bouteille d'eau en plastique à la main. ; La vidéo originale est un sketch POV avec un seul comédien dans sa pièce, alors que notre version utilise un split-screen haut/bas avec deux lieux différents.
-Compte rendu corrigé : confiance 76 → 88/100, jury 6.6/10
+Contrôle de la vidéo finie : 0 point(s) à vérifier
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×17, groq ×3, appels = {'gemini': 17, 'groq': 3}, epuisees = ['github', 'openrouter'], quota = {'groq': {'reste_jour': 999, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 39776, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 135, 'total_usd': 0.042, 'modal_mesure_usd': 0.13}
-⏱️ Temps par étape : Installation de la machine 2.5 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.4 min, Décors 2.3 min, Dessin des images 5.9 min, Contrôle qualité par le jury 1.8 min, Contrôle de la vidéo finie 2.8 min, Corrections du compte rendu 27.3 min
-Quota de l'API GitHub : 4863 appels restants
-OK : sortie/2026-12-08_00h36_emission.mp4 (31 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×4, groq ×1, appels = {'gemini': 4, 'groq': 1}, epuisees = ['github'], quota = {'groq': {'reste_jour': 997, 'limite_jour': 1000}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 14823, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 142, 'total_usd': 0.044, 'modal_mesure_usd': 0.09}
+⏱️ Étapes plus lentes que d'habitude : Installation de la machine 4 min (d'habitude 1 min), Contrôle qualité par le jury 4 min (d'habitude 2 min)
+⏱️ Temps par étape : Installation de la machine 4.4 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.5 min, Décors 2.4 min, Dessin des images 6.4 min, Contrôle qualité par le jury 4.8 min, Contrôle de la vidéo finie 0.7 min, Corrections du compte rendu 0.3 min
+Quota de l'API GitHub : 4626 appels restants
+OK : sortie/2026-12-08_01h22_emission.mp4 (49 s)

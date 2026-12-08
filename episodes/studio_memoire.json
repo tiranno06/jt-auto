@@ -1,50 +1,5 @@
 [
  {
-  "moment": "soir",
-  "lieux": [
-   "chambre"
-  ],
-  "source": "auteur+image",
-  "duree": 94.3,
-  "plans": {
-   "tres_serre": 18,
-   "contre_plongee": 1,
-   "serre": 6,
-   "plongee": 1,
-   "moyen": 1
-  },
-  "mouvements": {
-   "fixe": 7,
-   "epaule": 1,
-   "recul": 9,
-   "avance": 6,
-   "travelling": 4
-  },
-  "costumes": {
-   "invite": "tshirt",
-   "presentateur": "pull"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neige",
-   "neon",
-   "poussiere"
-  ],
-  "controle": "Humoriste 5.5/10 : 14.1 s Manque d'impact comique sur la réplique culte.; 60 s La rupture comique sur Tenten manque d'exagération. | Réalisateur 5.0/10 : 22 s Alternance champ/contre-champ trop lente ",
-  "fichier": "2026-10-17_16h26_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": false,
-   "etalonnage": false,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "normal"
- },
- {
   "moment": "jour",
   "lieux": [
    "salon"
@@ -7291,40 +7246,72 @@
   "cadence": "normal"
  },
  {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
-   "rue",
-   "salon"
+   "restaurant"
   ],
   "source": "auteur+image",
-  "duree": 30.5,
+  "duree": 65.3,
   "plans": {
-   "large": 12
+   "large": 18
   },
   "mouvements": {
-   "fixe": 12
+   "fixe": 18
   },
   "costumes": {
-   "invite": "pull",
-   "presentateur": "survetement"
+   "presentateur": "costume",
+   "invite": "debardeur"
   },
   "figurants": 0,
   "ambiances": [
-   "neon",
-   "poussiere"
+   "poussiere",
+   "vapeur"
   ],
-  "controle": "Humoriste 5.5/10 : 5.3 s Manque de caricature expressive sur la réaction du personnage principal. | Réalisateur 6.0/10 : 17.6 s Incompréhension dramatique mal mise en valeur au moment clé. | Directeur",
-  "fichier": "2026-12-08_00h36_emission.mp4",
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 1 s Le plan est fixe mais l'interaction visuelle pourrait être renforcée | Directeur artistique 7.0/10 : 1 s Le style graphique est cohérent mais les personn",
+  "fichier": "2026-12-08_00h13_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salle_a_manger"
+  ],
+  "source": "auteur+image",
+  "duree": 48.7,
+  "plans": {
+   "large": 20
+  },
+  "mouvements": {
+   "fixe": 20
+  },
+  "costumes": {
+   "invite": "pull",
+   "envoyee": "capuche"
+  },
+  "figurants": 0,
+  "ambiances": [],
+  "controle": "Humoriste 6.5/10 : 42 s La réaction lors de l'annonce du permis manqué d'exagération. | Réalisateur 7.6/10 :  | Directeur artistique 6.2/10 : 0 s Le visage réaliste en arrière-plan casse le style cart",
+  "fichier": "2026-12-08_01h22_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": null
  }
 ]
