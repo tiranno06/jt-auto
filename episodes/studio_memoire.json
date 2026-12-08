@@ -2,49 +2,6 @@
  {
   "moment": "jour",
   "lieux": [
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 65.6,
-  "plans": {
-   "moyen": 6,
-   "large": 4,
-   "epaule": 4,
-   "serre": 4,
-   "tres_serre": 2
-  },
-  "mouvements": {
-   "fixe": 10,
-   "travelling": 4,
-   "zoom_choc": 3,
-   "avance": 2,
-   "recul": 1
-  },
-  "costumes": {
-   "envoyee": "debardeur",
-   "presentateur": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 8.6/10 : 60.8 s la chute finale mérite un zoom choc sur celui qui la dit | Réalisateur 2.0/10 : 0.2 s tête de presentateur coupée par le bord de l'image (moyen); 11.2 s tête de envoyee coupé",
-  "fichier": "2026-10-17_18h26_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
    "hall",
    "hall"
   ],
@@ -7316,5 +7273,41 @@
    "son": true
   },
   "cadence": "pose"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "chambre"
+  ],
+  "source": "auteur+image",
+  "duree": 58.1,
+  "plans": {
+   "large": 24
+  },
+  "mouvements": {
+   "fixe": 24
+  },
+  "costumes": {
+   "envoyee": "tshirt",
+   "presentateur": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 : 17.2 s La réaction de l'envoyée ('Jawed') à l'instant 17.2 s pourrait être plus expressive pour marquer un changement de ton. | Réalisateur 10.0/10 :  | Directeur artistique 8.6/10 ",
+  "fichier": "2026-12-08_04h23_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "normal"
  }
 ]
