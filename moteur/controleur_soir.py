@@ -27,7 +27,7 @@ def aujourdhui():
     return datetime.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
 
 
-VERSION = 5                                                                # + 1 à chaque amélioration des contrôles des voix
+VERSION = 6                                                                # + 1 à chaque amélioration des contrôles des voix
 
 
 def nb_videos():
@@ -44,7 +44,7 @@ def candidats(historique, jour=None):
     """Vidéos TikTok pas publiées, pas des essais, pas encore contrôlées avec la version actuelle des contrôles : celles du jour
     d'abord, puis les plus récentes (CONTROLE_SOIR_VIDEOS au plus)."""
     out = [h for h in historique if h.get("filiere") == "tiktok" and not h.get("essai") and h.get("publie") is not True
-           and h.get("fichier") and not deja_vue(h)]
+           and h.get("fichier") and (not deja_vue(h) or a_refaire_sautes(h))]
     out.sort(key=lambda h: str(h.get("fichier")), reverse=True)
     return out[:nb_videos()]
 
@@ -77,6 +77,35 @@ def controler(video, sk):
     return pts
 
 
+def a_refaire_sautes(h):
+    """Contrôle « fidélité à l'audio » sauté pendant la fabrication (Gemini muet) et pas encore refait (11 décembre, idée 9)."""
+    return any("fidélité" in str(x) for x in h.get("controles_sautes") or []) and not h.get("sautes_refaits")
+
+
+def refaire_sautes(video, sk, h):
+    """Refait le soir, quand le quota de Gemini est revenu, le contrôle « fidélité à l'audio » sauté pendant la fabrication. Le
+    contrôle retiré des « contrôles sautés », la note de confiance recalculée ; un écart trouvé = point grave (le compte rendu le corrige
+    si la vidéo est refaite). Renvoie les points trouvés, ou None si Gemini ne répond toujours pas."""
+    if not a_refaire_sautes(h) or os.environ.get("SAUTES_SOIR", "1") == "0": return []
+    import fiche_tournage, verif_finale
+    try: pbs = fiche_tournage.fidelite(video, sk, {})
+    except Exception as e: print(f"  fidélité impossible ({str(e)[:100]})", flush=True); return None
+    if pbs is None: print("  contrôle « fidélité » : Gemini ne répond toujours pas, réessayé demain", flush=True); return None
+    pts = []
+    for x in pbs:
+        d_ = verif_finale._defaut(x.get("t"), "fidélité à l'audio", x["probleme"], grave=True)
+        if x.get("champ"): d_["correction"] = [{"champ": x["champ"], "valeur": x.get("valeur"), "raison": x["probleme"][:100]}]
+        pts.append(d_)
+    h["controles_sautes"] = [c for c in h.get("controles_sautes") or [] if "fidélité" not in str(c)] or None
+    h["sautes_refaits"] = aujourdhui()
+    try:
+        av = [p for p in h.get("a_verifier") or [] if isinstance(p, dict)] + pts
+        h["confiance"] = verif_finale.confiance(sk.get("equipe"), av, h.get("jury") if isinstance(h.get("jury"), dict) else None, h["controles_sautes"])
+    except Exception as e: __import__("pannes").avale(e)
+    print(f"  contrôle « fidélité » refait : {len(pts)} écart(s), confiance {h.get('confiance')}", flush=True)
+    return pts
+
+
 A_REFAIRE = "sortie/.a_refaire"
 
 
@@ -98,8 +127,11 @@ def main(controler_=controler, telecharger_=telecharger, lancer_=lancer, jour=No
         if not sk or not sk.get("doublage"): h["controle_soir"] = {"date": aujourdhui(), "resultat": "sketch non gardé", "version": VERSION}; continue
         tmp = tempfile.mkdtemp(); v = telecharger_(h, tmp)
         if not v: print(f"  {h['fichier']} : vidéo introuvable dans les archives", flush=True); continue
-        try: pts = controler_(v, sk)
+        deja = deja_vue(h)
+        try: pts = [] if deja else controler_(v, sk)
         except Exception as e: print(f"  {h['fichier']} : contrôle impossible ({str(e)[:120]})", flush=True); continue
+        pts = pts + (refaire_sautes(v, sk, h) or [])
+        if deja and not pts: continue                                      # (seul le contrôle sauté a été refait : rien à signaler)
         c = {"date": aujourdhui(), "problemes": len(pts), "version": VERSION}
         if pts:
             print(f"  ❌ {h['fichier']} « {h.get('titre_affiche') or h.get('titre')} » : " + " ; ".join(p["quoi"] for p in pts[:4]), flush=True)

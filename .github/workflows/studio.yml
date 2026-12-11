@@ -1,0 +1,37 @@
+name: "Statistiques TikTok Studio (fichier déposé sur le site)"
+# Choix de l'auteur du 11 décembre 2026 (idée 6) : le fichier exporté de TikTok Studio, déposé sur le site dans episodes/tiktok_studio/,
+# est lu par moteur/tiktok_studio.py -> episodes/tiktok_studio.json (carte « 📊 Statistiques TikTok Studio » des Réglages).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["episodes/tiktok_studio/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historique
+  cancel-in-progress: false
+
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Lire le fichier
+        run: |
+          pip install -q openpyxl
+          python moteur/tiktok_studio.py
+      - name: Enregistrer
+        run: |
+          git config user.name "robot-jt"
+          git config user.email "robot-jt@users.noreply.github.com"
+          git add episodes/tiktok_studio.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          git commit -q -m "Statistiques TikTok Studio lues"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break || sleep $((i*5)); done

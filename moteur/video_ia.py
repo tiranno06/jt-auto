@@ -25,7 +25,12 @@ PASSAGERES = ("503", "429", "500", "502", "504", "overloaded", "unavailable", "t
 DERNIERE_ERREUR = [""]
 
 
-def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=None, journal=None, quoi="Gemini", sauf=None):
+REFUS = [0]                                                                # refus « trop de demandes » (429) pendant cette fabrication
+ECONOMIE_APRES = 3                                                         # au-delà : les appels secondaires laissent le quota aux contrôles
+_ECONOMIE_DIT = [False]
+
+
+def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=None, journal=None, quoi="Gemini", sauf=None, essentiel=True):
     """Appel PATIENT à Gemini (audit du 23 novembre 2026 : sur 10 vidéos, Gemini « surchargé » (503) ou « trop de demandes » (429) a
     privé 5 vidéos du témoin qui regarde l'original et du contrôle « fidélité » ; on abandonnait après un seul essai rapide). Chaque
     modèle est essayé ; si TOUS ont refusé pour une raison passagère, on attend (20 s, puis 40 s) et on refait un tour (3 tours au
@@ -34,6 +39,14 @@ def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=No
     if not cle: return None
     import reseau, time
     if "gemini" in reseau.HORS_SERVICE: return None
+    # Quota de Gemini réparti (11 décembre, idée 10 : la nuit du 8, plusieurs fabrications en même temps, « 429 » partout et le contrôle
+    # « fidélité » sauté sur 9 vidéos sur 12) : après ECONOMIE_APRES refus, les appels secondaires (écoute des passages, qui dit quoi,
+    # images de contrôle) ne partent plus ; Gemini reste pour la vidéo d'origine, la fiche de tournage et le contrôle final.
+    if not essentiel and REFUS[0] >= ECONOMIE_APRES and os.environ.get("GEMINI_ECONOMIE", "1") != "0":
+        if not _ECONOMIE_DIT[0]:
+            print(f"  Gemini très demandé ({REFUS[0]} refus) : appels secondaires sautés, quota gardé pour les contrôles importants", flush=True)
+            _ECONOMIE_DIT[0] = True
+        return None
     try: tours = max(1, int(os.environ.get("GEMINI_TOURS") or tours))
     except ValueError: pass
     err = ""
@@ -56,6 +69,7 @@ def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=No
                 err = "réponse vide ou incomplète"; passager = True
             except Exception as e:
                 err = str(e)[:160]; reseau.gemini_mort(modele, err)
+                if "429" in err or "too many" in err.lower(): REFUS[0] += 1
                 if reseau.gemini_jour_epuise(err): reseau.HORS_SERVICE.add("gemini"); DERNIERE_ERREUR[0] = err; return None   # (quota DU JOUR seulement)
                 if any(x in err.lower() for x in PASSAGERES): passager = True
                 if journal: journal(f"  {quoi} : {modele} n'a pas répondu ({err[:90]})")
@@ -279,7 +293,7 @@ def ecouter(chemin, passages):
     corps = {"contents": [{"parts": [{"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(open(son, "rb").read()).decode()}},
                                      {"text": ECOUTE.format(passages=lignes)}]}],
              "generationConfig": {"temperature": 0.0, "response_mime_type": "application/json"}}
-    res = generer(corps, timeout=90, tours=2, valide=lambda r: isinstance(r.get("passages"), list), quoi="écoute des passages")
+    res = generer(corps, timeout=90, tours=2, valide=lambda r: isinstance(r.get("passages"), list), quoi="écoute des passages", essentiel=False)
     if not res: print(f"  Gemini n'a pas pu écouter ({DERNIERE_ERREUR[0][:80]})", flush=True); return {}
     return lire_ecoute(json.dumps(res), len(passages))
 
@@ -328,10 +342,10 @@ def qui_dit(chemin, reps, roles):
              "generationConfig": {"temperature": 0.0, "response_mime_type": "application/json"}}
     ok = lambda x: isinstance(x.get("repliques"), list)
     avis = []
-    r1 = generer(corps, timeout=90, tours=2, valide=ok, quoi="qui dit chaque réplique")
+    r1 = generer(corps, timeout=90, tours=2, valide=ok, quoi="qui dit chaque réplique", essentiel=False)
     if not r1: return {}
     avis.append(r1)
-    r2 = generer(corps, timeout=90, tours=1, valide=ok, quoi="qui dit chaque réplique (2e avis)", sauf=r1.get("_modele"))
+    r2 = generer(corps, timeout=90, tours=1, valide=ok, quoi="qui dit chaque réplique (2e avis)", sauf=r1.get("_modele"), essentiel=False)
     if not r2: return {}
     avis.append(r2)
     lu = []

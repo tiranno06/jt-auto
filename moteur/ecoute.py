@@ -254,6 +254,7 @@ BRUITS = {"laughter": "a person laughing", "scream": "a person screaming", "cryi
           "horn": "a car horn", "baby": "a baby crying", "music": "music playing", "rain": "rain", "thunder": "thunder",
           "glass": "glass breaking", "gunshot": "a gunshot", "kiss": "a kiss", "speech": "a person talking"}
 _CLAP = {}
+MUSIQUE_PART = [None]                                                      # part des fenêtres de 2 s où CLAP entend de la musique (≥ 0,10)
 HUMAINS = ("laughter", "scream", "crying")                                 # sons de la voix : plus discrets pour CLAP (seuil plus bas)
 def bruits(sig, sr=SR, fen=2.0, pas=1.0):
     """[(début, fin, nom)] des bruits reconnus dans le son d'origine (rires, cris, sirène…), au même format que les événements Scribe."""
@@ -269,7 +270,7 @@ def bruits(sig, sr=SR, fen=2.0, pas=1.0):
         from scipy.signal import resample_poly
         a = resample_poly(np.asarray(sig, np.float32), 480, int(sr / 100)).astype(np.float32) if sr != 48000 else np.asarray(sig, np.float32)
         t0 = time.time(); debuts = np.arange(0, max(0.0, len(a) / 48000 - fen) + 1e-6, pas); out = []
-        noms = list(BRUITS)
+        noms = list(BRUITS); mus = []
         for i in range(0, len(debuts), 16):                                 # par lots de 16 fenêtres de 2 s
             lot = [a[int(d * 48000):int((d + fen) * 48000)] for d in debuts[i:i + 16]]
             with torch.inference_mode():
@@ -277,12 +278,15 @@ def bruits(sig, sr=SR, fen=2.0, pas=1.0):
                 e = _CLAP["m"].get_audio_features(**x); e = torch.nn.functional.normalize(getattr(e, "pooler_output", e), dim=-1)
                 p = (e @ _CLAP["t"].T).numpy()                             # ressemblance son / description (cosinus)
             for d, pr in zip(debuts[i:i + 16], p):                         # seuils réglés sur ESC-50 (vrais bruits) et nos dialogues
+                mus.append(float(pr[noms.index("music")]) >= 0.10)         # (11 décembre : classe sans musique 0 %, dessins animés 18-33 %)
                 k = int(np.argmax(pr)); nom = noms[k]                       # avec musique : la musique seule ne dépasse pas 0,17
                 fond = max(pr[noms.index("speech")], pr[noms.index("music")])
                 if nom in ("speech", "music") or pr[k] < (0.13 if nom in HUMAINS else 0.25) or pr[k] - fond < 0.04: continue
                 if out and out[-1][2] == nom and d - out[-1][1] <= pas + 0.01: out[-1] = (out[-1][0], round(float(d + fen), 2), nom)
                 else: out.append((round(float(d), 2), round(float(d + fen), 2), nom))
-        journal(f"  bruits de l'original (CLAP, {time.time() - t0:.0f} s) : " + (", ".join(sorted({n for _, _, n in out})) or "aucun"))
+        MUSIQUE_PART[0] = round(float(np.mean(mus)), 3) if mus else None
+        journal(f"  bruits de l'original (CLAP, {time.time() - t0:.0f} s) : " + (", ".join(sorted({n for _, _, n in out})) or "aucun")
+                + (f" ; musique de fond {round(100 * MUSIQUE_PART[0])} % du temps" if MUSIQUE_PART[0] is not None else ""))
         return out
     except Exception as e:
         journal(f"  reconnaissance des bruits indisponible ({str(e)[:150]})"); return []

@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   betisier:
+    # Sketchs mis de côté (11 novembre) : le bêtisier ne tourne plus tout seul (11 décembre). BETISIER=1 pour le remettre.
+    if: github.event_name == 'workflow_dispatch' || vars.BETISIER == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:

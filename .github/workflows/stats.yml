@@ -67,7 +67,7 @@ jobs:
         run: |
           pip install -q curl_cffi || true          # (yt-dlp « --impersonate chrome » : la page TikTok bloque souvent les serveurs)
           python -c "import sys; sys.path.insert(0, 'moteur'); import profils_tiktok as P; P.surveiller()"
-      - name: Alerte « bientôt plus rien à publier » (2 jours de vidéos ou moins, une fois par jour)
+      - name: Stock - alerte et série lancée quand il reste moins de 3 jours de vidéos
         continue-on-error: true
         env:
           PUBLI_AUTO: ${{ vars.PUBLI_AUTO }}
@@ -83,7 +83,9 @@ jobs:
           VAPID_PRIVEE: ${{ vars.VAPID_PRIVEE }}
           VAPID_PUBLIQUE: ${{ vars.VAPID_PUBLIQUE }}
           PUSH_ABONNEMENTS: ${{ vars.PUSH_ABONNEMENTS }}
-        run: python moteur/stock.py
+          AUTO_STOCK: ${{ vars.AUTO_STOCK }}                              # fabrication réglée sur le stock (11 décembre)
+          GH_TOKEN: ${{ github.token }}
+        run: python moteur/stock.py --piloter
       - name: Nouvelle version d'une vidéo qui a marché (2 mois après, une par semaine au plus)
         continue-on-error: true
         env:

@@ -26,6 +26,7 @@ jobs:
             moteur/relance.py
             moteur/dessin_partage.py
             moteur/publication_auto.py
+            moteur/stock.py
             episodes
       - id: p
         env:
@@ -59,7 +60,18 @@ jobs:
         if: steps.tk.outputs.go == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTO_STOCK: ${{ vars.AUTO_STOCK }}
+          PUBLI_AUTO: ${{ vars.PUBLI_AUTO }}
+          PUBLI_HEURE: ${{ vars.PUBLI_HEURE }}
+          PUBLI_DEUX: ${{ vars.PUBLI_DEUX }}
+          PUBLI_HEURE2: ${{ vars.PUBLI_HEURE2 }}
+          PUBLI_FRANCO: ${{ vars.PUBLI_FRANCO }}
+          PUBLI_HEURE_FRANCO: ${{ vars.PUBLI_HEURE_FRANCO }}
+          PUBLI_FILE: ${{ vars.PUBLI_FILE }}
+          PUBLI_NON: ${{ vars.PUBLI_NON }}
         run: |
+          # plus de 10 jours de vidéos d'avance : on ne fabrique pas (moteur/stock.py, 11 décembre ; AUTO_STOCK=0 pour couper)
+          if python3 moteur/stock.py --plein; then echo "Créneau TikTok : plus de 10 jours de vidéos d'avance, pas de fabrication."; exit 0; fi
           # file d'attente « sons-tiktok » : un 2e lancement attend le 1er puis s'arrête (créneau déjà traité)
           gh workflow run emission.yml -R "$GITHUB_REPOSITORY" -f auto=1 -f filiere=tiktok && echo "Créneau TikTok : vidéo lancée."
       - name: Ménage des vidéos d'essai (une fois par jour, vers 4 h du matin)

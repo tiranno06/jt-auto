@@ -459,6 +459,7 @@ def vue_fiable(sk):
     2 changements, au moins un tiers des changements de personne des répliques, et chaque personne sur 15 % des phrases."""
     vue = ((sk or {}).get("doublage") or {}).get("vue") or []
     v = [int(c) for a, b, c, w in sorted(vue, key=lambda x: float(x[0])) if c is not None and float(w) >= 0.3]
+    if len(v) < 4: v = [int(c) for a, b, c, w in sorted(vue, key=lambda x: float(x[0])) if c is not None and float(w) >= 0.15]   # (11 déc.)
     if len(v) < 4 or len(set(v)) < 2: return False
     sw_v = sum(1 for x, y in zip(v, v[1:]) if x != y)
     from collections import Counter
