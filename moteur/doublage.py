@@ -205,6 +205,20 @@ def _eleven_echec(e):
     return False
 
 
+MUSIQUE = [None]                                                           # part du temps avec de la musique de fond (dernier son écouté,
+MUSIQUE_MAX = 0.5                                                          # CLAP : ecoute.MUSIQUE_PART ; 11 décembre, idée 5 : TikTok coupe
+                                                                           # le son ou retire les vidéos avec de la musique commerciale)
+
+
+def trop_de_musique(m=None):
+    """Son à éviter au tirage (musique de fond presque tout le temps) ; MUSIQUE_MAX réglable, MUSIQUE_EVITEE=0 pour couper."""
+    m = MUSIQUE[0] if m is None else m
+    if m is None or (os.environ.get("MUSIQUE_EVITEE") or "1") == "0": return False
+    try: seuil = float(os.environ.get("MUSIQUE_MAX") or MUSIQUE_MAX)
+    except ValueError: seuil = MUSIQUE_MAX
+    return m >= seuil
+
+
 def isoler(tmp):
     """Voix seules (sans musique ni bruits) : sert au mouvement des bouches et à la transcription. Repli : le son complet."""
     if not eleven_ok():
@@ -611,6 +625,7 @@ def preparer(url):
     if voix_sig is None:                                                   # plus de crédit ElevenLabs : Demucs, gratuit sur la machine
         v_, c_ = ecoute.demucs(tmp)
         if v_ is not None: voix_sig, chemin_voix = v_, c_
+    MUSIQUE[0] = None
     debut = 0.0
     if voix_sig is not None and os.environ.get("DEBUT_COURT", "1") != "0":  # silence du début : on scrolle avant la 1re parole
         t_ = debut_parole(voix_sig)
@@ -673,7 +688,10 @@ def preparer(url):
         lignes_ocr = ocr.lire(info.get("_fichier") or "")
         if lignes_ocr: mots = ocr.corriger_mots(mots, lignes_ocr, B)
     except Exception as e: journal(f"  sous-titres de l'original illisibles ({str(e)[:120]})")
-    if not EVENEMENTS: EVENEMENTS[:] = ecoute.bruits(mono)                 # rires, cris, sirène, aboiement… entendus dans l'original
+    ecoute.MUSIQUE_PART[0] = None
+    b_ = ecoute.bruits(mono)                                               # rires, cris, sirène, aboiement… entendus dans l'original
+    if not EVENEMENTS: EVENEMENTS[:] = b_                                  # (+ musique de fond mesurée à chaque fois : 11 décembre)
+    MUSIQUE[0] = ecoute.MUSIQUE_PART[0]
     try:                                                                   # pyannote (si la clé Hugging Face gratuite est réglée) :
         import locuteurs                                                   # meilleure séparation des voix que la transcription gratuite
         if len({m["voix"] for m in mots}) == 1:                            # NeMo (Modal) d'abord, puis pyannote
@@ -846,6 +864,9 @@ def preparer(url):
             sk["doublage"]["etiquettes"] = _et
             journal(f"  noms des personnages écrits sur l'original : {', '.join(sorted({e[2] for e in _et}))}")
     except Exception as _e: __import__("pannes").avale(_e)
+    if MUSIQUE[0] is not None: sk["doublage"]["musique"] = MUSIQUE[0]
+    if info.get("upload_date"): sk["doublage"]["date_source"] = str(info["upload_date"])[:8]   # (AAAAMMJJ, idée 8)
+    if info.get("view_count") is not None: sk["doublage"]["vues_source"] = int(info["view_count"])
     try:
         _r = __import__("locuteurs").ETAT.get("ressemblance")
         if _r is not None: sk["doublage"]["ressemblance"] = float(_r)

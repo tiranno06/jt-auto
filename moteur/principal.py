@@ -320,6 +320,10 @@ def main():
             try: prep_ = doublage.preparer(url_)
             except Exception as e: print(f"  son de {url_} impossible ({str(e)[:160]}) : vidéo suivante", flush=True); continue
             r_ = locuteurs.ETAT.get("ressemblance")
+            if doublage.trop_de_musique():                                 # musique de fond tout du long : son écarté (11 décembre, idée 5)
+                print(f"  musique de fond dans {url_} ({round(100 * doublage.MUSIQUE[0])} % du temps) : risque de son coupé par TikTok, on en cherche un autre", flush=True)
+                if garde_v is None: garde_v = (9.0, url_, prep_)            # (gardé en tout dernier recours)
+                continue
             if r_ is None or r_ <= seuil_v or seuil_v >= 1:                 # voix bien différentes (ou une seule voix) : on la prend
                 PROFIL_PREP = (url_, prep_); break
             print(f"  voix trop proches dans {url_} (ressemblance {r_:.2f}) : on cherche une vidéo aux voix bien différentes", flush=True)
@@ -806,6 +810,9 @@ def main():
     if DOUB: historique[-1]["filiere"] = "tiktok"                         # vidéo sur un son TikTok : rangée à part des sketchs
     if DOUB: historique[-1]["source_audio"] = sk["doublage"]["source"]; historique[-1]["theme"] = "Bande son : " + sk["doublage"]["source"]
     if DOUB and sk["doublage"].get("titre"): historique[-1]["titre_source"] = str(sk["doublage"]["titre"])[:200]   # titre de l'original (parties 1, 2…)
+    if DOUB:                                                               # 11 décembre : musique de fond (idée 5), date et vues de l'original
+        for k_ in ("musique", "date_source", "vues_source"):               # (idée 8 : publier d'abord les sons qui montent)
+            if sk["doublage"].get(k_) is not None: historique[-1][k_] = sk["doublage"][k_]
     historique[-1]["couts"] = couts(DEP_MODAL); print(f"Dépenses : {historique[-1]['couts']}", flush=True)
     try:                                                                   # ⏱️ temps par étape (carte du site) + étapes anormalement lentes
         historique[-1]["temps"] = PR.temps()

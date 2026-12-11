@@ -76,7 +76,7 @@ def fiche(e):
                 voix_secours=("piper" in str(e.get("voix", "")).lower()),
                 source=e.get("source_audio") or "", reps=repliques_de(e), confiance=e.get("confiance"), commentaire=e.get("commentaire") or "",
                 remplace=e.get("remplace"), controles_sautes=e.get("controles_sautes") or [], publier_auto=bool(e.get("publier_auto")),
-                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"),
+                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"),
                 lien_tiktok=e.get("lien_tiktok"))   # (vidéo refaite : place « À publier » reprise)
 
 
@@ -493,6 +493,12 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
     <p class="note">Chaque nuit, chaque outil du robot est essayé sans rien fabriquer ni publier : une panne se voit avant la prochaine vidéo.</p>
     <div id="sante"><p class="note">Pas encore d'essai.</p></div>
     <button class="second" id="essaiNuit">🩺 Essayer maintenant (2 à 5 min)</button><div id="suiviSante"></div></details>
+  <details class="groupe"><summary>📊 Statistiques TikTok Studio <span id="resumeStudio"></span></summary>
+    <p class="note">Sur ordinateur, dans TikTok Studio : <b>Statistiques → Exporter les données</b> (fichier .xlsx ou .csv). Déposez-le ici,
+    une fois par semaine : le robot y lit ce que le profil public ne montre pas (durée moyenne regardée, part des gens qui regardent
+    jusqu'au bout, pays, sources des vues) et le rattache à vos vidéos.</p>
+    <input type="file" id="studioFichier" accept=".csv,.xlsx,.xls"><div id="studioEtat"></div>
+    <div id="studioRes"><p class="note">Aucun fichier lu pour l'instant.</p></div></details>
   <details class="groupe"><summary>🧯 Registre des pannes <span id="resumePannes"></span></summary>
     <p class="note">Les erreurs et replis des fabrications, regroupés : celles qui reviennent le plus ces 30 derniers jours en premier.</p>
     <div id="pannes"><p class="note">Rien de noté pour l'instant.</p></div></details>
@@ -993,6 +999,32 @@ $("#chercherConcurrentes").onclick=()=>{
   lancerFlux("concurrence.yml",$("#chercherConcurrentes"),"🔍 Recherche de chaînes concurrentes (10 à 30 min)…",null,$("#suiviConcurrentes"),
     async ok=>{ if(ok){ try{rendreConcurrentes(await lireEpisode("concurrentes_proposees.json"))}catch(e){} toast("Recherche terminée ✓")} });
 };
+function rendreStudio(d){                                                 // 📊 statistiques TikTok Studio (11 décembre, idée 6)
+  const z=$("#studioRes"); if(!z||!d) return;
+  const pc=x=>x==null?"—":Math.round(100*x)+" %", s_=x=>x==null?"—":Math.round(x)+" s";
+  const ligne=v=>`<li>${esc(String(v.titre||v.fichier||"?").slice(0,60))} : ${pc(v.complet)} jusqu'au bout, ${s_(v.duree_moy)} en moyenne${v.vues?", "+Math.round(v.vues)+" vues":""}</li>`;
+  const liste=(o,n)=>Object.entries(o||{}).slice(0,n).map(([k,x])=>`${esc(k)} ${x<=1?pc(x):Math.round(x)}`).join(" · ")||"—";
+  $("#resumeStudio").textContent=d.videos?`(${d.videos} vidéos)`:"";
+  z.innerHTML=`<p class="note">Lu le ${new Date(d.date).toLocaleDateString("fr-FR")} : ${d.videos} vidéo(s).</p>
+   <p>Regardées jusqu'au bout (médiane) : <b>${pc(d.complet_median)}</b> · durée moyenne regardée : <b>${s_(d.duree_moy_mediane)}</b>${d.part_regardee_mediane!=null?" · part de la vidéo regardée : <b>"+pc(d.part_regardee_mediane)+"</b>":""}</p>
+   ${(d.meilleures||[]).length?"<p>Celles qui retiennent le mieux :</p><ul>"+d.meilleures.map(ligne).join("")+"</ul>":""}
+   ${(d.moins_bonnes||[]).length?"<p>Celles qu'on quitte le plus vite :</p><ul>"+d.moins_bonnes.map(ligne).join("")+"</ul>":""}
+   ${Object.keys(d.par_lieu||{}).length?"<p>Jusqu'au bout selon le lieu : "+liste(d.par_lieu,8)+"</p>":""}
+   <p>Pays : ${liste(d.pays,8)}</p><p>Sources des vues : ${liste(d.sources,6)}</p>`}
+$("#studioFichier").onchange=async ev=>{
+  const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+  if(!lireJeton()){toast("Connectez d'abord la régie (une seule fois)");return}
+  if(f.size>8e6){toast("Fichier trop gros (8 Mo au plus)");return}
+  const et=$("#studioEtat"); et.textContent="⏳ Envoi du fichier…";
+  try{
+    const b=new Uint8Array(await f.arrayBuffer()); let bin=""; for(let k=0;k<b.length;k+=0x8000) bin+=String.fromCharCode.apply(null,b.subarray(k,k+0x8000));
+    const nom=new Date().toISOString().slice(0,10)+"_"+f.name.replace(/[^\w.\-]+/g,"_").slice(-60);
+    const r=await gh(`/contents/episodes/tiktok_studio/${nom}`,{method:"PUT",body:JSON.stringify({message:"Statistiques TikTok Studio déposées",branch:CONF.branche,content:btoa(bin)})});
+    if(!r.ok) throw new Error("GitHub "+r.status);
+    et.textContent="✅ Fichier déposé : lecture par le robot (1 à 2 minutes)…";
+    let n=0; const t=setInterval(async()=>{n++; try{const d=await lireEpisode("tiktok_studio.json"); if(d&&d.date&&Date.now()-new Date(d.date)<10*60e3){clearInterval(t); rendreStudio(d); et.textContent="✅ Statistiques lues"}}catch(e){} if(n>30){clearInterval(t); et.textContent="⏳ Lecture plus longue que prévu : revenez dans quelques minutes"}},10000);
+  }catch(e){et.textContent="❌ Envoi impossible ("+e.message+")"}
+};
 $("#essaiNuit").onclick=()=>{                                            // essai de la nuit lancé tout de suite
   if(!lireJeton()){toast("Connectez d'abord la régie (une seule fois)");return}
   lancerFlux("essai_nuit.yml",$("#essaiNuit"),"🩺 Essai de chaque outil (2 à 5 min)…",null,$("#suiviSante"),
@@ -1012,7 +1044,8 @@ $("#verifCredits").onclick=()=>{
 // ------------------------------------------------ liste des vidéos
 function badge(v){
   const deux=(v.parties&&v.parties.length===2)?' <span class="badge att">🎬 En 2 parties</span>':'';
-  return badge1(v)+deux;
+  const mus=(v.musique!=null&&v.musique>=0.25)?' <span class="badge att" title="Musique de fond entendue dans le son d\'origine ('+Math.round(100*v.musique)+' % du temps) : TikTok peut couper le son si c\'est une musique protégée">🎵 Musique de fond</span>':'';
+  return badge1(v)+deux+mus;
 }
 function badge1(v){
   if(v.retiree_le) return '<span class="badge ko">🚨 Retirée de TikTok le '+new Date(v.retiree_le).toLocaleDateString("fr-FR")+'</span>';
@@ -1040,6 +1073,7 @@ async function actualiserStats(){
       lireEpisode("decouvertes.json").catch(()=>null),lireEpisode("vitrine.json").catch(()=>null),lireEpisode("pannes.json").catch(()=>null)]);
     lireEpisode("profils_etat.json").then(rendreProfilsEtat).catch(()=>{});
     lireEpisode("sante.json").then(rendreSante).catch(()=>{});
+    lireEpisode("tiktok_studio.json").then(rendreStudio).catch(()=>{});
     lireEpisode("concurrentes_proposees.json").then(rendreConcurrentes).catch(()=>{});
     lireEpisode("courbes.json").then(c=>{if(c&&typeof c==="object"){COURBES=c; if(choisie!==null&&DATA[choisie]) rendreCourbe(DATA[choisie])}}).catch(()=>{});
     if(rc&&rc.videos) rendreRecette(rc);
@@ -1048,9 +1082,9 @@ async function actualiserStats(){
     if(pn&&typeof pn==="object") rendrePannes(pn);
     if(cr&&cr.date){CRED=cr; rendreOutils(); rendreQuotaIA()}
     if(Array.isArray(h)){const par={}; h.forEach(e=>{if(e.fichier)par[e.fichier]=e});
-      try{const K=["retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
+      try{const K=["musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
         localStorage.setItem("jt_historique",JSON.stringify(h.filter(e=>e.fichier).map(e=>Object.fromEntries(K.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])))))}catch(e){}   // copie légère pour la prochaine ouverture
-      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
+      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
       ajouterNouvelles(h); rendreTemps(h);
       const faites=h.filter(e=>e.fichier), der=faites[faites.length-1];
       if(der){OUTILS={outils:(der.outils&&typeof der.outils==="object")?der.outils:null,date:der.date||"",titre:der.titre||""}; rendreOutils()}}

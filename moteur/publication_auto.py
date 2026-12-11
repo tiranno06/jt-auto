@@ -155,6 +155,26 @@ def creneaux(reglages, jour=None, date=None):
     return out
 
 
+MONTE_JOURS = 10                                                           # son original publié il y a 10 jours au plus = encore « dans l'air »
+
+
+def son_qui_monte(file_, historique, maintenant):
+    """Choix de l'auteur du 11 décembre (idée 8) : un son tendance perd vite son intérêt. La vidéo en attente dont l'original est le plus
+    RÉCENT (publié il y a MONTE_JOURS jours au plus, historique "date_source") et le plus vu passe en tête ; jamais plus loin que la 4e
+    place de la file (les vidéos cochées depuis longtemps ne sont pas oubliées). SON_QUI_MONTE=0 pour couper. Renvoie la file."""
+    if not file_ or os.environ.get("SON_QUI_MONTE", "1") == "0": return file_
+    connues = {h.get("fichier"): h for h in historique if h.get("fichier")}
+    def age(x):
+        d = str((connues.get(x) or {}).get("date_source") or "")
+        try: return (maintenant.date() - datetime.date(int(d[:4]), int(d[4:6]), int(d[6:8]))).days
+        except (ValueError, TypeError): return None
+    cand = [(x, age(x)) for x in file_[:4]]
+    cand = [(x, a) for x, a in cand if a is not None and a <= MONTE_JOURS]
+    if not cand: return file_
+    meilleur = max(cand, key=lambda c: (int((connues.get(c[0]) or {}).get("vues_source") or 0) / max(1, c[1] + 1)))[0]
+    return [meilleur] + [x for x in file_ if x != meilleur]
+
+
 def decision(maintenant, reglages, historique, deja_aujourdhui, courbes=None):
     """(fichier à publier ou None, « quand » pour Buffer (heure de Paris, ISO) ou "" = tout de suite, raison).
     deja_aujourdhui : nombre de publications automatiques déjà demandées aujourd'hui (True = 1). Une vidéo par créneau du jour."""
@@ -175,10 +195,14 @@ def decision(maintenant, reglages, historique, deja_aujourdhui, courbes=None):
     except (OSError, ValueError): pass
     f2 = avancer(f, chaud, historique)
     vogue = f2[0] != f[0]; f = f2
+    if not vogue:
+        f3 = son_qui_monte(f, historique, maintenant)
+        if f3[0] != f[0]: f = f3; vogue = "monte"
     cible = atteints[n]                                                    # le créneau suivant pas encore servi
     quand = cible.strftime("%Y-%m-%dT%H:%M") if cible > maintenant + datetime.timedelta(minutes=6) else ""
     return f[0], quand, f"{len(f)} vidéo(s) en attente" + (f", créneau {n + 1}/{len(cibles)}" if len(cibles) > 1 else "") \
-        + (f" ; 🚀 « {chaud.get('fichier')} » décolle : la suite du même créateur / sujet passe devant" if vogue else "")
+        + (" ; 📈 son original récent : il passe devant tant qu'il est dans l'air" if vogue == "monte" else
+           f" ; 🚀 « {chaud.get('fichier')} » décolle : la suite du même créateur / sujet passe devant" if vogue else "")
 
 
 def a_rediffuser(historique, maintenant, jours=90):

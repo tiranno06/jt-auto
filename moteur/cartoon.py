@@ -814,6 +814,14 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             t0_ = q["fin"] + 0.02; REMB.append((t0_, t0_ + 0.85, max(0.0, ph[max(0, j - 3)]["deb"] + 0.2)))   # on remonte 3 répliques
     if REMB: print(f"rembobinage : {len(REMB)} fois", flush=True)
     TITRE_FIXE = titre(sk.get("titre_accroche")) if not mini else None
+    QUESTION_FIN, Q_T0, Q_T1 = None, 0.0, 0.0                              # question à l'écran à la fin (11 décembre, idée 11 : pousser aux
+    if DOUB and not mini and os.environ.get("QUESTION_FIN", "1") != "0":   # commentaires) : « Team X ou team Y ? », sinon une question
+        try:                                                               # générale ; de la fin de la dernière réplique au carton de fin
+            q_txt = re.sub(r"[^\u0000-\uFFFF]|[\u2600-\u27BF\uFE0F]", "", str(__import__("legende").commentaire(sk) or "")).strip()
+            Q_T1 = FIN_CARTE if FIN_CARTE is not None else total
+            Q_T0 = min(ph[-1]["fin"] - 0.2, Q_T1 - 1.6)
+            if q_txt and Q_T1 - Q_T0 >= 1.2: QUESTION_FIN = titre(q_txt)
+        except Exception as _e: __import__("pannes").avale(_e)
     FILIGRANE = marque.filigrane(52)
     FIL_Y = 215                                                            # sous la barre du haut de l'appli TikTok (« Abonnements | Pour toi »)
     import jeu_original                                                    # jeu copié sur l'original (expressions, tête, doigts)
@@ -1941,6 +1949,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                 a2 = pop(T, (d_t + 0.25) / 0.25)
                 if d_t > d_max - 0.5: a2 = a2.copy(); a2[..., 3] *= max(0.0, (d_max - d_t) / 0.5)
                 poser(fr, a2, (W - a2.shape[1]) / 2, 190)
+        if QUESTION_FIN is not None and Q_T0 <= tm < Q_T1:                 # question finale, sous le nom du compte (jamais sur les têtes)
+            poser(fr, pop(QUESTION_FIN, (tm - Q_T0 + 0.05) / 0.25), (W - QUESTION_FIN.shape[1]) / 2, 330)
         g = next((x for x in q["groupes"] if x[1] <= tm < x[2] + (0.2 if x is q["groupes"][-1] else 0)), None)
         if g and q["deb"] <= tm < q["fin"] + 0.2:
             act_ = None

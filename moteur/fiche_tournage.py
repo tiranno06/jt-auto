@@ -722,7 +722,7 @@ def _gemini_images(images, texte, timeout=120):
         if ok: parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpg.tobytes()).decode()}})
     parts.append({"text": texte})
     corps = {"contents": [{"parts": parts}], "generationConfig": {"temperature": 0.1, "response_mime_type": "application/json"}}
-    return video_ia.generer(corps, timeout=timeout, tours=2, quoi="images")
+    return video_ia.generer(corps, timeout=timeout, tours=2, quoi="images", essentiel=False)
 
 
 def _boite(b, W=1080, H=1920):

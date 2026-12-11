@@ -103,8 +103,13 @@ def casting_voix(mots, video, B, relire, scinder, nb_ecran=None):
     # (verif_finale.attribution_image, audit du 22 novembre : « Pire date » notée 22/22 avec 43 % de la parole au mauvais personnage).
     # Toutes les personnes vues, pas seulement deux (choix de l'auteur du 5 décembre, idée 6 : dans les 4 vidéos en classe de
     # @jawedyoussef, 3 personnes ou plus à l'image, rien n'était gardé : « image illisible », contrôle sauté).
-    locuteurs.ETAT["vue_phrases"] = [[round(float(mots[p[0]]["s"]), 2), round(float(mots[p[-1]]["e"]), 2), int(c), round(float(w), 2)]
-                                     for p, (c, w) in zip(ph, vue or []) if c is not None and w >= 0.3] or None
+    # (11 décembre : avec 5 témoins, quand ils ne sont pas tous d'accord, aucune phrase n'atteignait 0,3 de certitude : « 70/70 phrases
+    # lisibles » mais rien de gardé, contrôle « attribution » sauté et confiance plafonnée -> seuil abaissé à 0,15 dans ce cas)
+    def _vp(seuil): return [[round(float(mots[p[0]]["s"]), 2), round(float(mots[p[-1]]["e"]), 2), int(c), round(float(w), 2)]
+                            for p, (c, w) in zip(ph, vue or []) if c is not None and w >= seuil]
+    vp_ = _vp(0.3)
+    if len(vp_) < 4: vp_ = _vp(0.15)
+    locuteurs.ETAT["vue_phrases"] = vp_ or None
     if vue and len({c for c, _ in vue if c is not None}) > 2:              # (le reste du contrôle compare deux personnes)
         vue = [(c, w) if c in (0, 1) else (None, 0.0) for c, w in vue]
     if r_ is not None: journal(f"  ressemblance des deux voix : {r_:.2f} (au-delà de {locuteurs.DOUTE} : le dialogue décide avec le son)")

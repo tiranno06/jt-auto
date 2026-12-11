@@ -17,13 +17,15 @@ jobs:
   controleur:
     if: (vars.CONTROLEUR_SOIR || '1') != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
       CONTROLEUR_SOIR: ${{ vars.CONTROLEUR_SOIR }}
       CONTROLE_SOIR_MAX: ${{ vars.CONTROLE_SOIR_MAX }}
       HAUTEUR: ${{ vars.HAUTEUR }}
       VOIX_DESSIN: ${{ vars.VOIX_DESSIN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}                     # contrôles sautés refaits le soir (11 décembre)
+      SAUTES_SOIR: ${{ vars.SAUTES_SOIR }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

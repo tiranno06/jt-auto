@@ -1007,6 +1007,34 @@
   **registre partagé** (`profils_tiktok.marquer_pris` / `pris_ailleurs` : petit fichier « pris_<numéro>_<heure> » dans la release
   « sons-prets », lu 12 h par toutes les fabrications et la réserve ; SONS_PRIS=0). Pas fait (non choisis) : 9, 15, 18, 21, 22.
   Tests : tests/test_decembre5.py.
+- **Liste du 11 décembre 2026 (l'auteur : « fais tout », 1-11)** : vidéos du 8 décembre relues (journaux, historique, essai de la nuit,
+  registre des pannes). **Témoin image gardé** (1) : avec 5 témoins pas tous d'accord, aucune phrase n'atteignait 0,3 de certitude
+  (« 70/70 phrases lisibles » mais rien de gardé, contrôle « attribution » sauté, confiance plafonnée) -> `equipe.casting_voix` et
+  `verif_finale.vue_fiable` repassent à 0,15 quand moins de 4 phrases passent 0,3. **Quota de Gemini** (2 + 10) : la nuit du 8,
+  plusieurs fabrications + la réserve -> « 429 » partout, contrôle « fidélité » sauté sur 9 vidéos sur 12 ; `video_ia.generer(…,
+  essentiel=False)` : après 3 refus (REFUS, ECONOMIE_APRES), l'écoute des passages, « qui dit quoi » et les images de contrôle de la
+  fiche ne partent plus (quota gardé pour la vidéo d'origine, la fiche de tournage et le contrôle final ; GEMINI_ECONOMIE=0).
+  **Bêtisier coupé** (3) : betisier.yml désactivé et lancé seulement si BETISIER=1 (sketchs mis de côté). **Deux vidéos par jour** (4) :
+  la case PUBLI_DEUX est à 0 (le robot ne peut pas changer les réglages : à recocher par l'auteur sur le site). **Musique de fond**
+  (5) : `ecoute.bruits` (CLAP) mesure la part des fenêtres de 2 s où l'on entend de la musique (≥ 0,10 ; classe sans musique 0 %,
+  dessins animés 18-33 %) -> `doublage.MUSIQUE`, sk["doublage"]["musique"], historique "musique", badge « 🎵 Musique de fond » (≥ 25 %) ;
+  au tirage (principal, réserve de sons) un son avec de la musique presque tout du long (`doublage.trop_de_musique`, MUSIQUE_MAX 0,5)
+  est écarté (gardé en tout dernier recours ; MUSIQUE_EVITEE=0) — TikTok coupe le son ou retire les vidéos à musique protégée.
+  **Statistiques TikTok Studio** (6, `moteur/tiktok_studio.py`, workflow studio.yml lancé au dépôt) : fichier .xlsx / .csv exporté par
+  l'auteur, déposé sur le site (Réglages -> « 📊 Statistiques TikTok Studio », episodes/tiktok_studio/) ; colonnes reconnues par leur
+  nom (français ou anglais : durée moyenne, regardée en entier, vues, pays, sources…), rattachées à nos vidéos par le début de la
+  description -> episodes/tiktok_studio.json (médianes, vidéos qui retiennent le mieux / le moins, par lieu, pays, sources) ; à
+  ajuster au 1er vrai fichier. **Fabrication réglée sur le stock** (7, `stock.piloter` dans stats.yml, `stock.plein` dans garde.yml ;
+  AUTO_STOCK=0) : stock = cochées + programmées + vidéos prêtes à cocher (confiance ≥ 70, 20 jours) ; moins de 3 jours -> série lancée
+  pour revenir à 7 jours (1 à 5 vidéos, une fois par jour, jamais si une fabrication tourne ; episodes/stock_lance.json) ; plus de
+  10 jours -> le créneau TikTok du garde ne fabrique pas. **Son qui monte** (8, `publication_auto.son_qui_monte`, SON_QUI_MONTE=0) :
+  parmi les 4 premières vidéos de la file, celle dont l'original a 10 jours ou moins (historique "date_source", "vues_source" lus par
+  yt-dlp) et le plus de vues par jour passe en tête. **Contrôles sautés refaits le soir** (9, `controleur_soir.refaire_sautes`,
+  GEMINI_API_KEY dans controleur.yml, SAUTES_SOIR=0) : contrôle « fidélité » refait sur la vidéo archivée quand Gemini a de nouveau du
+  quota ; retiré des contrôles sautés, confiance recalculée, écart = point grave (refaite comme les autres problèmes) ; Gemini toujours
+  muet = réessayé le lendemain ; `controleur_soir.VERSION` 6. **Question à l'écran à la fin** (11, `cartoon` QUESTION_FIN, QUESTION_FIN=0) :
+  « Team X ou team Y ? » (`legende.commentaire`, sans emoji : la police n'en a pas), de la fin de la dernière réplique au carton de
+  fin, à 330 px (sous le nom du compte, jamais sur les têtes). Tests : tests/test_decembre11.py.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

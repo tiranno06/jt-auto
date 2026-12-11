@@ -187,6 +187,8 @@ def remplir(journal=print):
         try: prep = doublage.preparer(url)
         except Exception as e: journal(f"  son de {url} écarté ({str(e)[:160]})"); continue
         r_ = locuteurs.ETAT.get("ressemblance")
+        if doublage.trop_de_musique():
+            journal(f"  musique de fond dans {url} : écarté (risque de son coupé par TikTok)"); continue
         if r_ is not None and r_ > seuil and seuil < 1:
             journal(f"  voix trop proches dans {url} (ressemblance {r_:.2f}) : écarté (la journée en cherchera un autre)"); continue
         nom = deposer(url, prep, rel); ajoutes += 1
