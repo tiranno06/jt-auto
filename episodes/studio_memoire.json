@@ -1,51 +1,5 @@
 [
  {
-  "moment": "jour",
-  "lieux": [
-   "salon",
-   "salon",
-   "salon"
-  ],
-  "source": "auteur",
-  "duree": 61.5,
-  "plans": {
-   "moyen": 3,
-   "serre": 2,
-   "tres_serre": 4,
-   "large": 4
-  },
-  "mouvements": {
-   "fixe": 3,
-   "zoom_choc": 1,
-   "recul": 5,
-   "avance": 2,
-   "epaule": 1,
-   "travelling": 1
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "envoyee": "chemise",
-   "invite": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "pluie"
-  ],
-  "controle": "Humoriste 7.0/10 : 53.3 s La chute finale est trop longue, la vanne se dilue.; 60.9 s La chute finale mérite un zoom choc sur celui qui la dit pour accentuer l'effet comique. | Réalisateur 6.0/10 : 25",
-  "fichier": "2026-10-21_17h53_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
   "moment": "soir",
   "lieux": [
    "chambre"
@@ -7264,39 +7218,70 @@
   "cadence": "normal"
  },
  {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
-   "rue",
-   "salon"
+   "rue"
   ],
   "source": "auteur+image",
-  "duree": 63.3,
+  "duree": 64.2,
   "plans": {
-   "large": 27
+   "large": 38
   },
   "mouvements": {
-   "fixe": 27
+   "fixe": 38
   },
   "costumes": {
-   "presentateur": "pull",
-   "invite": "tshirt"
+   "presentateur": "blouson",
+   "invite": "blouson"
   },
   "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 7.4/10 :  | Réalisateur 5.5/10 : 4.6 s Les sous-titres sont positionnés trop haut sur le panneau du bas et viennent directement recouvrir le visage du personnage (notamment images 3, 4, 10, ",
-  "fichier": "2026-12-14_09h42_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 7.8/10 : jeu d'acteur plat | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 : haut non conforme; 0.4 s Le style des vêtements diffère de l'original | Ingénieur du son 8.0/10 :  | Specta",
+  "fichier": "2026-12-14_10h24_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": false,
    "etalonnage": true,
    "profondeur": false,
-   "grain": true,
-   "reflets": true,
+   "grain": false,
+   "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "rue",
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 77.9,
+  "plans": {
+   "large": 37
+  },
+  "mouvements": {
+   "fixe": 37
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "invite": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
+  "fichier": "2026-12-14_11h10_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
  }
 ]
