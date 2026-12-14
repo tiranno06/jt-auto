@@ -4,99 +4,160 @@ Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs ok — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7628274091954392342) : on passe directement à la suite
-Chaîne : vidéo 9/10 lancée
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@vincedessine/video/7673495326472408353) : on passe directement à la suite
   fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : classe (bright empty high school classroom with desks and ), jour, temps normal, ambiance dispute, niveau modeste, bruits entendus : crying, laughter
+  fiche de tournage : lieu plage -> salon (écrit sur la vidéo d'origine)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (sunny sandy beach with ocean waves and clear blue ), jour, chaud, ambiance calme, niveau moyen, bruits entendus : glass
   [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit)
   [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
+  jeu du dessin animé lu par Gemini : presentateur 4 expression(s)
 Essai : sans carton de fin « Abonne-toi »
-Sketch : « UN ÉLÈVE TRAHIT SON COPAIN », 24 répliques
-Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 761/978 [00:00<00:00, 7607.92it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 7629.10it/s]
-  Grounding DINO : 34 images regardées, jusqu'à 2 personne(s) ensemble
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small modest bright empty high school classroom with 
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797250847.044109    3818 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797250848.790186    3818 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Sketch : « POURQUOI LES RICHES ONT », 18 répliques
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+  décor semi-réaliste 0 : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  41%|████      | 399/978 [00:00<00:00, 3987.42it/s]Loading weights:  82%|████████▏ | 798/978 [00:00<00:00, 3807.23it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 3819.95it/s]
+  Grounding DINO : 37 images regardées, jusqu'à 1 personne(s) ensemble
+  Gemini très demandé (3 refus) : appels secondaires sautés, quota gardé pour les contrôles importants
+  décor 0 : notes de beauté des tirages [7.065, 7.016, 6.82]
+  décor semi-réaliste 0 (cadré ×1.00, pieds au sol) : [semi] cozy living room, sofa, posters on the wall, coffee t
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
 [1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
 [1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (0.0:large>env/coupe)
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['classe'], tenues envoyee=tshirt, presentateur=tshirt, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 52.3 s, 24 répliques, 1 scène(s), personnages ['envoyee', 'presentateur', 'invite']
-  erreur avalée dans cartoon.pose : ValueError « The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() »
-montage : 1 plans (0.0:large>env/coupe)
+studio : jour, lieux ['salon'], tenues presentateur=tshirt, invite=maillot, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+Personnages distingués : invite : coiffure herisse
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['classe'], tenues envoyee=tshirt, presentateur=tshirt, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 52.3 s, 24 répliques, 1 scène(s), personnages ['envoyee', 'presentateur', 'invite']
-  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~1046 images)
-  morceau 1046–2093 reçu d'une machine d'aide
-  morceau 2093–3139 reçu d'une machine d'aide
+studio : jour, lieux ['salon'], tenues presentateur=tshirt, invite=maillot, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~877 images)
+  morceau 877–1754 reçu d'une machine d'aide
+  morceau 1754–2631 reçu d'une machine d'aide
+  morceau 2631–3508 reçu d'une machine d'aide
   dessin partagé terminé en 4.0 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 5 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.1/10 — Humoriste 7.8/10 : 48.5 s La réaction du personnage en fin de vidéo pourrait être plus expressive. | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s L'aspect de la classe est un peu trop générique par rapport au style croquis.; 23 s Le personnage de Lionel est représenté avec une apparence qui ne correspond pas au sketch d'origine (blondeur vs brun). | Ingénieur du son 8.6/10 :  | Spectateur TikTok 8.8/10 : 
-Manque par rapport à la vidéo d'origine : Dans la vidéo d'origine, le premier personnage féminin a une chevelure blonde visible de dos, reproduite ici sous forme de personnage dessiné mais avec des prop ; La disposition des personnages dans la salle de classe ne reproduit pas exactement le placement serré de l'original (dos à dos / face à face).
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.7/10 — Humoriste 6.0/10 : 11.8 s L'écouteur pourrait réagir de manière plus intense quand on parle de crimes sans témoins. | Réalisateur 7.0/10 : 3.8 s Petite latence dans la synchronisation du regard de l'invité. | Directeur artistique 6.0/10 : Le salon fait un peu trop moderne par rapport au dessin minimaliste voulu. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 5.8/10 : 
+Manque par rapport à la vidéo d'origine : Le décor de plage minimaliste avec un yacht en arrière-plan comme dans la vidéo originale.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] décalage mesuré -0.15 s (mesure seulement : le son n'est jamais déplacé)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 181 mots
-  karaoké contrôlé à l'oreille : 99 mots, écart médian 0.06 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 78 %)
+  transcription Groq (Whisper, gratuit) : 180 mots
+  karaoké contrôlé à l'oreille : 177 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  4 remarque(s) légère(s) gardée(s) au journal seulement : 11.0 s sous-titre « C'est avec le 3 dernières fois je n'a ; 24.0 s on entend « faisais confiance, sache moi Pourquoi  ; 26.0 s on entend « C'est quoi ce délire Monsieur, » sans  ; 40.6 s on entend « Ok, venons, elle t'a viré. » sans sous
-Contrôle de la vidéo finie : 0 point(s) à vérifier
-Compte rendu (tour 1, confiance 90/100) : corrections demandées au robot :
-- à 0.4 s : L'aspect de la classe est un peu trop générique par rapport au style croquis.
-- à 23.0 s : Le personnage de Lionel est représenté avec une apparence qui ne correspond pas au sketch d'origine (blondeur vs brun).
-Remarque comprise : L'auteur indique que la classe apparaît trop générique à 0.4 s et que le personnage Lionel a les cheveux blonds au lieu de bruns à 23 s.
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 2 correction(s) : lieu, casting
-Compte rendu : Lionel : humain ; casting de Lionel : age 24, taille 1, barbe aucune
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small modest bright empty high school classroom with 
-montage : 1 plans (0.0:large>env/coupe)
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 43 % des phrases (répliques 2, 4, 6, 8, 10, 12)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Les personnages portent des vêtements de ville au lieu d'un  ; 3.8 s l'image de l'original montre l'autre personne parler pendant
+Compte rendu (tour 1, confiance 76/100) : corrections demandées au robot :
+- à 0.0 s : Les personnages portent des vêtements de ville au lieu d'un maillot de bain
+- à 3.8 s : Petite latence dans la synchronisation du regard de l'invité.
+- Le salon fait un peu trop moderne par rapport au dessin minimaliste voulu.
+Remarque comprise : L'auteur signale que les personnages portent des vêtements de ville au lieu de maillots de bain à 0 s, qu'il y a une petite latence dans la synchronisation du regard de l'invité à 3.8 s, et que le sal
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : costume, costume, jeu, lieu
+Compte rendu : tenue de presentateur ; tenue de invite ; jeu plus marqué à la réplique 2
+Personnages distingués : invite : coiffure herisse
+montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['classe'], tenues envoyee=tshirt, presentateur=tshirt, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 52.3 s, 24 répliques, 1 scène(s), personnages ['envoyee', 'presentateur', 'invite']
-  redessin partiel : 0/3139 images à redessiner (0 passage(s)), le reste repris tel quel
+studio : jour, lieux ['salon'], tenues presentateur=tshirt, invite=veste_jean, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  image 300/3508 (4 processeurs)
+  image 600/3508
+  image 900/3508
+  image 1200/3508
+  image 1500/3508
+  image 1800/3508
+  image 2100/3508
+  image 2400/3508
+  image 2700/3508
+  image 3000/3508
+  image 3300/3508
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 181 mots
-  Gemini très demandé (4 refus) : appels secondaires sautés, quota gardé pour les contrôles importants
-  Gemini n'a pas pu écouter ()
-  karaoké contrôlé à l'oreille : 99 mots, écart médian 0.06 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 78 %)
+  transcription Groq (Whisper, gratuit) : 180 mots
+  karaoké contrôlé à l'oreille : 177 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 43 % des phrases (répliques 2, 4, 6, 8, 10, 12)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Le présentateur est assis, l'invité est debout, mais le dial ; 3.8 s l'image de l'original montre l'autre personne parler pendant
+Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.1/10 — Humoriste 8.6/10 :  | Réalisateur 8.0/10 : 21 s Le présentateur reste immobile alors qu'il évoque des piscines.; 21 s Manque de dynamisme dans les micro-expressions du personnage assis. | Directeur artistique 6.0/10 : 1 s Le décor d'un salon avec mer en arrière-plan ne correspond pas à l'original (plage et yacht).; 1 s Le style visuel et le décor devraient se rapprocher plus de la simplicité de l'original (sur le sable). | Ingénieur du son 9.6/10 :  | Spectateur TikTok 8.6/10 : 
+Manque par rapport à la vidéo d'origine : Le personnage unique ou la mise en scène sur la plage avec le bouée flamant rose et le yacht en arrière-plan comme dans l'original.
+Compte rendu corrigé : confiance 76 → 76/100, jury 8.1/10
+Compte rendu (tour 2, confiance 76/100) : corrections demandées au robot :
+- à 0.0 s : Le présentateur est assis, l'invité est debout, mais le dialogue indique une seule voix (présentateur) pour les deux personnages.
+- à 21.0 s : Le présentateur reste immobile alors qu'il évoque des piscines.
+- à 21.0 s : Manque de dynamisme dans les micro-expressions du personnage assis.
+- à 1.0 s : Le décor d'un salon avec mer en arrière-plan ne correspond pas à l'original (plage et yacht).
+- à 1.0 s : Le style visuel et le décor devraient se rapprocher plus de la simplicité de l'original (sur le sable).
+Remarque comprise : L'auteur signale que le présentateur et l'invité sont mal synchronisés (une seule voix, manque de gestes et d'expressions, décor inadapté), et demande des ajustements de personnages, d'animation et de
+Remarque de l'auteur : 2 réplique(s) à rendre à un autre personnage, 3 correction(s) : lieu, jeu, reaction
+Compte rendu : jeu plus marqué à la réplique 8
+Personnages distingués : invite : coiffure herisse
+montage : 1 plans (0.2:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : jour, lieux ['salon'], tenues presentateur=tshirt, invite=veste_jean, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 58.5 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  image 300/3508 (4 processeurs)
+  image 600/3508
+  image 900/3508
+  image 1200/3508
+  image 1500/3508
+  image 1800/3508
+  image 2100/3508
+  image 2400/3508
+  image 2700/3508
+  image 3000/3508
+  image 3300/3508
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 180 mots
+  karaoké contrôlé à l'oreille : 177 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 96 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
+  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 40 s (tour 3/3)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  4 remarque(s) légère(s) gardée(s) au journal seulement : 11.0 s sous-titre « C'est avec le 3 dernières fois je n'a ; 24.0 s on entend « faisais confiance, sache moi Pourquoi  ; 26.0 s on entend « C'est quoi ce délire Monsieur, » sans  ; 40.6 s on entend « Ok, venons, elle t'a viré. » sans sous
-Contrôle de la vidéo finie : 0 point(s) à vérifier
-Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.8/10 — Humoriste 8.6/10 :  | Réalisateur 7.0/10 : 8 s La prise à la gorge est un peu rigide; 25 s Le regard interrogatif devrait être plus appuyé | Directeur artistique 7.0/10 : 1 s La tenue de l'envoyée ne correspond pas à la blonde de l'original; 10 s Le professeur en bleu manque de détails réalistes de l'original | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.8/10 : 
-Manque par rapport à la vidéo d'origine : La jeune femme blonde de l'original est remplacée par un personnage masculin avec une perruque blonde ; Le professeur en polo bleu de l'original n'a pas exactement la même morphologie
-Compte rendu : la version corrigée n'est pas meilleure (90 → 90) : on garde la première
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 43 % des phrases (répliques 2, 4, 6, 8, 10, 12)
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 3.8 s l'image de l'original montre l'autre personne parler pendant
+  IA gemini indisponible (gemini 429 : [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan an) : on passe à la suivante
+Jury : 2 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 9.3/10 — Humoriste 9.4/10 :  | Réalisateur 8.8/10 : 18 s Le changement de scène pour évoquer 'se baigner' pourrait être marqué par un léger changement de décor ou d'expression. | Directeur artistique 9.0/10 : 0 s Les personnages sont bien stylisés, mais le chat 'Maurice' n'est pas visible dans cette vidéo. Il faudrait le mentionner ou l'intégrer si l'histoire l'exige.; 15 s Le décor du salon manque de détails cohérents avec le thème des yachts et des riches (ex. : objets de luxe, yacht miniature). | Ingénieur du son 9.6/10 :  | Spectateur TikTok 9.6/10 : 
+Compte rendu corrigé : confiance 76 → 88/100, jury 9.3/10
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×8, groq ×2, appels = {'gemini': 8, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 56, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 32853, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 129, 'total_usd': 0.04, 'modal_mesure_usd': 0.38}
-⏱️ Temps par étape : Installation de la machine 2.2 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.4 min, Décors 2.2 min, Dessin des images 5.4 min, Contrôle qualité par le jury 2.4 min, Contrôle de la vidéo finie 1.1 min, Corrections du compte rendu 4.5 min
-Quota de l'API GitHub : 4785 appels restants
-OK : sortie/2026-12-14_13h18_emission.mp4 (53 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×3, mistral ×2, appels = {'gemini': 11, 'groq': 3, 'mistral': 2}, epuisees = ['gemini', 'github'], quota = {'groq': {'reste_jour': 53, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 56164, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 244, 'total_usd': 0.076, 'modal_mesure_usd': 0.33}
+⏱️ Temps par étape : Installation de la machine 2.4 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.4 min, Décors 4.1 min, Dessin des images 6.1 min, Contrôle qualité par le jury 3.4 min, Contrôle de la vidéo finie 1.1 min, Corrections du compte rendu 34.8 min
+Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : l'image de l'original montre l'autre personne parler pendant 43 % des phrases (répliques 2, 4, 6, 8, 10, 12)
+Quota de l'API GitHub : 4604 appels restants
+OK : sortie/2026-12-14_13h15_emission.mp4 (59 s)
