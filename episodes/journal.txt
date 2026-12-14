@@ -4,90 +4,157 @@ Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs ok — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7696179594713435424) : on passe directement à la suite
-Chaîne : vidéo 7/10 lancée
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7654986072040000801) : on passe directement à la suite
   fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
   fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
   fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
   fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
   fiche de tournage : gemini-3.6-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
   fiche de tournage : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
-  fiche de tournage : gemini-flash-latest n'a pas répondu (The read operation timed out)
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
   fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
-  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
   fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
   fiche de tournage : gemini-3.6-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
   fiche de tournage : Gemini surchargé, nouvel essai dans 40 s (tour 3/3)
-  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (bright cozy living room with wooden cabinets and i), jour, temps normal, ambiance gene, niveau moyen, bruits entendus : laughter
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> open fridge (cité dans le dialogue ou entendu); réplique 0 objet : telephone -> — (on ne parle pas de téléphone) (corrigé)
-    correction : décor : — -> open fridge (cité dans le dialogue ou entendu)
-    correction : réplique 0 objet : telephone -> — (on ne parle pas de téléphone)
-  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur) : repliques.6.emotion : gene -> neutre (Le texte montre une réponse neutre ou détachée, pas de gêne.); repliques.7.emotion : sceptique -> neutre (La phrase "Tu veux manger de la salade" est un (corrigé)
-    correction : repliques.6.emotion : gene -> neutre (Le texte montre une réponse neutre ou détachée, pas de gêne.)
-    correction : repliques.7.emotion : sceptique -> neutre (La phrase "Tu veux manger de la salade" est une simple question, pas de scepticisme.)
-    correction : repliques.13.emotion : joie -> neutre (Dire "Merci" exprime de la gratitude, pas nécessairement de la joie.)
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage écrite (Gemini a regardé et écouté l original) : salon (cozy warm living room with sofa, floor lamp and pi), soir, temps normal, ambiance dispute, niveau modeste, bruits entendus : laughter
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : décor : — -> pile of unpaid bills on the table (cité dans le dialogue ou entendu) (corrigé)
+    correction : décor : — -> pile of unpaid bills on the table (cité dans le dialogue ou entendu)
+  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
   [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
 Essai : sans carton de fin « Abonne-toi »
-Sketch : « SALADE VS MCDO », 24 répliques
-Son TikTok : une seule scène, un seul décor (pas de changement inutile)
-  Gemini très demandé (4 refus) : appels secondaires sautés, quota gardé pour les contrôles importants
-  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] cozy living room, sofa, posters on the wall, coffee t
+Sketch : « COUPLE CYNIQUE », 18 répliques
+  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
+  Gemini très demandé (7 refus) : appels secondaires sautés, quota gardé pour les contrôles importants
+  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] small modest cozy warm living room with sofa, floor l
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797246392.807035    3861 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797246349.056340    3843 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797246394.721113    3861 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797246351.030850    3843 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m1507328/3244808[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m5849088/6040200[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
 montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
 montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 24 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
   dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~904 images)
-  release des morceaux relue (refaite entre-temps), nouvel essai
-  morceau 905–1810 reçu d'une machine d'aide
-  morceau 2714–3619 reçu d'une machine d'aide
   morceau 1810–2714 reçu d'une machine d'aide
-  dessin partagé terminé en 4.4 min
+  morceau 2714–3619 reçu d'une machine d'aide
+  morceau 905–1810 reçu d'une machine d'aide
+  dessin partagé terminé en 3.6 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.9/10 — Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 15 s Léger décalage dans l'expression faciale du personnage de droite. | Directeur artistique 7.0/10 : 1 s Le design des personnages est simple mais le salon manque de détails chaleureux comme dans l'original. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 6.8/10 : 
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.9/10 — Humoriste 7.6/10 : 42.7 s Insister un peu plus sur l'expression stressée du personnage | Réalisateur 7.8/10 : 23.7 s Bonne visibilité des personnages sur toute la longueur | Directeur artistique 6.0/10 : Le style de dessin cartoon correspond aux consignes, mais attention aux proportions des têtes pour éviter toute coupure; 1 s Vérifier l'alignement des décors par rapport aux personnages dessinés | Ingénieur du son 7.8/10 :  | Spectateur TikTok 6.0/10 : 59.7 s La fin est bien amenée, mais les sous-titres nécessitent d'être un peu plus lisibles
+Manque par rapport à la vidéo d'origine : Adapter fidèlement l'ambiance cosy et les personnages de la vidéo d'origine
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 210 mots
-  Gemini n'a pas pu écouter ()
-  karaoké contrôlé à l'oreille : 123 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 84 %)
+  transcription Groq (Whisper, gratuit) : 222 mots
+  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
+  karaoké contrôlé à l'oreille : 203 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 92 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 36 % des phrases (répliques 1, 2, 5, 9, 14, 18)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Le présentateur est en sous-vêtements (caleçon) alors que la ; 0.2 s l'image de l'original montre l'autre personne parler pendant
+Compte rendu (tour 1, confiance 76/100) : corrections demandées au robot :
+- à 0.0 s : Le présentateur est en sous-vêtements (caleçon) alors que la fiche indique tenue normale
+- à 42.7 s : Insister un peu plus sur l'expression stressée du personnage
+- à 23.7 s : Bonne visibilité des personnages sur toute la longueur
+- Le style de dessin cartoon correspond aux consignes, mais attention aux proportions des têtes pour éviter toute coupure
+- à 1.0 s : Vérifier l'alignement des décors par rapport aux personnages dessinés
+- à 59.7 s : La fin est bien amenée, mais les sous-titres nécessitent d'être un peu plus lisibles
+Remarque comprise : L'auteur signale plusieurs problèmes : le présentateur porte un caleçon au lieu d'une tenue normale, l'expression stressée doit être renforcée à 42.7 s, l'alignement du décor à 1 s, les proportions de
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 5 correction(s) : costume, reaction, reaction, reaction, reaction
+Compte rendu : tenue de presentateur
+  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
+montage : 1 plans (0.2:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=polo, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  image 300/3619 (4 processeurs)
+  image 600/3619
+  image 900/3619
+  image 1200/3619
+  image 1500/3619
+  image 1800/3619
+  image 2100/3619
+  image 2400/3619
+  image 2700/3619
+  image 3000/3619
+  image 3300/3619
+  image 3600/3619
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 222 mots
+  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
+  karaoké contrôlé à l'oreille : 203 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 92 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 50 % des phrases (répliques 11, 24)
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 21.8 s sous-titre « Tu veux manger de la salade. » mais o
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 27.5 s l'image de l'original montre l'autre personne parler pendant
-Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
-- à 15.0 s : Léger décalage dans l'expression faciale du personnage de droite.
-- à 1.0 s : Le design des personnages est simple mais le salon manque de détails chaleureux comme dans l'original.
-Remarque comprise : L'auteur signale un léger décalage d'expression faciale du personnage de droite à 15 s et indique que le salon manque de détails chaleureux malgré un design de personnages simple.
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 2 correction(s) : reaction, lieu
-Compte rendu : rien que le robot sache corriger lui-même
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 36 % des phrases (répliques 1, 2, 5, 9, 14, 18)
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.2 s l'image de l'original montre l'autre personne parler pendant
+Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.7/10 — Humoriste 6.8/10 :  | Réalisateur 7.0/10 :  | Directeur artistique 6.0/10 : 0.4 s Le style visuel et les tenues manquent un peu de fidélité par rapport à l'original (le présentateur est en chemise verte). | Ingénieur du son 8.0/10 :  | Spectateur TikTok 6.0/10 : 46 s Sous-titre un peu trop dense à l'image par moments.
+Manque par rapport à la vidéo d'origine : Dans l'original, la dernière image montre une pierre tombale avec le nom 'Jawed Youssef' et les dates '1992-2026', ce qui apporte un contraste humoristique fort
+Compte rendu corrigé : confiance 76 → 88/100, jury 6.7/10
+Compte rendu (tour 2, confiance 88/100) : corrections demandées au robot :
+- à 0.4 s : Le style visuel et les tenues manquent un peu de fidélité par rapport à l'original (le présentateur est en chemise verte).
+- à 46.0 s : Sous-titre un peu trop dense à l'image par moments.
+Remarque comprise : L'auteur signale que le costume du présentateur doit être une chemise verte à 0.4 s et que le sous‑titre est trop dense à 46.0 s.
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 2 correction(s) : costume, reaction
+Compte rendu : tenue de presentateur
+  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
+montage : 1 plans (0.2:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['salon'], tenues presentateur=polo, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  redessin partiel : 0/3619 images à redessiner (0 passage(s)), le reste repris tel quel
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 222 mots
+  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
+  karaoké contrôlé à l'oreille : 203 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 92 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✘ qui dit chaque phrase, comparé à l'image de l'original : l'image de l'original montre l'autre personne parler pendant 36 % des phrases (répliques 1, 2, 5, 9, 14, 18)
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.2 s l'image de l'original montre l'autre personne parler pendant
+Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.7/10 — Humoriste 7.8/10 :  | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 : 0.4 s Le look du présentateur ne rappelle pas assez l'original (chemise verte par exemple). | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.0/10 : 59.7 s La fin arrive un peu trop brutalement sans visuel de sépulture comme dans l'original.
+Manque par rapport à la vidéo d'origine : À la fin, l'original montre une pierre tombale au nom de Jawed Youssef, alors que notre version met un encadré de quiz.
+Compte rendu corrigé : confiance 88 → 88/100, jury 7.7/10
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×4, groq ×2, appels = {'gemini': 4, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 92, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 19736, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.02}
-⏱️ Étapes plus lentes que d'habitude : Écoute du son TikTok 8 min (d'habitude 1 min)
-⏱️ Temps par étape : Installation de la machine 3.7 min, Démarrage du robot 0.1 min, Écoute du son TikTok 9.0 min, Décors 0.0 min, Dessin des images 6.1 min, Contrôle qualité par le jury 3.1 min, Contrôle de la vidéo finie 1.0 min, Corrections du compte rendu 0.4 min
-Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : l'image de l'original montre l'autre personne parler pendant 50 % des phrases (répliques 11, 24)
-Quota de l'API GitHub : 4982 appels restants
-OK : sortie/2026-12-14_12h06_emission.mp4 (61 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×10, groq ×3, appels = {'gemini': 10, 'groq': 3}, epuisees = ['github'], quota = {'groq': {'reste_jour': 87, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 50036, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.26}
+⏱️ Temps par étape : Installation de la machine 2.3 min, Démarrage du robot 0.2 min, Écoute du son TikTok 1.5 min, Décors 0.0 min, Dessin des images 5.0 min, Contrôle qualité par le jury 2.2 min, Contrôle de la vidéo finie 0.7 min, Corrections du compte rendu 15.4 min
+Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : l'image de l'original montre l'autre personne parler pendant 36 % des phrases (répliques 1, 2, 5, 9, 14, 18)
+Quota de l'API GitHub : 4816 appels restants
+OK : sortie/2026-12-14_12h05_emission.mp4 (61 s)
