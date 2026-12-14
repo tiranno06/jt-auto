@@ -2,6 +2,49 @@
  {
   "moment": "soir",
   "lieux": [
+   "rue",
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 60.4,
+  "plans": {
+   "moyen": 5,
+   "large": 1,
+   "serre": 6,
+   "tres_serre": 1
+  },
+  "mouvements": {
+   "fixe": 6,
+   "avance": 3,
+   "travelling": 2,
+   "zoom_choc": 1,
+   "recul": 1
+  },
+  "costumes": {
+   "presentateur": "tshirt",
+   "envoyee": "tshirt"
+  },
+  "figurants": 2,
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 5.0/10 : 59.8 s La chute finale manque d'impact comique, il faut un zoom choc sur le présentateur. | Réalisateur 6.0/10 : 25.7 s Rythme trop haché et mouvements de caméra inadaptés dans cert",
+  "fichier": "2026-10-22_20h35_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
    "salon"
   ],
   "source": "auteur+image",
@@ -7094,93 +7137,29 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
-  "lieux": [
-   "rue"
-  ],
-  "source": "auteur+image",
-  "duree": 64.2,
-  "plans": {
-   "large": 38
-  },
-  "mouvements": {
-   "fixe": 38
-  },
-  "costumes": {
-   "presentateur": "blouson",
-   "invite": "blouson"
-  },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.8/10 : jeu d'acteur plat | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 : haut non conforme; 0.4 s Le style des vêtements diffère de l'original | Ingénieur du son 8.0/10 :  | Specta",
-  "fichier": "2026-12-14_10h24_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
    "rue",
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 77.9,
+  "duree": 63.3,
   "plans": {
-   "large": 37
+   "large": 27
   },
   "mouvements": {
-   "fixe": 37
+   "fixe": 27
   },
   "costumes": {
-   "presentateur": "chemise",
+   "presentateur": "pull",
    "invite": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
-  "fichier": "2026-12-14_11h10_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "salon"
+  "ambiances": [
+   "poussiere"
   ],
-  "source": "auteur+image",
-  "duree": 63.9,
-  "plans": {
-   "large": 22
-  },
-  "mouvements": {
-   "fixe": 22
-  },
-  "costumes": {
-   "presentateur": "chemise",
-   "invite": "pull"
-  },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 8.8/10 : 27 s Manque une réaction plus forte du présentateur quand le narrateur s'enerve | Réalisateur 9.0/10 : 1 s Le plan unique est respecté mais le jeu de l'invité pourrait être plus exp",
-  "fichier": "2026-12-14_12h22_emission.mp4",
+  "controle": "Humoriste 7.4/10 :  | Réalisateur 5.5/10 : 4.6 s Les sous-titres sont positionnés trop haut sur le panneau du bas et viennent directement recouvrir le visage du personnage (notamment images 3, 4, 10, ",
+  "fichier": "2026-12-14_09h42_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7188,7 +7167,7 @@
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
   "cadence": "normal"
@@ -7199,27 +7178,62 @@
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 69.8,
+  "duree": 60.3,
   "plans": {
-   "large": 33
+   "large": 24
   },
   "mouvements": {
-   "fixe": 33
+   "fixe": 24
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "tshirt"
+   "presentateur": "chemise",
+   "invite": "polo"
   },
   "figurants": 0,
   "ambiances": [
-   "neige"
+   "neon"
   ],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s Le personnage d'Eliot (jeune) a un design propre mais les proportions de tête font très cartoon, conforme au style vou",
-  "fichier": "2026-12-14_14h08_emission.mp4",
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 15 s Léger décalage dans l'expression faciale du personnage de droite. | Directeur artistique 7.0/10 : 1 s Le design des personnages est simple mais le salon",
+  "fichier": "2026-12-14_12h06_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": false,
    "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 58.5,
+  "plans": {
+   "large": 18
+  },
+  "mouvements": {
+   "fixe": 18
+  },
+  "costumes": {
+   "presentateur": "tshirt",
+   "invite": "maillot"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "vapeur"
+  ],
+  "controle": "Humoriste 6.0/10 : 11.8 s L'écouteur pourrait réagir de manière plus intense quand on parle de crimes sans témoins. | Réalisateur 7.0/10 : 3.8 s Petite latence dans la synchronisation du regard de l'i",
+  "fichier": "2026-12-14_13h15_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
@@ -7231,36 +7245,38 @@
  {
   "moment": "soir",
   "lieux": [
-   "salon"
+   "hall"
   ],
   "source": "auteur+image",
-  "duree": 60.3,
+  "duree": 78.7,
   "plans": {
-   "large": 18
+   "large": 36
   },
   "mouvements": {
-   "fixe": 18
+   "fixe": 36
   },
   "costumes": {
-   "presentateur": "polo",
-   "invite": "chemise"
+   "presentateur": "pull",
+   "invite": "debardeur",
+   "envoyee": "debardeur"
   },
   "figurants": 0,
   "ambiances": [
+   "neon",
    "poussiere"
   ],
-  "controle": "Humoriste 7.0/10 : 4.6 s Le présentateur pourrait avoir une réaction plus agacée quand l'invité nie tout en bloc. | Réalisateur 8.8/10 :  | Directeur artistique 8.0/10 : 0.4 s Le pull vert est correct",
-  "fichier": "2026-12-14_15h48_emission.mp4",
+  "controle": "Humoriste 8.6/10 : 49.8 s L'expression faciale des personnages lors de 'Oui' manque de dynamisme pour marquer l'accord ou la surprise. | Réalisateur 8.8/10 : 18.6 s Les sous-titres 'Pas' sont partiell",
+  "fichier": "2026-12-14_15h17_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": true,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": false,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]

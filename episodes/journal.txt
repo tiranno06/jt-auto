@@ -1,96 +1,226 @@
-Modal : 16.03 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 15.91 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
-Type de vidéo : sketch long (+1 min)
+Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
   openrouter : openrouter 429 : {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter epuise, IA Modal ok, ElevenLabs ok — IA utilisée : mistral
-Corriger qui parle : 12 réplique(s) rendue(s) au bon personnage
-  son téléchargé (yt-dlp --impersonate chrome)
-  son d'origine repris pour 18 répliques (mêmes instants)
-  banc d'essai des voix : « POV: La vérité sur votre couple » ajouté (22 % -> 22 % au bon personnage)
-Refaire (qui) : « COUPLE CYNIQUE », mêmes répliques
-Sketch : « COUPLE CYNIQUE », 18 répliques
-  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
-  décor semi-réaliste 0 : aucun sol libre pour poser les pieds, décor dessiné : [semi] small modest cozy warm living room with sofa, floor l
-  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
+Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@yan_animation0/video/7633006437387619606) : on passe directement à la suite
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.6-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.6-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : Gemini surchargé, nouvel essai dans 40 s (tour 3/3)
+  fiche de tournage : gemini-flash-latest n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-flash-lite-latest n'a pas répondu (HTTP Error 503: Service Unavailable)
+  fiche de tournage : gemini-3.8-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.7-flash n'a pas répondu (HTTP Error 429: Too Many Requests)
+  fiche de tournage : gemini-3.6-flash n'a pas répondu (HTTP Error 503: Service Unavailable)
+  réponse coupée (limite de 4000 jetons atteinte) pour fiche
+  fiche de tournage écrite (IA de texte sur le dialogue) : chambre (small dimly lit apartment bedroom with thin walls ), nuit, temps normal, ambiance gene, niveau modeste, bruits entendus : [rire]
+  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : réplique 24 signe : etoiles -> — (pas cohérent avec l'émotion « neutre »); réplique 25 signe : etoiles -> — (pas cohérent avec l'émotion « neutre »); réplique 29 signe : etoiles -> — (pas co (corrigé)
+    correction : réplique 24 signe : etoiles -> — (pas cohérent avec l'émotion « neutre »)
+    correction : réplique 25 signe : etoiles -> — (pas cohérent avec l'émotion « neutre »)
+    correction : réplique 29 signe : etoiles -> — (pas cohérent avec l'émotion « neutre »)
+    correction : réplique 31 signe : etoiles -> — (pas cohérent avec l'émotion « neutre »)
+    correction : réplique 33 signe : etoiles -> — (pas cohérent avec l'émotion « neutre »)
+    correction : réplique 35 signe : nuage -> — (pas cohérent avec l'émotion « panique »)
+  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur) : repliques.5.emotion : sceptique -> neutre (Le locuteur propose d’écouter du jazz et ne montre aucun doute ou scepticisme ; l’émotion « sceptique » ne correspond pa); repliques.7.emotion : ge (corrigé)
+    correction : repliques.5.emotion : sceptique -> neutre (Le locuteur propose d’écouter du jazz et ne montre aucun doute ou scepticisme ; l’émotion « sceptique » ne correspond pa)
+    correction : repliques.7.emotion : gene -> neutre (La phrase "Il n'y a pas de problème. C'est parce qu'on est dimanche, hein." indique une attitude calme et rassurante, pa)
+  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles : lieu : chambre -> hall (vu dans la vidéo d'origine); moment : nuit -> soir (lumière de la vidéo d'origine); envoyee genre : f -> h (vu dans la vidéo d'origine); presentateur tenue : pyjama - (corrigé)
+    correction : lieu : chambre -> hall (vu dans la vidéo d'origine)
+    correction : moment : nuit -> soir (lumière de la vidéo d'origine)
+    correction : envoyee genre : f -> h (vu dans la vidéo d'origine)
+    correction : presentateur tenue : pyjama -> normale (pyjama hors de la maison (hall))
+Sketch : « VOISINAGE SONORE », 36 répliques
+Son TikTok : une seule scène, un seul décor (pas de changement inutile)
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]Loading weights:  71%|███████   | 690/978 [00:00<00:00, 6891.28it/s]Loading weights: 100%|██████████| 978/978 [00:00<00:00, 6871.97it/s]
+  Grounding DINO : 50 images regardées, jusqu'à 2 personne(s) ensemble
+  décor semi-réaliste 0 (cadré ×1.70, pieds au sol) : [semi] small modest apartment building entrance hall, mailbo
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797258113.988505    4290 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797258117.904547    4290 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+/home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(**kwargs)
+Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=polo, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
+studio : soir, lieux ['hall'], tenues presentateur=pull, invite=debardeur, envoyee=debardeur, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 78.7 s, 36 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
+Contrôle image : 20 défaut(s) — 24.25 s chevauchement (invite+envoyee), 24.75 s chevauchement (invite+envoyee), 25.25 s chevauchement (invite+envoyee), 25.75 s chevauchement (invite+envoyee), 26.25 s chevauchement (invite+envoyee), 26.75 s chevauchement (invite+envoyee), 27.25 s chevauchement (invite+envoyee), 27.75 s chevauchement (invite+envoyee)
 montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=polo, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~904 images)
-  morceau 905–1810 reçu d'une machine d'aide
-  morceau 2714–3619 reçu d'une machine d'aide
-  morceau 1810–2714 reçu d'une machine d'aide
-  dessin partagé terminé en 6.3 min
+studio : soir, lieux ['hall'], tenues presentateur=pull, invite=debardeur, envoyee=debardeur, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 78.7 s, 36 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
+Contrôle image : 20 défaut(s) — 24.25 s chevauchement (invite+envoyee), 24.75 s chevauchement (invite+envoyee), 25.25 s chevauchement (invite+envoyee), 25.75 s chevauchement (invite+envoyee), 26.25 s chevauchement (invite+envoyee), 26.75 s chevauchement (invite+envoyee), 27.25 s chevauchement (invite+envoyee), 27.75 s chevauchement (invite+envoyee)
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1179 images)
+  morceau 3539–4719 reçu d'une machine d'aide
+  morceau 1180–2360 reçu d'une machine d'aide
+  morceau 2360–3539 reçu d'une machine d'aide
+  dessin partagé terminé en 4.6 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.0/10 — Humoriste 7.0/10 : 4.6 s Le présentateur pourrait avoir une réaction plus agacée quand l'invité nie tout en bloc. | Réalisateur 8.8/10 :  | Directeur artistique 8.0/10 : 0.4 s Le pull vert est correct mais mériterait un détail de texture ou de pli plus net. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.8/10 : 
-Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (13) : redessinées (celui qui écoute reste calme)
-  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
+  IA gemini indisponible (gemini 429 : [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan an) : on passe à la suivante
+Jury : 3 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.6/10 — Humoriste 8.6/10 : 49.8 s L'expression faciale des personnages lors de 'Oui' manque de dynamisme pour marquer l'accord ou la surprise. | Réalisateur 8.8/10 : 18.6 s Les sous-titres 'Pas' sont partiellement cachés par les personnages, ce qui nuit à la lisibilité.; 72.6 s Le personnage 'envoyee' est parfois coupé par le bord de l'image, ce qui est une récurrence à éviter.; 47.8 s tête de envoyee coupée par le bord de l'image (large); 67.8 s tête de envoyee coupée par le bord de l'image (large); 69.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 6.0/10 : 0.4 s Les personnages ont des traits trop lisses et manquent de détails pour renforcer leur expressivité.; 23.2 s Les décors ne reflètent pas assez l'ambiance d'un hall d'immeuble, ce qui pourrait être amélioré avec des détails comme des portes ou des boîtes aux lettres.; 68.8 s L'âge et l'allure des personn
+Bouches : 2 réplique(s) où un autre personnage bougeait plus que celui qui parle (10, 11) : redessinées (celui qui écoute reste calme)
 montage : 1 plans (0.2:large>pre/coupe)
 décors de saison : noel
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=polo, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  redessin partiel : 424/3619 images à redessiner (1 passage(s)), le reste repris tel quel
+studio : soir, lieux ['hall'], tenues presentateur=pull, invite=debardeur, envoyee=debardeur, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 78.7 s, 36 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
+Contrôle image : 20 défaut(s) — 24.25 s chevauchement (invite+envoyee), 24.75 s chevauchement (invite+envoyee), 25.25 s chevauchement (invite+envoyee), 25.75 s chevauchement (invite+envoyee), 26.25 s chevauchement (invite+envoyee), 26.75 s chevauchement (invite+envoyee), 27.25 s chevauchement (invite+envoyee), 27.75 s chevauchement (invite+envoyee)
+  redessin partiel : 720/4719 images à redessiner (1 passage(s)), le reste repris tel quel
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Bouches corrigées : 1 → 0 réplique(s) à revoir
+Correction des bouches non gardée (pas mieux (2 → 2))
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · synchro] ✘ bouches du bon personnage : 2 réplique(s) à revoir
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 222 mots
-  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
-  karaoké contrôlé à l'oreille : 203 mots, écart médian 0.06 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 92 %)
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
+  transcription Groq (Whisper, gratuit) : 246 mots
+  karaoké contrôlé à l'oreille : 207 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 80 %)
+  réponse coupée (limite de 2500 jetons atteinte) pour controle
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
-  [vidéo finie · voix et dessin] ✘ chaque réplique sur la bonne voix, homme / femme d'après la voix : 1 écart(s)
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 23.1 s réplique 8 « Comment il s'appelle Mathieu. » : c'est la voix
-Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
-- à 0.4 s : Le pull vert est correct mais mériterait un détail de texture ou de pli plus net.
-Remarque comprise : L'auteur indique qu'à 0.4 seconde le pull vert du présentateur manque de détail de texture ou de pli plus net.
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 1 correction(s) : costume
-Compte rendu : réplique 8 -> invite (voix) ; tenue de presentateur
-  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
-  décor semi-réaliste 0 (cadré ×1.35, pieds au sol) : [semi] small modest cozy warm living room with sofa, floor l
-  personne muette en plus non dessinée : 2 personne(s) à l'image dans l'original, 2 qui parlent
-montage : 1 plans (0.2:large>pre/coupe)
-décors de saison : noel
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=polo, invite=chemise, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 18 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  redessin partiel : 360/3619 images à redessiner (1 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✘ sauts, clignotements, personnages (2 remarque(s))
-  transcription Groq (Whisper, gratuit) : 222 mots
-  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
-  karaoké contrôlé à l'oreille : 203 mots, écart médian 0.06 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 92 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  contrôle « fidélité » : Gemini surchargé, nouvel essai dans 20 s (tour 2/3)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-Contrôle de la vidéo finie : 3 point(s) à vérifier — 0.0 s Le présentateur et l'invité sont inversés dans la descriptio ; 21.1 s saut d'image hors d'une coupe prévue ; 27.1 s saut d'image hors d'une coupe prévue
-Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.1/10 — Humoriste 8.8/10 :  | Réalisateur 7.0/10 : 0.4 s Le présentateur garde une expression neutre alors qu'il pose une question provocante. | Directeur artistique 8.0/10 : 0.4 s Le style graphique est cohérent, mais l'affiche 'Factures impayées' au fond pourrait être un peu plus lisible. | Ingénieur du son 9.8/10 :  | Spectateur TikTok 7.0/10 : 0.4 s Le début est un peu plat avant que la discussion ne s'enflamme sur le collègue.
-Compte rendu : la version corrigée n'est pas meilleure (88 → 64) : on garde la première
+  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  9 remarque(s) légère(s) gardée(s) au journal seulement : 24.2 s chevauchement (invite+envoyee) ; 24.8 s chevauchement (invite+envoyee) ; 25.2 s chevauchement (invite+envoyee) ; 25.8 s chevauchement (invite+envoyee) ; 26.2 s chevauchement (invite+envoyee) ; 26.8 s chevauchement (invite+envoyee)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 23.8 s pendant la réplique de envoyee (« Euh, ouais, désolé, c'est  ; 30.4 s pendant la réplique de envoyee (« Désolé, en tout cas, ça, o
+Compte rendu (tour 1, confiance 64/100) : corrections demandées au robot :
+- à 23.8 s : pendant la réplique de envoyee (« Euh, ouais, désolé, c'est vrai que, c'es »), c'est un autre personnage qui bouge
+- à 30.4 s : pendant la réplique de envoyee (« Désolé, en tout cas, ça, on essaiera que »), c'est un autre personnage qui bouge
+- à 49.8 s : L'expression faciale des personnages lors de 'Oui' manque de dynamisme pour marquer l'accord ou la surprise.
+- à 18.6 s : Les sous-titres 'Pas' sont partiellement cachés par les personnages, ce qui nuit à la lisibilité.
+- à 72.6 s : Le personnage 'envoyee' est parfois coupé par le bord de l'image, ce qui est une récurrence à éviter.
+- à 47.8 s : tête de envoyee coupée par le bord de l'image (large)
+- à 67.8 s : tête de envoyee coupée par le bord de l'image (large)
+- à 69.8 s : tête de envoyee coupée par le bord de l'image (large)
+- à 0.4 s : Les personnages ont des traits trop lisses et manquent de détails pour renforcer leur expressivité.
+- à 68.8 s : L'âge et l'allure des personnages ne correspondent pas toujours aux descriptions des rôles (exemple : 'envoyee' devrait avoir une allure plus mature).
+- à 24.2 s : deux personnages l'un sur l'autre (invite+envoyee)
+- à 30.8 s : deux personnages l'un sur l'autre (invite+envoyee)
+Remarque comprise : Le reviewer signale : (1) que pendant les répliques 10 et 11 c'est un autre personnage qui bouge au lieu de l'envoyee ; (2) que l'expression faciale lors de la réplique 18 manque de dynamisme ; (3) qu
+Remarque de l'auteur : 2 réplique(s) à rendre à un autre personnage, 8 correction(s) : jeu, reaction, reaction, reaction, reaction, casting, reaction, reaction
+Compte rendu : envoyee : oeuf ; jeu plus marqué à la réplique 19 ; casting de envoyee : age 45, taille 1.1, barbe moustache
+  envoyee : « oeuf » vu dans l'original mais jamais dit : reste humain
+montage : 1 plans (0.2:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['hall'], tenues presentateur=pull, invite=debardeur, envoyee=debardeur, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 78.7 s, 36 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
+Contrôle image : 20 défaut(s) — 24.25 s chevauchement (invite+envoyee), 24.75 s chevauchement (invite+envoyee), 25.25 s chevauchement (invite+envoyee), 25.75 s chevauchement (invite+envoyee), 26.25 s chevauchement (invite+envoyee), 26.75 s chevauchement (invite+envoyee), 27.25 s chevauchement (invite+envoyee), 27.75 s chevauchement (invite+envoyee)
+  image 300/4719 (4 processeurs)
+  image 600/4719
+  image 900/4719
+  image 1200/4719
+  image 1500/4719
+  image 1800/4719
+  image 2100/4719
+  image 2400/4719
+  image 2700/4719
+  image 3000/4719
+  image 3300/4719
+  image 3600/4719
+  image 3900/4719
+  image 4200/4719
+  image 4500/4719
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✘ bouches du bon personnage : 2 réplique(s) à revoir
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
+  transcription Groq (Whisper, gratuit) : 246 mots
+  karaoké contrôlé à l'oreille : 207 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 80 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  9 remarque(s) légère(s) gardée(s) au journal seulement : 24.2 s chevauchement (invite+envoyee) ; 24.8 s chevauchement (invite+envoyee) ; 25.2 s chevauchement (invite+envoyee) ; 25.8 s chevauchement (invite+envoyee) ; 26.2 s chevauchement (invite+envoyee) ; 26.8 s chevauchement (invite+envoyee)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 23.8 s pendant la réplique de envoyee (« Euh, ouais, désolé, c'est  ; 30.4 s pendant la réplique de envoyee (« Désolé, en tout cas, ça, o
+Jury : 2 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 7 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.7/10 — Humoriste 8.6/10 : 23.2 s La réaction de honte de l'envoyée (image 5) manque une exagération visuelle plus marquée pour renforcer le gag. | Réalisateur 8.8/10 : 23.2 s La tête de l'envoyée est coupée par le bord de l'image dans plusieurs plans (erreur récurrente).; 68.8 s Le changement de réaction entre les personnages à 'C'était vous' (image 13) n'est pas assez clair visuellement.; 47.8 s tête de envoyee coupée par le bord de l'image (large); 67.8 s tête de envoyee coupée par le bord de l'image (large); 69.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 6.8/10 : 0.4 s Les personnages ont des proportions incohérentes (têtes trop grosses) et des détails manquants (barbe ou absence de barbe selon les personnages).; 2.1 s Les décors (hall d'immeuble) manquent de détails pour renforcer l'ambiance (ex. : objets typiques comme une porte d'entrée ou un ascenseur
+Compte rendu corrigé : confiance 64 → 64/100, jury 8.7/10
+Compte rendu (tour 2, confiance 64/100) : corrections demandées au robot :
+- à 23.8 s : pendant la réplique de envoyee (« Euh, ouais, désolé, c'est vrai que, c'es »), c'est un autre personnage qui bouge
+- à 30.4 s : pendant la réplique de envoyee (« Désolé, en tout cas, ça, on essaiera que »), c'est un autre personnage qui bouge
+- à 23.2 s : La réaction de honte de l'envoyée (image 5) manque une exagération visuelle plus marquée pour renforcer le gag.
+- à 23.2 s : La tête de l'envoyée est coupée par le bord de l'image dans plusieurs plans (erreur récurrente).
+- à 68.8 s : Le changement de réaction entre les personnages à 'C'était vous' (image 13) n'est pas assez clair visuellement.
+- à 47.8 s : tête de envoyee coupée par le bord de l'image (large)
+- à 67.8 s : tête de envoyee coupée par le bord de l'image (large)
+- à 69.8 s : tête de envoyee coupée par le bord de l'image (large)
+- à 0.4 s : Les personnages ont des proportions incohérentes (têtes trop grosses) et des détails manquants (barbe ou absence de barbe selon les personnages).
+- à 2.1 s : Les décors (hall d'immeuble) manquent de détails pour renforcer l'ambiance (ex. : objets typiques comme une porte d'entrée ou un ascenseur).
+- à 24.2 s : deux personnages l'un sur l'autre (invite+envoyee)
+- à 30.8 s : deux personnages l'un sur l'autre (invite+envoyee)
+Remarque comprise : L'auteur veut que les répliques de l'envoyée (9 et 10) soient bien jouées par elle seule (pas un autre personnage qui bouge), que sa tête ne soit plus coupée par le bord de l'image, que les personnage
+Remarque de l'auteur : 2 réplique(s) à rendre à un autre personnage, 12 correction(s) : jeu, jeu, jeu, jeu, jeu, jeu, jeu, jeu, casting, casting, casting, lieu
+Compte rendu : envoyee : oeuf ; jeu plus marqué à la réplique 9 ; jeu plus marqué à la réplique 10 ; jeu plus marqué à la réplique 14 ; jeu plus marqué à la réplique 18 ; jeu plus marqué à la réplique 29 ; jeu plus marqué à la réplique 30 ; jeu plus marqué à la réplique 10 ; jeu plus marqué à la réplique 11
+  envoyee : « oeuf » vu dans l'original mais jamais dit : reste humain
+montage : 1 plans (0.2:large>pre/coupe)
+décors de saison : noel
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['hall'], tenues presentateur=pull, invite=debardeur, envoyee=debardeur, 0 figurant(s), ambiances ['neon', 'poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 78.7 s, 36 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
+Contrôle image : 20 défaut(s) — 24.25 s chevauchement (invite+envoyee), 24.75 s chevauchement (invite+envoyee), 25.25 s chevauchement (invite+envoyee), 25.75 s chevauchement (invite+envoyee), 26.25 s chevauchement (invite+envoyee), 26.75 s chevauchement (invite+envoyee), 27.25 s chevauchement (invite+envoyee), 27.75 s chevauchement (invite+envoyee)
+  image 300/4719 (4 processeurs)
+  image 600/4719
+  image 900/4719
+  image 1200/4719
+  image 1500/4719
+  image 1800/4719
+  image 2100/4719
+  image 2400/4719
+  image 2700/4719
+  image 3000/4719
+  image 3300/4719
+  image 3600/4719
+  image 3900/4719
+  image 4200/4719
+  image 4500/4719
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✘ bouches du bon personnage : 2 réplique(s) à revoir
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
+  transcription Groq (Whisper, gratuit) : 246 mots
+  karaoké contrôlé à l'oreille : 207 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 80 %)
+  réponse coupée (limite de 2500 jetons atteinte) pour controle
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+  9 remarque(s) légère(s) gardée(s) au journal seulement : 24.2 s chevauchement (invite+envoyee) ; 24.8 s chevauchement (invite+envoyee) ; 25.2 s chevauchement (invite+envoyee) ; 25.8 s chevauchement (invite+envoyee) ; 26.2 s chevauchement (invite+envoyee) ; 26.8 s chevauchement (invite+envoyee)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 23.8 s pendant la réplique de envoyee (« Euh, ouais, désolé, c'est  ; 30.4 s pendant la réplique de envoyee (« Désolé, en tout cas, ça, o
+Jury : 5 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.5/10 — Humoriste 10.0/10 :  | Réalisateur 4.4/10 :  | Directeur artistique 7.3/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : 
+Compte rendu : la version corrigée n'est pas meilleure (64 → 64) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×6, groq ×1, appels = {'gemini': 6, 'groq': 1}, epuisees = ['github', 'openrouter'], quota = {'groq': {'reste_jour': 26, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 25561, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 32, 'total_usd': 0.01, 'modal_mesure_usd': 0.12}
-⏱️ Temps par étape : Installation de la machine 3.3 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.1 min, Décors 0.5 min, Dessin des images 7.7 min, Contrôle qualité par le jury 0.5 min, Correction des bouches 3.6 min, Contrôle de la vidéo finie 0.8 min, Corrections du compte rendu 5.6 min
-Vidéo refaite : 2026-12-14_15h48_emission.mp4 remplace 2026-12-14_12h05_emission.mp4 dans la liste (confiance 88 → 88) ; sa place « À publier » est gardée
-Quota de l'API GitHub : 4346 appels restants
-OK : sortie/2026-12-14_15h48_emission.mp4 (61 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = mistral ×7, groq ×3, appels = {'mistral': 7, 'groq': 3}, epuisees = ['gemini', 'github', 'openrouter'], quota = {'groq': {'reste_jour': 98, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 107697, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 233, 'total_usd': 0.072, 'modal_mesure_usd': 0.24}
+⏱️ Temps par étape : Installation de la machine 2.5 min, Démarrage du robot 0.3 min, Écoute du son TikTok 2.4 min, Décors 3.9 min, Dessin des images 6.8 min, Contrôle qualité par le jury 1.3 min, Correction des bouches 5.2 min, Contrôle de la vidéo finie 1.2 min, Corrections du compte rendu 32.5 min
+Barrière de qualité : vidéo RECALÉE (rangée avec les essais, jamais sur la liste) : pendant la réplique de envoyee (« Euh, ouais, désolé, c'est vrai que, c'es »), c'est un autre personnage qui bouge ; pendant la réplique de envoyee (« Désolé, en tout cas, ça, on essaiera que »), c'est un autre personnage qui bouge
+Quota de l'API GitHub : 4317 appels restants
+OK : sortie/2026-12-14_15h17_emission.mp4 (79 s)
