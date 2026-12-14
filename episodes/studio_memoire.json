@@ -7204,37 +7204,39 @@
   "cadence": "rapide"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 63.9,
+  "duree": 60.3,
   "plans": {
-   "large": 22
+   "large": 18
   },
   "mouvements": {
-   "fixe": 22
+   "fixe": 18
   },
   "costumes": {
-   "presentateur": "chemise",
-   "invite": "pull"
+   "presentateur": "tshirt",
+   "invite": "chemise"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 8.8/10 : 27 s Manque une réaction plus forte du présentateur quand le narrateur s'enerve | Réalisateur 9.0/10 : 1 s Le plan unique est respecté mais le jeu de l'invité pourrait être plus exp",
-  "fichier": "2026-12-14_12h22_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.6/10 : 42.7 s Insister un peu plus sur l'expression stressée du personnage | Réalisateur 7.8/10 : 23.7 s Bonne visibilité des personnages sur toute la longueur | Directeur artistique 6.0/1",
+  "fichier": "2026-12-14_12h05_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
-   "grain": true,
+   "grain": false,
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  },
  {
   "moment": "jour",
@@ -7242,33 +7244,35 @@
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 69.8,
+  "duree": 53.6,
   "plans": {
-   "large": 33
+   "large": 24
   },
   "mouvements": {
-   "fixe": 33
+   "fixe": 24
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "tshirt"
+   "invite": "chemise",
+   "envoyee": "polo"
   },
   "figurants": 0,
   "ambiances": [
-   "neige"
+   "pluie",
+   "vapeur"
   ],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s Le personnage d'Eliot (jeune) a un design propre mais les proportions de tête font très cartoon, conforme au style vou",
-  "fichier": "2026-12-14_14h08_emission.mp4",
+  "controle": "Humoriste 6.8/10 : 7.2 s Il manque une réaction plus marquée du présentateur sur le 'Hein?' | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le décor de salon ne correspond pas à l'ambian",
+  "fichier": "2026-12-14_14h44_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": false,
-   "tiers": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  }
 ]
