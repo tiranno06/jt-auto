@@ -32281,7 +32281,12 @@
    "partie": false
   },
   "titre_affiche": "POV : 5 ans dans la Friendzone",
-  "fin_carte": false
+  "fin_carte": false,
+  "controle_soir": {
+   "date": "2026-12-14",
+   "problemes": 0,
+   "version": 6
+  }
  },
  {
   "date": "2026-12-14",
@@ -32436,7 +32441,12 @@
    "partie": false
   },
   "titre_affiche": "POV : Quand ton pote te balance",
-  "fin_carte": false
+  "fin_carte": false,
+  "controle_soir": {
+   "date": "2026-12-14",
+   "problemes": 0,
+   "version": 6
+  }
  },
  {
   "date": "2026-12-14",
@@ -32826,7 +32836,12 @@
    "partie": false
   },
   "titre_affiche": "POV : Les cadeaux de Noël",
-  "fin_carte": false
+  "fin_carte": false,
+  "controle_soir": {
+   "date": "2026-12-14",
+   "problemes": 0,
+   "version": 6
+  }
  },
  {
   "date": "2026-12-14",
@@ -32978,11 +32993,23 @@
     "poste": "sous-titres",
     "quoi": "sous-titre « Sabine en français et en basque, ça s'appelle Sham » mais on entend « ya sa france et les combats »",
     "grave": true
+   },
+   {
+    "t": 0.0,
+    "poste": "contrôleur du soir · fidélité à l'audio",
+    "quoi": "Le lieu indiqué dans la fiche (salon) est un salon intérieur, alors que la description de la fiche mentionne une terrasse extérieure de café dans les montagnes basques.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "lieu",
+      "valeur": "salon intérieur",
+      "raison": "Le lieu indiqué dans la fiche (salon) est un salon intérieur, alors que la description de la fiche m"
+     }
+    ]
    }
   ],
-  "confiance": 28,
+  "confiance": 22,
   "controles_sautes": [
-   "fidélité à l'audio (Gemini n'a pas répondu)",
    "qui parle d'après l'image de l'original (image illisible)"
   ],
   "equipe": "20/20 contrôles bons",
@@ -33024,7 +33051,14 @@
   },
   "titre_affiche": "POV : Les prénoms basques",
   "fin_carte": false,
-  "deuxieme_chance": "en_cours"
+  "deuxieme_chance": "en_cours",
+  "sautes_refaits": "2026-12-14",
+  "controle_soir": {
+   "date": "2026-12-14",
+   "problemes": 1,
+   "version": 6,
+   "refaite": true
+  }
  },
  {
   "date": "2026-12-14",
