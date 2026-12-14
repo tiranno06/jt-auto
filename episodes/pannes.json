@@ -11,15 +11,16 @@
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:\"Rate limit exceeded: free-models-per-day. Add N credits to unlock N free model requests per day: <lie": {
-  "n": 6,
+  "n": 7,
   "premiere": "2026-11-26",
-  "derniere": "2026-12-08",
+  "derniere": "2026-12-14",
   "exemple": "openrouter : openrouter 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai",
   "etape": "",
   "jours": {
    "2026-11-26": 3,
    "2026-12-07": 1,
-   "2026-12-08": 2
+   "2026-12-08": 2,
+   "2026-12-14": 1
   }
  },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
@@ -91,7 +92,7 @@
   }
  },
  "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)": {
-  "n": 12,
+  "n": 13,
   "premiere": "2026-12-01",
   "derniere": "2026-12-14",
   "exemple": "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)",
@@ -102,7 +103,7 @@
    "2026-12-05": 3,
    "2026-12-07": 1,
    "2026-12-08": 1,
-   "2026-12-14": 1
+   "2026-12-14": 2
   }
  },
  "erreur avalée dans cartoon.pose : ValueError «…»": {
@@ -167,6 +168,26 @@
   "etape": "fiche de tournage",
   "jours": {
    "2026-12-14": 5
+  }
+ },
+ "bloc N–N non sauvegardé (<urlopen error EOF occurred in violation of protocol (_ssl.c:N)>)": {
+  "n": 1,
+  "premiere": "2026-12-14",
+  "derniere": "2026-12-14",
+  "exemple": "bloc 0–600 non sauvegardé (<urlopen error EOF occurred in violation of protocol (_ssl.c:2428)>)",
+  "etape": "fiche de tournage",
+  "jours": {
+   "2026-12-14": 1
+  }
+ },
+ "Compte rendu : version corrigée impossible (could not convert string to float: «…») : on garde la vidéo": {
+  "n": 1,
+  "premiere": "2026-12-14",
+  "derniere": "2026-12-14",
+  "exemple": "Compte rendu : version corrigée impossible (could not convert string to float: 'enfant') : on garde la vidéo",
+  "etape": "fiche de tournage",
+  "jours": {
+   "2026-12-14": 1
   }
  }
 }
