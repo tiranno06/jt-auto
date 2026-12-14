@@ -7180,64 +7180,68 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
-  "lieux": [
-   "rue"
-  ],
-  "source": "auteur+image",
-  "duree": 64.2,
-  "plans": {
-   "large": 38
-  },
-  "mouvements": {
-   "fixe": 38
-  },
-  "costumes": {
-   "presentateur": "blouson",
-   "invite": "blouson"
-  },
-  "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.8/10 : jeu d'acteur plat | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 : haut non conforme; 0.4 s Le style des vêtements diffère de l'original | Ingénieur du son 8.0/10 :  | Specta",
-  "fichier": "2026-12-14_10h24_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
    "rue",
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 77.9,
+  "duree": 63.3,
   "plans": {
-   "large": 37
+   "large": 27
   },
   "mouvements": {
-   "fixe": 37
+   "fixe": 27
   },
   "costumes": {
-   "presentateur": "chemise",
+   "presentateur": "pull",
    "invite": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
-  "fichier": "2026-12-14_11h10_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.4/10 :  | Réalisateur 5.5/10 : 4.6 s Les sous-titres sont positionnés trop haut sur le panneau du bas et viennent directement recouvrir le visage du personnage (notamment images 3, 4, 10, ",
+  "fichier": "2026-12-14_09h42_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 60.3,
+  "plans": {
+   "large": 24
+  },
+  "mouvements": {
+   "fixe": 24
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "invite": "polo"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon"
+  ],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 15 s Léger décalage dans l'expression faciale du personnage de droite. | Directeur artistique 7.0/10 : 1 s Le design des personnages est simple mais le salon",
+  "fichier": "2026-12-14_12h06_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
@@ -7249,34 +7253,37 @@
  {
   "moment": "jour",
   "lieux": [
-   "salon"
+   "classe"
   ],
   "source": "auteur+image",
-  "duree": 63.9,
+  "duree": 52.3,
   "plans": {
-   "large": 22
+   "large": 24
   },
   "mouvements": {
-   "fixe": 22
+   "fixe": 24
   },
   "costumes": {
-   "presentateur": "chemise",
-   "invite": "pull"
+   "envoyee": "tshirt",
+   "presentateur": "tshirt",
+   "invite": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 8.8/10 : 27 s Manque une réaction plus forte du présentateur quand le narrateur s'enerve | Réalisateur 9.0/10 : 1 s Le plan unique est respecté mais le jeu de l'invité pourrait être plus exp",
-  "fichier": "2026-12-14_12h22_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.8/10 : 48.5 s La réaction du personnage en fin de vidéo pourrait être plus expressive. | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 0.4 s L'aspect de la classe est un peu trop g",
+  "fichier": "2026-12-14_13h18_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": true,
-   "tiers": false,
+   "vertige": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
  }
 ]
