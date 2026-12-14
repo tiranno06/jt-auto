@@ -7094,64 +7094,68 @@
   "cadence": "normal"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "rue"
+   "rue",
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 64.2,
+  "duree": 63.3,
   "plans": {
-   "large": 38
+   "large": 27
   },
   "mouvements": {
-   "fixe": 38
+   "fixe": 27
   },
   "costumes": {
-   "presentateur": "blouson",
-   "invite": "blouson"
+   "presentateur": "pull",
+   "invite": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.8/10 : jeu d'acteur plat | Réalisateur 8.0/10 :  | Directeur artistique 7.0/10 : haut non conforme; 0.4 s Le style des vêtements diffère de l'original | Ingénieur du son 8.0/10 :  | Specta",
-  "fichier": "2026-12-14_10h24_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.4/10 :  | Réalisateur 5.5/10 : 4.6 s Les sous-titres sont positionnés trop haut sur le panneau du bas et viennent directement recouvrir le visage du personnage (notamment images 3, 4, 10, ",
+  "fichier": "2026-12-14_09h42_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
    "tiers": false,
    "etalonnage": true,
    "profondeur": false,
-   "grain": false,
-   "reflets": false,
+   "grain": true,
+   "reflets": true,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  },
  {
   "moment": "jour",
   "lieux": [
-   "rue",
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 77.9,
+  "duree": 60.3,
   "plans": {
-   "large": 37
+   "large": 24
   },
   "mouvements": {
-   "fixe": 37
+   "fixe": 24
   },
   "costumes": {
    "presentateur": "chemise",
-   "invite": "tshirt"
+   "invite": "polo"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
-  "fichier": "2026-12-14_11h10_emission.mp4",
+  "ambiances": [
+   "neon"
+  ],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 15 s Léger décalage dans l'expression faciale du personnage de droite. | Directeur artistique 7.0/10 : 1 s Le design des personnages est simple mais le salon",
+  "fichier": "2026-12-14_12h06_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": true,
-   "tiers": true,
+   "vertige": false,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
@@ -7161,12 +7165,12 @@
   "cadence": "rapide"
  },
  {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 60.3,
+  "duree": 58.5,
   "plans": {
    "large": 18
   },
@@ -7175,91 +7179,18 @@
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "chemise"
+   "invite": "maillot"
   },
   "figurants": 0,
   "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 7.6/10 : 42.7 s Insister un peu plus sur l'expression stressée du personnage | Réalisateur 7.8/10 : 23.7 s Bonne visibilité des personnages sur toute la longueur | Directeur artistique 6.0/1",
-  "fichier": "2026-12-14_12h05_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 53.6,
-  "plans": {
-   "large": 24
-  },
-  "mouvements": {
-   "fixe": 24
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "invite": "chemise",
-   "envoyee": "polo"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "pluie",
    "vapeur"
   ],
-  "controle": "Humoriste 6.8/10 : 7.2 s Il manque une réaction plus marquée du présentateur sur le 'Hein?' | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s Le décor de salon ne correspond pas à l'ambian",
-  "fichier": "2026-12-14_14h44_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "salon"
-  ],
-  "source": "auteur+image",
-  "duree": 55.9,
-  "plans": {
-   "large": 25
-  },
-  "mouvements": {
-   "fixe": 25
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "invite": "polo"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "pluie",
-   "poussiere"
-  ],
-  "controle": "Humoriste 7.8/10 : 21.1 s Manque une réaction plus marquée du présentateur sur le prénom Raymond. | Réalisateur 7.0/10 : 1 s Décor trop neutre par rapport à l'ambiance terrasse de l'original. | Direct",
-  "fichier": "2026-12-14_16h27_emission.mp4",
+  "controle": "Humoriste 6.0/10 : 11.8 s L'écouteur pourrait réagir de manière plus intense quand on parle de crimes sans témoins. | Réalisateur 7.0/10 : 3.8 s Petite latence dans la synchronisation du regard de l'i",
+  "fichier": "2026-12-14_13h15_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": false,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
@@ -7267,5 +7198,78 @@
    "son": true
   },
   "cadence": "normal"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "hall"
+  ],
+  "source": "auteur+image",
+  "duree": 78.7,
+  "plans": {
+   "large": 36
+  },
+  "mouvements": {
+   "fixe": 36
+  },
+  "costumes": {
+   "presentateur": "pull",
+   "invite": "debardeur",
+   "envoyee": "debardeur"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 : 49.8 s L'expression faciale des personnages lors de 'Oui' manque de dynamisme pour marquer l'accord ou la surprise. | Réalisateur 8.8/10 : 18.6 s Les sous-titres 'Pas' sont partiell",
+  "fichier": "2026-12-14_15h17_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 53.3,
+  "plans": {
+   "large": 15
+  },
+  "mouvements": {
+   "fixe": 15
+  },
+  "costumes": {
+   "presentateur": "tshirt",
+   "invite": "chemise"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 7.6/10 :  | Réalisateur 7.8/10 : 39.2 s manque de dynamisme dans la pose sur 'Expulsion' | Directeur artistique 7.0/10 : ajuster le look pour mieux coller à l'ambiance originale; 0.4 s le dé",
+  "fichier": "2026-12-14_16h15_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
  }
 ]

@@ -11,7 +11,7 @@
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:\"Rate limit exceeded: free-models-per-day. Add N credits to unlock N free model requests per day: <lie": {
-  "n": 10,
+  "n": 11,
   "premiere": "2026-11-26",
   "derniere": "2026-12-14",
   "exemple": "openrouter : openrouter 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai",
@@ -20,7 +20,7 @@
    "2026-11-26": 3,
    "2026-12-07": 1,
    "2026-12-08": 2,
-   "2026-12-14": 4
+   "2026-12-14": 5
   }
  },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
@@ -56,15 +56,16 @@
   }
  },
  "contrôles qui n«…»audio (Gemini n'a pas répondu) (note de confiance plafonnée)": {
-  "n": 8,
+  "n": 9,
   "premiere": "2026-11-28",
-  "derniere": "2026-12-08",
+  "derniere": "2026-12-14",
   "exemple": "contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu) (note de confiance plafonnée)",
   "etape": "fiche de tournage",
   "jours": {
    "2026-11-28": 1,
    "2026-12-02": 1,
-   "2026-12-08": 6
+   "2026-12-08": 6,
+   "2026-12-14": 1
   }
  },
  "OpenCV(N.N) <chemin>:N: error: (-N:Assertion failed) number < max_number in function «…»": {
@@ -151,13 +152,14 @@
   }
  },
  "fiche de tournage impossible («…») : mise en scène habituelle": {
-  "n": 1,
+  "n": 2,
   "premiere": "2026-12-08",
-  "derniere": "2026-12-08",
+  "derniere": "2026-12-14",
   "exemple": "fiche de tournage impossible ('lieu_precis') : mise en scène habituelle",
   "etape": "casting voix",
   "jours": {
-   "2026-12-08": 1
+   "2026-12-08": 1,
+   "2026-12-14": 1
   }
  },
  "Gemini n'a pas pu écouter ()": {
