@@ -750,7 +750,12 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                 import croquis as CQ
                 for sc_ in list(decors):
                     d_ = decors[sc_]
-                    if sc_ in SEMI_: continue                              # décor semi-réaliste (réglage STYLE_DECOR) : la peinture reste telle quelle
+                    if sc_ in SEMI_:                                       # décor semi-réaliste (réglage STYLE_DECOR) : la peinture reste telle quelle,
+                        if d_ is not None and getattr(d_, "ndim", 0) == 3 and os.environ.get("UNITE_PAPIER", "1") != "0":   # P13 : juste le
+                            pa_ = CQ.papier(d_.shape[1], d_.shape[0], 40 + sc_).astype(np.float32)                         # grain du papier
+                            k_ = pa_ / max(1.0, float(pa_.mean()))                 # des personnages, très léger (12 %), sans rien dessiner
+                            decors[sc_] = np.clip(d_[..., :3].astype(np.float32) * (0.88 + 0.12 * k_), 0, 255).astype(np.uint8)
+                        continue
                     if d_ is not None and getattr(d_, "ndim", 0) == 3:
                         decors[sc_] = CQ.croquifier(d_[..., :3], CQ.papier(d_.shape[1], d_.shape[0], 40 + sc_), graine=sc_)
                 for sc_ in list(AVANT):
@@ -1766,7 +1771,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         la télé) et liseré de lumière du côté de la source (ils sont DANS le décor, pas collés dessus). Image toujours nette."""
         if sc not in AMB:
             moy = fond.reshape(-1, 3).astype(np.float32).mean(0); amb = moy / max(1.0, float(moy.mean()))
-            AMB[sc] = (np.clip(1 + 0.20 * (amb - 1), 0.86, 1.12).astype(np.float32),
+            f_amb = 0.32 if (sc in SEMI_ and os.environ.get("UNITE_LUMIERE", "1") != "0") else 0.20   # P13 : sur une peinture, les
+            AMB[sc] = (np.clip(1 + f_amb * (amb - 1), *((0.84, 1.14) if f_amb > 0.2 else (0.86, 1.12))).astype(np.float32),                  # personnages prennent plus sa lumière
                        np.clip(np.array([255, 236, 200], np.float32) * (0.9 if (B or {}).get("moment") in ("soir", "nuit") else 0.6), 0, 255))
         teinte, c_lis = AMB[sc]
         d_ = cv2.absdiff(img, avant); m = (d_[..., 0] | d_[..., 1] | d_[..., 2]) > 0   # vitesse : sans np.any sur toute l'image
