@@ -108,6 +108,9 @@ Dis-moi :
 - "phrases" : pour CHAQUE numéro de phrase, la lettre du personnage qui la DIT (celui dont la bouche bouge à ce moment, ou que
   l'on voit parler ; dans un dessin animé, le personnage dont la bouche est animée), et "sur" de 0 à 1 (ta certitude) ;
 - "lieu" : un mot parmi {lieux} ;
+- "format" : un mot parmi dialogue (des personnes se parlent, ensemble), monologue (une seule personne à l'image parle face caméra,
+  les autres voix éventuelles sont hors champ), acteur_unique (une même personne joue plusieurs rôles), micro_trottoir (quelqu'un
+  interroge plusieurs passants l'un après l'autre), appel (téléphone / visio), groupe (3 personnes ou plus ensemble) ;
 - "appel" : true si les personnages qui se parlent ne sont PAS au même endroit (téléphone, visio, message vocal : chacun filmé dans
   un lieu différent), false s'ils sont ensemble ;
 - "gag_visuel" : ce qu'on VOIT qui fait rire ou qui compte pour l'histoire et qui CHANGE pendant la vidéo (un vêtement qu'on enfile,
@@ -116,7 +119,7 @@ Dis-moi :
   (liste vide s'il n'y a rien) ;
 - "resume" : l'histoire en 2 phrases (qui fait quoi, la chute).
 Réponds UNIQUEMENT en JSON : {{"personnages": [{{"id": "A", "description": "...", "cote": "...", "espece": "...", "visible": true}}], "meme_interprete": false,
-"phrases": [{{"n": 0, "qui": "A", "sur": 0.9}}], "lieu": "...", "appel": false, "gag_visuel": [], "resume": "..."}}"""
+"phrases": [{{"n": 0, "qui": "A", "sur": 0.9}}], "lieu": "...", "format": "dialogue", "appel": false, "gag_visuel": [], "resume": "..."}}"""
 
 
 def analyser(chemin, mots, ph):

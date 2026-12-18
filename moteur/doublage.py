@@ -899,6 +899,8 @@ def preparer(url):
     except Exception as e: journal(f"  attribution par les noms écrits impossible ({str(e)[:120]})")
     try: fantomes(sk, journal)                                             # personnage d'une seule réplique écho (24 nov.)
     except Exception as e: journal(f"  personnages fantômes non vérifiés ({str(e)[:120]})")
+    try: __import__("formats").appliquer(sk, journal=journal)              # type de scène : monologue, micro-trottoir… (18 déc., P5)
+    except Exception as e: journal(f"  format de la vidéo non appliqué ({str(e)[:120]})")
     # voix de chaque réplique (pour les bouches) et instants des mots, relatifs au début de la réplique
     audios, mots = [], []
     for s in segs:

@@ -656,6 +656,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     SILENCES = []                                                          # (rendu simple, sans bible : défini quand même ; audit du 22/11 :
                                                                            #  « SILENCES » non défini faisait planter le rendu de secours)
     SEMI_ = set(sk.get("_decors_semi") or []) & set(decors)               # scènes au décor semi-réaliste (peinture, pieds calés au sol)
+    PASSANTS = []
     AVANT, INFOS = {}, {}; FICHES = None; DECOUPE = []; ERREURS_ANIM = []; SC_COURANT = [0]; TETES_Y = {}; TETES_R = {}; TETES_X = {}
     PROF = {}                                                              # décors IA : profondeur (le premier plan glisse plus vite que le fond)
     if B and PARALLAXE:
@@ -710,6 +711,18 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             for q_ in ph: q_["plan"], q_["mouvement"] = "large", "fixe"
         if DECOUPE: print(f"montage : {len(DECOUPE)} plans (" + " ".join(f"{x['t0']:.1f}:{x['plan']}>{x['cible'][:3]}/{x['passage']}" for x in DECOUPE) + ")", flush=True)
         FICHES = B.get("fiches") if HUMAINS else None
+        MT = sk.get("_micro_trottoir") if isinstance(sk.get("_micro_trottoir"), dict) else None   # micro-trottoir (18 décembre, P5)
+        if MT and FICHES and MT.get("role") in FICHES:
+            try:
+                import formats as FO_, locuteurs as LO_
+                hz_ = {}
+                for i_, r_ in enumerate(reps):
+                    if r_.get("_passant") is None or i_ >= len(audios) or audios[i_] is None: continue
+                    t_, f_ = LO_.f0_trames(np.asarray(audios[i_], np.float32), SR); k_ = LO_.parle(f_)
+                    if k_.sum() > 10: hz_.setdefault(r_["_passant"], []).extend(f_[k_].tolist())
+                PASSANTS[:] = FO_.variantes(FICHES[MT["role"]], B["costumes"].get(MT["role"]), sk, {k: float(np.median(v)) for k, v in hz_.items()})
+                print(f"micro-trottoir : {len(PASSANTS)} passants dessinés l'un après l'autre", flush=True)
+            except Exception as e_: print(f"micro-trottoir : passants non préparés ({str(e_)[:100]})", flush=True)
         for sc_ in places:
             lieu = B["lieux"][min(sc_, len(B["lieux"]) - 1)]
             if DOUB: B["son_tiktok"] = True                                # (panneaux de la fiche seulement, 18 décembre)
@@ -1065,7 +1078,11 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         yeux, sour, forme, bg, bd, eff, roug, trem = STYLE.get(emo, STYLE["neutre"])
         p.update(yeux=yeux, sourcils=sour, forme=forme, effets=eff, rougeur=roug, tremble=trem, joues=emo in ("rire", "joie"), emo=emo)
         if B:                                                              # rendu détaillé : costume, lumière, visage, mains
-            p.update(costume=GAG.costume_au(B["costumes"].get(role), sk.get("_gag_visuel"), role, tm), reflets=True, lumiere=B["lumiere"], ombre=B["ombre"], mains=True,
+            if PASSANTS and role == (sk.get("_micro_trottoir") or {}).get("role"):   # micro-trottoir : le passant de ce moment-là
+                k_p = next((reps[z_["i"]].get("_passant") for z_ in reversed(ph) if z_["p"] == role and z_["deb"] - 0.3 <= tm and reps[z_["i"]].get("_passant") is not None), 0) or 0
+                p["_fiche"], c_p = PASSANTS[min(k_p, len(PASSANTS) - 1)]
+            else: c_p = None
+            p.update(costume=c_p or GAG.costume_au(B["costumes"].get(role), sk.get("_gag_visuel"), role, tm), reflets=True, lumiere=B["lumiere"], ombre=B["ombre"], mains=True,
                      balance=0.7 * math.sin(tm * 2.3 + len(role)) + (0.5 * math.sin(tm * 9) if emo in ("rire", "joie", "cri") else 0))
             p.update(DETAILS_EMO.get(emo, {})); p.update(EXPRESSIF.get(emo, {}))
             if p.get("penche"):                                            # on se penche vers l'autre (ou on recule, si négatif)
@@ -1440,7 +1457,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
 
     def dessine(img, role, p):
         """Personnage du rôle : humain adulte (fiche du casting) ou marionnette."""
-        if FICHES and role in FICHES: return HU.dessiner(img, FICHES[role], p)
+        if FICHES and role in FICHES: return HU.dessiner(img, p.get("_fiche") or FICHES[role], p)
         return M.dessiner(img, M.ROLES.get(role, "bonnet"), p)
 
     def ecoutant(q):
