@@ -745,17 +745,21 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                         decors[sc_] = saisons.decorer(decors[sc_], B["lieux"][min(sc_, len(B["lieux"]) - 1)], INFOS.get(sc_), B.get("moment", "jour"))
                 print(f"décors de saison : {saisons.saison()}", flush=True)
         except Exception as e: print(f"décors de saison impossibles ({str(e)[:100]})", flush=True)
+        if CROQUIS and SEMI_ and os.environ.get("UNITE_PAPIER", "0") == "1":   # P13, À L'ESSAI seulement (la peinture reste telle quelle par
+            try:                                                           # défaut, choix de l'auteur du 1er novembre) : grain du papier
+                import croquis as CQ                                       # des personnages à 12 %, rien de dessiné
+                for sc_ in SEMI_:
+                    d_ = decors.get(sc_)
+                    if d_ is not None and getattr(d_, "ndim", 0) == 3:
+                        pa_ = CQ.papier(d_.shape[1], d_.shape[0], 40 + sc_).astype(np.float32); k_ = pa_ / max(1.0, float(pa_.mean()))
+                        decors[sc_] = np.clip(d_[..., :3].astype(np.float32) * (0.88 + 0.12 * k_), 0, 255).astype(np.uint8)
+            except Exception as _e: __import__("pannes").avale(_e)
         if CROQUIS and os.environ.get("DECOR_CROQUIS", "1") != "0":       # style croquis : décors (dessinés ou IA) en encre + aquarelle sur papier
             try:
                 import croquis as CQ
                 for sc_ in list(decors):
                     d_ = decors[sc_]
-                    if sc_ in SEMI_:                                       # décor semi-réaliste (réglage STYLE_DECOR) : la peinture reste telle quelle,
-                        if d_ is not None and getattr(d_, "ndim", 0) == 3 and os.environ.get("UNITE_PAPIER", "1") != "0":   # P13 : juste le
-                            pa_ = CQ.papier(d_.shape[1], d_.shape[0], 40 + sc_).astype(np.float32)                         # grain du papier
-                            k_ = pa_ / max(1.0, float(pa_.mean()))                 # des personnages, très léger (12 %), sans rien dessiner
-                            decors[sc_] = np.clip(d_[..., :3].astype(np.float32) * (0.88 + 0.12 * k_), 0, 255).astype(np.uint8)
-                        continue
+                    if sc_ in SEMI_: continue                              # décor semi-réaliste (réglage STYLE_DECOR) : la peinture reste telle quelle
                     if d_ is not None and getattr(d_, "ndim", 0) == 3:
                         decors[sc_] = CQ.croquifier(d_[..., :3], CQ.papier(d_.shape[1], d_.shape[0], 40 + sc_), graine=sc_)
                 for sc_ in list(AVANT):
