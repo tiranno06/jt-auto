@@ -261,7 +261,7 @@ def nettoyer(f, sk):
     def mot(v, autorises, defaut=""):
         v = _nu(v).strip().replace(" ", "_").replace("-", "_")
         return v if v in autorises else defaut
-    out = {"lieu": mot(f.get("lieu"), DD.LIEUX), "lieu_precis": _anglais(f.get("lieu_precis")), "interieur": bool(f.get("interieur", True)),
+    out = {"lieu": mot(f.get("lieu"), DD.LIEUX) or (lieu_connu(f.get("lieu")) or ""), "lieu_precis": _anglais(f.get("lieu_precis")), "interieur": bool(f.get("interieur", True)),
            "moment": mot(f.get("moment"), studio.MOMENTS), "meteo": mot(f.get("meteo"), METEOS), "occasion": _nu(f.get("occasion"))[:30],
            "ambiance": mot(f.get("ambiance"), AMBIANCES), "niveau": mot(f.get("niveau"), NIVEAUX),
            "details": [d for d in (_anglais(x) for x in (f.get("details") or [])[:6] if isinstance(x, str)) if d][:5],
@@ -489,7 +489,7 @@ def controle_image(F, sk):
     V = ((sk.get("doublage") or {}).get("visuel")) or {}
     import decor_dessin as DD
     l_vu = ((sk.get("doublage") or {}).get("lieu_ia") or None)            # ce que Gemini a vu dans CET original (pas le dernier son écouté)
-    l_vu = l_vu if l_vu in DD.LIEUX else None
+    l_vu = lieu_connu(l_vu)                                                # (18 décembre, P7 : « terrasse » vue -> salon par défaut)
     if l_vu and F.get("lieu") != l_vu and F.get("source") != "video" and not F.get("_lieu_dit"):
         cor.append(f"lieu : {F.get('lieu')} -> {l_vu} (vu dans la vidéo d'origine)"); F["lieu"] = l_vu
     if V.get("moment") in ("matin", "jour", "soir", "nuit") and F.get("source") != "video" and F.get("moment") != V["moment"] and not F.get("_moment_dit"):
@@ -750,6 +750,25 @@ def choisir_decor(images, F):
     if ch is not None and not 0 <= ch < len(images): ch = None
     zo = {k: _boite(r.get(k)) for k in ("fenetre", "tele", "panneau")}
     return ch, {k: v for k, v in zo.items() if v}
+
+
+ALIAS_LIEUX = {"terrasse": "rue", "terrasse de cafe": "rue", "exterieur": "rue", "dehors": "rue", "fete": "rue", "festival": "concert",
+               "fete de village": "rue", "marche": "rue", "cafe": "bar", "maison": "salon", "appartement": "salon", "appart": "salon",
+               "ecole": "classe", "college": "classe", "lycee": "classe", "salle de classe": "classe", "entreprise": "bureau",
+               "travail": "bureau", "open space": "bureau", "supermarche": "magasin", "boutique": "magasin", "hopital": "hopital",
+               "chez les grands-parents": "salon", "couloir": "hall", "entree": "hall", "escalier": "hall", "rue pietonne": "rue",
+               "trottoir": "rue", "route": "rue", "parking": "parking", "voiture": "voiture", "car": "voiture"}
+
+
+def lieu_connu(l):
+    """Lieu du catalogue pour un nom de lieu donné par Gemini qui n'y est pas (« terrasse », « fête », « école ») : alias, puis les
+    règles de mots (decor_dessin.lieu_de) ; None si rien ne correspond. Audit du 18 décembre (P7)."""
+    import decor_dessin as DD, unicodedata
+    if not l: return None
+    if l in DD.LIEUX: return l
+    n = unicodedata.normalize("NFKD", str(l).lower()).encode("ascii", "ignore").decode().strip()
+    x = ALIAS_LIEUX.get(n) or DD.lieu_de(str(l), None)
+    return x if x in DD.LIEUX else None
 
 
 def decor_convient(image, F):

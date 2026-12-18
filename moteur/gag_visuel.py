@@ -15,14 +15,16 @@ HAUTS_MOTS = [(r"maillot", "maillot"), (r"d[ée]bardeur", "debardeur"), (r"t-?sh
               (r"sweat|capuche|hoodie", "capuche"), (r"pull", "pull"), (r"doudoune", "doudoune"), (r"blouson|veste en cuir", "blouson"),
               (r"veste en jean", "veste_jean"), (r"costume|veste de costume", "costume"), (r"tablier", "tablier"), (r"robe", "robe"),
               (r"pyjama", "pyjama"), (r"survêtement|survetement", "survetement"), (r"polo", "polo"), (r"gilet", "gilet"), (r"uniforme", "uniforme")]
-OBJETS_MOTS = [(r"t[ée]l[ée]phone|portable|smartphone", "telephone"), (r"\bverre\b", "verre"), (r"tasse|caf[ée]", "cafe"), (r"livre", "livre"),
+OBJETS_MOTS = [(r"scrabble|jeu de soci[ée]t[ée]|plateau de jeu|monopoly|[ée]checs", "jeu_societe"), (r"assiette", "assiette"),
+               (r"t[ée]l[ée]phone|portable|smartphone", "telephone"), (r"\bverre\b", "verre"), (r"tasse|caf[ée]", "cafe"), (r"livre", "livre"),
                (r"cl[ée]s?\b", "cles"), (r"bouteille|canette|bi[èe]re", "bouteille"), (r"billet|argent|liasse", "billet"),
                (r"portefeuille", "portefeuille"), (r"\bmicro\b", "micro"), (r"parapluie", "parapluie"), (r"t[ée]l[ée]commande", "telecommande"),
                (r"fleur|bouquet|rose", "fleur"), (r"cadeau|paquet", "cadeau"), (r"pizza", "pizza"), (r"croissant", "croissant"),
                (r"tablette|ipad", "tablette"), (r"lettre|enveloppe", "lettre"), (r"journal", "journal"), (r"stylo", "stylo"),
                (r"valise", "valise"), (r"porte-?bloc|classeur|dossier", "porte_bloc"), (r"po[êe]le", "poele"), (r"plateau", "plateau"),
                (r"ordinateur|laptop", "ordinateur"), (r"colis|carton", "colis"), (r"ciseaux", "ciseaux"), (r"sac à main", "sac_main"),
-               (r"carte", "carte"), (r"facture|ticket", "facture"), (r"guitare", "guitare")]
+               (r"carte", "carte"), (r"facture|ticket", "facture"), (r"guitare", "guitare"),
+               (r"assiette|plat\b", "assiette"), (r"scrabble|jeu de soci[ée]t[ée]|plateau de jeu|monopoly|[ée]checs|cartes? à jouer", "jeu_societe")]
 
 
 def _roles_des_lettres(V, reps):
@@ -83,7 +85,8 @@ def preparer(sk, V=None, journal=print):
         if not cand:
             cand = [i for i, r in enumerate(reps) if r.get("p") == e["role"] and r.get("_deb") is not None and float(r["_deb"]) >= e["t"]][:1]
         for i in cand[:1]:
-            if not reps[i].get("objet"): reps[i]["objet"] = e["objet"]; reps[i].setdefault("action", "montrer"); n_obj += 1
+            if not reps[i].get("objet") or not reps[i].get("_objet_gag"):
+                reps[i]["objet"] = e["objet"]; reps[i]["_objet_gag"] = True; reps[i].setdefault("action", "montrer"); n_obj += 1
     journal("  gag visuel (vu par Gemini) : " + " ; ".join(f"{e['t']:.0f} s {e['role']} : {e['texte']}" for e in out[:6])
             + (f" ({n_obj} objet(s) donné(s) aux répliques)" if n_obj else ""))
     return len(out)

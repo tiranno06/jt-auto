@@ -397,3 +397,59 @@ def reponses_doubleur(sk, B=None):
         B.note("casting voix", "réponses courtes du dialogue (même doubleur pour tous)", True,
                f"{len(chang)} réponse(s) rendue(s) à l'autre personnage (corrigé)")
     return len(chang)
+
+
+# ------------------------------------------------------------------ P8 (audit du 18 décembre) : certitude de chaque réplique
+SEUIL_DOUTE = 50
+
+
+def certitudes(sk, empreintes=None):
+    """Certitude (0-100) que chaque réplique est dite par le bon personnage, d'après les témoins déjà calculés : choix de l'auteur 100 ;
+    hauteur de la voix confirmée +35 ; image de l'original d'accord +25 / contre −30 (vue fiable seulement) ; empreinte vocale nettement
+    plus proche de son personnage +20 / de l'autre −25 ; voix trop proches (même comédien) : départ à 40 au lieu de 55.
+    Rangée dans r["_certitude"]. Renvoie la liste des n° de répliques sous SEUIL_DOUTE. CERTITUDE=0 pour couper."""
+    if not _actif("CERTITUDE"): return []
+    reps = sk.get("repliques") or []
+    roles = _dessines(reps)
+    if len(roles) < 2: return []
+    D = sk.get("doublage") if isinstance(sk.get("doublage"), dict) else {}
+    ress = D.get("ressemblance")
+    VI = {}
+    try:
+        import verif_finale as VF
+        if D.get("vue") and VF.vue_fiable(sk): VI = votes_image(reps, D["vue"], carte_image(reps, D["vue"], roles))
+    except Exception as e: __import__("pannes").avale(e)
+    E = {i: e for i, e in (empreintes or {}).items() if e is not None}
+    cen = {ro: _centre([E[j] for j in E if reps[j].get("p") == ro]) for ro in roles[:2]} if E else {}
+    doutes = []
+    for i, r in enumerate(reps):
+        if r.get("p") in (None, "narrateur") or r.get("_hors_champ"): continue
+        if r.get("_auteur"): r["_certitude"] = 100; continue
+        c = 40 if (ress is not None and ress > 0.7) else 55
+        if r.get("_hauteur_ok"): c += 35
+        v = VI.get(i) or {}
+        if v:
+            a_, b_ = v.get(r["p"], 0.0), sum(x for k, x in v.items() if k != r["p"])
+            if a_ > 1.5 * b_: c += 25
+            elif b_ > 1.5 * a_: c -= 30
+        if i in E and len(cen) == 2 and all(x is not None for x in cen.values()) and r["p"] in cen:
+            autre = next(ro for ro in cen if ro != r["p"])
+            d = float(np.dot(E[i], cen[r["p"]]) - np.dot(E[i], cen[autre]))
+            if d > 0.08: c += 20
+            elif d < -0.05: c -= 25
+        r["_certitude"] = int(max(0, min(100, c)))
+        if r["_certitude"] < SEUIL_DOUTE: doutes.append(i)
+    if doutes: journal(f"  [équipe · casting voix] certitude basse (< {SEUIL_DOUTE}) sur {len(doutes)} réplique(s) : " + ", ".join(str(i + 1) for i in doutes[:12]))
+    return doutes
+
+
+def prudence(sk):
+    """Réplique douteuse : le personnage le plus probable parle, mais sans geste fort, sans viser l'autre, sans signe d'émotion
+    (pas de mise en scène trompeuse). Renvoie le nombre de répliques adoucies."""
+    if not _actif("CERTITUDE"): return 0
+    n = 0
+    for r in sk.get("repliques") or []:
+        if r.get("_certitude") is not None and r["_certitude"] < SEUIL_DOUTE and not r.get("_auteur"):
+            for k in ("_geste", "_cible", "signe", "_signe", "geste_duo"): r.pop(k, None)
+            r["_prudent"] = True; n += 1
+    return n

@@ -82,6 +82,25 @@ def expression(p):
     return e
 
 
+def traits(F):
+    """P10 (audit du 18 décembre 2026) : traits du visage propres à chaque personnage (nez, sourcils, yeux, bouche, taches de
+    rousseur, grain de beauté ; les rides des seniors existaient déjà), tirés de sa fiche : le même personnage garde toujours le même visage, deux
+    personnages se distinguent au premier coup d'œil. TRAITS=0 pour couper (visage commun d'avant)."""
+    import hashlib, os
+    if os.environ.get("TRAITS", "1") == "0" or not F: return {}
+    if isinstance(F.get("traits"), dict): return dict(F["traits"])
+    cle = "|".join(str(F.get(k)) for k in ("genre", "age", "cheveux", "c_cheveux", "taille", "silhouette"))
+    h = int(hashlib.md5(cle.encode()).hexdigest()[:8], 16)
+    age = int(F.get("age") or 30)
+    t = {"nez": ("c", "rond", "long", "retrousse")[h % 4], "sourcils": (0.85, 1.0, 1.35)[(h >> 3) % 3],
+         "yeux": (0.92, 1.0, 1.08)[(h >> 5) % 3], "ecart": (0.39, 0.42, 0.45)[(h >> 7) % 3], "bouche": (0.9, 1.0, 1.12)[(h >> 9) % 3],
+         "graine": h % 1000}
+    if F.get("genre") == "f": t["sourcils"] = min(t["sourcils"], 1.0)
+    if age < 30 and (h >> 11) % 4 == 0: t["rousseur"] = True
+    if (h >> 13) % 5 == 0: t["grain"] = True
+    return t
+
+
 def _fx(p, e):
     fx = {"regard": tuple(p["regard"]) if p.get("regard") is not None and any(p["regard"]) else None}
     if p.get("yeux") == "roule": fx["regard"] = (0.0, -0.85)
@@ -183,7 +202,7 @@ def dessiner(img, F, p):
                taille="grand" if G else "chibi", graine=int(F.get("age", 30)) + len(str(F.get("cheveux"))),
                haut=T["haut"], c_haut=T["c_haut"], bas=T["bas"], c_bas=T["c_bas"], chaussures=T["chaussures"], cheveux=T["cheveux"],
                rayures=T["rayures"], teint=peau, profil=float(p.get("tq") or 0.0) * 0.6, extras=T["extras"], chapeau=T["chapeau"],
-               ouv=ouv if ouv > 0.04 else None, cligne=min(1.0, cl), penche=g["penche"], fx=_fx(p, e), ecrase=g["ecrase"],
+               ouv=ouv if ouv > 0.04 else None, cligne=min(1.0, cl), penche=g["penche"], fx=dict(_fx(p, e), traits=traits(F)), ecrase=g["ecrase"],
                c_mains=T["c_mains"], montre=T["montre"], formes=(p.get("doigts_g"), p.get("doigts_d")))
     try: details(zone, g, p, T, dec)                                     # état de la tenue, signes d'émotion, écran, vapeur (20 novembre)
     except Exception as _e: __import__("pannes").avale(_e)

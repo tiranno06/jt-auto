@@ -67,7 +67,24 @@ def _id(url):
 # Version de l'écoute (casting des voix, hauteur, image…) : à augmenter à CHAQUE amélioration de l'écoute. Un son de la réserve écouté
 # par une version plus ancienne est jeté et réécouté (audit du 24 novembre 2026 : la série du soir avait pris 8 sons écoutés AVANT les
 # corrections de la veille, qui n'avaient donc presque servi à rien).
-VERSION_ECOUTE = 5
+# (18 décembre, P4 : le 11 décembre la version n'avait pas été augmentée et la réserve a servi des écoutes d'avant la correction)
+# -> la version est maintenant l'EMPREINTE des fichiers qui font l'écoute : tout changement de l'un d'eux jette les vieilles écoutes.
+FICHIERS_ECOUTE = ("doublage.py", "equipe.py", "locuteurs.py", "attribution.py", "video_ia.py", "ecoute.py", "fiche_tournage.py",
+                   "qui_parle_lasd.py", "visages.py", "regard.py", "personnes_vues.py", "ocr.py", "objets_vus.py", "gag_visuel.py",
+                   "studio.py")
+
+
+def version_ecoute():
+    import hashlib
+    h = hashlib.sha1()
+    for n in FICHIERS_ECOUTE:
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), "rb") as f_: h.update(f_.read())
+        except OSError: h.update(n.encode())
+    return int(h.hexdigest()[:7], 16)
+
+
+VERSION_ECOUTE = version_ecoute()
 
 
 def stock(rel=None):
@@ -162,6 +179,27 @@ def prendre(historique, journal=print):
     return None
 
 
+def preparer_mise_en_scene(sk, journal=print):
+    """Audit du 18 décembre (P3) : la fiche de tournage (et les expressions des dessins animés) étaient demandées à Gemini au moment de
+    fabriquer, quand 2 vidéos et la réserve tournent en même temps : « 429 trop de demandes » partout, fiche faite sans image (lieu
+    faux, gag oublié). Elles sont maintenant faites ICI, dans la réserve, la nuit, un son à la fois ; la fabrication les reprend telles
+    quelles (et ne les redemande que si Gemini n'avait pas pu regarder l'original). FICHE_RESERVE=0 pour couper."""
+    if os.environ.get("FICHE_RESERVE", "1") == "0" or not isinstance(sk, dict): return
+    D = sk.get("doublage") or {}
+    try:
+        import fiche_tournage, equipe as EQ
+        if not sk.get("_fiche"):
+            B_f = EQ.Bulletin(); B_f.lignes = sk.setdefault("equipe", [])
+            if fiche_tournage.faire(sk, D.get("video_origine") or "", None, 22050, None, B_f): fiche_tournage.appliquer(sk)
+            journal(f"  fiche de tournage préparée dans la réserve ({(sk.get('_fiche') or {}).get('source') or 'aucune'})")
+    except Exception as e: journal(f"  fiche de tournage non préparée ({str(e)[:120]})")
+    try:
+        if not sk.get("_jeu_original") and not sk.get("_jeu_dessin"):
+            j_ = __import__("jeu_dessin").extraire(D.get("video_origine") or "", sk.get("repliques") or [], journal=journal)
+            if j_: sk["_jeu_dessin"] = j_
+    except Exception as e: journal(f"  expressions du dessin animé non lues ({str(e)[:120]})")
+
+
 def remplir(journal=print):
     """Travail de la nuit : complète le stock jusqu'à stock_voulu() sons prêts. Renvoie le nombre de sons ajoutés."""
     if not actif(): journal("Pré-écoute coupée (réglage PRE_ECOUTE=0)"); return 0
@@ -191,6 +229,7 @@ def remplir(journal=print):
             journal(f"  musique de fond dans {url} : écarté (risque de son coupé par TikTok)"); continue
         if r_ is not None and r_ > seuil and seuil < 1:
             journal(f"  voix trop proches dans {url} (ressemblance {r_:.2f}) : écarté (la journée en cherchera un autre)"); continue
+        preparer_mise_en_scene(prep[0], journal)                           # fiche de tournage écrite la nuit (18 décembre, P3)
         nom = deposer(url, prep, rel); ajoutes += 1
         os.environ["EVITER"] += " " + _id(url)
         journal(f"  ✅ son prêt : {url} ({nom})")

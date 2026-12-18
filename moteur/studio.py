@@ -53,6 +53,10 @@ GESTES = {
     "appuye":        (((-18, 8), (22, -40)), ("ouverte", "poche")),           # déhanché, une main dans la poche
     "pianote":       (((-8, 100), (8, -100)), ("ouverte", "ouverte")),        # il pianote sur son téléphone, tête baissée
     "volant":        (((-32, 80), (32, -80)), ("ouverte", "ouverte")),        # assis au volant (voiture)
+    # P9 (audit du 18 décembre 2026) : actions du gag tirées des mots (ACTIONS=0 pour couper)
+    "ventre":        (((-35, 110), (35, -110)), ("ouverte", "ouverte")),      # il se tient le ventre (trop mangé, mal au ventre, fou rire)
+    "cache_yeux":    (((-160, -40), (160, 40)), ("paume", "paume")),          # mains sur les yeux : « je regarde pas »
+    "retient":       (((-18, 8), (85, -25)), ("ouverte", "ouverte")),         # bras tendu vers l'autre : « attends, reste là »
 }
 POSES = {k: v[0] for k, v in GESTES.items()}
 
@@ -161,6 +165,10 @@ def _emotion_mots(texte, niveau=0.5):
 def geste(texte, emo, k=0):
     """Geste choisi d'après la réplique (ponctuation, mots) quand l'émotion n'impose rien."""
     t = (texte or "").lower()
+    if os.environ.get("ACTIONS", "1") != "0":                             # P9 : actions du gag
+        if re.search(r"(mal au ventre|trop mang|j'ai faim|ventre|j'ai trop bouff|indigestion)", t): return "ventre"
+        if re.search(r"(je (ne )?(veux|peux) pas (voir|regarder)|je regarde pas|cache[- ]toi les yeux|ferme les yeux|j'ose pas regarder)", t): return "cache_yeux"
+        if re.search(r"\b(reste l[àa]|pars pas|ne pars pas|reviens|me laisse pas|attends[- ]moi)\b", t): return "retient"
     if re.search(r"\b(message|texto|sms|insta|snap|whatsapp|story|tiktok|j'[ée]cris|je poste|notif)", t): return "pianote"
     if emo in ("blase", "fier"): return ("croises", "mains_hanches", "poches")[k % 3]
     if emo in ("pleurs", "panique"): return "desespoir"

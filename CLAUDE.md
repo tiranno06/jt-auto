@@ -1035,6 +1035,43 @@
   muet = réessayé le lendemain ; `controleur_soir.VERSION` 6. **Question à l'écran à la fin** (11, `cartoon` QUESTION_FIN, QUESTION_FIN=0) :
   « Team X ou team Y ? » (`legende.commentaire`, sans emoji : la police n'en a pas), de la fin de la dernière réplique au carton de
   fin, à 330 px (sous le nom du compte, jamais sur les têtes). Tests : tests/test_decembre11.py.
+- **Audit du 18 décembre 2026 (prompt de ChatGPT, l'auteur : « fais tout », P1 à P19)** : rapport complet rangé hors du dépôt
+  (69 vidéos publiées, 309 vues en médiane, confiance et vues sans lien). **Règle absolue du prompt : CRÉDITS DES AUTEURS : INTERDICTION
+  DE MODIFICATION** : la ligne « 🎧 Son original : @créateur » (texte, place, fabrication, publication et tout le code qui la touche)
+  ne se change JAMAIS. Fait : **accroche de l'original** (P1, `moteur/accroche.py`, ACCROCHE_ORIGINALE=0) : le texte « POV : … » posé
+  sur l'original (OCR, remis en français par l'IA sans rien inventer) est le titre d'ouverture ; titre fixe pour tous les sons TikTok
+  (`cartoon` TITRE_FIXE, plus le nom de la scène) ; **question finale visible** (P2 : 3 dernières secondes + arrêt sur image ; elle
+  était invisible dans 4 vidéos sur 5) ; **version de l'écoute automatique** (P4, `pre_ecoute.VERSION_ECOUTE` = empreinte des fichiers
+  de l'écoute `FICHIERS_ECOUTE` : plus jamais oubliée) ; **fiche de tournage faite dans la réserve** (P3, FICHE_RESERVE=0) ; **Gemini
+  patient** sur les appels essentiels (P7, 35 s, GEMINI_PATIENT=0) ; **lieux inconnus ramenés à un lieu connu** (P7,
+  `fiche_tournage.ALIAS_LIEUX` / `lieu_connu` : terrasse -> rue, café -> bar…) ; **banque de décors stricte** (P6, BANQUE_STRICTE=0) ;
+  **objets triés** (P6, `moteur/objets_tri.py`, OBJETS_TRI=0 : un objet n'est gardé que s'il est dit, du gag ou choisi par l'auteur ;
+  l'objet vu le plus souvent sur 2 répliques au plus ; nouveaux objets assiette et jeu_societe) ; **certitude de chaque réplique**
+  (P8, `attribution.certitudes` / `prudence`, CERTITUDE=0 : r["_certitude"] 0-100, sous 50 = mise en scène prudente sans geste fort
+  ni signe ; badge « ❓ n réplique(s) incertaine(s) » ; jamais comptée dans le contrôle « attribution ») ; **type de scène vu par Gemini**
+  (P5, `moteur/formats.py`, FORMATS=0 : monologue, dialogue, groupe, acteur_unique, micro_trottoir -> passants qui se succèdent, chacun
+  son allure) ; **réactions sans IA** (P9, `moteur/reactions_auto.py`, REACTIONS_AUTO=0 : insulte -> choqué, question -> sceptique,
+  aveu -> gêné, chute -> rire, au mot exact, jamais par-dessus la fiche ni sur une réplique prudente) ; **gestes d'action** (P9,
+  `studio.GESTES` ventre / cache_yeux / retient, ACTIONS=0 ; « retient » vise l'autre ; anticipation et retour existaient déjà :
+  `_ressort`) ; **visage propre à chaque personnage** (P10, `perso_croquis.traits` -> `croquis.visage` : nez en c / rond / long /
+  retroussé, sourcils, taille et écart des yeux, bouche, rousseur, grain de beauté ; tiré de la fiche, toujours le même ; TRAITS=0 ;
+  images de référence refaites) ; **plan large fixe plus proche** (P11, `cartoon.cadre_large`, CADRAGE_LARGE 1,15 ; mesuré : les
+  personnages remplissent déjà la hauteur de l'image, le zoom ne joue que s'il reste de la place, jamais une tête sous le titre ; pas
+  pendant un appel) ; **pas de décor de saison ni de panneau inventé** sur un son TikTok (P12 : saison seulement si on en parle,
+  panneaux de la fiche seulement) ; **unité personnages / peinture** (P13 : teinte du lieu plus forte sur les personnages,
+  UNITE_LUMIERE=0 ; grain du papier à 12 % sur le décor semi-réaliste seulement À L'ESSAI, UNITE_PAPIER=1 : par défaut la peinture
+  reste telle quelle, choix de l'auteur du 1er novembre protégé par `test_moteur_garde_la_peinture`) ; **jury en 8 notes** (P14, `qualite.axes_jury` :
+  technique, dessin, fidélité, animation, jeu, compréhension, humour, rétention ; « non évalué » plutôt qu'une note inventée ;
+  fidélité ≤ 5 si une réplique est incertaine ; historique "jury_axes", fiche « 🎬 Jury en détail ») ; **vrais essais comparatifs**
+  (P15, `moteur/essais.py`, ESSAIS=0 : accroche original / IA et question finale oui / non tirées en alternance, vues à 24 h,
+  test de Mann-Whitney, verdict à partir de 15 vidéos de chaque côté ; bloc « 🧪 Essais comparatifs ») ; **stock** (P16 : seuils 3 / 6 /
+  7 jours, « son qui monte » cherché dans les 12 premières de la file) ; **2e version du jury seulement si elle sert** (P17,
+  `qualite.v2_utile`, V2_UTILE=0 : défaut grave ou correction visible (casting, lieu, figurant, appel, tenue, objet) ; les retouches
+  de goût ne relancent plus un rendu ; historique "jury_gains" / "jury_v2_sautee") ; **carte « 📌 Ce qu'il faut savoir aujourd'hui »**
+  (P18, en haut de l'onglet TikTok : prêtes, à vérifier et pourquoi, stock, pannes du jour, essai de la nuit, ce qui est démontré) ;
+  **simplifier** (P19 : `equipe.temoins_legers`, TEMOINS_LEGERS=0 : vraies personnes lues par les visages ET Light-ASD -> silhouettes
+  et mouvements pas consultés ; sous-titres anglais : l'essai s'arrêtait déjà seul après 10 vidéos ; `moteur/interrupteurs.py` écrit
+  docs/interrupteurs.md = tous les interrupteurs du robot au même endroit). Tests : tests/test_decembre18.py.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

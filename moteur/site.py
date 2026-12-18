@@ -76,7 +76,7 @@ def fiche(e):
                 voix_secours=("piper" in str(e.get("voix", "")).lower()),
                 source=e.get("source_audio") or "", reps=repliques_de(e), confiance=e.get("confiance"), commentaire=e.get("commentaire") or "",
                 remplace=e.get("remplace"), controles_sautes=e.get("controles_sautes") or [], publier_auto=bool(e.get("publier_auto")),
-                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"),
+                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"), incertaines=e.get("incertaines"), jury_axes=e.get("jury_axes"),
                 lien_tiktok=e.get("lien_tiktok"))   # (vidéo refaite : place « À publier » reprise)
 
 
@@ -399,6 +399,7 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
  <div id="o-tiktok">
   <section class="panneau" id="bandeauCnx" style="display:none"><span class="note">🔑 Connectez la régie une fois pour lancer et publier des vidéos.</span><button class="second" id="allerCnx" style="flex:none;padding:10px 14px">Connecter</button></section>
   <div id="alerteCredit"></div>
+  <section class="panneau" id="aujourdhui" style="display:none"></section>
   <section class="panneau stockPubli"></section>
   <section class="panneau"><h2>⏳ Fabrication en cours</h2><div class="progressions"><p class="note">Aucune fabrication en cours.</p></div></section>
   <details class="groupe repliTk" data-cle="videos" open><summary>🎬 Mes vidéos TikTok</summary>
@@ -664,6 +665,7 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
   <button id="aPublier" class="apub" style="display:none;width:100%;justify-content:center;margin:0 0 8px">☐ À publier</button>
   <button id="publier" disabled>Publier sur TikTok</button>
   <div class="ligne2"><button class="second" id="voir" disabled>Aperçu</button><button class="second" id="copier" disabled>Copier la légende</button><button class="second" id="manuel" disabled>Partage manuel</button></div>
+  <div id="axesJury" class="note" style="display:none;margin:6px 0"></div>
   <div id="commentaireBox" style="display:none;margin:6px 0;padding:8px;border-radius:10px;background:rgba(255,255,255,.06)"><div style="font-size:.85em;opacity:.8">💬 Commentaire à épingler (postez-le sous la vidéo puis « Épingler ») :</div><div id="commentaireTxt" style="margin:4px 0;font-weight:600"></div><button class="second" id="copierCom" style="width:100%">📋 Copier le commentaire</button></div>
   <p class="note" id="coutFiche" style="display:none;margin:4px 0"></p>
   <details id="plus"><summary>⋯ Plus d'actions sur cette vidéo</summary>
@@ -863,6 +865,7 @@ function rendreVitrine(v){
 }
 // 🩺 essai de la nuit (episodes/sante.json, moteur/essai_nuit.py ; choix de l'auteur du 4 décembre)
 function rendreSante(d){
+  if(d&&Array.isArray(d.essais)){AUJ.sante=d; try{rendreAujourdhui()}catch(e){}}
   const z=$("#sante"); if(!z||!d||!Array.isArray(d.essais)) return;
   const ic={ok:"✅",attention:"🟠",panne:"❌"}, p=d.essais.filter(e=>e.etat==="panne").length;
   $("#resumeSante").textContent=p?`(❌ ${p})`:"✅";
@@ -870,6 +873,7 @@ function rendreSante(d){
 }
 // 🧯 registre des pannes (episodes/pannes.json, moteur/pannes.py)
 function rendrePannes(p){
+  if(p&&typeof p==="object"){AUJ.pannes=p; try{rendreAujourdhui()}catch(e){}}
   const z=$("#pannes"); if(!z) return;
   const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
   const l=Object.entries(p).map(([f,e])=>[f,e,Object.entries(e.jours||{}).filter(([d])=>d>=lim).reduce((a,[,c])=>a+c,0)]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,12);
@@ -897,6 +901,10 @@ function vuesA(p,h){                                                       // vu
 function afficherCommentaire(v){            // commentaire de relance préparé par le robot (audit du 17 novembre, idée 14)
   const b=$("#commentaireBox"); if(!b) return; const c=(v&&v.commentaire)||"";
   b.style.display=c?"block":"none"; $("#commentaireTxt").textContent=c;
+  const ax=$("#axesJury"), A=(v&&v.jury_axes)||null;                         // 8 notes séparées du jury (18 décembre, P14)
+  if(ax){const N={technique:"Technique",dessin:"Dessin",fidelite:"Fidélité à l'original",animation:"Animation",jeu:"Jeu d'acteur",comprehension:"Compréhension",humour:"Humour",retention:"Rétention"};
+    ax.style.display=A?"block":"none";
+    if(A) ax.innerHTML="🎬 Jury en détail : "+Object.keys(N).map(k=>`${N[k]} <b>${A[k]==null?"non évalué":A[k]+"/10"}</b>`).join(" · ");}
   const z=$("#coutFiche"), k=(v&&v.couts)||{};                              // coût de la vidéo (idée 32)
   if(z){const u=coutVideo(k); z.style.display=Object.keys(k).length?"block":"none";
     z.textContent="💶 Coût de cette vidéo : "+(u<0.005?"0 €":"≈ "+(u*0.93).toFixed(2).replace(".",",")+" €")+" — Claude "+(k.claude_usd||0).toFixed(2)+" $, ElevenLabs "+(k.eleven_caracteres||0)+" caractères, GPU Modal "+(k.gpu_s||0)+" s"
@@ -940,6 +948,7 @@ function rendreCourbe(v){
 }
 // 📈 recette du succès (episodes/recette.json, moteur/recette.py)
 function rendreRecette(r){
+  if(r){AUJ.recette=r; try{rendreAujourdhui()}catch(e){}}
   const z=$("#recette"); if(!z) return;
   const ligne=(x,bon)=>`<div><span style="flex:0 0 62%">${bon?"✅":"⚠️"} ${String(x.critere).replace(/</g,"&lt;")} : <b>${String(x.valeur).replace(/</g,"&lt;")}</b></span><span class="b" style="width:${Math.min(30,Math.round(x.fois*12))}%;${bon?"":"background:var(--rouge)"}"></span><b>×${String(x.fois).replace(".",",")}</b></div>`;
   z.innerHTML=`<p class="note">${r.videos} vidéo(s) avec des vues, ${r.moyenne} vues en moyenne. « ×2 » = deux fois plus de vues que la moyenne.</p>`+
@@ -954,6 +963,9 @@ function rendreEssaisMonde(r){                                             // es
   const ks=Object.keys(e);
   h+=ks.length?ks.map(k=>`<p class="note">${esc(k)} : `+e[k].map(x=>`<b>${esc(x[0])}</b> ${x[1]} vues en moyenne (${x[2]} vidéo${x[2]>1?"s":""})`).join(" · ")+`</p>`).join("")
     :`<p class="note">Pas encore de vidéo publiée depuis le début des essais (créneau francophonie, sous-titres anglais).</p>`;
+  const EC=r.essais_controles||{};                                         // vrais essais comparatifs (18 décembre, P15)
+  if(Object.keys(EC).length) h+=`<p class="note" style="margin-top:12px"><b>🧪 Essais comparatifs</b> (une seule chose testée à la fois, vues à 24 h)</p>`+
+    Object.entries(EC).map(([k,x])=>`<p class="note">${esc(k)} : `+Object.entries(x.variantes||{}).map(([v,a])=>`<b>${esc(v)}</b> ${a[1]} vues (${a[0]} vidéo${a[0]>1?"s":""})`).join(" · ")+` — <i>${esc(x.verdict||"")}</i></p>`).join("");
   const HT=Object.entries(r.hashtags||{}).sort((a,b)=>b[1]-a[1]);              // idée 8 : hashtags qui font des vues
   if(HT.length>=4) h+=`<p class="note"><b>#️⃣ Hashtags</b> — qui marchent : `+HT.slice(0,5).map(x=>`#${esc(x[0])} ×${x[1]}`).join(" · ")+
     ` ; qui marchent moins : `+HT.slice(-3).reverse().map(x=>`#${esc(x[0])} ×${x[1]}`).join(" · ")+` (le robot met les premiers en tête, retire ceux sous ×0,6)</p>`;
@@ -1045,7 +1057,8 @@ $("#verifCredits").onclick=()=>{
 function badge(v){
   const deux=(v.parties&&v.parties.length===2)?' <span class="badge att">🎬 En 2 parties</span>':'';
   const mus=(v.musique!=null&&v.musique>=0.25)?' <span class="badge att" title="Musique de fond entendue dans le son d\'origine ('+Math.round(100*v.musique)+' % du temps) : TikTok peut couper le son si c\'est une musique protégée">🎵 Musique de fond</span>':'';
-  return badge1(v)+deux+mus;
+  const inc=(v.incertaines&&v.incertaines.length)?' <span class="badge att" title="Le robot doute de qui dit ces répliques : vérifiez-les avec « Corriger qui parle » (répliques '+v.incertaines.join(", ")+')">❓ '+v.incertaines.length+' réplique(s) incertaine(s)</span>':'';
+  return badge1(v)+deux+mus+inc;
 }
 function badge1(v){
   if(v.retiree_le) return '<span class="badge ko">🚨 Retirée de TikTok le '+new Date(v.retiree_le).toLocaleDateString("fr-FR")+'</span>';
@@ -1082,9 +1095,9 @@ async function actualiserStats(){
     if(pn&&typeof pn==="object") rendrePannes(pn);
     if(cr&&cr.date){CRED=cr; rendreOutils(); rendreQuotaIA()}
     if(Array.isArray(h)){const par={}; h.forEach(e=>{if(e.fichier)par[e.fichier]=e});
-      try{const K=["musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
+      try{const K=["jury_axes","incertaines","musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
         localStorage.setItem("jt_historique",JSON.stringify(h.filter(e=>e.fichier).map(e=>Object.fromEntries(K.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])))))}catch(e){}   // copie légère pour la prochaine ouverture
-      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
+      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique","incertaines","jury_axes"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
       ajouterNouvelles(h); rendreTemps(h);
       const faites=h.filter(e=>e.fichier), der=faites[faites.length-1];
       if(der){OUTILS={outils:(der.outils&&typeof der.outils==="object")?der.outils:null,date:der.date||"",titre:der.titre||""}; rendreOutils()}}
@@ -1395,7 +1408,44 @@ async function deplacerPubli(de,vers){                                     // gl
   try{await ecrireVar("PUBLI_FILE",f.join("\n")||"-"); toast("🗓️ Calendrier mis à jour")}
   catch(e){VARS.PUBLI_FILE=avant; rendreCalendrier(); resumePubli(); toast("❌ Pas enregistré ("+e.message+") : retour en arrière")}
 }
+// 📌 Ce qu'il faut savoir aujourd'hui (P18, audit du 18 décembre 2026) : prêtes, à vérifier et pourquoi, stock, pannes du jour, appris
+let AUJ={sante:null,pannes:null,recette:null};
+function rendreAujourdhui(){
+  const z=$("#aujourdhui"); if(!z) return;
+  const esc=x=>String(x==null?"":x).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
+  const tk=DATA.filter(v=>v.origine==="tiktok"&&!v.essai&&v.publie!==true&&!v.retiree_le);
+  const file=filePubli(), lignes=[];
+  const pretes=tk.filter(v=>!(v.a_verifier||[]).length&&(confiance(v)==null||confiance(v)>=70)&&!file.includes(v.fichier));
+  if(pretes.length) lignes.push(`✅ <b>${pretes.length}</b> vidéo${pretes.length>1?"s":""} prête${pretes.length>1?"s":""} à cocher « À publier »`);
+  const av=tk.filter(v=>(v.a_verifier||[]).length);
+  if(av.length){
+    const pq=[...new Set(av.flatMap(v=>(v.a_verifier||[]).map(p=>String(p.quoi||"").split(/[:(]/)[0].trim())).filter(Boolean))].slice(0,3);
+    lignes.push(`⚠️ <b>${av.length}</b> à vérifier`+(pq.length?` : ${pq.map(esc).join(" · ")}`:""));
+  }
+  if(lireJeton()){
+    const a=attentePubli(file), maint=new Date(), prog=DATA.filter(v=>v.programmee&&new Date(v.programmee)>maint).length, n=a.length+prog;
+    const j=Math.floor(n/Math.max(1,creneauxPubli().length));
+    lignes.push(`📦 <b>${n}</b> vidéo${n>1?"s":""} en attente de publication (≈ ${j} jour${j>1?"s":""})`+(j<=2?" : 🔴 lancez une salve":""));
+  }
+  const auj=new Date().toISOString().slice(0,10);
+  if(AUJ.pannes){
+    const pn=Object.values(AUJ.pannes).map(e=>[e,(e.jours||{})[auj]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+    lignes.push(pn.length?`🧯 <b>${pn.length}</b> panne${pn.length>1?"s":""} aujourd'hui : ${esc(String(pn[0][0].exemple||"").slice(0,90))}`:"🧯 Aucune panne aujourd'hui");
+  }
+  if(AUJ.sante&&Array.isArray(AUJ.sante.essais)){
+    const p=AUJ.sante.essais.filter(e=>e.etat==="panne");
+    if(p.length) lignes.push(`🩺 Essai de la nuit : ❌ ${p.map(e=>esc(e.outil)).join(", ")}`);
+  }
+  if(AUJ.recette&&AUJ.recette.essais_controles){
+    const ap=Object.entries(AUJ.recette.essais_controles).filter(([,x])=>/démontré/.test(x.verdict||""));
+    if(ap.length) lignes.push("📈 Appris : "+ap.map(([k,x])=>`${esc(k)} → ${esc(x.verdict)}`).join(" · "));
+  }
+  if(!lignes.length){z.style.display="none";return}
+  const html=`<h2>📌 Ce qu'il faut savoir aujourd'hui</h2>`+lignes.map(l=>`<div style="margin:4px 0">${l}</div>`).join("");
+  z.style.display=""; if(z.innerHTML!==html) z.innerHTML=html;
+}
 function rendreStock(){                                                   // compteur des vidéos qui restent à publier (au-dessus de la fabrication)
+  try{rendreAujourdhui()}catch(e){}
   const zs=document.querySelectorAll(".stockPubli"); if(!zs.length) return;
   let html, cls="";
   if(!lireJeton()) html='<div class="txt">📅 Connectez la régie (⚙️ Réglages) pour voir combien de vidéos restent à publier sur TikTok.</div>';

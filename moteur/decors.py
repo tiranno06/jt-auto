@@ -353,8 +353,11 @@ def generer_semi(sk, graine=7, scenes=None, delai=1200):
         if proche is not None and F_ and budget_ok:                        # idée 11 : Gemini dit si ce décor de la banque colle à l'histoire
             try:
                 import fiche_tournage as FT
-                if FT.decor_convient(proche[0], F_) is False:
-                    print(f"  décor semi-réaliste {k} : décor ressemblant de la banque refusé (ne colle pas à la fiche de tournage)", flush=True)
+                ok_ = FT.decor_convient(proche[0], F_)
+                # (18 décembre, P7 : le même « salon avec posters » servait pour la maison des grands-parents ET une terrasse basque)
+                # -> avec du budget, un décor de la banque n'est repris que si Gemini dit OUI ; sans réponse, nouveau tirage.
+                if ok_ is not True and os.environ.get("BANQUE_STRICTE", "1") != "0":
+                    print(f"  décor semi-réaliste {k} : décor ressemblant de la banque refusé ({'ne colle pas à la fiche' if ok_ is False else 'pas de confirmation de Gemini'})", flush=True)
                     deja_vus = set(deja_vus) | {proche[1]}; proche = None
             except Exception as _e: __import__("pannes").avale(_e)
         if proche is None and os.path.exists(f_) and budget_ok and not refaire:

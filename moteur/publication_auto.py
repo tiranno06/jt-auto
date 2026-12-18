@@ -160,15 +160,15 @@ MONTE_JOURS = 10                                                           # son
 
 def son_qui_monte(file_, historique, maintenant):
     """Choix de l'auteur du 11 décembre (idée 8) : un son tendance perd vite son intérêt. La vidéo en attente dont l'original est le plus
-    RÉCENT (publié il y a MONTE_JOURS jours au plus, historique "date_source") et le plus vu passe en tête ; jamais plus loin que la 4e
-    place de la file (les vidéos cochées depuis longtemps ne sont pas oubliées). SON_QUI_MONTE=0 pour couper. Renvoie la file."""
+    RÉCENT (publié il y a MONTE_JOURS jours au plus, historique "date_source") et le plus vu passe en tête, parmi les 12 premières
+    vidéos de la file (MONTE_RANG ; 4 avant le 18 décembre). SON_QUI_MONTE=0 pour couper. Renvoie la file."""
     if not file_ or os.environ.get("SON_QUI_MONTE", "1") == "0": return file_
     connues = {h.get("fichier"): h for h in historique if h.get("fichier")}
     def age(x):
         d = str((connues.get(x) or {}).get("date_source") or "")
         try: return (maintenant.date() - datetime.date(int(d[:4]), int(d[4:6]), int(d[6:8]))).days
         except (ValueError, TypeError): return None
-    cand = [(x, age(x)) for x in file_[:4]]
+    cand = [(x, age(x)) for x in file_[:int(os.environ.get("MONTE_RANG") or 12)]]   # (18 décembre, P16 : toute la file utile, pas 4)
     cand = [(x, a) for x, a in cand if a is not None and a <= MONTE_JOURS]
     if not cand: return file_
     meilleur = max(cand, key=lambda c: (int((connues.get(c[0]) or {}).get("vues_source") or 0) / max(1, c[1] + 1)))[0]

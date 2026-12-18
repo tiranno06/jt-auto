@@ -42,7 +42,9 @@ def verifier(maintenant=None, reglages=None, historique=None, envoyer=None):
 
 
 # ------------------------------------------------------------------ fabrication réglée sur le stock (11 décembre, idée 7)
-BAS, CIBLE, HAUT = 3, 7, 10                                                # jours de vidéos : lancer sous 3, viser 7, ne plus fabriquer au-delà de 10
+BAS, CIBLE, HAUT = 3, 6, 7                                                 # jours de vidéos : lancer sous 3, viser 6, ne plus fabriquer au-delà
+                                                                           # de 7 (18 décembre, P16 : 27 jours d'avance = sons publiés un mois
+                                                                           # plus tard, quand ils ne sont plus dans l'air)
 LANCE = os.path.join(ICI, "..", "episodes", "stock_lance.json")
 
 

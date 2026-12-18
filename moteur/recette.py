@@ -68,8 +68,10 @@ def analyser(historique, mini=3):
     for c in ESSAIS:
         l_ = {v: l for (c_, v), l in acc.items() if c_ == c}
         if l_: essais[NOMS[c]] = sorted([[v, round(sum(l) / len(l)), len(l)] for v, l in l_.items()], key=lambda x: -x[1])
+    try: controles = __import__("essais").bilan(historique)                # vrais essais comparatifs (18 décembre, P15)
+    except Exception as e: __import__("pannes").avale(e); controles = {}
     return {"moyenne": round(moy), "videos": len(vids), "plus": [f(x) for x in plus], "moins": [f(x) for x in moins], "par": par,
-            "essais": essais, "sorties": sorties(vids)}
+            "essais": essais, "sorties": sorties(vids), "essais_controles": controles}
 
 
 def sorties(vids):

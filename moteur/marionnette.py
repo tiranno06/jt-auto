@@ -883,7 +883,8 @@ def _accessoire(img, t, rx, ry, s, p, P):
 OBJETS = ("telephone", "billet", "portefeuille", "micro", "verre", "cafe", "livre", "cles", "carte", "facture", "bouteille", "haltere",
           "seringue", "parapluie", "telecommande", "fleur", "cadeau", "pizza", "croissant", "tablette", "lettre", "journal", "stylo", "valise",
           "lance", "talkie", "porte_bloc", "poele", "baguettes", "plans", "marteau", "tournevis", "cle_molette", "fourche", "arrosoir", "palette",   # outils des métiers
-          "guitare", "plateau", "eprouvette", "ordinateur", "colis", "ciseaux", "marteau_juge", "baguette_magique", "sac_main", "casque_moto")
+          "guitare", "plateau", "eprouvette", "ordinateur", "colis", "ciseaux", "marteau_juge", "baguette_magique", "sac_main", "casque_moto",
+          "assiette", "jeu_societe")
 
 def objet(nom, s=1.0):
     """Petit accessoire dessiné (calque RGBA) à tenir en main (liste OBJETS)."""
@@ -959,6 +960,15 @@ def objet(nom, s=1.0):
     elif nom == "valise":
         rc(10, 55, 130, 160, (120, 80, 50)); lig((50, 55), (50, 35), TRAIT, 8); lig((90, 55), (90, 35), TRAIT, 8); lig((50, 35), (90, 35), TRAIT, 8)
         r(10*k, 100*k, 130*k, 110*k, (90, 60, 35))
+    elif nom == "assiette":                                                # 18 décembre (P6) : l'assiette du gag (« Repas piégé »)
+        cv2.ellipse(im, (int(70*k), int(95*k)), (int(62*k), int(40*k)), 0, 0, 360, TRAIT + (255,), -1, AA)
+        cv2.ellipse(im, (int(70*k), int(95*k)), (int(56*k), int(34*k)), 0, 0, 360, (250, 250, 245, 255), -1, AA)
+        cv2.ellipse(im, (int(70*k), int(95*k)), (int(34*k), int(19*k)), 0, 0, 360, (225, 225, 218, 255), max(1, int(3*k)), AA)
+        cer(60, 92, 9, (170, 110, 60)); cer(80, 100, 7, (120, 170, 70))
+    elif nom == "jeu_societe":                                             # 18 décembre (P6) : plateau de jeu (Scrabble…) tenu ou posé
+        rc(5, 60, 135, 150, (60, 140, 90))
+        for xx in range(20, 125, 16):
+            for yy in range(72, 142, 16): r(xx*k, yy*k, (xx + 10)*k, (yy + 10)*k, (235, 215, 160) if (xx + yy) % 48 else (200, 70, 60))
     else:                                                                  # outils des métiers (moteur/metiers.py)
         try:
             import metiers

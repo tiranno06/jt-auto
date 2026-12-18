@@ -81,14 +81,20 @@ def casting_voix(mots, video, B, relire, scinder, nb_ecran=None):
             a_, n_a = qui_parle_lasd.temoin(video, mots, ph, k=n_vus if n_vus >= 2 else None)
             if a_: sources.append(("qui parle à l'image (Light-ASD)", a_, 1.0)); n_vus = max(n_vus, n_a)
         except Exception as e: journal(f"  témoin Light-ASD impossible ({str(e)[:100]})")
+        legers = temoins_legers(sources)                                   # P19 : vraies personnes déjà lues -> pas de témoins approximatifs
+        if legers: journal("  vraies personnes lues par les visages et Light-ASD : silhouettes et mouvements pas consultés (plus rapide, moins de bruit)")
         try:                                                               # 2 bis) ce qui bouge DANS chaque silhouette (Grounding DINO + SAM 2)
+            if legers: raise StopIteration
             import personnes_vues
             s_ = personnes_vues.temoin(video, mots, ph)
             if s_: sources.append(("silhouettes (SAM 2)", s_, 0.8))
+        except StopIteration: pass
         except Exception as e: journal(f"  témoin SAM 2 impossible ({str(e)[:100]})")
         try:                                                               # 3) ce qui bouge (dessins animés, plans larges)
+            if legers: raise StopIteration
             r_v = regard.temoin(video, mots, ph)
             if r_v: sources.append(("mouvements", r_v, 0.6))
+        except StopIteration: pass
         except Exception as e: journal(f"  témoin image impossible ({str(e)[:100]})")
     if sources:
         vue = combiner(sources, len(ph))
@@ -213,6 +219,19 @@ def _aligner_n(ref, lab):
     libres = iter(range(max(a_) + 1, max(a_) + 1 + len(b_)))
     nom = {b_[i]: (a_[j] if j < len(a_) else next(libres)) for i, j in zip(ri, ci)}
     return [None if y is None else nom.get(y, y) for y in lab]
+
+
+def temoins_legers(sources):
+    """P19 (audit du 18 décembre 2026) : les témoins « silhouettes » (SAM 2) et « mouvements » servent aux dessins animés et aux
+    plans larges. Quand les visages ET Light-ASD (lèvres + son) ont lu assez de phrases, ce sont de vraies personnes bien vues :
+    les deux témoins approximatifs n'ajoutent que du bruit (11 décembre : 5 témoins pas d'accord = plus aucune phrase sûre) et du
+    temps. TEMOINS_LEGERS=0 pour toujours tous les consulter."""
+    if os.environ.get("TEMOINS_LEGERS", "1") == "0": return False
+    lus = {nom: sum(1 for c, _ in v if c is not None) for nom, v, _ in sources}
+    n = max([len(v) for _, v, _ in sources] or [0])
+    if n < 3: return False
+    vis = lus.get("visages", 0); asd = next((k for nom, k in lus.items() if "Light-ASD" in nom), 0)
+    return vis >= 0.6 * n and asd >= 0.6 * n
 
 
 def combiner(sources, n):
@@ -440,6 +459,11 @@ def voix_finales(sk, sig, sr, B=None, embed=None):
                    ("réponses d'un même doubleur", lambda: AT.reponses_doubleur(sk, B))):
         try: n += int(f() or 0)
         except Exception as e: journal(f"  {nom} impossible ({str(e)[:120]})")
+    try:                                                                   # certitude de chaque réplique (18 décembre, P8)
+        dt_ = AT.certitudes(sk, dict(EMPREINTES))
+        if B is not None: B.note("casting voix", "certitude de chaque réplique", True,
+                                 f"{len(dt_)} réplique(s) incertaine(s) (à vérifier avec « Corriger qui parle »)" if dt_ else "toutes sûres")
+    except Exception as e: journal(f"  certitude des répliques impossible ({str(e)[:120]})")
     return n
 
 

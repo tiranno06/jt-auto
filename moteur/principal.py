@@ -425,7 +425,8 @@ def main():
         fmt = "libre" if sk["doublage"]["duree"] >= 60 else "mini"         # rangée en vidéo longue au-delà d'une minute
         try:                                                               # fiche de tournage contrôlée trois fois : seulement pour le son
             import fiche_tournage, equipe as _EQ                           # CHOISI (audit du 20 novembre : écrite pour chaque son écouté,
-            if not sk.get("_fiche"):                                       # elle épuisait le quota de Gemini et allongeait l'écoute)
+            if not sk.get("_fiche") or ((sk.get("_fiche") or {}).get("source") != "video" and "gemini" not in __import__("reseau").HORS_SERVICE):
+                # (fiche faite la nuit dans la réserve : reprise telle quelle, redemandée seulement si Gemini n'avait pas vu l'original)
                 B_f = _EQ.Bulletin(); B_f.lignes = sk.setdefault("equipe", [])
                 if fiche_tournage.faire(sk, (sk.get("doublage") or {}).get("video_origine") or "", None, 22050, None, B_f): fiche_tournage.appliquer(sk)
         except Exception as e: print(f"  fiche de tournage impossible ({str(e)[:120]}) : mise en scène habituelle", flush=True)
@@ -440,6 +441,12 @@ def main():
         try: __import__("anglais").preparer(sk, historique)                # sous-titres anglais en plus (21 novembre, idée 3)
         except Exception as e: print(f"Sous-titres anglais : {str(e)[:120]}", flush=True)
         if fin_carte_essai(historique) is False: sk["_sans_fin"] = True; print("Essai : sans carton de fin « Abonne-toi »", flush=True)
+        try:                                                               # accroche d'ouverture (18 décembre, P1) : celle de l'original
+            try: __import__("essais").tirer("question", sk, historique)      # essais comparatifs (18 décembre, P15)
+            except Exception as _e: __import__("pannes").avale(_e)
+            _acc, _src = __import__("accroche").choisir(sk)                # (texte « POV : … » posé sur la vidéo d'origine) ou celle de l'IA
+            if _acc: sk["_accroche"], sk["_accroche_source"] = _acc, _src; print(f"Accroche ({_src}) : « {_acc} »", flush=True)
+        except Exception as e: print(f"Accroche : {str(e)[:120]}", flush=True)
     elif script:                                                           # script tapé : les répliques restent mot pour mot
         sk = ecrire.mettre_en_scene(script)
     elif test:                                                             # sketch écrit à la main (essai d'un style)
@@ -637,6 +644,10 @@ def main():
                         print(f"Reprise de la 2e version (tour {tour + 1}) : " + " ; ".join(faites), flush=True)
                     else:
                         if Q["note"] >= seuil_j or not Q["corrections"]: break
+                        utile_, pourquoi_ = qualite.v2_utile(Q)            # P17 : pas de nouveau dessin pour des retouches de goût
+                        if not utile_:
+                            print(f"2e version du jury non lancée : {pourquoi_} (temps gagné)", flush=True)
+                            QUALITE["v2_sautee"] = pourquoi_; break
                         sk2 = copy.deepcopy(sk); faites = qualite.corriger(sk2, Q["corrections"])
                         if not faites: break
                         print(f"Corrections du jury (tour {tour + 1}) : " + " ; ".join(faites), flush=True)
@@ -673,10 +684,12 @@ def main():
                     if Q2 and t2_ok and Q2["note"] > Q["note"]:
                         os.replace(base + "_v2.mp4", base + ".mp4"); sk.clear(); sk.update(sk2); duree, decors = d2, dec2
                         print(f"Version corrigée gardée : {Q['note']} → {Q2['note']}/10", flush=True)
+                        QUALITE.setdefault("gains", []).append({"avant": Q["note"], "apres": Q2["note"], "corrections": faites[:6]})
                         QUALITE["corrigees"] += faites; QUALITE["Q"] = Q = Q2; video_ok, rapport_video = not Q["defauts_graves"], Q["rapport"]
                     else:
                         if os.path.exists(base + "_v2.mp4"): os.remove(base + "_v2.mp4")
                         for k_, v_ in etat.items(): setattr(cartoon, k_, v_)
+                        if Q2: QUALITE.setdefault("gains", []).append({"avant": Q["note"], "apres": Q2["note"], "corrections": faites[:6], "gardee": False})
                         print("La version corrigée n'est pas meilleure : on garde la première.", flush=True); break
                 if DOUB and os.environ.get("BOUCHES_CORRIGEES", "1") != "0":   # bouches : pendant une réplique, c'est celui qui parle qui bouge
                     etat3 = {k_: copy.copy(getattr(cartoon, k_)) for k_ in ("MINUTAGE", "PH", "BRUITAGES", "RENDU", "COUVERTURE", "COUVERTURE_MS")}
@@ -828,7 +841,16 @@ def main():
             if sk.get("_type_couverture"): historique[-1]["type_couverture"] = sk["_type_couverture"]   # idée 45 (couverture.py)
             if sk.get("_recette"): historique[-1]["recette"] = sk["_recette"]   # idée 41 (recette.py)
         except Exception as _e: __import__("pannes").avale(_e)
-    if sk.get("titre_accroche"): historique[-1]["titre_affiche"] = sk["titre_accroche"]
+    if sk.get("titre_accroche"): historique[-1]["titre_affiche"] = sk.get("_accroche") or sk["titre_accroche"]
+    if sk.get("_accroche_source"): historique[-1]["accroche_source"] = sk["_accroche_source"]
+    if isinstance(sk.get("_essais"), dict) and sk["_essais"]: historique[-1]["essais"] = dict(sk["_essais"])   # (P15)
+    try:                                                                   # 8 notes séparées du jury, « non évalué » compris (P14)
+        if isinstance(QUALITE.get("Q"), dict) and QUALITE["Q"].get("axes"): historique[-1]["jury_axes"] = QUALITE["Q"]["axes"]
+        if QUALITE.get("gains"): historique[-1]["jury_gains"] = QUALITE["gains"]          # P17 : ce que la 2e version a rapporté
+        if QUALITE.get("v2_sautee"): historique[-1]["jury_v2_sautee"] = QUALITE["v2_sautee"]
+    except Exception as _e: __import__("pannes").avale(_e)
+    _inc = [i + 1 for i, r in enumerate(sk.get("repliques") or []) if r.get("_certitude") is not None and r["_certitude"] < 50]
+    if DOUB: historique[-1]["incertaines"] = _inc                          # répliques dont le robot doute (18 décembre, P8)
     if DOUB and sk.get("_anglais"): historique[-1]["anglais"] = True       # sous-titres anglais (essai de 10 vidéos, recette.py compare)
     if REFAIRE and REFAIRE.endswith("|compte_rendu|soir"): historique[-1]["refait_par_soir"] = True   # contrôleur du soir : jamais en boucle
     if REFAIRE and REFAIRE.endswith("|decors|rejouer") and ANCIEN:          # nouvelle version d'une vidéo qui a marché (rejouer.py) :

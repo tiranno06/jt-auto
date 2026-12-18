@@ -39,6 +39,8 @@ def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=No
     if not cle: return None
     import reseau, time
     if "gemini" in reseau.HORS_SERVICE: return None
+    if essentiel and os.environ.get("GEMINI_PATIENT", "1") != "0": pause = max(pause, 35.0)   # (18 décembre, P3 : la limite « à la
+    # minute » se libère en 60 s ; les appels importants attendent 35 puis 70 s au lieu de 20 / 40 s avant d'abandonner)
     # Quota de Gemini réparti (11 décembre, idée 10 : la nuit du 8, plusieurs fabrications en même temps, « 429 » partout et le contrôle
     # « fidélité » sauté sur 9 vidéos sur 12) : après ECONOMIE_APRES refus, les appels secondaires (écoute des passages, qui dit quoi,
     # images de contrôle) ne partent plus ; Gemini reste pour la vidéo d'origine, la fiche de tournage et le contrôle final.
@@ -106,6 +108,9 @@ Dis-moi :
 - "phrases" : pour CHAQUE numéro de phrase, la lettre du personnage qui la DIT (celui dont la bouche bouge à ce moment, ou que
   l'on voit parler ; dans un dessin animé, le personnage dont la bouche est animée), et "sur" de 0 à 1 (ta certitude) ;
 - "lieu" : un mot parmi {lieux} ;
+- "format" : un mot parmi dialogue (des personnes se parlent, ensemble), monologue (une seule personne à l'image parle face caméra,
+  les autres voix éventuelles sont hors champ), acteur_unique (une même personne joue plusieurs rôles), micro_trottoir (quelqu'un
+  interroge plusieurs passants l'un après l'autre), appel (téléphone / visio), groupe (3 personnes ou plus ensemble) ;
 - "appel" : true si les personnages qui se parlent ne sont PAS au même endroit (téléphone, visio, message vocal : chacun filmé dans
   un lieu différent), false s'ils sont ensemble ;
 - "gag_visuel" : ce qu'on VOIT qui fait rire ou qui compte pour l'histoire et qui CHANGE pendant la vidéo (un vêtement qu'on enfile,
@@ -114,7 +119,7 @@ Dis-moi :
   (liste vide s'il n'y a rien) ;
 - "resume" : l'histoire en 2 phrases (qui fait quoi, la chute).
 Réponds UNIQUEMENT en JSON : {{"personnages": [{{"id": "A", "description": "...", "cote": "...", "espece": "...", "visible": true}}], "meme_interprete": false,
-"phrases": [{{"n": 0, "qui": "A", "sur": 0.9}}], "lieu": "...", "appel": false, "gag_visuel": [], "resume": "..."}}"""
+"phrases": [{{"n": 0, "qui": "A", "sur": 0.9}}], "lieu": "...", "format": "dialogue", "appel": false, "gag_visuel": [], "resume": "..."}}"""
 
 
 def analyser(chemin, mots, ph):

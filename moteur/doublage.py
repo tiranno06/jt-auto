@@ -858,7 +858,12 @@ def preparer(url):
     try:                                                                   # texte posé sur la vidéo (« Pov: t'es au bureau… », audit du 23 nov.)
         import ocr as _ocr
         _leg = _ocr.legende(lignes_ocr, duree)
-        if _leg: sk["doublage"]["legende_ecran"] = _leg; journal(f"  texte posé sur l'original : « {_leg[:120]} »")
+        if _leg:
+            sk["doublage"]["legende_ecran"] = _leg; journal(f"  texte posé sur l'original : « {_leg[:120]} »")
+            try:                                                           # accroche de l'original, remise en forme (18 déc., P1)
+                _ac = __import__("accroche").nettoyer(_leg)
+                if _ac: sk["doublage"]["accroche_originale"] = _ac; journal(f"  accroche de l'original : « {_ac} »")
+            except Exception as _e: __import__("pannes").avale(_e)
         _et = _ocr.etiquettes(lignes_ocr, _ocr.lignes_legende(lignes_ocr, duree))                            # noms des personnages écrits à l'écran (24 novembre)
         if _et:
             sk["doublage"]["etiquettes"] = _et
@@ -894,6 +899,8 @@ def preparer(url):
     except Exception as e: journal(f"  attribution par les noms écrits impossible ({str(e)[:120]})")
     try: fantomes(sk, journal)                                             # personnage d'une seule réplique écho (24 nov.)
     except Exception as e: journal(f"  personnages fantômes non vérifiés ({str(e)[:120]})")
+    try: __import__("formats").appliquer(sk, journal=journal)              # type de scène : monologue, micro-trottoir… (18 déc., P5)
+    except Exception as e: journal(f"  format de la vidéo non appliqué ({str(e)[:120]})")
     # voix de chaque réplique (pour les bouches) et instants des mots, relatifs au début de la réplique
     audios, mots = [], []
     for s in segs:

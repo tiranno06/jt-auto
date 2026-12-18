@@ -127,7 +127,7 @@ POSES_TOON = {"explique": ((-12, 6), (12, 98)), "bras_ouverts": ((-26, -86), (26
               "compte": ((-30, -92), (30, 102)), "poing": ((-12, 6), (40, 120)),
               "poches": ((-22, 40), (22, -40)), "appuye": ((-12, 6), (22, -40)), "pianote": ((-8, 100), (8, -100)), "volant": ((-32, 80), (32, -80))}
 MAINS_TOON = [("ouverte", "paume"), ("paume", "ouverte"), ("paume", "paume"), ("ouverte", "ouverte"), ("ouverte", "index"), ("index", "ouverte")]
-GESTES_TETE = ("facepalm", "gratte_tete", "menton", "telephone", "desespoir", "pouce")   # gestes qui montent vraiment près du visage
+GESTES_TETE = ("facepalm", "gratte_tete", "menton", "telephone", "desespoir", "pouce", "cache_yeux")   # gestes qui montent vraiment près du visage
 
 
 def bras_naturel(b, g=None):
@@ -509,6 +509,11 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     if not apercu and reprise is None and plage is None and os.environ.get("DESSIN_PARTAGE", "1") != "0" and os.environ.get("GH_TOKEN"):
         import copy as _cp; args0 = _cp.deepcopy({"sk": sk, "audios": audios, "mots": mots, "decors": decors, "mini": mini, "module": {"DETAIL": DETAIL}})
     tmp = tempfile.mkdtemp(); reps = sk["repliques"]; decors = decors or {}; rng = np.random.default_rng(11)
+    if sk.get("doublage") and not plans_seuls:                             # objets en main : moins, mais les bons (18 décembre, P6)
+        try: __import__("objets_tri").trier(sk, journal=lambda m: print(m, flush=True))
+        except Exception as _e: __import__("pannes").avale(_e)
+        try: __import__("attribution").prudence(sk)                         # réplique douteuse : pas de jeu trompeur (18 déc., P8)
+        except Exception as _e: __import__("pannes").avale(_e)
     PLAN_LARGE = (os.environ.get("MONTAGE") or "large") == "large"         # montage « plan large » : tout le monde à l'image, caméra fixe
     roles = sorted({r["p"] for r in reps if r["p"] != "narrateur"}, key=lambda r: [x["p"] for x in reps].index(r))   # la voix off n'est pas dessinée
     # scènes : découpage de l'auteur (sinon une seule scène)
@@ -574,7 +579,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             rires = any(re.search(r"laugh|rire|giggl|chuckl", str(e_[2])) and e_[0] < t + dur + 0.6 and e_[1] > t for e_ in (DOUB.get("evenements") or []))
             ph.append(dict(i=i, p=r["p"], deb=t, fin=t + dur, lv=lv, emo=emo_q, chute=bool(r.get("chute")) or i == len(reps) - 1, rires=rires,
                            **({"calme": True} if r.get("_calme") else {}),
-                           scene=sc, objet=r.get("objet"), teaser=False, texte=r["t"], geste=geste_texte(r["t"], emo_q, i),
+                           scene=sc, objet=r.get("objet"), teaser=False, texte=r["t"], geste=(None if r.get("_prudent") else geste_texte(r["t"], emo_q, i)),
+                           prudent=bool(r.get("_prudent")),                # (réplique douteuse : pas de jeu trompeur, P8)
                            groupes=minutage(r["t"], a, t, (mots or [None] * len(reps))[i]),
                            cible=r.get("_cible"), action=r.get("_action"), signe=r.get("_signe"), mot_objet=r.get("_mot_objet"),   # fiche de tournage
                            mots_t=[(str(w_), t + float(a_), t + float(b_)) for w_, a_, b_ in ((mots or [None] * len(reps))[i] or [])]))
@@ -650,6 +656,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     SILENCES = []                                                          # (rendu simple, sans bible : défini quand même ; audit du 22/11 :
                                                                            #  « SILENCES » non défini faisait planter le rendu de secours)
     SEMI_ = set(sk.get("_decors_semi") or []) & set(decors)               # scènes au décor semi-réaliste (peinture, pieds calés au sol)
+    PASSANTS = []
     AVANT, INFOS = {}, {}; FICHES = None; DECOUPE = []; ERREURS_ANIM = []; SC_COURANT = [0]; TETES_Y = {}; TETES_R = {}; TETES_X = {}
     PROF = {}                                                              # décors IA : profondeur (le premier plan glisse plus vite que le fond)
     if B and PARALLAXE:
@@ -704,21 +711,49 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             for q_ in ph: q_["plan"], q_["mouvement"] = "large", "fixe"
         if DECOUPE: print(f"montage : {len(DECOUPE)} plans (" + " ".join(f"{x['t0']:.1f}:{x['plan']}>{x['cible'][:3]}/{x['passage']}" for x in DECOUPE) + ")", flush=True)
         FICHES = B.get("fiches") if HUMAINS else None
+        MT = sk.get("_micro_trottoir") if isinstance(sk.get("_micro_trottoir"), dict) else None   # micro-trottoir (18 décembre, P5)
+        if MT and FICHES and MT.get("role") in FICHES:
+            try:
+                import formats as FO_, locuteurs as LO_
+                hz_ = {}
+                for i_, r_ in enumerate(reps):
+                    if r_.get("_passant") is None or i_ >= len(audios) or audios[i_] is None: continue
+                    t_, f_ = LO_.f0_trames(np.asarray(audios[i_], np.float32), SR); k_ = LO_.parle(f_)
+                    if k_.sum() > 10: hz_.setdefault(r_["_passant"], []).extend(f_[k_].tolist())
+                PASSANTS[:] = FO_.variantes(FICHES[MT["role"]], B["costumes"].get(MT["role"]), sk, {k: float(np.median(v)) for k, v in hz_.items()})
+                print(f"micro-trottoir : {len(PASSANTS)} passants dessinés l'un après l'autre", flush=True)
+            except Exception as e_: print(f"micro-trottoir : passants non préparés ({str(e_)[:100]})", flush=True)
         for sc_ in places:
             lieu = B["lieux"][min(sc_, len(B["lieux"]) - 1)]
+            if DOUB: B["son_tiktok"] = True                                # (panneaux de la fiche seulement, 18 décembre)
             dd = DD.dessiner(lieu, B, graine=B["graine"] % 9973 + sc_ + int(os.environ.get("DECOR_GRAINE") or 0))   # « juste le décor » : tirage neuf
             if dd.get("avant") is not None and sc_ not in SEMI_: AVANT[sc_] = dd["avant"]   # premier plan (comptoir, bureau, guichet) : aussi devant un décor IA (pas devant une peinture)
             if sc_ in decors: continue                                     # décor IA (mode payant) : gardé tel quel
             decors[sc_] = dd["fond"]; INFOS[sc_] = dd
         try:                                                               # décors de saison (Noël, Halloween, Saint-Valentin, été)
             import saisons
-            if saisons.saison():
+            s_ok = bool(saisons.saison())
+            if s_ok and DOUB and os.environ.get("SAISON_SI_DIT", "1") != "0":   # son TikTok (18 décembre, P12) : décor de saison seulement si
+                t_s = " ".join(str(r.get("t") or "") for r in reps) + " " + str(DOUB.get("legende_ecran") or "") + " " + str(DOUB.get("titre") or "")
+                motif = {"noel": r"no[ëe]l|sapin|cadeau|p[èe]re no|r[ée]veillon|f[êe]tes", "halloween": r"halloween|citrouille|bonbons? ou",
+                         "valentin": r"saint[- ]valentin|valentin", "ete": r"vacances|plage|piscine|été|canicule"}.get(saisons.saison(), "")
+                s_ok = bool(motif and re.search(motif, t_s.lower()))       # l'original ou le dialogue en parle
+            if s_ok:
                 for sc_ in list(decors):
                     if sc_ in SEMI_: continue                              # décor semi-réaliste : rien de dessiné par-dessus
                     if decors[sc_] is not None and getattr(decors[sc_], "ndim", 0) == 3:
                         decors[sc_] = saisons.decorer(decors[sc_], B["lieux"][min(sc_, len(B["lieux"]) - 1)], INFOS.get(sc_), B.get("moment", "jour"))
                 print(f"décors de saison : {saisons.saison()}", flush=True)
         except Exception as e: print(f"décors de saison impossibles ({str(e)[:100]})", flush=True)
+        if CROQUIS and SEMI_ and os.environ.get("UNITE_PAPIER", "0") == "1":   # P13, À L'ESSAI seulement (la peinture reste telle quelle par
+            try:                                                           # défaut, choix de l'auteur du 1er novembre) : grain du papier
+                import croquis as CQ                                       # des personnages à 12 %, rien de dessiné
+                for sc_ in SEMI_:
+                    d_ = decors.get(sc_)
+                    if d_ is not None and getattr(d_, "ndim", 0) == 3:
+                        pa_ = CQ.papier(d_.shape[1], d_.shape[0], 40 + sc_).astype(np.float32); k_ = pa_ / max(1.0, float(pa_.mean()))
+                        decors[sc_] = np.clip(d_[..., :3].astype(np.float32) * (0.88 + 0.12 * k_), 0, 255).astype(np.uint8)
+            except Exception as _e: __import__("pannes").avale(_e)
         if CROQUIS and os.environ.get("DECOR_CROQUIS", "1") != "0":       # style croquis : décors (dessinés ou IA) en encre + aquarelle sur papier
             try:
                 import croquis as CQ
@@ -813,13 +848,18 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         if j and REMB_ON and re.search(r"revenons|retour en arri[èe]re|rembobin|flash-?back|(minutes?|heures?|jours?|semaines?|mois|ans?) (plus t[ôo]t|avant)\b|la veille|hier soir,", reps[q["i"]]["t"].lower()):
             t0_ = q["fin"] + 0.02; REMB.append((t0_, t0_ + 0.85, max(0.0, ph[max(0, j - 3)]["deb"] + 0.2)))   # on remonte 3 répliques
     if REMB: print(f"rembobinage : {len(REMB)} fois", flush=True)
-    TITRE_FIXE = titre(sk.get("titre_accroche")) if not mini else None
+    TITRE_FIXE = titre(sk.get("_accroche") or sk.get("titre_accroche")) if (not mini or DOUB) else None   # (son TikTok : toujours
+                                                                           # l'accroche, jamais le nom de la scène, 18 décembre, P1)
     QUESTION_FIN, Q_T0, Q_T1 = None, 0.0, 0.0                              # question à l'écran à la fin (11 décembre, idée 11 : pousser aux
-    if DOUB and not mini and os.environ.get("QUESTION_FIN", "1") != "0":   # commentaires) : « Team X ou team Y ? », sinon une question
+    if DOUB and os.environ.get("QUESTION_FIN", "1") != "0" and (sk.get("_essais") or {}).get("question", "oui") != "non":   # (essai P15)
         try:                                                               # générale ; de la fin de la dernière réplique au carton de fin
             q_txt = re.sub(r"[^\u0000-\uFFFF]|[\u2600-\u27BF\uFE0F]", "", str(__import__("legende").commentaire(sk) or "")).strip()
             Q_T1 = FIN_CARTE if FIN_CARTE is not None else total
-            Q_T0 = min(ph[-1]["fin"] - 0.2, Q_T1 - 1.6)
+            # (18 décembre, P2 : affichée 1 fois sur 5 : la fenêtre tombait entre la fin de la dernière réplique et l'arrêt sur image,
+            # 0,5 à 1,3 s seulement, souvent mangée par la fin en boucle) -> dès la dernière réplique (3 s avant la fin de la parole au
+            # plus tôt) et aussi PENDANT l'arrêt sur image, jusqu'au carton de fin.
+            Q_T0 = max(ph[-1]["deb"], ph[-1]["fin"] - 3.0, 0.0)
+            Q_T0 = min(Q_T0, Q_T1 - 2.0)
             if q_txt and Q_T1 - Q_T0 >= 1.2: QUESTION_FIN = titre(q_txt)
         except Exception as _e: __import__("pannes").avale(_e)
     FILIGRANE = marque.filigrane(52)
@@ -931,6 +971,19 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         t0_ = t_mot(q_, x_.get("mot"))
         t0_ = (t0_ + 0.15) if t0_ is not None else t_reaction(q_)
         REAC_F.append((t0_, t0_ + 1.4, x_["qui"], x_.get("reaction"), q_["scene"]))
+    if B and DOUB:                                                         # P9 : réactions sans IA quand la fiche n'a rien prévu
+        try:
+            import reactions_auto as _RA
+            _deja = {x_.get("n") for x_ in ((B or {}).get("reactions") or [])}
+            _l = [dict(p=z_["p"], texte=reps[z_["i"]].get("texte"), chute=z_.get("chute"), scene=z_["scene"],
+                       _prudent=reps[z_["i"]].get("_prudent")) for z_ in ph]
+            for x_ in _RA.plan(_l, {k_ for k_, z_ in enumerate(ph) if z_["i"] in _deja}, places):
+                q_ = ph[x_["n"]]
+                t0_ = t_mot(q_, x_.get("mot"))
+                t0_ = (t0_ + 0.15) if t0_ is not None else t_reaction(q_)
+                REAC_F.append((t0_, t0_ + 1.4, x_["qui"], x_["reaction"], q_["scene"]))
+        except Exception as e_:
+            __import__("pannes").avale(e_)
     SURSAUTS = sorted(float(e_[0]) for e_ in ((DOUB or {}).get("evenements") or [])   # porte qui claque, verre cassé, tonnerre : on sursaute
                       if isinstance(e_, (list, tuple)) and len(e_) >= 3 and str(e_[2]).lower() in ("door", "glass", "gunshot", "thunder"))
 
@@ -1047,7 +1100,11 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         yeux, sour, forme, bg, bd, eff, roug, trem = STYLE.get(emo, STYLE["neutre"])
         p.update(yeux=yeux, sourcils=sour, forme=forme, effets=eff, rougeur=roug, tremble=trem, joues=emo in ("rire", "joie"), emo=emo)
         if B:                                                              # rendu détaillé : costume, lumière, visage, mains
-            p.update(costume=GAG.costume_au(B["costumes"].get(role), sk.get("_gag_visuel"), role, tm), reflets=True, lumiere=B["lumiere"], ombre=B["ombre"], mains=True,
+            if PASSANTS and role == (sk.get("_micro_trottoir") or {}).get("role"):   # micro-trottoir : le passant de ce moment-là
+                k_p = next((reps[z_["i"]].get("_passant") for z_ in reversed(ph) if z_["p"] == role and z_["deb"] - 0.3 <= tm and reps[z_["i"]].get("_passant") is not None), 0) or 0
+                p["_fiche"], c_p = PASSANTS[min(k_p, len(PASSANTS) - 1)]
+            else: c_p = None
+            p.update(costume=c_p or GAG.costume_au(B["costumes"].get(role), sk.get("_gag_visuel"), role, tm), reflets=True, lumiere=B["lumiere"], ombre=B["ombre"], mains=True,
                      balance=0.7 * math.sin(tm * 2.3 + len(role)) + (0.5 * math.sin(tm * 9) if emo in ("rire", "joie", "cri") else 0))
             p.update(DETAILS_EMO.get(emo, {})); p.update(EXPRESSIF.get(emo, {}))
             if p.get("penche"):                                            # on se penche vers l'autre (ou on recule, si négatif)
@@ -1146,7 +1203,11 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             mains = studio.GESTES[g_txt][1] if g_txt in studio.GESTES else mains
             src = q if (reac_geste == g_txt or not mien) else mien; u_g = _ressort((tm - src["deb"] + 0.1) / 0.45) * (1 - _ease((tm - src["fin"] - 0.35) / 0.35))
             elan = u_g - _ease((tm - src["deb"] + 0.1) / 0.45)              # dépassement : les cheveux et vêtements suivent
-            pg, pd = (POSES_TOON.get(g_txt) or POSES[g_txt]) if TOON else POSES[g_txt]; bg, bd = _mel(NEUTRE_BRAS[0], pg, u_g), _mel(NEUTRE_BRAS[1], pd, u_g)
+            pg, pd = (POSES_TOON.get(g_txt) or POSES[g_txt]) if TOON else POSES[g_txt]
+            if g_txt == "retient":                                         # P9 : le bras tendu va VERS l'autre
+                cible = next((r2 for r2 in places[scene] if r2 != role), None)
+                if cible and position(scene, cible)[0] < x: pg, pd = (-pd[0], -pd[1]), NEUTRE_BRAS[1]; mains = (mains[1], mains[0])
+            bg, bd = _mel(NEUTRE_BRAS[0], pg, u_g), _mel(NEUTRE_BRAS[1], pd, u_g)
             if g_txt == "haussement": p["y"] -= 10 * s * u_g; p["tilt"] += 7 * u_g; p["epaules"] = max(p.get("epaules", 0.0), u_g)
             if g_txt.startswith("pointe"): p["tilt"] += (5 if g_txt == "pointe_d" else -5) * u_g
         elif bg is None:
@@ -1275,7 +1336,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             p["bras_d"] = (22, -40); p["main_forme_d"] = "poche"                   # il le range dans sa poche
         sg = None                                                          # idée 20 : signes d'émotion au moment fort de la voix
         if B and mien and mien["deb"] - 0.1 <= tm <= mien["fin"] + 0.5 and os.environ.get("SIGNES", "1") != "0":
-            sg = mien.get("signe") or ("veine" if emo in ("colere", "cri") and mien.get("intensite", 1) >= 3 else "coeurs" if emo == "amour" else None)
+            sg = None if mien.get("prudent") else (mien.get("signe") or ("veine" if emo in ("colere", "cri") and mien.get("intensite", 1) >= 3 else "coeurs" if emo == "amour" else None))
         if sg: p["signe"] = sg; p["signe_u"] = float(min(1.0, (tm - mien["deb"] + 0.1) / 0.4))
         if JEU_O is not None:                                              # nuances de jeu de la vraie personne au même instant
             try: jeu_original.appliquer(p, JEU_O, role, tm, parle, EXAGERE)
@@ -1352,6 +1413,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                 yy, xx = np.mgrid[0:H, 0:W]; GELEE["vig"] = (1 - 0.22 * np.clip(((xx - W / 2) / (W * 0.7)) ** 2 + ((yy - H / 2) / (H * 0.7)) ** 2, 0, 1))[..., None].astype(np.float32)
             g = g * GELEE["vig"]
             if u < 0.08: g = g + (255 - g) * (0.3 * (1 - u / 0.08))            # petit flash au moment du gel
+            if QUESTION_FIN is not None and Q_T0 <= tm < Q_T1:             # (la question reste pendant l'arrêt sur image, 18 déc.)
+                poser(g, QUESTION_FIN, (W - QUESTION_FIN.shape[1]) / 2, 330)
             return np.clip(g, 0, 255).astype(np.uint8)
         rb = next((r_ for r_ in REMB if r_[0] <= tm < r_[1]), None)
         if rb is not None:                                                 # rembobinage : les images d'avant défilent à l'envers
@@ -1370,6 +1433,39 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             v = math.exp(-(tm - FIN) * 5) * 22
             fr = np.roll(fr, (int(v * math.sin(tm * 61)), int(v * math.cos(tm * 53))), (0, 1))
         return fr
+
+    CL = {}
+
+    def cadre_large(sc):
+        """P11 (audit du 18 décembre 2026) : plan large FIXE mais plus proche (« plan américain ») : tout le monde reste à l'image,
+        les visages sont plus grands (jusqu’à ×CADRAGE_LARGE, 1,15 par défaut). Le même cadre pendant toute la scène : aucun
+        mouvement de caméra. CADRAGE_LARGE=1 pour l'ancien plan large."""
+        if sc in CL: return CL[sc]
+        CL[sc] = (1.0, W / 2, H / 2)
+        try: zmax = float(os.environ.get("CADRAGE_LARGE", "1.15") or 1.15)
+        except ValueError: zmax = 1.15
+        roles = [r2 for r2 in places.get(sc, []) if r2 != "narrateur"]
+        if not B or not DOUB or zmax <= 1.02 or not roles: return CL[sc]
+        q0 = next((z2 for z2 in ph if z2["scene"] == sc), None)
+        if q0 is None: return CL[sc]
+        gs, ds, hauts = [], [], []
+        for r2 in roles:                                                   # vraie tête DESSINÉE (la grosse tête du « petit » croquis
+            p_ = pose(r2, q0["deb"], q0, sc)                               # dépasse celle du squelette)
+            try:
+                if FICHES and r2 in FICHES: (hx, hy), (hrx, hry), _m = HU.reperes(FICHES[r2], p_)
+                else: K_ = M.squelette(p_); (hx, hy), hrx, hry = K_["tete"], K_["rx"], K_["ry"]
+            except Exception as e_:
+                __import__("pannes").avale(e_); return CL[sc]
+            gs.append(hx - hrx * 1.25); ds.append(hx + hrx * 1.25); hauts.append(hy - hry * 1.5)    # coiffure, chapeau, bras levés, sauts de joie
+        z = min(zmax, W / max(max(ds) - min(gs) + 120, 1.0))
+        z = min(z, 0.67 * H / max(H - min(hauts), 1.0))                     # le bas de l'image reste le sol : zoomer remonte les têtes,
+        if z <= 1.02: return CL[sc]                                        # jamais sous le titre (33 % du haut)
+        cx = (max(ds) + min(gs)) / 2
+        cy = min(hauts) - 0.33 * H / z + 0.5 * H / z                       # le haut des têtes sous le titre (33 % du haut de l’écran)
+        cx = min(max(cx, W / (2 * z)), W - W / (2 * z)); cy = min(max(cy, H / (2 * z)), H - H / (2 * z))
+        CL[sc] = (z, cx, cy)
+        print(f"cadrage : plan large plus proche ×{z:.2f} (scène {sc}, {len(roles)} personnage(s))", flush=True)
+        return CL[sc]
 
     def cadre(q):
         if B and q["p"] in places[q["scene"]]:                             # valeur de plan choisie par le storyboard
@@ -1420,7 +1516,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
 
     def dessine(img, role, p):
         """Personnage du rôle : humain adulte (fiche du casting) ou marionnette."""
-        if FICHES and role in FICHES: return HU.dessiner(img, FICHES[role], p)
+        if FICHES and role in FICHES: return HU.dessiner(img, p.get("_fiche") or FICHES[role], p)
         return M.dessiner(img, M.ROLES.get(role, "bonnet"), p)
 
     def ecoutant(q):
@@ -1679,7 +1775,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         la télé) et liseré de lumière du côté de la source (ils sont DANS le décor, pas collés dessus). Image toujours nette."""
         if sc not in AMB:
             moy = fond.reshape(-1, 3).astype(np.float32).mean(0); amb = moy / max(1.0, float(moy.mean()))
-            AMB[sc] = (np.clip(1 + 0.20 * (amb - 1), 0.86, 1.12).astype(np.float32),
+            f_amb = 0.32 if (sc in SEMI_ and os.environ.get("UNITE_LUMIERE", "1") != "0") else 0.20   # P13 : sur une peinture, les
+            AMB[sc] = (np.clip(1 + f_amb * (amb - 1), *((0.84, 1.14) if f_amb > 0.2 else (0.86, 1.12))).astype(np.float32),                  # personnages prennent plus sa lumière
                        np.clip(np.array([255, 236, 200], np.float32) * (0.9 if (B or {}).get("moment") in ("soir", "nuit") else 0.6), 0, 255))
         teinte, c_lis = AMB[sc]
         d_ = cv2.absdiff(img, avant); m = (d_[..., 0] | d_[..., 1] | d_[..., 2]) > 0   # vitesse : sans np.any sur toute l'image
@@ -1767,7 +1864,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             elif mv == "zoom_choc": z *= 1 + 0.16 * (1 - math.exp(-max(0.0, tm - q["deb"]) * 10))
             if mv == "epaule" or plan_courant == "epaule":                 # caméra tenue à l'épaule : léger flottement
                 cx += 5 * math.sin(tm * 1.7) + 3 * math.sin(tm * 3.3); cy += 4 * math.sin(tm * 2.1)
-        if PLAN_LARGE: z, cx, cy = 1.0, W / 2, H / 2                       # plan large : caméra fixe, aucun zoom (choix de l'auteur)
+        if PLAN_LARGE: z, cx, cy = cadre_large(sc) if not APPEL else (1.0, W / 2, H / 2)   # plan large : caméra fixe, aucun zoom (choix de l'auteur)
         zr, cible = reaction(tm)
         if cible and zr["scene"] == sc and len(places[sc]) > 1 and zr is not ph[-1] and not PLAN_LARGE:   # coupe sèche sur la réaction
             z, cx, cy = 1.55, position(sc, cible)[0], 1120.0
@@ -1937,14 +2034,14 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             poser(fr, a2, (W - a2.shape[1]) / 2, (H * 0.36 - a2.shape[0] / 2) if q is ph[0] else 300)
             if q is not ph[0]: poser(fr, FILIGRANE, 28, FIL_Y)
             return np.clip(fr, 0, 255).astype(np.uint8)
-        T = TITRES.get(sc) if mini else TITRE_FIXE
-        t_fil = (min(z2["deb"] for z2 in ph if z2["scene"] == sc) if mini else 0) + (3.2 if mini else 4.5)   # fin du titre
+        T = TITRES.get(sc) if (mini and not DOUB) else TITRE_FIXE
+        t_fil = (min(z2["deb"] for z2 in ph if z2["scene"] == sc) if (mini and not DOUB) else 0) + (3.2 if (mini and not DOUB) else 4.5)   # fin du titre
         if T is None or tm >= t_fil:                                       # signature de la chaîne (nom du compte), jamais sur le titre,
             poser(fr, pop(FILIGRANE, (tm - t_fil + 0.05) / 0.25) if T is not None and tm < t_fil + 0.3 else FILIGRANE, 28, FIL_Y)   # sous la barre de TikTok
         if T is not None:
-            t0 = min(z2["deb"] for z2 in ph if z2["scene"] == sc) if mini else 0
+            t0 = min(z2["deb"] for z2 in ph if z2["scene"] == sc) if (mini and not DOUB) else 0
             d_t = tm - t0
-            d_max = 3.2 if mini else 4.5                                   # le titre s'efface : il ne cache jamais les visages
+            d_max = 3.2 if (mini and not DOUB) else 4.5                                   # le titre s'efface : il ne cache jamais les visages
             if d_t < d_max:
                 a2 = pop(T, (d_t + 0.25) / 0.25)
                 if d_t > d_max - 0.5: a2 = a2.copy(); a2[..., 3] *= max(0.0, (d_max - d_t) / 0.5)

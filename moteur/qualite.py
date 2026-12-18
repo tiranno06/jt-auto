@@ -253,6 +253,11 @@ jeu {{replique, emotion, geste, intensite 1 à 3}} pour une grimace ou un geste 
 telephone, rit, boit ; lieu : {lieux}. Signale aussi les défauts d'image (sous-titre faux, texte coupé, personnage coupé en deux en plan serré,
 image vide, deux personnages l'un sur l'autre, objet qui flotte dans le vide, main ou bras qui traverse un meuble ou un corps, faux raccord
 d'une image à l'autre, personnage qui sort du décor) dans "defauts" avec la gravité « grave » ou « mineur ». Le style simple, les gags écrits dans le décor et les plans de réaction sont voulus.
+Donne AUSSI 8 notes séparées sur 10 dans "axes", chacune jugée SEULE : "technique" (image nette, rien de cassé), "dessin" (beauté et
+détails des personnages et du décor), "fidelite" (lieu, personnes, tenues, objets, gestes de l'original), "animation" (fluidité, gestes,
+réactions de celui qui écoute), "jeu" (expressions qui suivent les émotions de la voix), "comprehension" (comprend-on l'histoire sans le
+son ?), "humour" (la chute est-elle mise en valeur ?), "retention" (envie de rester dès les 2 premières secondes, puis jusqu'au bout ?).
+Une vidéo fidèle n'est pas forcément drôle ; une belle image ne rattrape pas une scène ennuyeuse. Omets un axe que tu ne peux pas juger.
 Réponds avec l'outil jury."""
 OUTIL = {"name": "jury", "description": "Avis des 5 critiques.", "input_schema": {"type": "object", "properties": {
     "critiques": {"type": "array", "items": {"type": "object", "properties": {
@@ -261,6 +266,8 @@ OUTIL = {"name": "jury", "description": "Avis des 5 critiques.", "input_schema":
             "moment": {"type": "number"}, "probleme": {"type": "string"}, "correction": {"type": "object"}}, "required": ["probleme"]}}},
         "required": ["critique", "note", "remarques"]}},
     "manques_origine": {"type": "array", "items": {"type": "string"}},
+    "axes": {"type": "object", "properties": {a_: {"type": "number"} for a_ in ("technique", "dessin", "fidelite", "animation", "jeu",
+                                                                                "comprehension", "humour", "retention")}},
     "defauts": {"type": "array", "items": {"type": "object", "properties": {"image": {"type": "integer"}, "probleme": {"type": "string"},
                                                                           "gravite": {"type": "string"}}, "required": ["probleme", "gravite"]}}},
     "required": ["critiques", "defauts"]}}
@@ -351,7 +358,26 @@ def evaluer(video, R, sk, rapport_tech=""):
     print(f"Jury qualité ({source}) : {note}/10 — {rapport[:900]}", flush=True)
     if manques: print("Manque par rapport à la vidéo d'origine : " + " ; ".join(manques), flush=True)
     corrections += corrections_des_remarques(sk, R, [r_["probleme"] for k in CRITIQUES for r_ in jury[k]["remarques"]] + manques, corrections)
-    return dict(note=note, jury=jury, corrections=corrections, defauts_graves=graves, manques_origine=manques, rapport=rapport, source=source)
+    axes = axes_jury(c if isinstance(c, dict) else None, sk)
+    return dict(note=note, jury=jury, corrections=corrections, defauts_graves=graves, manques_origine=manques, rapport=rapport, source=source,
+                axes=axes)
+
+
+AXES = ("technique", "dessin", "fidelite", "animation", "jeu", "comprehension", "humour", "retention")
+
+
+def axes_jury(c, sk):
+    """8 notes séparées (audit du 18 décembre, P14) : {axe: note sur 10, ou None = « non évalué »}. Des répliques dont le robot doute
+    de qui les dit plafonnent « fidélité » à 5, quelle que soit la note du dessin."""
+    A = {a: None for a in AXES}
+    src = c.get("axes") if isinstance(c, dict) else None
+    if isinstance(src, dict):
+        for a in AXES:
+            try: A[a] = round(min(10.0, max(0.0, float(src[a]))), 1) if src.get(a) is not None else None
+            except (TypeError, ValueError): A[a] = None
+    doute = sum(1 for r in (sk or {}).get("repliques") or [] if r.get("_certitude") is not None and r["_certitude"] < 50)
+    if doute and A["fidelite"] is not None: A["fidelite"] = min(A["fidelite"], 5.0)
+    return A
 
 
 # ------------------------------------------------------------------ corrections automatiques
@@ -371,6 +397,22 @@ def corrections_des_remarques(sk, R, textes, deja):
         if f: out.append(dict(f[0], type="figurant"))
     if out: print("Corrections tirées des remarques du jury : " + ", ".join(c["type"] for c in out), flush=True)
     return out
+GRAVES_CORRIGEABLES = ("casting", "lieu", "figurant", "lieux_separes", "metier", "tenue", "objet")
+
+
+def v2_utile(Q):
+    """P17 (audit du 18 décembre 2026) : la 2e version du jury (un nouveau dessin de plusieurs minutes) ne part que pour un défaut
+    grave OU une correction qui change ce qu'on voit (personnage, lieu, figurant, appel, tenue, objet). Les retouches de goût
+    (jeu, bruitage, réaction, plan) ne valent pas un nouveau rendu : elles restent au journal et dans la mémoire du jury.
+    (bool, raison). V2_UTILE=0 pour l'ancien fonctionnement (toute correction relance un rendu)."""
+    if os.environ.get("V2_UTILE", "1") == "0": return True, "réglage"
+    if (Q or {}).get("defauts_graves"): return True, "défaut grave"
+    types = sorted({c.get("type") for c in ((Q or {}).get("corrections") or []) if isinstance(c, dict)})
+    utiles = [t for t in types if t in GRAVES_CORRIGEABLES]
+    if utiles: return True, "correction visible : " + ", ".join(utiles)
+    return False, "seulement des retouches de goût (" + (", ".join(t for t in types if t) or "aucune") + ")"
+
+
 def corriger(sk, corrections):
     """Applique les corrections au « studio » du sketch (copie conseillée). Renvoie la liste des corrections appliquées (texte)."""
     import studio, bruitages, decor_dessin as DD
