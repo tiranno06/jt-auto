@@ -127,7 +127,7 @@ POSES_TOON = {"explique": ((-12, 6), (12, 98)), "bras_ouverts": ((-26, -86), (26
               "compte": ((-30, -92), (30, 102)), "poing": ((-12, 6), (40, 120)),
               "poches": ((-22, 40), (22, -40)), "appuye": ((-12, 6), (22, -40)), "pianote": ((-8, 100), (8, -100)), "volant": ((-32, 80), (32, -80))}
 MAINS_TOON = [("ouverte", "paume"), ("paume", "ouverte"), ("paume", "paume"), ("ouverte", "ouverte"), ("ouverte", "index"), ("index", "ouverte")]
-GESTES_TETE = ("facepalm", "gratte_tete", "menton", "telephone", "desespoir", "pouce")   # gestes qui montent vraiment près du visage
+GESTES_TETE = ("facepalm", "gratte_tete", "menton", "telephone", "desespoir", "pouce", "cache_yeux")   # gestes qui montent vraiment près du visage
 
 
 def bras_naturel(b, g=None):
@@ -962,6 +962,19 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         t0_ = t_mot(q_, x_.get("mot"))
         t0_ = (t0_ + 0.15) if t0_ is not None else t_reaction(q_)
         REAC_F.append((t0_, t0_ + 1.4, x_["qui"], x_.get("reaction"), q_["scene"]))
+    if B and DOUB:                                                         # P9 : réactions sans IA quand la fiche n'a rien prévu
+        try:
+            import reactions_auto as _RA
+            _deja = {x_.get("n") for x_ in ((B or {}).get("reactions") or [])}
+            _l = [dict(p=z_["p"], texte=reps[z_["i"]].get("texte"), chute=z_.get("chute"), scene=z_["scene"],
+                       _prudent=reps[z_["i"]].get("_prudent")) for z_ in ph]
+            for x_ in _RA.plan(_l, {k_ for k_, z_ in enumerate(ph) if z_["i"] in _deja}, places):
+                q_ = ph[x_["n"]]
+                t0_ = t_mot(q_, x_.get("mot"))
+                t0_ = (t0_ + 0.15) if t0_ is not None else t_reaction(q_)
+                REAC_F.append((t0_, t0_ + 1.4, x_["qui"], x_["reaction"], q_["scene"]))
+        except Exception as e_:
+            __import__("pannes").avale(e_)
     SURSAUTS = sorted(float(e_[0]) for e_ in ((DOUB or {}).get("evenements") or [])   # porte qui claque, verre cassé, tonnerre : on sursaute
                       if isinstance(e_, (list, tuple)) and len(e_) >= 3 and str(e_[2]).lower() in ("door", "glass", "gunshot", "thunder"))
 
@@ -1181,7 +1194,11 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             mains = studio.GESTES[g_txt][1] if g_txt in studio.GESTES else mains
             src = q if (reac_geste == g_txt or not mien) else mien; u_g = _ressort((tm - src["deb"] + 0.1) / 0.45) * (1 - _ease((tm - src["fin"] - 0.35) / 0.35))
             elan = u_g - _ease((tm - src["deb"] + 0.1) / 0.45)              # dépassement : les cheveux et vêtements suivent
-            pg, pd = (POSES_TOON.get(g_txt) or POSES[g_txt]) if TOON else POSES[g_txt]; bg, bd = _mel(NEUTRE_BRAS[0], pg, u_g), _mel(NEUTRE_BRAS[1], pd, u_g)
+            pg, pd = (POSES_TOON.get(g_txt) or POSES[g_txt]) if TOON else POSES[g_txt]
+            if g_txt == "retient":                                         # P9 : le bras tendu va VERS l'autre
+                cible = next((r2 for r2 in places[scene] if r2 != role), None)
+                if cible and position(scene, cible)[0] < x: pg, pd = (-pd[0], -pd[1]), NEUTRE_BRAS[1]; mains = (mains[1], mains[0])
+            bg, bd = _mel(NEUTRE_BRAS[0], pg, u_g), _mel(NEUTRE_BRAS[1], pd, u_g)
             if g_txt == "haussement": p["y"] -= 10 * s * u_g; p["tilt"] += 7 * u_g; p["epaules"] = max(p.get("epaules", 0.0), u_g)
             if g_txt.startswith("pointe"): p["tilt"] += (5 if g_txt == "pointe_d" else -5) * u_g
         elif bg is None:
