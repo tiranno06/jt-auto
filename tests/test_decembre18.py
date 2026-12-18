@@ -106,6 +106,23 @@ class TestLieux(unittest.TestCase):                                        # P7
         self.assertEqual(FT.lieu_connu("cuisine"), "cuisine")
 
 
+class TestNomsNeutres(unittest.TestCase):                                  # salve du 18 décembre : « envoyee » lu comme féminin
+    def test_controle_ia_sans_noms_internes(self):
+        import fiche_tournage as FT, ecrire, reseau
+        vu = {}
+        def faux(cl, sysm, msgs, outil, **k):
+            vu["t"] = msgs[0]["content"]; return {"corrections": [{"champ": "personnages.perso2.age", "valeur": 70, "raison": "x"}]}
+        anc = (ecrire._appel, reseau.ia_disponible, reseau.claude)
+        ecrire._appel, reseau.ia_disponible, reseau.claude = faux, (lambda: True), (lambda **k: None)
+        try:
+            F = {"lieu": "salon", "lieu_precis": "", "moment": "jour", "meteo": "", "ambiance": "", "niveau": "", "occasion": "",
+                 "personnages": {"presentateur": {"genre": "h"}, "envoyee": {"genre": "h"}}, "repliques": {0: {"qui": "envoyee"}}}
+            c = FT.controle_ia(F, {"repliques": [{"p": "presentateur", "t": "Salut"}, {"p": "envoyee", "t": "Coucou"}]})
+        finally: ecrire._appel, reseau.ia_disponible, reseau.claude = anc
+        self.assertNotIn("envoyee", vu["t"]); self.assertNotIn("presentateur", vu["t"])
+        self.assertEqual(c[0]["champ"], "personnages.envoyee.age")
+
+
 class TestReactions(unittest.TestCase):                                    # P9
     def test_regles(self):
         import reactions_auto as RA

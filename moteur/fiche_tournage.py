@@ -424,10 +424,18 @@ def controle_ia(F, sk, exclure=()):
     """Une IA d'un autre fournisseur relit la fiche contre le dialogue : [{champ, valeur, raison}] appliquées si autorisées."""
     import ecrire, reseau
     if not reseau.ia_disponible() or os.environ.get("FICHE_2E_AVIS", "1") == "0": return []
-    lignes = "\n".join(f"{i}. [{r.get('p')}] {str(r.get('t') or '')[:160]}" for i, r in enumerate(sk.get("repliques") or []))
-    resume = json.dumps({k: F[k] for k in ("lieu", "lieu_precis", "moment", "meteo", "ambiance", "niveau", "occasion", "personnages", "repliques")},
-                        ensure_ascii=False, default=str)[:7000]
+    # noms internes (presentateur, invite, envoyee) remplacés par des noms NEUTRES : « envoyee » est féminin et l'IA en tirait le genre
+    # du personnage (vidéo du 18 décembre : le père changé en femme « car le nom envoyée est féminin »)
+    roles = list(dict.fromkeys([r.get("p") for r in sk.get("repliques") or [] if r.get("p") not in (None, "narrateur")] + list(F.get("personnages") or {})))
+    neutre = {ro: f"perso{k + 1}" for k, ro in enumerate(roles)}; retour = {v: k for k, v in neutre.items()}
+    lignes = "\n".join(f"{i}. [{neutre.get(r.get('p'), r.get('p'))}] {str(r.get('t') or '')[:160]}" for i, r in enumerate(sk.get("repliques") or []))
+    vue = {k: F[k] for k in ("lieu", "lieu_precis", "moment", "meteo", "ambiance", "niveau", "occasion", "personnages", "repliques")}
+    vue["personnages"] = {neutre.get(ro, ro): v for ro, v in (F.get("personnages") or {}).items()}
+    resume = json.dumps(vue, ensure_ascii=False, default=str)
+    for ro, nn in neutre.items(): resume = resume.replace(f'"{ro}"', f'"{nn}"')
+    resume = resume[:7000]
     txt = (f"Voici le dialogue d'un son TikTok :\n{lignes}\n\nEt la fiche de tournage préparée pour le dessiner :\n{resume}\n\n"
+           "Les noms perso1, perso2… sont des étiquettes neutres : n'en tire AUCUN genre ni âge, seulement de ce qui est dit. "
            "Relis la fiche contre le dialogue. Liste UNIQUEMENT les incohérences sûres (un lieu, une heure, une météo, une tenue, un âge, "
            "un genre, un objet, une émotion qui contredit ce qui est dit). Pour chacune : \"champ\" (chemin, ex. moment, "
            "personnages.invite.tenue, repliques.3.emotion), \"valeur\" (la bonne valeur, mêmes mots que la fiche) et \"raison\". "
@@ -442,6 +450,8 @@ def controle_ia(F, sk, exclure=()):
     for c in ecrire._liste(r.get("corrections")):
         try:
             ch = str(c.get("champ") or "").strip()
+            pa = ch.split(".")
+            if len(pa) >= 2 and pa[0] == "personnages": pa[1] = retour.get(pa[1], pa[1]); ch = ".".join(pa)   # nom neutre -> vrai rôle
             if CHAMPS_AUTORISES.match(ch): out.append({"champ": ch, "valeur": c.get("valeur"), "raison": str(c.get("raison") or "")[:120]})
         except AttributeError: pass
     return out
