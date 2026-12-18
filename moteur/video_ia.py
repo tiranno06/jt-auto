@@ -39,6 +39,8 @@ def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=No
     if not cle: return None
     import reseau, time
     if "gemini" in reseau.HORS_SERVICE: return None
+    if essentiel and os.environ.get("GEMINI_PATIENT", "1") != "0": pause = max(pause, 35.0)   # (18 décembre, P3 : la limite « à la
+    # minute » se libère en 60 s ; les appels importants attendent 35 puis 70 s au lieu de 20 / 40 s avant d'abandonner)
     # Quota de Gemini réparti (11 décembre, idée 10 : la nuit du 8, plusieurs fabrications en même temps, « 429 » partout et le contrôle
     # « fidélité » sauté sur 9 vidéos sur 12) : après ECONOMIE_APRES refus, les appels secondaires (écoute des passages, qui dit quoi,
     # images de contrôle) ne partent plus ; Gemini reste pour la vidéo d'origine, la fiche de tournage et le contrôle final.

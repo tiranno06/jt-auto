@@ -509,6 +509,9 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     if not apercu and reprise is None and plage is None and os.environ.get("DESSIN_PARTAGE", "1") != "0" and os.environ.get("GH_TOKEN"):
         import copy as _cp; args0 = _cp.deepcopy({"sk": sk, "audios": audios, "mots": mots, "decors": decors, "mini": mini, "module": {"DETAIL": DETAIL}})
     tmp = tempfile.mkdtemp(); reps = sk["repliques"]; decors = decors or {}; rng = np.random.default_rng(11)
+    if sk.get("doublage") and not plans_seuls:                             # objets en main : moins, mais les bons (18 décembre, P6)
+        try: __import__("objets_tri").trier(sk, journal=lambda m: print(m, flush=True))
+        except Exception as _e: __import__("pannes").avale(_e)
     PLAN_LARGE = (os.environ.get("MONTAGE") or "large") == "large"         # montage « plan large » : tout le monde à l'image, caméra fixe
     roles = sorted({r["p"] for r in reps if r["p"] != "narrateur"}, key=lambda r: [x["p"] for x in reps].index(r))   # la voix off n'est pas dessinée
     # scènes : découpage de l'auteur (sinon une seule scène)

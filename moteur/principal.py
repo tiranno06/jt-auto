@@ -425,7 +425,8 @@ def main():
         fmt = "libre" if sk["doublage"]["duree"] >= 60 else "mini"         # rangée en vidéo longue au-delà d'une minute
         try:                                                               # fiche de tournage contrôlée trois fois : seulement pour le son
             import fiche_tournage, equipe as _EQ                           # CHOISI (audit du 20 novembre : écrite pour chaque son écouté,
-            if not sk.get("_fiche"):                                       # elle épuisait le quota de Gemini et allongeait l'écoute)
+            if not sk.get("_fiche") or ((sk.get("_fiche") or {}).get("source") != "video" and "gemini" not in __import__("reseau").HORS_SERVICE):
+                # (fiche faite la nuit dans la réserve : reprise telle quelle, redemandée seulement si Gemini n'avait pas vu l'original)
                 B_f = _EQ.Bulletin(); B_f.lignes = sk.setdefault("equipe", [])
                 if fiche_tournage.faire(sk, (sk.get("doublage") or {}).get("video_origine") or "", None, 22050, None, B_f): fiche_tournage.appliquer(sk)
         except Exception as e: print(f"  fiche de tournage impossible ({str(e)[:120]}) : mise en scène habituelle", flush=True)
