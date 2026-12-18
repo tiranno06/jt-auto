@@ -440,6 +440,10 @@ def main():
         try: __import__("anglais").preparer(sk, historique)                # sous-titres anglais en plus (21 novembre, idée 3)
         except Exception as e: print(f"Sous-titres anglais : {str(e)[:120]}", flush=True)
         if fin_carte_essai(historique) is False: sk["_sans_fin"] = True; print("Essai : sans carton de fin « Abonne-toi »", flush=True)
+        try:                                                               # accroche d'ouverture (18 décembre, P1) : celle de l'original
+            _acc, _src = __import__("accroche").choisir(sk)                # (texte « POV : … » posé sur la vidéo d'origine) ou celle de l'IA
+            if _acc: sk["_accroche"], sk["_accroche_source"] = _acc, _src; print(f"Accroche ({_src}) : « {_acc} »", flush=True)
+        except Exception as e: print(f"Accroche : {str(e)[:120]}", flush=True)
     elif script:                                                           # script tapé : les répliques restent mot pour mot
         sk = ecrire.mettre_en_scene(script)
     elif test:                                                             # sketch écrit à la main (essai d'un style)
@@ -828,7 +832,8 @@ def main():
             if sk.get("_type_couverture"): historique[-1]["type_couverture"] = sk["_type_couverture"]   # idée 45 (couverture.py)
             if sk.get("_recette"): historique[-1]["recette"] = sk["_recette"]   # idée 41 (recette.py)
         except Exception as _e: __import__("pannes").avale(_e)
-    if sk.get("titre_accroche"): historique[-1]["titre_affiche"] = sk["titre_accroche"]
+    if sk.get("titre_accroche"): historique[-1]["titre_affiche"] = sk.get("_accroche") or sk["titre_accroche"]
+    if sk.get("_accroche_source"): historique[-1]["accroche_source"] = sk["_accroche_source"]
     if DOUB and sk.get("_anglais"): historique[-1]["anglais"] = True       # sous-titres anglais (essai de 10 vidéos, recette.py compare)
     if REFAIRE and REFAIRE.endswith("|compte_rendu|soir"): historique[-1]["refait_par_soir"] = True   # contrôleur du soir : jamais en boucle
     if REFAIRE and REFAIRE.endswith("|decors|rejouer") and ANCIEN:          # nouvelle version d'une vidéo qui a marché (rejouer.py) :

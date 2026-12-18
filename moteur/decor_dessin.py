@@ -418,6 +418,9 @@ def dessiner(lieu, bible=None, graine=7):
     lieu = lieu if lieu in LIEUX else "salon"
     img = np.zeros((H, W, 3), np.uint8); av = None
     gags = list(b.get("gags") or []) + GAGS[lieu]; gag = lambda k: gags[k % len(gags)]
+    if b.get("son_tiktok"):                                                # son TikTok (18 décembre, P12) : seulement les panneaux vus ou dits
+        gags = [str(g) for g in (b.get("panneaux") or []) if str(g).strip()]   # (fiche), jamais « Interro surprise (pas une surprise) »
+        gag = (lambda k: gags[k % len(gags)]) if gags else (lambda k: "")      # répété sur chaque tableau
     allume = moment in ("soir", "nuit")
     res = {"fenetre": None, "lampes": [], "vapeur": [], "neons": [], "ecrans": [], "vitrines": [], "lieu": lieu}
     HORLOGES.clear()

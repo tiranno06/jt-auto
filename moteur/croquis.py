@@ -863,15 +863,29 @@ def comptoir(img, x, sol, R, large, h_hanche, coul=(150, 105, 70), ep=None):    
 
 
 def table_face(img, x0, x1, y_plateau, sol, R, nappe=(236, 232, 224), bois=(150, 105, 70), objets=("verre", "assiette"), ep=None):
-    """Table vue de face DEVANT des personnages assis (rendez-vous, resto, repas : idée 11 du 21 novembre) : plateau, nappe qui tombe
-    jusqu'au sol (cache les jambes et les chaises), et sur la table un verre et une assiette devant chacun. Couleurs en RVB."""
+    """Table vue de face DEVANT des personnages assis (rendez-vous, resto, repas : idée 11 du 21 novembre). Refaite le 18 décembre (P12 :
+    la nappe blanche à plis verticaux se lisait comme un radiateur) : dessus de table en bois vu un peu d'en haut (on y voit assiettes
+    et verres), chant épais, ceinture de table, deux pieds jusqu'au sol, et l'ombre sous la table qui cache les jambes et les chaises.
+    Couleurs en RVB."""
     ep = ep or R * 0.035
-    _forme(img, [(x0, y_plateau + R * 0.12), (x1, y_plateau + R * 0.12), (x1 + R * 0.05, sol - R * 0.05), (x0 - R * 0.05, sol - R * 0.05)], nappe, ep, 0.9)
-    _forme(img, [(x0 - R * 0.15, y_plateau - R * 0.1), (x1 + R * 0.15, y_plateau - R * 0.1), (x1 + R * 0.15, y_plateau + R * 0.14),
-                 (x0 - R * 0.15, y_plateau + R * 0.14)], bois, ep, 0.95)
-    for k in range(1, 8):                                                  # plis de la nappe
-        xk = x0 + (x1 - x0) * k / 8
-        encre(img, [(xk, y_plateau + R * 0.3), (xk + R * 0.04, sol - R * 0.2)], ep * 0.6)
+    clair = tuple(min(255, int(c * 1.25 + 18)) for c in bois); fonce = tuple(int(c * 0.62) for c in bois)
+    ombre = tuple(int(c * 0.35) for c in bois)
+    # ombre sous la table (cache jambes et chaises), du dessous du plateau jusqu'au sol
+    _forme(img, [(x0, y_plateau + R * 0.3), (x1, y_plateau + R * 0.3), (x1 - R * 0.05, sol - R * 0.02), (x0 + R * 0.05, sol - R * 0.02)], ombre, ep * 0.2, 0.85)
+    # pieds
+    for xp in (x0 + R * 0.08, x1 - R * 0.26):
+        _forme(img, [(xp, y_plateau + R * 0.2), (xp + R * 0.18, y_plateau + R * 0.2), (xp + R * 0.16, sol), (xp + R * 0.02, sol)], fonce, ep, 0.95)
+    # ceinture de table
+    _forme(img, [(x0 - R * 0.05, y_plateau + R * 0.12), (x1 + R * 0.05, y_plateau + R * 0.12), (x1 + R * 0.05, y_plateau + R * 0.34),
+                 (x0 - R * 0.05, y_plateau + R * 0.34)], bois, ep, 0.95)
+    # dessus vu un peu d'en haut puis chant épais
+    _forme(img, [(x0 - R * 0.05, y_plateau - R * 0.32), (x1 + R * 0.05, y_plateau - R * 0.32), (x1 + R * 0.2, y_plateau - R * 0.02),
+                 (x0 - R * 0.2, y_plateau - R * 0.02)], clair, ep, 0.95)
+    _forme(img, [(x0 - R * 0.2, y_plateau - R * 0.02), (x1 + R * 0.2, y_plateau - R * 0.02), (x1 + R * 0.2, y_plateau + R * 0.12),
+                 (x0 - R * 0.2, y_plateau + R * 0.12)], bois, ep, 0.95)
+    for k in range(1, 4):                                                  # veines du bois sur le dessus
+        yk = y_plateau - R * 0.32 + R * 0.3 * k / 4
+        encre(img, [(x0 + R * 0.1, yk), (x1 - R * 0.1, yk + R * 0.01)], ep * 0.35)
     return img
 
 

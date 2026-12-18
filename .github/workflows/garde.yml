@@ -70,8 +70,8 @@ jobs:
           PUBLI_FILE: ${{ vars.PUBLI_FILE }}
           PUBLI_NON: ${{ vars.PUBLI_NON }}
         run: |
-          # plus de 10 jours de vidéos d'avance : on ne fabrique pas (moteur/stock.py, 11 décembre ; AUTO_STOCK=0 pour couper)
-          if python3 moteur/stock.py --plein; then echo "Créneau TikTok : plus de 10 jours de vidéos d'avance, pas de fabrication."; exit 0; fi
+          # plus de 7 jours de vidéos d'avance : on ne fabrique pas (moteur/stock.py, 11 décembre ; AUTO_STOCK=0 pour couper)
+          if python3 moteur/stock.py --plein; then echo "Créneau TikTok : plus de 7 jours de vidéos d'avance, pas de fabrication."; exit 0; fi
           # file d'attente « sons-tiktok » : un 2e lancement attend le 1er puis s'arrête (créneau déjà traité)
           gh workflow run emission.yml -R "$GITHUB_REPOSITORY" -f auto=1 -f filiere=tiktok && echo "Créneau TikTok : vidéo lancée."
       - name: Ménage des vidéos d'essai (une fois par jour, vers 4 h du matin)

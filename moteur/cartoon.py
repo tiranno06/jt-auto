@@ -706,13 +706,20 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         FICHES = B.get("fiches") if HUMAINS else None
         for sc_ in places:
             lieu = B["lieux"][min(sc_, len(B["lieux"]) - 1)]
+            if DOUB: B["son_tiktok"] = True                                # (panneaux de la fiche seulement, 18 décembre)
             dd = DD.dessiner(lieu, B, graine=B["graine"] % 9973 + sc_ + int(os.environ.get("DECOR_GRAINE") or 0))   # « juste le décor » : tirage neuf
             if dd.get("avant") is not None and sc_ not in SEMI_: AVANT[sc_] = dd["avant"]   # premier plan (comptoir, bureau, guichet) : aussi devant un décor IA (pas devant une peinture)
             if sc_ in decors: continue                                     # décor IA (mode payant) : gardé tel quel
             decors[sc_] = dd["fond"]; INFOS[sc_] = dd
         try:                                                               # décors de saison (Noël, Halloween, Saint-Valentin, été)
             import saisons
-            if saisons.saison():
+            s_ok = bool(saisons.saison())
+            if s_ok and DOUB and os.environ.get("SAISON_SI_DIT", "1") != "0":   # son TikTok (18 décembre, P12) : décor de saison seulement si
+                t_s = " ".join(str(r.get("t") or "") for r in reps) + " " + str(DOUB.get("legende_ecran") or "") + " " + str(DOUB.get("titre") or "")
+                motif = {"noel": r"no[ëe]l|sapin|cadeau|p[èe]re no|r[ée]veillon|f[êe]tes", "halloween": r"halloween|citrouille|bonbons? ou",
+                         "valentin": r"saint[- ]valentin|valentin", "ete": r"vacances|plage|piscine|été|canicule"}.get(saisons.saison(), "")
+                s_ok = bool(motif and re.search(motif, t_s.lower()))       # l'original ou le dialogue en parle
+            if s_ok:
                 for sc_ in list(decors):
                     if sc_ in SEMI_: continue                              # décor semi-réaliste : rien de dessiné par-dessus
                     if decors[sc_] is not None and getattr(decors[sc_], "ndim", 0) == 3:
@@ -813,13 +820,18 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         if j and REMB_ON and re.search(r"revenons|retour en arri[èe]re|rembobin|flash-?back|(minutes?|heures?|jours?|semaines?|mois|ans?) (plus t[ôo]t|avant)\b|la veille|hier soir,", reps[q["i"]]["t"].lower()):
             t0_ = q["fin"] + 0.02; REMB.append((t0_, t0_ + 0.85, max(0.0, ph[max(0, j - 3)]["deb"] + 0.2)))   # on remonte 3 répliques
     if REMB: print(f"rembobinage : {len(REMB)} fois", flush=True)
-    TITRE_FIXE = titre(sk.get("titre_accroche")) if not mini else None
+    TITRE_FIXE = titre(sk.get("_accroche") or sk.get("titre_accroche")) if (not mini or DOUB) else None   # (son TikTok : toujours
+                                                                           # l'accroche, jamais le nom de la scène, 18 décembre, P1)
     QUESTION_FIN, Q_T0, Q_T1 = None, 0.0, 0.0                              # question à l'écran à la fin (11 décembre, idée 11 : pousser aux
     if DOUB and not mini and os.environ.get("QUESTION_FIN", "1") != "0":   # commentaires) : « Team X ou team Y ? », sinon une question
         try:                                                               # générale ; de la fin de la dernière réplique au carton de fin
             q_txt = re.sub(r"[^\u0000-\uFFFF]|[\u2600-\u27BF\uFE0F]", "", str(__import__("legende").commentaire(sk) or "")).strip()
             Q_T1 = FIN_CARTE if FIN_CARTE is not None else total
-            Q_T0 = min(ph[-1]["fin"] - 0.2, Q_T1 - 1.6)
+            # (18 décembre, P2 : affichée 1 fois sur 5 : la fenêtre tombait entre la fin de la dernière réplique et l'arrêt sur image,
+            # 0,5 à 1,3 s seulement, souvent mangée par la fin en boucle) -> dès la dernière réplique (3 s avant la fin de la parole au
+            # plus tôt) et aussi PENDANT l'arrêt sur image, jusqu'au carton de fin.
+            Q_T0 = max(ph[-1]["deb"], ph[-1]["fin"] - 3.0, 0.0)
+            Q_T0 = min(Q_T0, Q_T1 - 2.0)
             if q_txt and Q_T1 - Q_T0 >= 1.2: QUESTION_FIN = titre(q_txt)
         except Exception as _e: __import__("pannes").avale(_e)
     FILIGRANE = marque.filigrane(52)
@@ -1352,6 +1364,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                 yy, xx = np.mgrid[0:H, 0:W]; GELEE["vig"] = (1 - 0.22 * np.clip(((xx - W / 2) / (W * 0.7)) ** 2 + ((yy - H / 2) / (H * 0.7)) ** 2, 0, 1))[..., None].astype(np.float32)
             g = g * GELEE["vig"]
             if u < 0.08: g = g + (255 - g) * (0.3 * (1 - u / 0.08))            # petit flash au moment du gel
+            if QUESTION_FIN is not None and Q_T0 <= tm < Q_T1:             # (la question reste pendant l'arrêt sur image, 18 déc.)
+                poser(g, QUESTION_FIN, (W - QUESTION_FIN.shape[1]) / 2, 330)
             return np.clip(g, 0, 255).astype(np.uint8)
         rb = next((r_ for r_ in REMB if r_[0] <= tm < r_[1]), None)
         if rb is not None:                                                 # rembobinage : les images d'avant défilent à l'envers
@@ -1937,14 +1951,14 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             poser(fr, a2, (W - a2.shape[1]) / 2, (H * 0.36 - a2.shape[0] / 2) if q is ph[0] else 300)
             if q is not ph[0]: poser(fr, FILIGRANE, 28, FIL_Y)
             return np.clip(fr, 0, 255).astype(np.uint8)
-        T = TITRES.get(sc) if mini else TITRE_FIXE
-        t_fil = (min(z2["deb"] for z2 in ph if z2["scene"] == sc) if mini else 0) + (3.2 if mini else 4.5)   # fin du titre
+        T = TITRES.get(sc) if (mini and not DOUB) else TITRE_FIXE
+        t_fil = (min(z2["deb"] for z2 in ph if z2["scene"] == sc) if (mini and not DOUB) else 0) + (3.2 if (mini and not DOUB) else 4.5)   # fin du titre
         if T is None or tm >= t_fil:                                       # signature de la chaîne (nom du compte), jamais sur le titre,
             poser(fr, pop(FILIGRANE, (tm - t_fil + 0.05) / 0.25) if T is not None and tm < t_fil + 0.3 else FILIGRANE, 28, FIL_Y)   # sous la barre de TikTok
         if T is not None:
-            t0 = min(z2["deb"] for z2 in ph if z2["scene"] == sc) if mini else 0
+            t0 = min(z2["deb"] for z2 in ph if z2["scene"] == sc) if (mini and not DOUB) else 0
             d_t = tm - t0
-            d_max = 3.2 if mini else 4.5                                   # le titre s'efface : il ne cache jamais les visages
+            d_max = 3.2 if (mini and not DOUB) else 4.5                                   # le titre s'efface : il ne cache jamais les visages
             if d_t < d_max:
                 a2 = pop(T, (d_t + 0.25) / 0.25)
                 if d_t > d_max - 0.5: a2 = a2.copy(); a2[..., 3] *= max(0.0, (d_max - d_t) / 0.5)

@@ -67,7 +67,24 @@ def _id(url):
 # Version de l'écoute (casting des voix, hauteur, image…) : à augmenter à CHAQUE amélioration de l'écoute. Un son de la réserve écouté
 # par une version plus ancienne est jeté et réécouté (audit du 24 novembre 2026 : la série du soir avait pris 8 sons écoutés AVANT les
 # corrections de la veille, qui n'avaient donc presque servi à rien).
-VERSION_ECOUTE = 5
+# (18 décembre, P4 : le 11 décembre la version n'avait pas été augmentée et la réserve a servi des écoutes d'avant la correction)
+# -> la version est maintenant l'EMPREINTE des fichiers qui font l'écoute : tout changement de l'un d'eux jette les vieilles écoutes.
+FICHIERS_ECOUTE = ("doublage.py", "equipe.py", "locuteurs.py", "attribution.py", "video_ia.py", "ecoute.py", "fiche_tournage.py",
+                   "qui_parle_lasd.py", "visages.py", "regard.py", "personnes_vues.py", "ocr.py", "objets_vus.py", "gag_visuel.py",
+                   "studio.py")
+
+
+def version_ecoute():
+    import hashlib
+    h = hashlib.sha1()
+    for n in FICHIERS_ECOUTE:
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), "rb") as f_: h.update(f_.read())
+        except OSError: h.update(n.encode())
+    return int(h.hexdigest()[:7], 16)
+
+
+VERSION_ECOUTE = version_ecoute()
 
 
 def stock(rel=None):

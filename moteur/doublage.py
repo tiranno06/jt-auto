@@ -858,7 +858,12 @@ def preparer(url):
     try:                                                                   # texte posé sur la vidéo (« Pov: t'es au bureau… », audit du 23 nov.)
         import ocr as _ocr
         _leg = _ocr.legende(lignes_ocr, duree)
-        if _leg: sk["doublage"]["legende_ecran"] = _leg; journal(f"  texte posé sur l'original : « {_leg[:120]} »")
+        if _leg:
+            sk["doublage"]["legende_ecran"] = _leg; journal(f"  texte posé sur l'original : « {_leg[:120]} »")
+            try:                                                           # accroche de l'original, remise en forme (18 déc., P1)
+                _ac = __import__("accroche").nettoyer(_leg)
+                if _ac: sk["doublage"]["accroche_originale"] = _ac; journal(f"  accroche de l'original : « {_ac} »")
+            except Exception as _e: __import__("pannes").avale(_e)
         _et = _ocr.etiquettes(lignes_ocr, _ocr.lignes_legende(lignes_ocr, duree))                            # noms des personnages écrits à l'écran (24 novembre)
         if _et:
             sk["doublage"]["etiquettes"] = _et
