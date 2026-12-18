@@ -1425,6 +1425,39 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             fr = np.roll(fr, (int(v * math.sin(tm * 61)), int(v * math.cos(tm * 53))), (0, 1))
         return fr
 
+    CL = {}
+
+    def cadre_large(sc):
+        """P11 (audit du 18 décembre 2026) : plan large FIXE mais plus proche (« plan américain ») : tout le monde reste à l'image,
+        les visages sont plus grands (jusqu’à ×CADRAGE_LARGE, 1,15 par défaut). Le même cadre pendant toute la scène : aucun
+        mouvement de caméra. CADRAGE_LARGE=1 pour l'ancien plan large."""
+        if sc in CL: return CL[sc]
+        CL[sc] = (1.0, W / 2, H / 2)
+        try: zmax = float(os.environ.get("CADRAGE_LARGE", "1.15") or 1.15)
+        except ValueError: zmax = 1.15
+        roles = [r2 for r2 in places.get(sc, []) if r2 != "narrateur"]
+        if not B or not DOUB or zmax <= 1.02 or not roles: return CL[sc]
+        q0 = next((z2 for z2 in ph if z2["scene"] == sc), None)
+        if q0 is None: return CL[sc]
+        gs, ds, hauts = [], [], []
+        for r2 in roles:                                                   # vraie tête DESSINÉE (la grosse tête du « petit » croquis
+            p_ = pose(r2, q0["deb"], q0, sc)                               # dépasse celle du squelette)
+            try:
+                if FICHES and r2 in FICHES: (hx, hy), (hrx, hry), _m = HU.reperes(FICHES[r2], p_)
+                else: K_ = M.squelette(p_); (hx, hy), hrx, hry = K_["tete"], K_["rx"], K_["ry"]
+            except Exception as e_:
+                __import__("pannes").avale(e_); return CL[sc]
+            gs.append(hx - hrx * 1.25); ds.append(hx + hrx * 1.25); hauts.append(hy - hry * 1.5)    # coiffure, chapeau, bras levés, sauts de joie
+        z = min(zmax, W / max(max(ds) - min(gs) + 120, 1.0))
+        z = min(z, 0.67 * H / max(H - min(hauts), 1.0))                     # le bas de l'image reste le sol : zoomer remonte les têtes,
+        if z <= 1.02: return CL[sc]                                        # jamais sous le titre (33 % du haut)
+        cx = (max(ds) + min(gs)) / 2
+        cy = min(hauts) - 0.33 * H / z + 0.5 * H / z                       # le haut des têtes sous le titre (33 % du haut de l’écran)
+        cx = min(max(cx, W / (2 * z)), W - W / (2 * z)); cy = min(max(cy, H / (2 * z)), H - H / (2 * z))
+        CL[sc] = (z, cx, cy)
+        print(f"cadrage : plan large plus proche ×{z:.2f} (scène {sc}, {len(roles)} personnage(s))", flush=True)
+        return CL[sc]
+
     def cadre(q):
         if B and q["p"] in places[q["scene"]]:                             # valeur de plan choisie par le storyboard
             x_, _, s_ = position(q["scene"], q["p"]); tete_y = 1500 - 305 * s_; pl = q.get("plan", "large")
@@ -1821,7 +1854,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             elif mv == "zoom_choc": z *= 1 + 0.16 * (1 - math.exp(-max(0.0, tm - q["deb"]) * 10))
             if mv == "epaule" or plan_courant == "epaule":                 # caméra tenue à l'épaule : léger flottement
                 cx += 5 * math.sin(tm * 1.7) + 3 * math.sin(tm * 3.3); cy += 4 * math.sin(tm * 2.1)
-        if PLAN_LARGE: z, cx, cy = 1.0, W / 2, H / 2                       # plan large : caméra fixe, aucun zoom (choix de l'auteur)
+        if PLAN_LARGE: z, cx, cy = cadre_large(sc) if not APPEL else (1.0, W / 2, H / 2)   # plan large : caméra fixe, aucun zoom (choix de l'auteur)
         zr, cible = reaction(tm)
         if cible and zr["scene"] == sc and len(places[sc]) > 1 and zr is not ph[-1] and not PLAN_LARGE:   # coupe sèche sur la réaction
             z, cx, cy = 1.55, position(sc, cible)[0], 1120.0
