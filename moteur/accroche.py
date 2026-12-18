@@ -58,7 +58,7 @@ def choisir(sk):
     if orig and os.environ.get("ACCROCHE_ORIGINALE", "1") != "0":
         try:
             import essais
-            v = essais.tirer("accroche", sk)
+            v = essais.tirer("accroche", sk, None)
             if v in (None, "original"): return court(orig), "original"
         except Exception: return court(orig), "original"
     return court(ia) if ia else "", "ia"

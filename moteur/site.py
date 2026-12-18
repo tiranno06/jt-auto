@@ -76,7 +76,7 @@ def fiche(e):
                 voix_secours=("piper" in str(e.get("voix", "")).lower()),
                 source=e.get("source_audio") or "", reps=repliques_de(e), confiance=e.get("confiance"), commentaire=e.get("commentaire") or "",
                 remplace=e.get("remplace"), controles_sautes=e.get("controles_sautes") or [], publier_auto=bool(e.get("publier_auto")),
-                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"), incertaines=e.get("incertaines"),
+                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"), incertaines=e.get("incertaines"), jury_axes=e.get("jury_axes"),
                 lien_tiktok=e.get("lien_tiktok"))   # (vidéo refaite : place « À publier » reprise)
 
 
@@ -664,6 +664,7 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
   <button id="aPublier" class="apub" style="display:none;width:100%;justify-content:center;margin:0 0 8px">☐ À publier</button>
   <button id="publier" disabled>Publier sur TikTok</button>
   <div class="ligne2"><button class="second" id="voir" disabled>Aperçu</button><button class="second" id="copier" disabled>Copier la légende</button><button class="second" id="manuel" disabled>Partage manuel</button></div>
+  <div id="axesJury" class="note" style="display:none;margin:6px 0"></div>
   <div id="commentaireBox" style="display:none;margin:6px 0;padding:8px;border-radius:10px;background:rgba(255,255,255,.06)"><div style="font-size:.85em;opacity:.8">💬 Commentaire à épingler (postez-le sous la vidéo puis « Épingler ») :</div><div id="commentaireTxt" style="margin:4px 0;font-weight:600"></div><button class="second" id="copierCom" style="width:100%">📋 Copier le commentaire</button></div>
   <p class="note" id="coutFiche" style="display:none;margin:4px 0"></p>
   <details id="plus"><summary>⋯ Plus d'actions sur cette vidéo</summary>
@@ -897,6 +898,10 @@ function vuesA(p,h){                                                       // vu
 function afficherCommentaire(v){            // commentaire de relance préparé par le robot (audit du 17 novembre, idée 14)
   const b=$("#commentaireBox"); if(!b) return; const c=(v&&v.commentaire)||"";
   b.style.display=c?"block":"none"; $("#commentaireTxt").textContent=c;
+  const ax=$("#axesJury"), A=(v&&v.jury_axes)||null;                         // 8 notes séparées du jury (18 décembre, P14)
+  if(ax){const N={technique:"Technique",dessin:"Dessin",fidelite:"Fidélité à l'original",animation:"Animation",jeu:"Jeu d'acteur",comprehension:"Compréhension",humour:"Humour",retention:"Rétention"};
+    ax.style.display=A?"block":"none";
+    if(A) ax.innerHTML="🎬 Jury en détail : "+Object.keys(N).map(k=>`${N[k]} <b>${A[k]==null?"non évalué":A[k]+"/10"}</b>`).join(" · ");}
   const z=$("#coutFiche"), k=(v&&v.couts)||{};                              // coût de la vidéo (idée 32)
   if(z){const u=coutVideo(k); z.style.display=Object.keys(k).length?"block":"none";
     z.textContent="💶 Coût de cette vidéo : "+(u<0.005?"0 €":"≈ "+(u*0.93).toFixed(2).replace(".",",")+" €")+" — Claude "+(k.claude_usd||0).toFixed(2)+" $, ElevenLabs "+(k.eleven_caracteres||0)+" caractères, GPU Modal "+(k.gpu_s||0)+" s"
@@ -954,6 +959,9 @@ function rendreEssaisMonde(r){                                             // es
   const ks=Object.keys(e);
   h+=ks.length?ks.map(k=>`<p class="note">${esc(k)} : `+e[k].map(x=>`<b>${esc(x[0])}</b> ${x[1]} vues en moyenne (${x[2]} vidéo${x[2]>1?"s":""})`).join(" · ")+`</p>`).join("")
     :`<p class="note">Pas encore de vidéo publiée depuis le début des essais (créneau francophonie, sous-titres anglais).</p>`;
+  const EC=r.essais_controles||{};                                         // vrais essais comparatifs (18 décembre, P15)
+  if(Object.keys(EC).length) h+=`<p class="note" style="margin-top:12px"><b>🧪 Essais comparatifs</b> (une seule chose testée à la fois, vues à 24 h)</p>`+
+    Object.entries(EC).map(([k,x])=>`<p class="note">${esc(k)} : `+Object.entries(x.variantes||{}).map(([v,a])=>`<b>${esc(v)}</b> ${a[1]} vues (${a[0]} vidéo${a[0]>1?"s":""})`).join(" · ")+` — <i>${esc(x.verdict||"")}</i></p>`).join("");
   const HT=Object.entries(r.hashtags||{}).sort((a,b)=>b[1]-a[1]);              // idée 8 : hashtags qui font des vues
   if(HT.length>=4) h+=`<p class="note"><b>#️⃣ Hashtags</b> — qui marchent : `+HT.slice(0,5).map(x=>`#${esc(x[0])} ×${x[1]}`).join(" · ")+
     ` ; qui marchent moins : `+HT.slice(-3).reverse().map(x=>`#${esc(x[0])} ×${x[1]}`).join(" · ")+` (le robot met les premiers en tête, retire ceux sous ×0,6)</p>`;
@@ -1083,9 +1091,9 @@ async function actualiserStats(){
     if(pn&&typeof pn==="object") rendrePannes(pn);
     if(cr&&cr.date){CRED=cr; rendreOutils(); rendreQuotaIA()}
     if(Array.isArray(h)){const par={}; h.forEach(e=>{if(e.fichier)par[e.fichier]=e});
-      try{const K=["incertaines","musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
+      try{const K=["jury_axes","incertaines","musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
         localStorage.setItem("jt_historique",JSON.stringify(h.filter(e=>e.fichier).map(e=>Object.fromEntries(K.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])))))}catch(e){}   // copie légère pour la prochaine ouverture
-      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique","incertaines"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
+      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique","incertaines","jury_axes"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
       ajouterNouvelles(h); rendreTemps(h);
       const faites=h.filter(e=>e.fichier), der=faites[faites.length-1];
       if(der){OUTILS={outils:(der.outils&&typeof der.outils==="object")?der.outils:null,date:der.date||"",titre:der.titre||""}; rendreOutils()}}

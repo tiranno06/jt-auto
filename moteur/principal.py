@@ -442,6 +442,8 @@ def main():
         except Exception as e: print(f"Sous-titres anglais : {str(e)[:120]}", flush=True)
         if fin_carte_essai(historique) is False: sk["_sans_fin"] = True; print("Essai : sans carton de fin « Abonne-toi »", flush=True)
         try:                                                               # accroche d'ouverture (18 décembre, P1) : celle de l'original
+            try: __import__("essais").tirer("question", sk, historique)      # essais comparatifs (18 décembre, P15)
+            except Exception as _e: __import__("pannes").avale(_e)
             _acc, _src = __import__("accroche").choisir(sk)                # (texte « POV : … » posé sur la vidéo d'origine) ou celle de l'IA
             if _acc: sk["_accroche"], sk["_accroche_source"] = _acc, _src; print(f"Accroche ({_src}) : « {_acc} »", flush=True)
         except Exception as e: print(f"Accroche : {str(e)[:120]}", flush=True)
@@ -835,6 +837,10 @@ def main():
         except Exception as _e: __import__("pannes").avale(_e)
     if sk.get("titre_accroche"): historique[-1]["titre_affiche"] = sk.get("_accroche") or sk["titre_accroche"]
     if sk.get("_accroche_source"): historique[-1]["accroche_source"] = sk["_accroche_source"]
+    if isinstance(sk.get("_essais"), dict) and sk["_essais"]: historique[-1]["essais"] = dict(sk["_essais"])   # (P15)
+    try:                                                                   # 8 notes séparées du jury, « non évalué » compris (P14)
+        if isinstance(QUALITE.get("Q"), dict) and QUALITE["Q"].get("axes"): historique[-1]["jury_axes"] = QUALITE["Q"]["axes"]
+    except Exception as _e: __import__("pannes").avale(_e)
     _inc = [i + 1 for i, r in enumerate(sk.get("repliques") or []) if r.get("_certitude") is not None and r["_certitude"] < 50]
     if DOUB: historique[-1]["incertaines"] = _inc                          # répliques dont le robot doute (18 décembre, P8)
     if DOUB and sk.get("_anglais"): historique[-1]["anglais"] = True       # sous-titres anglais (essai de 10 vidéos, recette.py compare)

@@ -829,7 +829,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     TITRE_FIXE = titre(sk.get("_accroche") or sk.get("titre_accroche")) if (not mini or DOUB) else None   # (son TikTok : toujours
                                                                            # l'accroche, jamais le nom de la scène, 18 décembre, P1)
     QUESTION_FIN, Q_T0, Q_T1 = None, 0.0, 0.0                              # question à l'écran à la fin (11 décembre, idée 11 : pousser aux
-    if DOUB and not mini and os.environ.get("QUESTION_FIN", "1") != "0":   # commentaires) : « Team X ou team Y ? », sinon une question
+    if DOUB and os.environ.get("QUESTION_FIN", "1") != "0" and (sk.get("_essais") or {}).get("question", "oui") != "non":   # (essai P15)
         try:                                                               # générale ; de la fin de la dernière réplique au carton de fin
             q_txt = re.sub(r"[^\u0000-\uFFFF]|[\u2600-\u27BF\uFE0F]", "", str(__import__("legende").commentaire(sk) or "")).strip()
             Q_T1 = FIN_CARTE if FIN_CARTE is not None else total
