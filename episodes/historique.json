@@ -32843,5 +32843,232 @@
   },
   "incertaines": [],
   "fin_carte": true
+ },
+ {
+  "date": "2026-12-18",
+  "format": "libre",
+  "titre": "ABOLITION DE L'ESCLAVAGE",
+  "sources": [
+   "https://www.tiktok.com/@yan_animation0/video/7676978179428371745"
+  ],
+  "note": 0,
+  "decision": "vidéo manuelle (bande son d'une vidéo TikTok)",
+  "accroche": "Esclave, je t'affranchis, tu es un homme libre.",
+  "mots": [
+   "bande",
+   "profil",
+   "tiktok"
+  ],
+  "empreinte": [
+   "aboli",
+   "aboliti",
+   "achete",
+   "affranc",
+   "afrique",
+   "allez",
+   "alors",
+   "argent",
+   "arrive",
+   "assume",
+   "avez",
+   "brosser",
+   "chevau",
+   "claque",
+   "corde",
+   "cote",
+   "coton",
+   "desole",
+   "dire",
+   "dollar",
+   "dormir",
+   "ecoutez",
+   "epuise",
+   "esclava",
+   "esclave",
+   "etiez",
+   "etre",
+   "facon",
+   "ferai",
+   "fini",
+   "flambeu",
+   "fond",
+   "genial",
+   "habite",
+   "hein",
+   "homme",
+   "impossi",
+   "incroya",
+   "laisser",
+   "liberer",
+   "libre",
+   "lumbago",
+   "mainten",
+   "maison",
+   "menage",
+   "merci",
+   "monnaie",
+   "parce",
+   "payer",
+   "peux",
+   "piece",
+   "place",
+   "plaisir",
+   "pouvez",
+   "ramasse",
+   "rester",
+   "salaire",
+   "savez",
+   "suis",
+   "super",
+   "termine",
+   "tomber",
+   "vais",
+   "verrai",
+   "vient",
+   "voila",
+   "voisin",
+   "voulez"
+  ],
+  "voix": "bande son TikTok",
+  "gag": false,
+  "controle_video": "Humoriste 9.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 1 s L'original se passe dans un champ de maïs avec un esclave enchaîné et un maître à cheval, ici on est devant une grange style western simplifiée.; 1 s L'apparence des personnages diffère pas mal de l'original (visages ronds en forme de cercle avec yeux globuleux vs personnages plus réalistes). | Ingénieur du son 9.6/10 :  | Spectateur TikTok 7.0/10 : 1 s Les sous-titres sont un peu rapides au début, ce qui fatigue la ",
+  "running_gag": "",
+  "duree": 63.9,
+  "fichier": "2026-12-18_23h38_emission.mp4",
+  "tag": "emissions-2026-12",
+  "legende": "Quand tu découvres les joies et les désillusions de la liberté d'un coup.\n\nIl a bien négocié ou pas ?\n\n🔔 Abonne-toi : une nouvelle histoire chaque jour !\n\n🎧 Son original : @yan_animation0\n\n#petitsdramas #histoire #liberte #voisins #viedebureau #francophone #humourfrancophone #animation #humourfrancais #humour #bureau #travail #argent #drole #dessinanime",
+  "publie": null,
+  "commentaire": "Team liberté ou team sécurité ? 💸",
+  "style_accroche": null,
+  "couverture_ms": 7330,
+  "outils": {
+   "claude": "secours",
+   "mistral": "ok",
+   "gemini": "ok",
+   "groq": "ok",
+   "ia": "gemini ×11, groq ×4, mistral ×1",
+   "appels": {
+    "gemini": 11,
+    "groq": 4,
+    "mistral": 1
+   },
+   "epuisees": [
+    "github"
+   ],
+   "quota": {
+    "groq": {
+     "reste_jour": 92,
+     "limite_jour": 100
+    }
+   },
+   "voix": "tiktok",
+   "decors": "dessines",
+   "eco": false
+  },
+  "jury": {
+   "note": 8.0,
+   "source": "ia",
+   "notes": {
+    "humoriste": 9.6,
+    "realisateur": 7.8,
+    "directeur_artistique": 6.0,
+    "son": 9.6,
+    "spectateur": 7.0
+   },
+   "remarques": [
+    "L'original se passe dans un champ de maïs avec un esclave enchaîné et un maître à cheval, ici on est devant une grange style western simplif",
+    "L'apparence des personnages diffère pas mal de l'original (visages ronds en forme de cercle avec yeux globuleux vs personnages plus réaliste",
+    "Les sous-titres sont un peu rapides au début, ce qui fatigue la lecture."
+   ],
+   "corrigees": [],
+   "manques": [
+    "L'original montre un esclave dans un champ de maïs avec des chaînes aux poignets et un propriétaire à cheval, ce qui ancre mieux le contexte historique que la g"
+   ]
+  },
+  "web": true,
+  "a_verifier": [
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "Le présentateur porte un chapeau de cowboy, non mentionné dans sa tenue.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "personnages.presentateur.tenue",
+      "valeur": "chapeau de cowboy, tenue normale",
+      "raison": "Le présentateur porte un chapeau de cowboy, non mentionné dans sa tenue."
+     }
+    ]
+   },
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "Il n'y a pas d'objets visibles associés aux répliques malgré la mention de fers et chaînes dans la fiche.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "repliques.0.objet",
+      "valeur": "aucun",
+      "raison": "Il n'y a pas d'objets visibles associés aux répliques malgré la mention de fers et chaînes dans la f"
+     }
+    ]
+   }
+  ],
+  "confiance": 76,
+  "equipe": "22/22 contrôles bons",
+  "filiere": "tiktok",
+  "source_audio": "https://www.tiktok.com/@yan_animation0/video/7676978179428371745",
+  "theme": "Bande son : https://www.tiktok.com/@yan_animation0/video/7676978179428371745",
+  "titre_source": "Abolition de l'esclavage #fyp #tiktokfrance🇨🇵 #humour #esclavage #pou...",
+  "musique": 0.0,
+  "date_source": "20260822",
+  "vues_source": 1300000,
+  "couts": {
+   "claude_usd": 0.0,
+   "claude_jetons": 49304,
+   "cache_lu": 0,
+   "eleven_caracteres": 0,
+   "gpu_s": 0,
+   "total_usd": 0.0,
+   "modal_mesure_usd": 0.16
+  },
+  "temps": {
+   "Installation de la machine": 148.4,
+   "Démarrage du robot": 15.8,
+   "Écoute du son TikTok": 1560.5,
+   "Décors": 0.6,
+   "Dessin des images": 604.4,
+   "Contrôle qualité par le jury": 226.6,
+   "Contrôle de la vidéo finie": 70.3,
+   "Corrections du compte rendu": 1750.8
+  },
+  "type_couverture": "reaction",
+  "recette": {
+   "lieu": "ferme",
+   "animal": false,
+   "persos": 2,
+   "partie": false
+  },
+  "titre_affiche": "POV : Abolition de l'esclavage",
+  "accroche_source": "original",
+  "essais": {
+   "question": "oui",
+   "accroche": "original"
+  },
+  "jury_axes": {
+   "technique": 8.0,
+   "dessin": 7.0,
+   "fidelite": 5.0,
+   "animation": 7.0,
+   "jeu": 7.0,
+   "comprehension": 8.0,
+   "humour": 8.0,
+   "retention": 7.0
+  },
+  "incertaines": [
+   13,
+   20
+  ],
+  "fin_carte": true
  }
 ]
