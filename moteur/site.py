@@ -399,6 +399,7 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
  <div id="o-tiktok">
   <section class="panneau" id="bandeauCnx" style="display:none"><span class="note">🔑 Connectez la régie une fois pour lancer et publier des vidéos.</span><button class="second" id="allerCnx" style="flex:none;padding:10px 14px">Connecter</button></section>
   <div id="alerteCredit"></div>
+  <section class="panneau" id="aujourdhui" style="display:none"></section>
   <section class="panneau stockPubli"></section>
   <section class="panneau"><h2>⏳ Fabrication en cours</h2><div class="progressions"><p class="note">Aucune fabrication en cours.</p></div></section>
   <details class="groupe repliTk" data-cle="videos" open><summary>🎬 Mes vidéos TikTok</summary>
@@ -864,6 +865,7 @@ function rendreVitrine(v){
 }
 // 🩺 essai de la nuit (episodes/sante.json, moteur/essai_nuit.py ; choix de l'auteur du 4 décembre)
 function rendreSante(d){
+  if(d&&Array.isArray(d.essais)){AUJ.sante=d; try{rendreAujourdhui()}catch(e){}}
   const z=$("#sante"); if(!z||!d||!Array.isArray(d.essais)) return;
   const ic={ok:"✅",attention:"🟠",panne:"❌"}, p=d.essais.filter(e=>e.etat==="panne").length;
   $("#resumeSante").textContent=p?`(❌ ${p})`:"✅";
@@ -871,6 +873,7 @@ function rendreSante(d){
 }
 // 🧯 registre des pannes (episodes/pannes.json, moteur/pannes.py)
 function rendrePannes(p){
+  if(p&&typeof p==="object"){AUJ.pannes=p; try{rendreAujourdhui()}catch(e){}}
   const z=$("#pannes"); if(!z) return;
   const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
   const l=Object.entries(p).map(([f,e])=>[f,e,Object.entries(e.jours||{}).filter(([d])=>d>=lim).reduce((a,[,c])=>a+c,0)]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,12);
@@ -945,6 +948,7 @@ function rendreCourbe(v){
 }
 // 📈 recette du succès (episodes/recette.json, moteur/recette.py)
 function rendreRecette(r){
+  if(r){AUJ.recette=r; try{rendreAujourdhui()}catch(e){}}
   const z=$("#recette"); if(!z) return;
   const ligne=(x,bon)=>`<div><span style="flex:0 0 62%">${bon?"✅":"⚠️"} ${String(x.critere).replace(/</g,"&lt;")} : <b>${String(x.valeur).replace(/</g,"&lt;")}</b></span><span class="b" style="width:${Math.min(30,Math.round(x.fois*12))}%;${bon?"":"background:var(--rouge)"}"></span><b>×${String(x.fois).replace(".",",")}</b></div>`;
   z.innerHTML=`<p class="note">${r.videos} vidéo(s) avec des vues, ${r.moyenne} vues en moyenne. « ×2 » = deux fois plus de vues que la moyenne.</p>`+
@@ -1404,7 +1408,44 @@ async function deplacerPubli(de,vers){                                     // gl
   try{await ecrireVar("PUBLI_FILE",f.join("\n")||"-"); toast("🗓️ Calendrier mis à jour")}
   catch(e){VARS.PUBLI_FILE=avant; rendreCalendrier(); resumePubli(); toast("❌ Pas enregistré ("+e.message+") : retour en arrière")}
 }
+// 📌 Ce qu'il faut savoir aujourd'hui (P18, audit du 18 décembre 2026) : prêtes, à vérifier et pourquoi, stock, pannes du jour, appris
+let AUJ={sante:null,pannes:null,recette:null};
+function rendreAujourdhui(){
+  const z=$("#aujourdhui"); if(!z) return;
+  const esc=x=>String(x==null?"":x).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
+  const tk=DATA.filter(v=>v.origine==="tiktok"&&!v.essai&&v.publie!==true&&!v.retiree_le);
+  const file=filePubli(), lignes=[];
+  const pretes=tk.filter(v=>!(v.a_verifier||[]).length&&(confiance(v)==null||confiance(v)>=70)&&!file.includes(v.fichier));
+  if(pretes.length) lignes.push(`✅ <b>${pretes.length}</b> vidéo${pretes.length>1?"s":""} prête${pretes.length>1?"s":""} à cocher « À publier »`);
+  const av=tk.filter(v=>(v.a_verifier||[]).length);
+  if(av.length){
+    const pq=[...new Set(av.flatMap(v=>(v.a_verifier||[]).map(p=>String(p.quoi||"").split(/[:(]/)[0].trim())).filter(Boolean))].slice(0,3);
+    lignes.push(`⚠️ <b>${av.length}</b> à vérifier`+(pq.length?` : ${pq.map(esc).join(" · ")}`:""));
+  }
+  if(lireJeton()){
+    const a=attentePubli(file), maint=new Date(), prog=DATA.filter(v=>v.programmee&&new Date(v.programmee)>maint).length, n=a.length+prog;
+    const j=Math.floor(n/Math.max(1,creneauxPubli().length));
+    lignes.push(`📦 <b>${n}</b> vidéo${n>1?"s":""} en attente de publication (≈ ${j} jour${j>1?"s":""})`+(j<=2?" : 🔴 lancez une salve":""));
+  }
+  const auj=new Date().toISOString().slice(0,10);
+  if(AUJ.pannes){
+    const pn=Object.values(AUJ.pannes).map(e=>[e,(e.jours||{})[auj]||0]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+    lignes.push(pn.length?`🧯 <b>${pn.length}</b> panne${pn.length>1?"s":""} aujourd'hui : ${esc(String(pn[0][0].exemple||"").slice(0,90))}`:"🧯 Aucune panne aujourd'hui");
+  }
+  if(AUJ.sante&&Array.isArray(AUJ.sante.essais)){
+    const p=AUJ.sante.essais.filter(e=>e.etat==="panne");
+    if(p.length) lignes.push(`🩺 Essai de la nuit : ❌ ${p.map(e=>esc(e.outil)).join(", ")}`);
+  }
+  if(AUJ.recette&&AUJ.recette.essais_controles){
+    const ap=Object.entries(AUJ.recette.essais_controles).filter(([,x])=>/démontré/.test(x.verdict||""));
+    if(ap.length) lignes.push("📈 Appris : "+ap.map(([k,x])=>`${esc(k)} → ${esc(x.verdict)}`).join(" · "));
+  }
+  if(!lignes.length){z.style.display="none";return}
+  const html=`<h2>📌 Ce qu'il faut savoir aujourd'hui</h2>`+lignes.map(l=>`<div style="margin:4px 0">${l}</div>`).join("");
+  z.style.display=""; if(z.innerHTML!==html) z.innerHTML=html;
+}
 function rendreStock(){                                                   // compteur des vidéos qui restent à publier (au-dessus de la fabrication)
+  try{rendreAujourdhui()}catch(e){}
   const zs=document.querySelectorAll(".stockPubli"); if(!zs.length) return;
   let html, cls="";
   if(!lireJeton()) html='<div class="txt">📅 Connectez la régie (⚙️ Réglages) pour voir combien de vidéos restent à publier sur TikTok.</div>';
