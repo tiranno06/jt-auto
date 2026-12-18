@@ -397,6 +397,22 @@ def corrections_des_remarques(sk, R, textes, deja):
         if f: out.append(dict(f[0], type="figurant"))
     if out: print("Corrections tirées des remarques du jury : " + ", ".join(c["type"] for c in out), flush=True)
     return out
+GRAVES_CORRIGEABLES = ("casting", "lieu", "figurant", "lieux_separes", "metier", "tenue", "objet")
+
+
+def v2_utile(Q):
+    """P17 (audit du 18 décembre 2026) : la 2e version du jury (un nouveau dessin de plusieurs minutes) ne part que pour un défaut
+    grave OU une correction qui change ce qu'on voit (personnage, lieu, figurant, appel, tenue, objet). Les retouches de goût
+    (jeu, bruitage, réaction, plan) ne valent pas un nouveau rendu : elles restent au journal et dans la mémoire du jury.
+    (bool, raison). V2_UTILE=0 pour l'ancien fonctionnement (toute correction relance un rendu)."""
+    if os.environ.get("V2_UTILE", "1") == "0": return True, "réglage"
+    if (Q or {}).get("defauts_graves"): return True, "défaut grave"
+    types = sorted({c.get("type") for c in ((Q or {}).get("corrections") or []) if isinstance(c, dict)})
+    utiles = [t for t in types if t in GRAVES_CORRIGEABLES]
+    if utiles: return True, "correction visible : " + ", ".join(utiles)
+    return False, "seulement des retouches de goût (" + (", ".join(t for t in types if t) or "aucune") + ")"
+
+
 def corriger(sk, corrections):
     """Applique les corrections au « studio » du sketch (copie conseillée). Renvoie la liste des corrections appliquées (texte)."""
     import studio, bruitages, decor_dessin as DD

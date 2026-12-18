@@ -644,6 +644,10 @@ def main():
                         print(f"Reprise de la 2e version (tour {tour + 1}) : " + " ; ".join(faites), flush=True)
                     else:
                         if Q["note"] >= seuil_j or not Q["corrections"]: break
+                        utile_, pourquoi_ = qualite.v2_utile(Q)            # P17 : pas de nouveau dessin pour des retouches de goût
+                        if not utile_:
+                            print(f"2e version du jury non lancée : {pourquoi_} (temps gagné)", flush=True)
+                            QUALITE["v2_sautee"] = pourquoi_; break
                         sk2 = copy.deepcopy(sk); faites = qualite.corriger(sk2, Q["corrections"])
                         if not faites: break
                         print(f"Corrections du jury (tour {tour + 1}) : " + " ; ".join(faites), flush=True)
@@ -680,10 +684,12 @@ def main():
                     if Q2 and t2_ok and Q2["note"] > Q["note"]:
                         os.replace(base + "_v2.mp4", base + ".mp4"); sk.clear(); sk.update(sk2); duree, decors = d2, dec2
                         print(f"Version corrigée gardée : {Q['note']} → {Q2['note']}/10", flush=True)
+                        QUALITE.setdefault("gains", []).append({"avant": Q["note"], "apres": Q2["note"], "corrections": faites[:6]})
                         QUALITE["corrigees"] += faites; QUALITE["Q"] = Q = Q2; video_ok, rapport_video = not Q["defauts_graves"], Q["rapport"]
                     else:
                         if os.path.exists(base + "_v2.mp4"): os.remove(base + "_v2.mp4")
                         for k_, v_ in etat.items(): setattr(cartoon, k_, v_)
+                        if Q2: QUALITE.setdefault("gains", []).append({"avant": Q["note"], "apres": Q2["note"], "corrections": faites[:6], "gardee": False})
                         print("La version corrigée n'est pas meilleure : on garde la première.", flush=True); break
                 if DOUB and os.environ.get("BOUCHES_CORRIGEES", "1") != "0":   # bouches : pendant une réplique, c'est celui qui parle qui bouge
                     etat3 = {k_: copy.copy(getattr(cartoon, k_)) for k_ in ("MINUTAGE", "PH", "BRUITAGES", "RENDU", "COUVERTURE", "COUVERTURE_MS")}
@@ -840,6 +846,8 @@ def main():
     if isinstance(sk.get("_essais"), dict) and sk["_essais"]: historique[-1]["essais"] = dict(sk["_essais"])   # (P15)
     try:                                                                   # 8 notes séparées du jury, « non évalué » compris (P14)
         if isinstance(QUALITE.get("Q"), dict) and QUALITE["Q"].get("axes"): historique[-1]["jury_axes"] = QUALITE["Q"]["axes"]
+        if QUALITE.get("gains"): historique[-1]["jury_gains"] = QUALITE["gains"]          # P17 : ce que la 2e version a rapporté
+        if QUALITE.get("v2_sautee"): historique[-1]["jury_v2_sautee"] = QUALITE["v2_sautee"]
     except Exception as _e: __import__("pannes").avale(_e)
     _inc = [i + 1 for i, r in enumerate(sk.get("repliques") or []) if r.get("_certitude") is not None and r["_certitude"] < 50]
     if DOUB: historique[-1]["incertaines"] = _inc                          # répliques dont le robot doute (18 décembre, P8)
