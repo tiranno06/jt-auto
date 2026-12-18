@@ -169,7 +169,8 @@ def visage(img, c, R, expr="neutre", regard=(0, 0), rng=None, profil=0.0, nez_vu
     fx = fx or {}
     """Yeux, sourcils, nez, bouche, joues pour une expression. profil : -1..1 (tourné)."""
     ep = R * 0.045; dx = profil * R * 0.18
-    ex, ey, er = R * 0.42, R * 0.0, R * 0.23                              # écart, hauteur, rayon des yeux
+    tr = fx.get("traits") or {}                                            # P10 (audit du 18 décembre) : traits propres à chaque personnage
+    ex, ey, er = R * float(tr.get("ecart", 0.42)), R * 0.0, R * 0.23 * float(tr.get("yeux", 1.0))   # écart, hauteur, rayon des yeux
     oL, oR = (c[0] - ex + dx, c[1] + ey), (c[0] + ex + dx, c[1] + ey)
     nez = (c[0] + dx * 1.3, c[1] + R * 0.3); bouche = (c[0] + dx * 1.2, c[1] + R * 0.52)
     E = expr
@@ -200,11 +201,28 @@ def visage(img, c, R, expr="neutre", regard=(0, 0), rng=None, profil=0.0, nez_vu
             y0 = o[1] - er * (1.55 - h * 2.2)
             a = (o[0] - sg * er * 0.85, y0 + inc * er * 0.9); b = (o[0] + sg * er * 0.85, y0 - inc * er * 0.9)
             if E in ("colere", "fache", "frustration"): a, b = (a[0], a[1] + er * 0.55), (b[0], b[1] + er * 0.55)
-            encre(img, courbe(a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - er * 0.25), b), ep * (2.3 if E in ("colere", "fache", "frustration") else 1.35), rng=rng)
-    # -- nez : petit c
-    if nez_vu: encre(img, cercle_pts((nez[0] - R * 0.02, nez[1]), R * 0.045, R * 0.05, 300, 470, 12), ep * 0.7, rng=rng)
+            encre(img, courbe(a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - er * 0.25), b), ep * (2.3 if E in ("colere", "fache", "frustration") else 1.35) * float(tr.get("sourcils", 1.0)), rng=rng)
+    # -- nez : petit c (ou le nez propre au personnage)
+    fn = tr.get("nez", "c")
+    if nez_vu and fn == "rond":
+        encre(img, cercle_pts((nez[0], nez[1]), R * 0.07, R * 0.06, 200, 520, 16), ep * 0.75, rng=rng)
+    elif nez_vu and fn == "long":
+        encre(img, [(nez[0] + R * 0.01, nez[1] - R * 0.14), (nez[0] - R * 0.05, nez[1] + R * 0.02), (nez[0] + R * 0.03, nez[1] + R * 0.04)], ep * 0.7, rng=rng)
+    elif nez_vu and fn == "retrousse":
+        encre(img, courbe((nez[0] - R * 0.06, nez[1] + R * 0.01), (nez[0], nez[1] + R * 0.06), (nez[0] + R * 0.06, nez[1] - R * 0.01), 10), ep * 0.7, rng=rng)
+        for sg in (-1, 1): cv2.circle(img, _pts([(nez[0] + sg * R * 0.025, nez[1] + R * 0.025)])[0], max(1, int(R * 0.012 * 4)), ENCRE, -1, AA, 2)
+    elif nez_vu: encre(img, cercle_pts((nez[0] - R * 0.02, nez[1]), R * 0.045, R * 0.05, 300, 470, 12), ep * 0.7, rng=rng)
+    if tr.get("rousseur"):                                                 # taches de rousseur sur les joues
+        r_t = np.random.default_rng(int(tr.get("graine", 7)))
+        for sg in (-1, 1):
+            for _ in range(6):
+                q_ = (c[0] + dx + sg * R * (0.28 + 0.16 * r_t.random()), c[1] + R * (0.2 + 0.12 * r_t.random()))
+                cv2.circle(img, _pts([q_])[0], max(1, int(R * 0.013 * 4)), (150, 105, 80), -1, AA, 2)
+    if tr.get("grain"):                                                    # grain de beauté
+        q_ = (c[0] + dx + R * 0.33 * (1 if int(tr.get("graine", 0)) % 2 else -1), c[1] + R * 0.45)
+        cv2.circle(img, _pts([q_])[0], max(1, int(R * 0.02 * 4)), (60, 45, 40), -1, AA, 2)
     # -- bouche
-    bw = R * 0.3
+    bw = R * 0.3 * float(tr.get("bouche", 1.0))
     def ouverte(w, h, rire=True, dents=True, langue=True, ang=0):
         pts = courbe((bouche[0] - w, bouche[1] - h * 0.15), (bouche[0], bouche[1] + h * 1.7), (bouche[0] + w, bouche[1] - h * 0.15), 24)
         if rire: pts = pts + courbe((bouche[0] + w, bouche[1] - h * 0.15), (bouche[0], bouche[1] - h * 0.5), (bouche[0] - w, bouche[1] - h * 0.15), 12)
