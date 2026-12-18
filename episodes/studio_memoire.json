@@ -2,49 +2,6 @@
  {
   "moment": "soir",
   "lieux": [
-   "salon",
-   "salon",
-   "salon"
-  ],
-  "source": "auteur",
-  "duree": 28.9,
-  "plans": {
-   "large": 1,
-   "moyen": 1,
-   "tres_serre": 2,
-   "serre": 1
-  },
-  "mouvements": {
-   "fixe": 1,
-   "avance": 3,
-   "recul": 1
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "envoyee": "chemise",
-   "invite": "pull"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 6.0/10 : 17.7 s La chute finale manque d'un zoom choc pour percuter le spectateur. | Réalisateur 5.0/10 : 9.7 s Tête du personnage coupée par le haut de l'image (plan 3).; 21.6 s Plan trop l",
-  "fichier": "2026-10-23_22h28_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": null
- },
- {
-  "moment": "soir",
-  "lieux": [
    "restaurant",
    "restaurant"
   ],
@@ -7261,5 +7218,39 @@
    "son": true
   },
   "cadence": null
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 29.2,
+  "plans": {
+   "large": 13
+  },
+  "mouvements": {
+   "fixe": 13
+  },
+  "costumes": {
+   "presentateur": "tshirt",
+   "envoyee": "uniforme",
+   "invite": "capuche"
+  },
+  "figurants": 0,
+  "ambiances": [],
+  "controle": "Humoriste 7.6/10 :  | Réalisateur 8.6/10 :  | Directeur artistique 5.0/10 : 1 s Présence de 3 personnages alors que l'original n'en a qu'un seul qui change.; 6 s Le grand-père a un casque à pointe au ",
+  "fichier": "2026-12-19_00h00_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "normal"
  }
 ]

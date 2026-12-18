@@ -32644,5 +32644,204 @@
    "partie": false
   },
   "titre_affiche": "POV : Your first 1000 subscribers!"
+ },
+ {
+  "date": "2026-12-19",
+  "format": "mini",
+  "titre": "UN ENFANT APPREND DES MOTS",
+  "sources": [
+   "https://www.tiktok.com/@vincedessine/video/7611919394477772055"
+  ],
+  "note": 0,
+  "decision": "vidéo manuelle (bande son d'une vidéo TikTok)",
+  "accroche": "Papa, papi m'a appris plein de nouveaux mots.",
+  "mots": [
+   "bande",
+   "profil",
+   "tiktok"
+  ],
+  "empreinte": [
+   "alors",
+   "annee",
+   "apprend",
+   "appri",
+   "assuree",
+   "bien",
+   "bouille",
+   "bourre",
+   "compte",
+   "enfant",
+   "fais",
+   "fils",
+   "generat",
+   "mots",
+   "papa",
+   "papi",
+   "petit",
+   "plein",
+   "recompe",
+   "rends",
+   "voila"
+  ],
+  "voix": "bande son TikTok",
+  "gag": false,
+  "controle_video": "Humoriste 7.6/10 :  | Réalisateur 8.6/10 :  | Directeur artistique 5.0/10 : 1 s Présence de 3 personnages alors que l'original n'en a qu'un seul qui change.; 6 s Le grand-père a un casque à pointe au lieu du style simple voulu. | Ingénieur du son 9.4/10 :  | Spectateur TikTok 6.8/10 : 15 s La fin de l'image de fin est un peu abrupte par rapport au son.",
+  "running_gag": "",
+  "duree": 29.9,
+  "fichier": "2026-12-19_00h00_emission.mp4",
+  "tag": "emissions-2026-12",
+  "legende": "Quand Papi apprend un vocabulaire très particulier aux enfants...\n\nTeam Papi ou team Papa ? 👴\n\n🔔 Abonne-toi : une nouvelle histoire chaque jour !\n\n🎧 Son original : @vincedessine\n\n#petitsdramas #famille #parents #parentsvsenfants #francophone #humourfrancophone #animation #humourfrancais #humour #drole #dessinanime #doublage #sketch #cartoon",
+  "publie": null,
+  "commentaire": "Quel mot vous feriez répéter à un enfant ? 🤡",
+  "style_accroche": null,
+  "couverture_ms": 1330,
+  "outils": {
+   "claude": "secours",
+   "mistral": "ok",
+   "gemini": "ok",
+   "groq": "ok",
+   "ia": "gemini ×16, groq ×4, mistral ×1",
+   "appels": {
+    "gemini": 16,
+    "groq": 4,
+    "mistral": 1
+   },
+   "epuisees": [
+    "github"
+   ],
+   "quota": {
+    "groq": {
+     "reste_jour": 87,
+     "limite_jour": 100
+    }
+   },
+   "voix": "tiktok",
+   "decors": "ia",
+   "eco": false
+  },
+  "jury": {
+   "note": 7.5,
+   "source": "ia",
+   "notes": {
+    "humoriste": 7.6,
+    "realisateur": 8.6,
+    "directeur_artistique": 5.0,
+    "son": 9.4,
+    "spectateur": 6.8
+   },
+   "remarques": [
+    "Présence de 3 personnages alors que l'original n'en a qu'un seul qui change.",
+    "Le grand-père a un casque à pointe au lieu du style simple voulu.",
+    "La fin de l'image de fin est un peu abrupte par rapport au son."
+   ],
+   "corrigees": [],
+   "manques": [
+    "L'original montre un seul personnage qui change d'apparence selon les répliques, et non trois personnages fixes dans un salon."
+   ]
+  },
+  "web": true,
+  "a_verifier": [
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "Le présentateur est un enfant d'environ 8 ans dans le dessin animé, et non un homme de 25 ans.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "personnages.presentateur.age",
+      "valeur": "8 ans",
+      "raison": "Le présentateur est un enfant d'environ 8 ans dans le dessin animé, et non un homme de 25 ans."
+     }
+    ]
+   },
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "L'invité (le grand-père) porte un casque de chantier et des lunettes de soleil, ce qui ne correspond pas à une tenue d'uniforme simple.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "personnages.invite.tenue",
+      "valeur": "casque de chantier et lunettes de soleil",
+      "raison": "L'invité (le grand-père) porte un casque de chantier et des lunettes de soleil, ce qui ne correspond"
+     }
+    ]
+   },
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "L'envoyée (le père) porte un short orange et un t-shirt bleu, pas un survêtement.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "personnages.envoyee.tenue",
+      "valeur": "t-shirt et short",
+      "raison": "L'envoyée (le père) porte un short orange et un t-shirt bleu, pas un survêtement."
+     }
+    ]
+   },
+   {
+    "t": 21.1,
+    "poste": "sous-titres",
+    "quoi": "sous-titre « Les années des années... » mais on entend « pour ta proibou il est faux il est pas »",
+    "grave": true
+   }
+  ],
+  "confiance": 46,
+  "controles_sautes": [
+   "qui parle d'après l'image de l'original (image illisible)"
+  ],
+  "equipe": "22/22 contrôles bons",
+  "filiere": "tiktok",
+  "source_audio": "https://www.tiktok.com/@vincedessine/video/7611919394477772055",
+  "theme": "Bande son : https://www.tiktok.com/@vincedessine/video/7611919394477772055",
+  "titre_source": "Pov: Papi m’as appris de nouveaux mots - Crédit 🎤 @Logou #cartoon #hu...",
+  "musique": 0.32,
+  "date_source": "20260228",
+  "vues_source": 282900,
+  "couts": {
+   "claude_usd": 0.0,
+   "claude_jetons": 76526,
+   "cache_lu": 0,
+   "eleven_caracteres": 0,
+   "gpu_s": 0,
+   "total_usd": 0.0,
+   "modal_mesure_usd": 0.09
+  },
+  "temps": {
+   "Installation de la machine": 211.3,
+   "Démarrage du robot": 11.6,
+   "Écoute du son TikTok": 1378.1,
+   "Décors": 0.5,
+   "Dessin des images": 276.8,
+   "Contrôle qualité par le jury": 89.2,
+   "Contrôle de la vidéo finie": 29.7,
+   "Corrections du compte rendu": 356.8
+  },
+  "type_couverture": "reaction",
+  "recette": {
+   "lieu": "salon",
+   "animal": false,
+   "persos": 3,
+   "partie": false
+  },
+  "titre_affiche": "POV : Papi m'a appris de nouveaux mots",
+  "accroche_source": "original",
+  "essais": {
+   "question": "oui",
+   "accroche": "original"
+  },
+  "jury_axes": {
+   "technique": 5.0,
+   "dessin": 6.0,
+   "fidelite": 5.0,
+   "animation": 7.0,
+   "jeu": 7.0,
+   "comprehension": 8.0,
+   "humour": 6.0,
+   "retention": 6.0
+  },
+  "incertaines": [],
+  "fin_carte": true
  }
 ]
