@@ -440,6 +440,11 @@ def voix_finales(sk, sig, sr, B=None, embed=None):
                    ("réponses d'un même doubleur", lambda: AT.reponses_doubleur(sk, B))):
         try: n += int(f() or 0)
         except Exception as e: journal(f"  {nom} impossible ({str(e)[:120]})")
+    try:                                                                   # certitude de chaque réplique (18 décembre, P8)
+        dt_ = AT.certitudes(sk, dict(EMPREINTES))
+        if B is not None: B.note("casting voix", "certitude de chaque réplique", True,
+                                 f"{len(dt_)} réplique(s) incertaine(s) (à vérifier avec « Corriger qui parle »)" if dt_ else "toutes sûres")
+    except Exception as e: journal(f"  certitude des répliques impossible ({str(e)[:120]})")
     return n
 
 

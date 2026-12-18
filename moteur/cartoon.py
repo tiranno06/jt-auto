@@ -512,6 +512,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     if sk.get("doublage") and not plans_seuls:                             # objets en main : moins, mais les bons (18 décembre, P6)
         try: __import__("objets_tri").trier(sk, journal=lambda m: print(m, flush=True))
         except Exception as _e: __import__("pannes").avale(_e)
+        try: __import__("attribution").prudence(sk)                         # réplique douteuse : pas de jeu trompeur (18 déc., P8)
+        except Exception as _e: __import__("pannes").avale(_e)
     PLAN_LARGE = (os.environ.get("MONTAGE") or "large") == "large"         # montage « plan large » : tout le monde à l'image, caméra fixe
     roles = sorted({r["p"] for r in reps if r["p"] != "narrateur"}, key=lambda r: [x["p"] for x in reps].index(r))   # la voix off n'est pas dessinée
     # scènes : découpage de l'auteur (sinon une seule scène)
@@ -577,7 +579,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             rires = any(re.search(r"laugh|rire|giggl|chuckl", str(e_[2])) and e_[0] < t + dur + 0.6 and e_[1] > t for e_ in (DOUB.get("evenements") or []))
             ph.append(dict(i=i, p=r["p"], deb=t, fin=t + dur, lv=lv, emo=emo_q, chute=bool(r.get("chute")) or i == len(reps) - 1, rires=rires,
                            **({"calme": True} if r.get("_calme") else {}),
-                           scene=sc, objet=r.get("objet"), teaser=False, texte=r["t"], geste=geste_texte(r["t"], emo_q, i),
+                           scene=sc, objet=r.get("objet"), teaser=False, texte=r["t"], geste=(None if r.get("_prudent") else geste_texte(r["t"], emo_q, i)),
+                           prudent=bool(r.get("_prudent")),                # (réplique douteuse : pas de jeu trompeur, P8)
                            groupes=minutage(r["t"], a, t, (mots or [None] * len(reps))[i]),
                            cible=r.get("_cible"), action=r.get("_action"), signe=r.get("_signe"), mot_objet=r.get("_mot_objet"),   # fiche de tournage
                            mots_t=[(str(w_), t + float(a_), t + float(b_)) for w_, a_, b_ in ((mots or [None] * len(reps))[i] or [])]))
@@ -1290,7 +1293,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             p["bras_d"] = (22, -40); p["main_forme_d"] = "poche"                   # il le range dans sa poche
         sg = None                                                          # idée 20 : signes d'émotion au moment fort de la voix
         if B and mien and mien["deb"] - 0.1 <= tm <= mien["fin"] + 0.5 and os.environ.get("SIGNES", "1") != "0":
-            sg = mien.get("signe") or ("veine" if emo in ("colere", "cri") and mien.get("intensite", 1) >= 3 else "coeurs" if emo == "amour" else None)
+            sg = None if mien.get("prudent") else (mien.get("signe") or ("veine" if emo in ("colere", "cri") and mien.get("intensite", 1) >= 3 else "coeurs" if emo == "amour" else None))
         if sg: p["signe"] = sg; p["signe_u"] = float(min(1.0, (tm - mien["deb"] + 0.1) / 0.4))
         if JEU_O is not None:                                              # nuances de jeu de la vraie personne au même instant
             try: jeu_original.appliquer(p, JEU_O, role, tm, parle, EXAGERE)

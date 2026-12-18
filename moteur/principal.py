@@ -835,6 +835,8 @@ def main():
         except Exception as _e: __import__("pannes").avale(_e)
     if sk.get("titre_accroche"): historique[-1]["titre_affiche"] = sk.get("_accroche") or sk["titre_accroche"]
     if sk.get("_accroche_source"): historique[-1]["accroche_source"] = sk["_accroche_source"]
+    _inc = [i + 1 for i, r in enumerate(sk.get("repliques") or []) if r.get("_certitude") is not None and r["_certitude"] < 50]
+    if DOUB: historique[-1]["incertaines"] = _inc                          # répliques dont le robot doute (18 décembre, P8)
     if DOUB and sk.get("_anglais"): historique[-1]["anglais"] = True       # sous-titres anglais (essai de 10 vidéos, recette.py compare)
     if REFAIRE and REFAIRE.endswith("|compte_rendu|soir"): historique[-1]["refait_par_soir"] = True   # contrôleur du soir : jamais en boucle
     if REFAIRE and REFAIRE.endswith("|decors|rejouer") and ANCIEN:          # nouvelle version d'une vidéo qui a marché (rejouer.py) :

@@ -76,7 +76,7 @@ def fiche(e):
                 voix_secours=("piper" in str(e.get("voix", "")).lower()),
                 source=e.get("source_audio") or "", reps=repliques_de(e), confiance=e.get("confiance"), commentaire=e.get("commentaire") or "",
                 remplace=e.get("remplace"), controles_sautes=e.get("controles_sautes") or [], publier_auto=bool(e.get("publier_auto")),
-                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"),
+                rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"), incertaines=e.get("incertaines"),
                 lien_tiktok=e.get("lien_tiktok"))   # (vidéo refaite : place « À publier » reprise)
 
 
@@ -1045,7 +1045,8 @@ $("#verifCredits").onclick=()=>{
 function badge(v){
   const deux=(v.parties&&v.parties.length===2)?' <span class="badge att">🎬 En 2 parties</span>':'';
   const mus=(v.musique!=null&&v.musique>=0.25)?' <span class="badge att" title="Musique de fond entendue dans le son d\'origine ('+Math.round(100*v.musique)+' % du temps) : TikTok peut couper le son si c\'est une musique protégée">🎵 Musique de fond</span>':'';
-  return badge1(v)+deux+mus;
+  const inc=(v.incertaines&&v.incertaines.length)?' <span class="badge att" title="Le robot doute de qui dit ces répliques : vérifiez-les avec « Corriger qui parle » (répliques '+v.incertaines.join(", ")+')">❓ '+v.incertaines.length+' réplique(s) incertaine(s)</span>':'';
+  return badge1(v)+deux+mus+inc;
 }
 function badge1(v){
   if(v.retiree_le) return '<span class="badge ko">🚨 Retirée de TikTok le '+new Date(v.retiree_le).toLocaleDateString("fr-FR")+'</span>';
@@ -1082,9 +1083,9 @@ async function actualiserStats(){
     if(pn&&typeof pn==="object") rendrePannes(pn);
     if(cr&&cr.date){CRED=cr; rendreOutils(); rendreQuotaIA()}
     if(Array.isArray(h)){const par={}; h.forEach(e=>{if(e.fichier)par[e.fichier]=e});
-      try{const K=["musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
+      try{const K=["incertaines","musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
         localStorage.setItem("jt_historique",JSON.stringify(h.filter(e=>e.fichier).map(e=>Object.fromEntries(K.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])))))}catch(e){}   // copie légère pour la prochaine ouverture
-      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
+      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique","incertaines"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
       ajouterNouvelles(h); rendreTemps(h);
       const faites=h.filter(e=>e.fichier), der=faites[faites.length-1];
       if(der){OUTILS={outils:(der.outils&&typeof der.outils==="object")?der.outils:null,date:der.date||"",titre:der.titre||""}; rendreOutils()}}

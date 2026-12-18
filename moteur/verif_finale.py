@@ -618,6 +618,7 @@ def attribution_image(sk):
         if k_ is None or best < 0.5 * (float(b) - float(a)): continue
         r = reps[k_]
         if r.get("_hauteur_ok") or r.get("_auteur") or c is None: continue
+        if r.get("_certitude") is not None and r["_certitude"] < 50 and os.environ.get("CERTITUDE", "1") != "0": continue   # (P8 : déjà signalée « incertaine »)
         paires.append((int(c), roles.index(r["p"]), k_))
     if len(paires) < 4: return []
     accord = max(sum(1 for c, j, _ in paires if c == j), sum(1 for c, j, _ in paires if c != j))
