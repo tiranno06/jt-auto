@@ -33,7 +33,7 @@ def _dessines(reps):
     return [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common()]
 
 
-def _intouchable(r): return bool(r.get("_auteur"))
+def _intouchable(r): return bool(r.get("_auteur") or r.get("_plan_ok"))   # (19 décembre : l'image du plan a décidé)
 
 
 def _hauteurs(reps, sig, sr):
@@ -452,4 +452,33 @@ def prudence(sk):
         if r.get("_certitude") is not None and r["_certitude"] < SEUIL_DOUTE and not r.get("_auteur"):
             for k in ("_geste", "_cible", "signe", "_signe", "geste_duo"): r.pop(k, None)
             r["_prudent"] = True; n += 1
+    return n
+
+
+def recoudre(sk, journal=journal):
+    """Phrase partagée entre deux personnages (audit du 19 décembre 2026) : « …tu veux » / « quelque chose ? », « Pourquoi tu veux » /
+    « t'habiller, tu vas où ? », « Bah, essaye de » / « réfléchir un peu », « Oui, je suis ta » / « mère ». Quand une réplique ne finit
+    pas sa phrase (aucune ponctuation), que la suivante repart en minuscule sans vraie pause (< 0,3 s) et qu'elles sont données à deux
+    personnages, c'est celui qui COMMENCE la phrase qui la dit (sur les vidéos vérifiées : sa voix est calme au début et monte
+    ensuite, c'est la montée qui avait trompé la hauteur). Exception : l'image du plan a confirmé la 2e moitié et pas la 1re.
+    Jamais un choix de l'auteur ; « … qu'on va au » / « Béluga » (majuscule : l'autre finit la phrase) n'est pas touché.
+    RECOUDRE=0 pour couper. Renvoie le nombre de répliques changées."""
+    if not _actif("RECOUDRE"): return 0
+    reps = sk.get("repliques") or []
+    n = 0
+    for a, b in zip(reps, reps[1:]):
+        if a.get("p") == b.get("p") or "narrateur" in (a.get("p"), b.get("p")) or a.get("_hors_champ") or b.get("_hors_champ"): continue
+        if a.get("_auteur") or b.get("_auteur") or (a.get("_plan_ok") and b.get("_plan_ok")): continue   # (l'image a vu les deux)
+        ta, tb = str(a.get("t") or "").strip(), str(b.get("t") or "").strip().lstrip("«\"'-— ")
+        if not ta or not tb or re.search(r"[.!?…:;]$", ta) or not tb[:1].isalpha() or not tb[:1].islower(): continue
+        try: pause = float(b["_deb"]) - float(a["_fin"])
+        except (KeyError, TypeError, ValueError): continue
+        if pause >= 0.3: continue
+        if b.get("_plan_ok") and not a.get("_plan_ok"):
+            src, dst = b, a
+        else:
+            src, dst = a, b
+        journal(f"    phrase recousue : « {ta[-30:]} » / « {tb[:30]} » -> {src['p']} (celui qui commence la phrase)")
+        dst["p"] = src["p"]; dst["_recousue"] = True; n += 1
+    if n: journal(f"  [équipe · casting voix] ✔ {n} phrase(s) coupée(s) entre deux personnages recousue(s) sur un seul")
     return n

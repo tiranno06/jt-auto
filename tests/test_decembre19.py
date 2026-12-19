@@ -1,0 +1,111 @@
+"""Audit des 10 vidéos de la nuit du 19 décembre 2026 : répliques sur le mauvais personnage."""
+import os, sys, unittest
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "moteur"))
+import tests.commun  # noqa: F401
+
+
+def _vigs(seq, pas=0.2):
+    """Vignettes de deux plans de caméra (A : sombre, B : clair) selon une suite de (plan, durée)."""
+    A = np.full((28, 16, 3), 0.2, np.float32); B = np.full((28, 16, 3), 0.8, np.float32)
+    out, t = [], 0.0
+    for plan, d in seq:
+        for _ in range(int(round(d / pas))):
+            out.append((round(t, 3), (A if plan == "A" else B) + np.random.default_rng(int(t * 10)).normal(0, 0.002, A.shape).astype(np.float32)))
+            t += pas
+    return out
+
+
+class TestPlansParole(unittest.TestCase):
+    def _sk(self, roles, cert=90):
+        reps, t = [], 0.0
+        for p in roles:
+            reps.append({"p": p, "t": "Bonjour.", "_deb": t + 0.1, "_fin": t + 1.9, "_certitude": cert}); t += 2.0
+        return {"repliques": reps, "doublage": {}}
+
+    def test_champ_contrechamp_corrige(self):
+        import plans_parole as PP
+        vrai = ["presentateur", "invite"] * 6
+        faux = list(vrai); faux[3] = "presentateur"                         # une réplique sur le mauvais personnage
+        sk = self._sk(faux)
+        sk["repliques"][3]["_certitude"] = 40
+        vigs = _vigs([("A" if p == "presentateur" else "B", 2.0) for p in vrai])
+        n = PP.appliquer(sk, None, journal=lambda m: None, vigs=vigs)
+        self.assertEqual(n, 1)
+        self.assertEqual([r["p"] for r in sk["repliques"]], vrai)
+        self.assertTrue(sk["repliques"][3]["_plan_ok"])
+
+    def test_un_seul_plan(self):
+        import plans_parole as PP
+        sk = self._sk(["presentateur", "invite"] * 6)
+        self.assertEqual(PP.appliquer(sk, None, journal=lambda m: None, vigs=_vigs([("A", 24.0)])), 0)
+
+    def test_jamais_contre_l_auteur_et_coupe(self):
+        import plans_parole as PP
+        vrai = ["presentateur", "invite"] * 6
+        faux = list(vrai); faux[3] = "presentateur"
+        sk = self._sk(faux); sk["repliques"][3]["_auteur"] = True
+        vigs = _vigs([("A" if p == "presentateur" else "B", 2.0) for p in vrai])
+        self.assertEqual(PP.appliquer(sk, None, journal=lambda m: None, vigs=vigs), 0)
+        os.environ["PLANS_PAROLE"] = "0"
+        try: self.assertEqual(PP.appliquer(self._sk(faux), None, journal=lambda m: None, vigs=vigs), 0)
+        finally: os.environ.pop("PLANS_PAROLE")
+
+    def test_montage_sans_lien(self):
+        import plans_parole as PP
+        roles = ["presentateur", "invite"] * 6
+        sk = self._sk(roles)
+        vigs = _vigs([("A" if k % 3 else "B", 2.0) for k in range(12)])   # plans sans rapport avec qui parle
+        self.assertEqual(PP.appliquer(sk, None, journal=lambda m: None, vigs=vigs), 0)
+
+
+class TestFrontiere(unittest.TestCase):
+    def test_pas_au_milieu_d_une_phrase(self):
+        import locuteurs as L
+        m = lambda w, s, e: {"w": w, "s": s, "e": e}
+        self.assertFalse(L.frontiere(m("t'es", 1.0, 1.2), m("le", 1.25, 1.4)))     # « Toi t'es | le fils de papa »
+        self.assertTrue(L.frontiere(m("vrai", 1.0, 1.2), m("Pas", 1.25, 1.4)))     # « C'est vrai Pas du tout » (« ? » oublié)
+        self.assertTrue(L.frontiere(m("fils.", 1.0, 1.2), m("non", 1.25, 1.4)))
+        self.assertTrue(L.frontiere(m("veux", 1.0, 1.2), m("quoi", 1.6, 1.8)))     # vraie pause
+
+
+class TestRecoudre(unittest.TestCase):
+    def test_phrase_partagee(self):
+        import attribution as AT
+        sk = {"repliques": [{"p": "invite", "t": "Pourquoi tu veux", "_deb": 1.0, "_fin": 1.8},
+                            {"p": "presentateur", "t": "t'habiller, tu vas où ?", "_deb": 1.85, "_fin": 3.0},
+                            {"p": "invite", "t": "Non, me dis pas qu'on va au", "_deb": 3.5, "_fin": 4.5},
+                            {"p": "presentateur", "t": "Béluga !", "_deb": 4.55, "_fin": 5.0}]}
+        self.assertEqual(AT.recoudre(sk, journal=lambda m: None), 1)
+        self.assertEqual([r["p"] for r in sk["repliques"]], ["invite", "invite", "invite", "presentateur"])
+
+    def test_auteur_et_pause(self):
+        import attribution as AT
+        sk = {"repliques": [{"p": "invite", "t": "Pourquoi tu veux", "_deb": 1.0, "_fin": 1.8},
+                            {"p": "presentateur", "t": "t'habiller ?", "_deb": 1.85, "_fin": 3.0, "_auteur": True},
+                            {"p": "invite", "t": "Et puis", "_deb": 3.5, "_fin": 4.0},
+                            {"p": "presentateur", "t": "voilà.", "_deb": 4.8, "_fin": 5.2}]}
+        self.assertEqual(AT.recoudre(sk, journal=lambda m: None), 0)
+
+    def test_plan_de_la_seconde_moitie(self):
+        import attribution as AT
+        sk = {"repliques": [{"p": "invite", "t": "Oui, je suis ta", "_deb": 1.0, "_fin": 1.8},
+                            {"p": "presentateur", "t": "mère.", "_deb": 1.85, "_fin": 2.3, "_plan_ok": True}]}
+        AT.recoudre(sk, journal=lambda m: None)
+        self.assertEqual(sk["repliques"][0]["p"], "presentateur")
+
+
+class TestBranchements(unittest.TestCase):
+    def test_ecoute_et_version(self):
+        ici = os.path.join(os.path.dirname(__file__), "..", "moteur")
+        src = open(os.path.join(ici, "doublage.py"), encoding="utf-8").read()
+        self.assertEqual(src.count('__import__("plans_parole").appliquer'), 2)   # 1re écoute et vidéo refaite
+        self.assertEqual(src.count('__import__("attribution").recoudre'), 2)
+        import pre_ecoute
+        self.assertIn("plans_parole.py", pre_ecoute.FICHIERS_ECOUTE)          # la réserve réécoute ses sons
+        import equipe
+        self.assertIn("empreintes", equipe.hauteur_finale.__code__.co_varnames)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-148 interrupteurs.
+150 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -73,6 +73,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `GEMINI_PATIENT` | video_ia.py |
 | `HASHTAGS_VUES` | legende.py |
 | `HAUTEUR` | equipe.py, locuteurs.py |
+| `HAUTEUR_VETO` | equipe.py |
 | `IA_MODAL` | ia_modal.py, reseau.py |
 | `IMAGE_DECIDE` | verif_finale.py |
 | `INA_GENRE` | voix_genre.py |
@@ -101,6 +102,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `PARALLAXE` | cartoon.py |
 | `PARTIES` | parties.py |
 | `PERSONNES_VUES` | personnes_vues.py |
+| `PLANS_PAROLE` | plans_parole.py |
 | `POINT_SAUVEGARDE` | reprise.py |
 | `POSTURES` | postures.py |
 | `PRAAT` | voix_genre.py |
