@@ -58,6 +58,46 @@ class TestPlansParole(unittest.TestCase):
         vigs = _vigs([("A" if k % 3 else "B", 2.0) for k in range(12)])   # plans sans rapport avec qui parle
         self.assertEqual(PP.appliquer(sk, None, journal=lambda m: None, vigs=vigs), 0)
 
+    def test_mots_et_coupe_au_blanc(self):
+        """19 décembre au soir (« Généalogie ») : seuls les instants où l'on parle comptent, et une réplique dite pendant les plans de
+        deux personnages, avec un blanc entre les deux, est coupée (« Maman s'appelle comment » / « Maman. »)."""
+        import plans_parole as PP
+        vrai = ["presentateur", "invite"] * 6
+        sk = self._sk(vrai, cert=95)
+        mots = lambda l: [[w, a, b] for w, a, b in l]
+        r = sk["repliques"][4]                                              # 8,1-9,9 s : plan A, puis B à partir de 9,0 s
+        r.update(t="Maman s'appelle comment Maman.", _deb=8.1, _fin=9.9,
+                 _mots=mots([["Maman", 0.0, 0.2], ["s'appelle", 0.25, 0.5], ["comment", 0.5, 0.7], ["Maman.", 1.1, 1.6]]))
+        r2 = sk["repliques"][6]                                             # 12-14 s, plan A ; un « Et » étiré sur un plan B
+        r2.update(p="invite", _certitude=45, t="Non papa c'est mon fils. Et moi je suis quoi", _deb=12.0, _fin=13.95,
+                  _mots=mots([["Non", 0.0, 0.1], ["papa", 0.1, 0.25], ["c'est", 0.25, 0.35], ["mon", 0.35, 0.45], ["fils.", 0.45, 0.6],
+                              ["Et", 0.65, 1.4], ["moi", 1.45, 1.55], ["je", 1.55, 1.65], ["suis", 1.65, 1.8], ["quoi", 1.8, 1.95]]))
+        seq = [("A" if p == "presentateur" else "B", 2.0) for p in vrai]
+        seq[4] = ("A", 0.9); seq.insert(5, ("B", 1.1))
+        seq[7] = ("A", 0.6); seq.insert(8, ("B", 0.8)); seq.insert(9, ("A", 0.6))
+        vigs = _vigs(seq, pas=0.1)
+        sk["doublage"]["decoupage"] = [{"repliques": [4, 5, 6]}]
+        n = PP.appliquer(sk, None, journal=lambda m: None, vigs=vigs)
+        self.assertEqual(n, 2)
+        R = sk["repliques"]
+        self.assertEqual(len(R), 13)
+        self.assertEqual((R[4]["p"], R[4]["t"]), ("presentateur", "Maman s'appelle comment"))
+        self.assertEqual((R[5]["p"], R[5]["t"]), ("invite", "Maman."))
+        self.assertAlmostEqual(R[5]["_deb"], 9.2, places=2)
+        self.assertEqual(R[7]["p"], "presentateur")                         # la réplique au « Et » étiré : l'image la donne au plan A
+        self.assertEqual(sk["doublage"]["decoupage"][0]["repliques"], [4, 5, 6, 7])   # numéros renumérotés
+
+    def test_pas_de_coupe_sans_blanc(self):
+        import plans_parole as PP
+        vrai = ["presentateur", "invite"] * 6
+        sk = self._sk(vrai, cert=95)
+        sk["repliques"][4].update(t="Toi t'es le fils", _deb=8.1, _fin=9.9,
+                                  _mots=[["Toi", 0.0, 0.3], ["t'es", 0.3, 0.7], ["le", 0.75, 1.0], ["fils", 1.0, 1.6]])
+        seq = [("A" if p == "presentateur" else "B", 2.0) for p in vrai]
+        seq[4] = ("A", 0.9); seq.insert(5, ("B", 1.1))
+        PP.appliquer(sk, None, journal=lambda m: None, vigs=_vigs(seq, pas=0.1))
+        self.assertEqual(len(sk["repliques"]), 12)                          # jamais coupée au milieu d'une phrase
+
 
 class TestFrontiere(unittest.TestCase):
     def test_pas_au_milieu_d_une_phrase(self):
