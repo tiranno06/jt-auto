@@ -1107,6 +1107,14 @@
   automatique défaisaient les phrases recousues et les corrections de l'image (« t'habiller, tu vas où ? » rendu à la femme parce que
   l'homme monte dans les aigus) : il ne conteste plus une réplique `_plan_ok`, `_recousue` (les deux moitiés sont marquées) ni de
   l'auteur ; le contrôle « attribution » non plus.
+  **Témoin « plans » mot par mot (19 décembre au soir, « Généalogie » refaite : « Ma mère. » du bébé donnée à la mère, « Non papa
+  c'est mon fils. Et moi je suis quoi alors » de la mère laissée au bébé, « Maman s'appelle comment » / « Maman. » d'une seule voix)** :
+  une image toutes les 0,1 s (au lieu de 0,2 : une réplique courte près d'une coupe tombait sur le mauvais plan) ; seuls les instants
+  où l'on PARLE comptent (mots gardés, chaque mot pour ses 0,35 premières secondes : l'alignement étire un « Et » sur le blanc où l'on
+  montre l'autre) ; une réplique dite pendant les plans de DEUX personnages, avec un blanc d'au moins 0,4 s entre les deux, est coupée
+  en deux répliques (`plans_parole.a_couper` / `couper`, numéros renumérotés ; jamais au milieu d'une phrase ; PLANS_COUPE=0).
+  Vérifié à l'image : les 3 erreurs de « Généalogie » corrigées ; sur les autres vidéos du 19, une seule réplique de plus
+  (« Bon je t'ai rendu ta monnaie… », remise au boulanger), abstention ailleurs.
   **Nom unique de chaque vidéo** (bug du 19 décembre : « Oubli anniversaire » et « Généalogie », refaites en parallèle, ont fini la même
   minute, ont pris toutes deux « 2026-12-19_14h18_emission » et l'une a écrasé l'autre) : `moteur/nom_video.py` RÉSERVE le nom auprès
   de GitHub avant de le prendre (étiquette « nom-video/<nom> », atomique : la 2e fabrication reçoit « existe déjà » et prend

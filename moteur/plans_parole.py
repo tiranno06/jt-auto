@@ -25,7 +25,7 @@ import os
 
 import numpy as np
 
-PAS = 0.2            # une image toutes les 0,2 s
+PAS = 0.1            # une image toutes les 0,1 s (19 décembre au soir : à 0,2 s une réplique courte près d'une coupe tombait sur le mauvais plan)
 SEUIL_CADRE = 0.025  # écart moyen (sur 1) entre deux vignettes d'un même cadre (mesuré : même plan < 0,012, changement de plan 0,05-0,10)
 NET = 0.70           # part du temps de parole d'un personnage pour qu'un cadre lui soit rattaché
 ACCORD = 0.75        # accord minimal des répliques sûres avec les cadres rattachés
@@ -76,20 +76,93 @@ def cadres(vigs, seuil=SEUIL_CADRE):
     return lab
 
 
+MOT_MAX = 0.35       # un mot compte pour ses 0,35 premières secondes au plus (un « Et » étiré sur 1,7 s de blanc pesait trop)
+
+
+def _cadre_mots(r, t, lab):
+    """[(cadre, durée)] de chaque mot de la réplique (instant du milieu du mot -> vignette la plus proche) ; [] sans mots."""
+    try: a0 = float(r["_deb"])
+    except (KeyError, TypeError, ValueError): return []
+    out = []
+    for m in r.get("_mots") or []:
+        try: ma, mz = a0 + float(m[1]), a0 + float(m[2])
+        except (TypeError, ValueError, IndexError): continue
+        fin = ma + min(mz - ma, MOT_MAX)                                    # (l'alignement étire souvent la fin d'un mot sur le blanc qui suit)
+        k = np.where((t >= ma) & (t <= fin))[0]
+        if len(k) == 0: k = np.array([int(np.argmin(np.abs(t - (ma + fin) / 2)))])
+        vals, cnt = np.unique(lab[k], return_counts=True)
+        out.append((int(vals[int(np.argmax(cnt))]), max(0.05, fin - ma), ma, mz))
+    return out
+
+
 def _dans(reps, temps, lab):
-    """Pour chaque réplique : (cadre dominant, part de la réplique passée dans ce cadre, durée)."""
-    t = np.asarray(temps)
+    """Pour chaque réplique : (cadre dominant, part de la réplique passée dans ce cadre, durée). Avec les mots gardés, seuls les
+    instants où l'on PARLE comptent (19 décembre au soir, « Généalogie » : « Non papa c'est mon fils. … Et moi je suis quoi alors » de
+    la mère, le plan du bébé montré pendant le blanc entre les deux phrases faisait douter)."""
+    t = np.asarray(temps); lab = np.asarray(lab)
     out = []
     for r in reps:
         try: a, z = float(r["_deb"]), float(r["_fin"])
         except (KeyError, TypeError, ValueError): out.append((None, 0.0, 0.0)); continue
+        cm = _cadre_mots(r, t, lab) if len(t) else []
+        if cm:
+            poids = {}
+            for c, d, *_ in cm: poids[c] = poids.get(c, 0.0) + d
+            tot = sum(poids.values()); c, w = max(poids.items(), key=lambda kv: kv[1])
+            out.append((c, float(w / tot), max(0.05, z - a))); continue
         k = np.where((t >= a) & (t <= z))[0]
         if len(k) == 0:
             k = np.array([int(np.argmin(np.abs(t - (a + z) / 2)))]) if len(t) else k
         if len(k) == 0: out.append((None, 0.0, z - a)); continue
-        vals, cnt = np.unique(np.asarray(lab)[k], return_counts=True)
+        vals, cnt = np.unique(lab[k], return_counts=True)
         j = int(np.argmax(cnt)); out.append((int(vals[j]), float(cnt[j] / cnt.sum()), max(0.05, z - a)))
     return out
+
+
+PAUSE_COUPE = 0.4    # une réplique n'est coupée en deux qu'à un blanc d'au moins 0,4 s (jamais au milieu d'une phrase)
+
+
+def a_couper(r, t, lab, carte):
+    """Réplique dont le début et la fin sont dits pendant les plans de DEUX personnages différents, séparés par un blanc
+    (« Maman s'appelle comment » de la mère / « Maman. » du bébé) : indice du 1er mot de la 2e partie, sinon None."""
+    if r.get("_auteur"): return None
+    cm = _cadre_mots(r, np.asarray(t), np.asarray(lab))
+    if len(cm) < 2: return None
+    best = None
+    for j in range(1, len(cm)):
+        if cm[j][2] - cm[j - 1][3] < PAUSE_COUPE: continue
+        av, ap = cm[:j], cm[j:]
+        def net(l):
+            poids = {}
+            for c, d, *_ in l: poids[c] = poids.get(c, 0.0) + d
+            tot = sum(poids.values()); c, w = max(poids.items(), key=lambda kv: kv[1])
+            return (c, tot) if w / tot >= 0.8 else (None, tot)
+        (c1, d1), (c2, d2) = net(av), net(ap)
+        if c1 in carte and c2 in carte and carte[c1] != carte[c2] and min(d1, d2) >= 0.3:
+            best = (j, carte[c1], carte[c2]); break
+    return best
+
+
+def couper(sk, coupes, journal=journal):
+    """Coupe les répliques {indice: (1er mot de la 2e partie, personnage 1, personnage 2)} ; numéros renumérotés partout."""
+    reps = sk["repliques"]; nouv, carte = [], {}
+    for k, r in enumerate(reps):
+        if k not in coupes: carte[k] = [len(nouv)]; nouv.append(r); continue
+        j, p1, p2 = coupes[k]; mots = r["_mots"]; jet = str(r.get("t") or "").split()
+        cut = j if len(jet) == len(mots) else max(1, min(len(jet) - 1, round(len(jet) * j / len(mots))))
+        a0 = float(r["_deb"]); carte[k] = []
+        for p, ms, tx in ((p1, mots[:j], jet[:cut]), (p2, mots[j:], jet[cut:])):
+            deb = a0 + float(ms[0][1]); nr = {x: y for x, y in r.items() if x not in ("d", "_mots", "chute")}
+            nr.update(p=p, t=" ".join(tx).strip() or " ".join(str(m[0]) for m in ms), _deb=round(deb, 3),
+                      _fin=round(max(a0 + float(ms[-1][2]), deb + 0.2), 3), _plan_ok=True, _certitude=max(int(r.get("_certitude") or 0), 85),
+                      _mots=[[m[0], round(a0 + float(m[1]) - deb, 3), round(a0 + float(m[2]) - deb, 3)] for m in ms])
+            if r.get("chute") and p is p2: nr["chute"] = True
+            carte[k].append(len(nouv)); nouv.append(nr)
+        journal(f"    plans de l'original : réplique {k} coupée en deux au blanc (« {' '.join(jet[:cut])[:30]} » -> {p1}, "
+                f"« {' '.join(jet[cut:])[:30]} » -> {p2})")
+    sk["repliques"] = nouv
+    try: __import__("doublage").renumeroter(sk, carte)
+    except Exception as e: __import__("pannes").avale(e)
 
 
 def rattacher(reps, dans):
@@ -134,8 +207,15 @@ def appliquer(sk, video, journal=journal, vigs=None):
     a_changer = [(i, r, carte[c]) for i, (r, (c, part, d)) in enumerate(zip(reps, dans))
                  if c in carte and part >= 0.75 and r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")
                  and carte[c] != r.get("p") and not r.get("_auteur")]
+    deja = {i for i, *_ in a_changer}
+    coupes = {}
+    if os.environ.get("PLANS_COUPE", "1") != "0":
+        for i, r in enumerate(reps):
+            if i in deja or r.get("p") in (None, "narrateur") or r.get("_hors_champ"): continue
+            cp = a_couper(r, temps, lab, carte)
+            if cp: coupes[i] = cp
     lim = MAX_CHANGE if accord < 0.9 else max(MAX_CHANGE, 0.4)            # montage très fiable : il peut corriger davantage
-    if len(a_changer) > lim * len(parle):
+    if len(a_changer) + len(coupes) > lim * len(parle):
         journal(f"  plans de l'original : {len(a_changer)} réplique(s) en désaccord, trop pour un vrai champ / contrechamp : rien de changé")
         return 0
     for i, r, p in a_changer:
@@ -144,8 +224,10 @@ def appliquer(sk, video, journal=journal, vigs=None):
     for r, (c, part, d) in zip(reps, dans):                                 # les répliques que l'image confirme sont sûres
         if c in carte and part >= 0.75 and carte[c] == r.get("p"):
             r["_plan_ok"] = True; r["_certitude"] = max(int(r.get("_certitude") or 0), 85)
+    if coupes: couper(sk, coupes, journal)
     sk.setdefault("doublage", {})["plans_parole"] = {"cadres": len(set(lab)), "rattaches": len(carte), "accord": round(accord, 2),
-                                                     "changees": len(a_changer)}
+                                                     "changees": len(a_changer), "coupees": len(coupes)}
     journal(f"  [équipe · casting voix] ✔ plans de l'original (champ / contrechamp, accord {accord:.0%}) : "
-            f"{len(a_changer)} réplique(s) remise(s) sur le personnage que l'image montre")
-    return len(a_changer)
+            f"{len(a_changer)} réplique(s) remise(s) sur le personnage que l'image montre"
+            + (f", {len(coupes)} coupée(s) en deux" if coupes else ""))
+    return len(a_changer) + len(coupes)
