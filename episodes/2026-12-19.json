@@ -276,7 +276,7 @@
    "d": "[sarcastic] Ouais, ouais, ça fait deux ans, bien sûr, c 'est évident, comment oublier la date, ouais.",
    "_voix_corrigee": true,
    "_hauteur_ok": true,
-   "_certitude": 60,
+   "_certitude": 35,
    "_mots": [
     [
      "Ouais,",
@@ -421,12 +421,12 @@
    "_geste": "telephone"
   },
   {
-   "p": "presentateur",
+   "p": "invite",
    "t": "à ton avis, qu 'est -ce que j 'ai prévu?",
    "_deb": 20.965,
    "_fin": 22.774,
    "_hauteur_ok": true,
-   "_certitude": 60,
+   "_certitude": 100,
    "_voix_corrigee": true,
    "_mots": [
     [
@@ -490,7 +490,7 @@
    "d": "[playful] Réfléchis.",
    "_voix_corrigee": true,
    "_hauteur_ok": true,
-   "_certitude": 80,
+   "_certitude": 35,
    "_mots": [
     [
      "Réfléchis.",
@@ -498,7 +498,7 @@
      0.784
     ]
    ],
-   "_geste": "telephone"
+   "_prudent": true
   },
   {
    "p": "presentateur",
@@ -565,7 +565,7 @@
    "t": "réfléchir un peu quand même.",
    "_deb": 26.126,
    "_fin": 27.108,
-   "_certitude": 60,
+   "_certitude": 100,
    "_voix_corrigee": true,
    "_mots": [
     [
@@ -798,7 +798,7 @@
    "d": "[joyeux] Beluga Beluga, beluga, bien sûr que oui, on va là -bas, évident",
    "_voix_corrigee": true,
    "_hauteur_ok": true,
-   "_certitude": 100,
+   "_certitude": 90,
    "_mots": [
     [
      "Beluga",
@@ -871,7 +871,7 @@
    "d": "[curious] Par contre, ça s 'écrit comment Beluga?",
    "_voix_corrigee": true,
    "_hauteur_ok": true,
-   "_certitude": 80,
+   "_certitude": 35,
    "_mots": [
     [
      "Par",
@@ -1144,7 +1144,6 @@
     3,
     4,
     5,
-    7,
     8,
     9,
     12,
@@ -1169,6 +1168,7 @@
     1,
     2,
     6,
+    7,
     10,
     11,
     13
@@ -1413,7 +1413,7 @@
   }
  },
  "doublage": {
-  "piste": "/tmp/tmp65u0o7iz/piste.wav",
+  "piste": "/tmp/tmpf5w5at2a/piste.wav",
   "duree": 58.89,
   "source": "https://www.tiktok.com/@vignianimation/video/7710338832062811425",
   "auteur": "vignianimation",
@@ -3447,6 +3447,27 @@
    "ok": true,
    "detail": "toutes sûres",
    "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "contrôle par la hauteur de la voix (réplique par réplique)",
+   "ok": true,
+   "detail": "{'invite': 126, 'presentateur': 240} Hz : 3 réplique(s) remise(s) sur la bonne voix (corrigé)",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage)",
+   "ok": true,
+   "detail": "1 réplique(s) remise(s) sur la bonne voix (corrigé) : réplique 7 (à ton avis, qu 'est -ce que j 'ai prévu?) -> invite (écart 0.16)",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "certitude de chaque réplique",
+   "ok": true,
+   "detail": "3 réplique(s) incertaine(s) (à vérifier avec « Corriger qui parle »)",
+   "revoir": false
   }
  ],
  "_fiche": {
@@ -3665,16 +3686,16 @@
   "1": "8d5cc4feecc26a69"
  },
  "_voix_hz": {
-  "presentateur": 230,
-  "invite": 128
+  "presentateur": 235,
+  "invite": 152
  },
  "_voix_genre": {
   "presentateur": "f",
   "invite": "h"
  },
  "_voix_timbre": {
-  "presentateur": 1040,
-  "invite": 950
+  "presentateur": 1045,
+  "invite": 954
  },
  "_voix_mesuree": [
   "presentateur",
@@ -3876,380 +3897,5 @@
   "persos": 2,
   "partie": false
  },
- "_controles_sautes": [],
- "_bible": {
-  "graine": 2291947734,
-  "moment": "soir",
-  "lieux": [
-   "plage",
-   "rue"
-  ],
-  "gags": [
-   "Pas de panique !"
-  ],
-  "costumes": {
-   "presentateur": {
-    "haut": "tshirt",
-    "c_haut": [
-     150,
-     90,
-     170
-    ],
-    "motif": "carreaux",
-    "c_motif": [
-     108,
-     64,
-     122
-    ],
-    "bas": "jean",
-    "c_bas": [
-     90,
-     90,
-     100
-    ],
-    "chaussures": "ville",
-    "c_chaussures": [
-     50,
-     35,
-     25
-    ],
-    "details": [],
-    "c_cheveux": [
-     35,
-     30,
-     32
-    ]
-   },
-   "invite": {
-    "haut": "pull",
-    "c_haut": [
-     0,
-     0,
-     0
-    ],
-    "motif": "uni",
-    "bas": "jean",
-    "c_bas": [
-     70,
-     100,
-     150
-    ],
-    "chaussures": "baskets",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [],
-    "c_motif": [
-     0,
-     0,
-     0
-    ],
-    "c_cheveux": [
-     35,
-     30,
-     32
-    ]
-   }
-  },
-  "figurants": [],
-  "ambiances": [
-   "poussiere"
-  ],
-  "lumiere": -1,
-  "ombre": 0.24,
-  "etalonnage": [
-   1.03,
-   0.99,
-   0.94
-  ],
-  "heure": [
-   19,
-   40
-  ],
-  "style_ia": "warm golden evening light, lamps on",
-  "plans": [],
-  "jeu": [
-   {
-    "replique": 0,
-    "emotion": "panique",
-    "intensite": 3,
-    "geste": "telephone"
-   },
-   {
-    "replique": 1,
-    "emotion": "sceptique",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 2,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 3,
-    "emotion": "amour",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 4,
-    "emotion": "fier",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 5,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 6,
-    "emotion": "reflechit",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 8,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 10,
-    "emotion": "reflechit",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 11,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 13,
-    "emotion": "joie",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 17,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 18,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 19,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": "telephone"
-   },
-   {
-    "replique": 20,
-    "emotion": "joie",
-    "intensite": 2,
-    "geste": "telephone"
-   },
-   {
-    "replique": 22,
-    "emotion": "fier",
-    "intensite": 3,
-    "geste": "telephone"
-   },
-   {
-    "replique": 9,
-    "emotion": "embarras",
-    "geste": "aucun",
-    "intensite": 0.8
-   },
-   {
-    "replique": 16,
-    "emotion": "scepticisme",
-    "geste": "aucun",
-    "intensite": 0.8
-   },
-   {
-    "replique": 12,
-    "emotion": "gene",
-    "intensite": 0.9
-   },
-   {
-    "replique": 14,
-    "emotion": "gene",
-    "intensite": 0.9
-   },
-   {
-    "replique": 15,
-    "emotion": "gene",
-    "intensite": 0.9
-   },
-   {
-    "replique": 7,
-    "emotion": "surprise",
-    "geste": "aucun",
-    "intensite": 0.8
-   }
-  ],
-  "source": "auteur+image",
-  "c_mur": [
-   195,
-   217,
-   226
-  ],
-  "rythme": {
-   "serre": 0.0,
-   "large": 0.992,
-   "tres_serre": 0.0,
-   "camera": {
-    "fixe": 0.897,
-    "avance": 0.103,
-    "recul": 0.0,
-    "travelling": 0.0,
-    "epaule": 0.0
-   },
-   "energie": 0.182,
-   "sourires": 0.0,
-   "duree_plan": 59.0
-  },
-  "fiches": {
-   "presentateur": {
-    "genre": "f",
-    "age": 25,
-    "corpulence": 0.32,
-    "taille": 0.97,
-    "peau": [
-     130,
-     86,
-     58
-    ],
-    "visage": "long",
-    "iris": [
-     110,
-     75,
-     45
-    ],
-    "yeux": 0.9038259498750914,
-    "nez": "fort",
-    "levres": 1.2406848077868264,
-    "sourcils": 0.834674497527181,
-    "cheveux": "carre",
-    "c_cheveux": [
-     35,
-     30,
-     32
-    ],
-    "barbe": "",
-    "lunettes": "",
-    "maquillage": true
-   },
-   "invite": {
-    "genre": "h",
-    "age": 25,
-    "corpulence": 0.32,
-    "taille": 1.04,
-    "peau": [
-     234,
-     186,
-     146
-    ],
-    "visage": "long",
-    "iris": [
-     80,
-     130,
-     90
-    ],
-    "yeux": 0.9314775590025077,
-    "nez": "fort",
-    "levres": 1.0799474587574736,
-    "sourcils": 1.4373585921855894,
-    "cheveux": "court",
-    "c_cheveux": [
-     35,
-     30,
-     32
-    ],
-    "barbe": "",
-    "lunettes": "",
-    "maquillage": false
-   }
-  },
-  "cadence": "normal",
-  "assis": {},
-  "meubles": {},
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "decoupe": {},
-  "coupes_origine": [],
-  "gestes_origine": [],
-  "postures_origine": [
-   [
-    0.0,
-    2.5,
-    0.33,
-    "pointe_d"
-   ],
-   [
-    5.0,
-    7.0,
-    0.33,
-    "pointe_d"
-   ],
-   [
-    28.5,
-    32.0,
-    0.29,
-    "pointe_d"
-   ],
-   [
-    42.5,
-    45.0,
-    0.53,
-    "pointe_d"
-   ],
-   [
-    46.0,
-    47.0,
-    0.54,
-    "pointe_d"
-   ],
-   [
-    48.5,
-    51.0,
-    0.55,
-    "pointe_d"
-   ],
-   [
-    54.0,
-    56.5,
-    0.51,
-    "pointe_d"
-   ]
-  ],
-  "reactions": [],
-  "animations": [],
-  "panneaux": [],
-  "ecran_tel": "",
-  "lumiere_ambiance": "bright sunny daylight",
-  "interieur": false,
-  "son_tiktok": true
- }
+ "_controles_sautes": []
 }
