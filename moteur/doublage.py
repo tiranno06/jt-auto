@@ -918,6 +918,11 @@ def preparer(url):
                 audios.append(np.asarray(sig[a0:a1], np.float32))
                 mots.append([(str(w), float(a), float(b)) for w, a, b in r.get("_mots") or []])
     except Exception as e: journal(f"  bulles mélangées non vérifiées ({str(e)[:120]})")
+    try:                                                                   # 19 décembre : champ / contrechamp de l'original (en dernier :
+        __import__("plans_parole").appliquer(sk, info.get("_fichier") or "", journal=journal)   # il corrige aussi la hauteur et les bulles)
+    except Exception as e: journal(f"  plans de l'original non lus ({str(e)[:120]})")
+    try: __import__("attribution").recoudre(sk, journal=journal)          # phrase partagée entre deux personnages (19 décembre)
+    except Exception as e: journal(f"  phrases coupées non vérifiées ({str(e)[:120]})")
     try:                                                                   # jeu copié sur l'original : expressions, tête, doigts (idées 1, 3)
         j_ = __import__("jeu_original").extraire(info.get("_fichier") or "", sk["repliques"])
         if j_: sk["_jeu_original"] = j_
@@ -1066,6 +1071,8 @@ def depuis_sketch(sk, controle=False):
             if n_: journal(f"  vidéo refaite : {n_} réplique(s) remise(s) sur la bonne voix (hauteur et empreinte vocale)")
             __import__("verif_finale").attribuer_par_image(sk, journal=journal)
             __import__("verif_finale").attribuer_par_etiquettes(sk, journal=journal)
+            __import__("plans_parole").appliquer(sk, info.get("_fichier") or "", journal=journal)   # champ / contrechamp (19 décembre)
+            __import__("attribution").recoudre(sk, journal=journal)
         except Exception as e: journal(f"  contrôle des voix de la vidéo refaite impossible ({str(e)[:120]})")
     audios, mots = [], []
     for r in sk["repliques"]:

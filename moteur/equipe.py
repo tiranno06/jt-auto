@@ -504,7 +504,7 @@ def _voix_finales_base(sk, sig, sr, B=None, embed=None):
         m = [E[j] for j in E if reps[j]["p"] == ro and j != sauf]
         if len(m) < 2: return None
         c = np.mean(m, 0); return c / (np.linalg.norm(c) + 1e-9)
-    confirmees, n_h = hauteur_finale(sk, reps, roles, sig, sr, B)        # la hauteur d'abord (21 novembre) : elle sépare un homme
+    confirmees, n_h = hauteur_finale(sk, reps, roles, sig, sr, B, empreintes=E)   # la hauteur d'abord (21 novembre) : elle sépare un homme
     c0, c1 = centre(roles[0]), centre(roles[1])                            # et une femme quand les empreintes se ressemblent
     if c0 is None or c1 is None: return n_h
     ress = float(np.dot(c0, c1))
@@ -533,7 +533,10 @@ def _voix_finales_base(sk, sig, sr, B=None, embed=None):
     return len(faits) + n_h
 
 
-def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True):
+VETO_EMPREINTE = 0.05   # écart d'empreinte (vers son personnage actuel) qui interdit à la hauteur de déplacer une réplique
+
+
+def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True, empreintes=None):
     """Contrôle par la HAUTEUR, réplique par réplique (audit du 21 novembre 2026, « Pire date amoureux ») : quand les deux personnages
     ont des hauteurs de voix bien séparées (`locuteurs.hauteurs_nettes` : une voix ≤ 175 Hz, l'autre ≥ 200 Hz, rapport ≥ 1,4),
     une réplique NETTEMENT du côté de l'autre personnage passe chez lui, et une réplique nettement du bon côté est « confirmée »
@@ -586,6 +589,24 @@ def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True):
         if reps[i]["p"] == bon: confirmees.add(i); reps[i]["_hauteur_ok"] = True   # (le contrôle « attribution » ne la conteste plus)
         else: chang.append(i)
     if set(vus) != {"h", "f"} and not tres_nette and len(chang) > max(2, len(Z) // 3): chang = []   # sans homme ET femme vus : prudence
+    if empreintes and chang and os.environ.get("HAUTEUR_VETO", "1") != "0":   # 19 décembre (« Oubli anniversaire ») : l'homme qui monte
+        E_ = {i: e for i, e in empreintes.items() if e is not None}         # dans les aigus en s'énervant passait chez la femme alors que
+        def _ctr(ro, sauf):                                                # son empreinte vocale disait clairement « lui » : quand les
+            m_ = [E_[j] for j in E_ if reps[j].get("p") == ro and j != sauf]   # deux voix sont distinctes à l'empreinte, la hauteur ne
+            if len(m_) < 2: return None                                    # déplace plus une réplique nettement plus proche de la voix
+            c_ = np.mean(m_, 0); return c_ / (np.linalg.norm(c_) + 1e-9)   # de son personnage actuel
+        c_b, c_h = _ctr(bas, None), _ctr(haut, None)
+        if c_b is not None and c_h is not None and float(np.dot(c_b, c_h)) < 0.7:
+            gardees = []
+            for i in chang:
+                if i not in E_: continue
+                moi = reps[i]["p"]; autre = haut if moi == bas else bas
+                cm, ca = _ctr(moi, i), _ctr(autre, i)
+                if cm is not None and ca is not None and float(np.dot(E_[i], cm) - np.dot(E_[i], ca)) >= VETO_EMPREINTE:
+                    gardees.append(i)
+            if gardees:
+                chang = [i for i in chang if i not in gardees]
+                if bavard: journal(f"    hauteur : {len(gardees)} réplique(s) laissée(s) à leur personnage (l'empreinte vocale dit nettement le contraire)")
     for i in chang:
         reps[i]["p"] = haut if reps[i]["p"] == bas else bas; reps[i]["_voix_corrigee"] = True; reps[i]["_hauteur_ok"] = True; confirmees.add(i)
         if bavard: journal(f"    voix corrigée par la hauteur : réplique {i} ({str(reps[i].get('t') or '')[:40]}) -> {reps[i]['p']}")

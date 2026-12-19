@@ -1075,6 +1075,32 @@
   **Salve du 18 décembre au soir** : la 2e IA qui relit la fiche de tournage (`fiche_tournage.controle_ia`) voyait les noms internes
   des rôles et a changé le père en femme « car le nom envoyée est féminin » : elle ne voit plus que des noms neutres (perso1, perso2…,
   remis sur les vrais rôles dans ses corrections) et la consigne lui interdit d'en tirer un genre ou un âge.
+- **Audit des 10 vidéos de la nuit du 19 décembre 2026 (remarque de l'auteur : « beaucoup de dialogues et de répliques ne sont pas
+  attribués à la bonne personne »)** : chaque réplique comparée à l'image de l'original (une image au milieu de chaque réplique, vérifiée
+  à l'œil) et à la hauteur de la voix isolée (Demucs). Causes : 1. **le même comédien fait les deux voix** dans presque toutes nos
+  sources (dessins animés) : sa voix monte en appuyant un mot, et le **contrôle par la hauteur** déplaçait de bonnes répliques
+  (« Oubli anniversaire » : NeMo et l'empreinte vocale avaient juste, ressemblance 0,11, image d'accord à 95 %, puis la hauteur a passé
+  5 répliques de l'homme chez la femme ; « Généalogie » : « Mais papa c'est ton père », la mère qui s'énerve, donnée au bébé) ;
+  2. **phrases coupées entre deux personnages** par la découpe des bulles (`scinder_melangees`, à la fin de l'écoute) au mot où la voix
+  monte (« Toi t'es » / « le fils de papa », « Oui, je suis ta » / « mère », « Pourquoi tu veux » / « t'habiller ») ; 3. les témoins image
+  (visages, Light-ASD) ne lisent pas les dessins animés, alors que nos sources sont montées en **champ / contrechamp** (l'image montre
+  celui qui parle : « Tenez » / « Merci » inversés, « 45 euros, s'il te plaît » donnée au client). Corrections : **témoin « plans de
+  l'original »** (`moteur/plans_parole.py`, PLANS_PAROLE=0) : une vignette toutes les 0,2 s, regroupées par plan de caméra (écart
+  < 0,025 : même plan < 0,012, changement 0,05-0,10), chaque plan rattaché au personnage qui y parle ≥ 70 % du temps (répliques
+  pondérées par leur certitude) ; cru seulement si deux plans vont à deux personnages DIFFÉRENTS, couvrent la moitié de la parole et
+  que les répliques sûres sont d'accord à 75 % ; alors une réplique dite aux trois quarts pendant le plan d'un autre passe chez lui
+  (r["_plan_ok"], certitude 85 ; jamais l'auteur ; 25 % des répliques au plus, 40 % si l'accord atteint 90 % ; PLANS_MAX) ; passe EN
+  DERNIER (fin de `doublage.preparer`, après les bulles, et dans `depuis_sketch(controle=True)`), respecté ensuite par l'attribution
+  (`attribution._intouchable`) et le contrôle final (`verif_finale`) ; sur les vidéos de la nuit : Boulangerie 2, Généalogie 5, Prix
+  d'ami 12 corrigées (vérifiées à l'image), abstention sur les 7 autres (un seul plan, appel, vraies personnes) ; **plus de coupe au
+  milieu d'une phrase** (`locuteurs.frontiere` dans `temoin_hauteur`, donc aussi `scinder_melangees` : seulement après une ponctuation,
+  une pause ≥ 0,25 s ou avant une majuscule ; COUPE_PHRASE=1 pour l'ancien) ; **phrases recousues** (`attribution.recoudre`, RECOUDRE=0,
+  après les plans) : réplique sans ponctuation finale + suivante en minuscule à moins de 0,3 s + deux personnages = celui qui COMMENCE la
+  phrase la dit (sa voix est calme au début), sauf si le plan a confirmé la 2e moitié seule ; « …qu'on va au » / « Béluga » (majuscule)
+  jamais touché ; **la hauteur ne contredit plus l'empreinte vocale** (`equipe.hauteur_finale(…, empreintes=E)`, HAUTEUR_VETO=0 :
+  voix distinctes à l'empreinte (< 0,7) et réplique plus proche de son personnage actuel d'au moins 0,05 -> laissée en place). Banc
+  d'essai des voix inchangé. Écoute de la réserve refaite toute seule (plans_parole.py dans `pre_ecoute.FICHIERS_ECOUTE`).
+  Tests : tests/test_decembre19.py.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

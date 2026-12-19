@@ -499,7 +499,7 @@ def attribuer_par_image(sk, appliquer=True, journal=print):
     out = {}
     for i, (v0, v1) in votes.items():
         r = reps[i]
-        if r.get("_auteur") or r.get("_hauteur_ok"): continue
+        if r.get("_auteur") or r.get("_hauteur_ok") or r.get("_plan_ok"): continue
         haut, bas = (0, 1) if v0 >= v1 else (1, 0)
         fort, faible = max(v0, v1), min(v0, v1)
         dur = max(0.2, float(r["_fin"]) - float(r["_deb"]))
@@ -617,7 +617,7 @@ def attribution_image(sk):
             if o > best: best, k_ = o, i
         if k_ is None or best < 0.5 * (float(b) - float(a)): continue
         r = reps[k_]
-        if r.get("_hauteur_ok") or r.get("_auteur") or c is None: continue
+        if r.get("_hauteur_ok") or r.get("_plan_ok") or r.get("_auteur") or c is None: continue
         if r.get("_certitude") is not None and r["_certitude"] < 50 and os.environ.get("CERTITUDE", "1") != "0": continue   # (P8 : déjà signalée « incertaine »)
         paires.append((int(c), roles.index(r["p"]), k_))
     if len(paires) < 4: return []
@@ -656,7 +656,7 @@ def _attribution_n(sk, vue, reps, tous):
             if o > best: best, k_ = o, i
         if k_ is None or best < 0.5 * (float(b) - float(a)): continue
         r = reps[k_]
-        if r.get("_hauteur_ok") or r.get("_auteur"): continue
+        if r.get("_hauteur_ok") or r.get("_plan_ok") or r.get("_auteur"): continue
         paires.append((carte[int(c)] == r["p"], k_))
     if len(paires) < 6: return []
     contre = sorted({k for ok, k in paires if not ok})

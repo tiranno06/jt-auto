@@ -633,6 +633,21 @@ def hauteurs_separees(grave, aigue, ressemblance=None):
 MARGE_HAUTEUR = 0.15                                                       # (0,25 avant le 22 novembre : banc « Pire date » 90 % -> 96 %)
 
 
+def frontiere(m0, m1, pause=0.25):
+    """Peut-on changer de personne entre ces deux mots ? (audit du 19 décembre 2026 : « Toi t'es | le fils de papa », « Oui je suis ta |
+    mère », « Pourquoi tu veux | t'habiller » étaient coupés entre deux personnages parce que la voix d'un même comédien monte en
+    appuyant un mot.) Oui seulement après une ponctuation, une vraie pause (≥ 0,25 s), ou avant un mot en majuscule (« C'est vrai
+    Pas du tout… » : le « ? » oublié par la transcription). COUPE_PHRASE=1 pour l'ancien fonctionnement (coupe n'importe où)."""
+    import os as _os
+    if _os.environ.get("COUPE_PHRASE", "0") == "1": return True
+    w0, w1 = str(m0.get("w") or "").strip(), str(m1.get("w") or "").strip()
+    if re.search(r"[.!?…,;:]$", w0): return True
+    try:
+        if float(m1["s"]) - float(m0["e"]) >= pause: return True
+    except (KeyError, TypeError, ValueError): pass
+    return bool(w1[:1].isupper())
+
+
 def temoin_hauteur(mots, sig, sr=SR, journal=print, genres_vus=None, malgre_empreintes=False):
     """Témoin « hauteur de la voix », phrase par phrase (audit du 21 novembre 2026, « Pire date amoureux » : un homme à 120-150 Hz et
     une femme à 240-300 Hz, mais l'empreinte vocale confondait les deux voix (ressemblance 0,80) : 10 phrases sur le mauvais
@@ -700,6 +715,7 @@ def temoin_hauteur(mots, sig, sr=SR, journal=print, genres_vus=None, malgre_empr
         if len(p) >= 3:
             for k_ in range(1, len(p)):
                 a_p, b_p = p[:k_], p[k_:]
+                if not frontiere(mots[a_p[-1]], mots[b_p[0]]): continue   # jamais au milieu d'une phrase (19 décembre)
                 va, vb = mesure(a_p), mesure(b_p)
                 if not va or not vb or va[1] < 20 or vb[1] < 20: continue
                 ca, cb = cote(va[0]), cote(vb[0])
