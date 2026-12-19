@@ -1107,6 +1107,11 @@
   automatique défaisaient les phrases recousues et les corrections de l'image (« t'habiller, tu vas où ? » rendu à la femme parce que
   l'homme monte dans les aigus) : il ne conteste plus une réplique `_plan_ok`, `_recousue` (les deux moitiés sont marquées) ni de
   l'auteur ; le contrôle « attribution » non plus.
+  **Nom unique de chaque vidéo** (bug du 19 décembre : « Oubli anniversaire » et « Généalogie », refaites en parallèle, ont fini la même
+  minute, ont pris toutes deux « 2026-12-19_14h18_emission » et l'une a écrasé l'autre) : `moteur/nom_video.py` RÉSERVE le nom auprès
+  de GitHub avant de le prendre (étiquette « nom-video/<nom> », atomique : la 2e fabrication reçoit « existe déjà » et prend
+  « emission2 ») ; réservation impossible -> numéro tiré du numéro de la fabrication ; réservations de plus de 2 jours effacées ;
+  NOM_RESERVE=0 pour l'ancien. Aucune collision avant celle-ci dans l'historique.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

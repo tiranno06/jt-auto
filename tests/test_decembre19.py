@@ -1,5 +1,5 @@
 """Audit des 10 vidéos de la nuit du 19 décembre 2026 : répliques sur le mauvais personnage."""
-import os, sys, unittest
+import os, sys, unittest, unittest.mock
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "moteur"))
 import tests.commun  # noqa: F401
@@ -114,3 +114,26 @@ class TestBranchements(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNomUnique(unittest.TestCase):                                    # deux fabrications en parallèle, même minute
+    def test_reservation(self):
+        import nom_video as NV
+        pris = {"2026-12-19_14h18_emission.mp4"}
+        deja = set()
+        def reserver(n):
+            if n in deja: return False
+            deja.add(n); return True
+        a = NV.choisir("2026-12-19", "14h20", pris, reserver)
+        b = NV.choisir("2026-12-19", "14h20", pris, reserver)              # l'autre fabrication, même minute
+        self.assertEqual(a, "2026-12-19_14h20_emission"); self.assertEqual(b, "2026-12-19_14h20_emission2")
+        self.assertEqual(NV.choisir("2026-12-19", "14h18", pris, reserver), "2026-12-19_14h18_emission2")
+
+    def test_sans_github(self):
+        import nom_video as NV
+        with unittest.mock.patch.dict(os.environ, {"GITHUB_RUN_ID": "1234"}):
+            n = NV.choisir("2026-12-19", "14h20", set(), lambda n: None)
+        self.assertEqual(n, f"2026-12-19_14h20_emission{1234 % 89 + 2}")
+        with unittest.mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("GITHUB_RUN_ID", None)
+            self.assertEqual(NV.choisir("2026-12-19", "14h20", set(), lambda n: None), "2026-12-19_14h20_emission")
