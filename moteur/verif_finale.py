@@ -42,6 +42,15 @@ def _images(video):
 
 
 # ------------------------------------------------------------------ 1. synchro des bouches
+def _tete_y(R, sc, role=None):
+    """Hauteur de la tête de CE personnage dans la scène (cartoon : « tetes_yr », audit du 19 décembre 2026 : une fillette assise à
+    côté d'un grand debout ; la seule hauteur de la scène était celle du grand, sa bouche à elle n'était jamais regardée et le contrôle
+    criait « c'est un autre personnage qui bouge » 11 fois), sinon la hauteur commune de la scène."""
+    yr = R.get("tetes_yr") or {}
+    if role is not None and f"{sc}|{role}" in yr: return yr[f"{sc}|{role}"]
+    return (R.get("tetes_y") or {}).get(sc) or (R.get("tetes_y") or {}).get(str(sc))
+
+
 def synchro(video, R, fr=None, fps=None, son=None):
     """Défauts de synchro + décalage son / image mesuré (s, > 0 : l'image est en retard sur le son)."""
     if fr is None: fr, fps = _images(video)
@@ -49,8 +58,8 @@ def synchro(video, R, fr=None, fps=None, son=None):
     sig, sr = son; out = []
     if not fr or not R.get("ph") or not R.get("xs"): return out, 0.0
     W0, H0 = 1080, 1920; k = L / W0
-    def boite(sc, x):
-        ty = (R.get("tetes_y") or {}).get(sc)
+    def boite(sc, x, role=None):
+        ty = _tete_y(R, sc, role)
         y0, y1 = (int((ty - 160) * k), int((ty + 260) * k)) if ty else (int(H_ * 0.22), int(H_ * 0.62))
         return max(0, y0), min(H_, y1), max(0, int((x - 130) * k)), min(L, int((x + 130) * k))
     mouv = np.zeros(len(fr)); voix = np.zeros(len(fr))
@@ -60,7 +69,7 @@ def synchro(video, R, fr=None, fps=None, son=None):
         sc, p = q.get("scene"), q.get("p"); xs = (R["xs"].get(sc) or R["xs"].get(str(sc)) or {})
         if p not in xs or q.get("plan") not in (None, "large") or float(q["fin"]) - float(q["deb"]) < 0.5: continue
         a, b = int(float(q["deb"]) * fps) + 1, min(len(fr), int(float(q["fin"]) * fps))
-        parle = boite(sc, xs[p]); autres = [boite(sc, x) for r, x in xs.items() if r != p and abs(x - xs[p]) > 200]
+        parle = boite(sc, xs[p], p); autres = [boite(sc, x, r) for r, x in xs.items() if r != p and abs(x - xs[p]) > 200]
         S = A = 0.0
         for i in range(a, b):
             d = np.abs(fr[i] - fr[i - 1]) > 12
@@ -93,8 +102,8 @@ def bouches_muettes(R, fr, fps, mesures=None):
     avec les répliques où c'est le plus fort. mesures : dict rempli avec les chiffres (essais). BOUCHE_MUETTE=0 pour couper."""
     if os.environ.get("BOUCHE_MUETTE", "1") == "0" or not fr or not R.get("ph") or not R.get("xs"): return []
     k = L / 1080.0; out = []
-    def bouche(sc, x):
-        ty = (R.get("tetes_y") or {}).get(sc) or (R.get("tetes_y") or {}).get(str(sc))
+    def bouche(sc, x, role=None):
+        ty = _tete_y(R, sc, role)
         if not ty: return None
         y0, y1 = int((ty + 15) * k), int((ty + 115) * k)
         return max(0, y0), min(H_, y1), max(0, int((x - 75) * k)), min(L, int((x + 75) * k))
@@ -104,7 +113,7 @@ def bouches_muettes(R, fr, fps, mesures=None):
         if p not in xs or q.get("plan") not in (None, "large") or float(q["fin"]) - float(q["deb"]) < 0.5: continue
         a, b = int(float(q["deb"]) * fps) + 1, min(len(fr), int(float(q["fin"]) * fps))
         for r, x in xs.items():
-            bx = bouche(sc, x)
+            bx = bouche(sc, x, r)
             if not bx: continue
             y0, y1, x0, x1 = bx; S, n = 0.0, 0
             for i in range(a, b):

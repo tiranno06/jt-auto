@@ -635,6 +635,11 @@ ROLE_H = r"\b(ma barbe|me raser|ma femme|ma meuf|ma copine|mon rasoir|entre mecs
 _AP = r"(?:^|[,.!?…]\s*)(?:eh |oh |allez |bah |mais )?({})(?=\s*(?:[,.!?…]|$))"
 APPEL_F = _AP.format(r"ma ch[ée]rie|ma belle|ma reine|madame|ma fille|ma puce|la miss|frangine|ma bichette|mademoiselle")
 APPEL_H = _AP.format(r"fr[ée]rot|mon fr[èe]re|mon gars|mon pote|monsieur|mon fils|fiston|bro|mon reuf|mon poto|mon grand|boloss|mec|gros")
+# Ce que le personnage dit qu'IL EST (19 décembre 2026, « Généalogie » : « Oui je suis ta mère » dessinée en homme, parce que le bébé
+# répondait « Mon fils. » et que cette réponse comptait comme « on l'appelle mon fils »).
+IDENT_F = r"\bje suis (ta|votre) (m[èe]re|maman|s(?:œ|oe)ur|femme|copine|grand-m[èe]re|mamie|tante|fille|cousine)\b"
+IDENT_H = r"\bje suis (ton|votre) (p[èe]re|papa|fr[èe]re|mari|copain|grand-p[èe]re|papy|oncle|fils|cousin)\b"
+IDENT_PARENT = r"\bje suis (ta|ton|votre) (m[èe]re|maman|p[èe]re|papa|grand-m[èe]re|grand-p[èe]re|mamie|papy)\b"
 TITRE_F = r"\b(les meufs|les filles|les femmes|les copines|les nanas|les daronnes|ma m[èe]re et moi)\b"
 TITRE_H = r"\b(les mecs|les gars|les hommes|les potes|les darons|les keumés)\b"
 
@@ -666,6 +671,7 @@ def genre_texte(sk, role):
     titre = (str(d.get("legende_ecran") or "") + " " + str(d.get("titre") or "")).lower()
     f = 2 * len(re.findall(ROLE_F, siennes)) + sum(len(re.findall(APPEL_F, a)) for a in appels) + len(re.findall(ACCORD_F, siennes))
     h = 2 * len(re.findall(ROLE_H, siennes)) + sum(len(re.findall(APPEL_H, a)) for a in appels) + len(re.findall(ACCORD_H, siennes))
+    f += 3 * len(re.findall(IDENT_F, siennes)); h += 3 * len(re.findall(IDENT_H, siennes))
     if re.search(TITRE_F, titre): f += 2
     if re.search(TITRE_H, titre): h += 2
     if f == h: return None, 0
@@ -715,7 +721,8 @@ def genre_voix(sk, role, d=None, detail=False):
     if un_acteur(sk) or force >= 4:                                        # un acteur joue tous les rôles (audit du 23 novembre), ou
                                                                            # les mots ne laissent aucun doute (« ma robe », « m'épiler ») :
         votes = {k: v * 0.35 for k, v in votes.items()}                    # la voix et l'allure sont les siennes, pas celles du rôle
-        if g_txt: votes[g_txt] += min(6.0, 2.0 + 1.5 * force)              # les mots décident
+        if g_txt and force >= 2: votes[g_txt] += min(6.0, 2.0 + 1.5 * force)   # les mots décident (un indice isolé ne suffit pas :
+        elif g_txt: votes[g_txt] += 0.5                                     # 19 décembre, « Mon fils. » répondu par le bébé)
     elif g_txt: votes[g_txt] += min(2.0, 0.5 + 0.5 * force)
     if votes["h"] != votes["f"]: g = "f" if votes["f"] > votes["h"] else "h"
     else:
@@ -838,10 +845,10 @@ def casting(sk, roles, costumes, S, graine):
         autres = " ".join(v for r, v in lignes.items() if r != role)          # comment les autres l'appellent
         # enfant / ado d'après le dialogue : on l'appelle « fiston », « mon fils »… ou il appelle l'autre « papa », « maman »
         voc = r"(^|[.!?…]\s+)(papa|maman)\s*,|,\s*(papa|maman)\s*([.!?…]|$)"   # « Papa, … » ou « …, papa. » : on parle À son parent
-        parent = bool(re.search(voc, autres))
+        parent = bool(re.search(voc, autres)) or bool(re.search(IDENT_PARENT, lignes[role]))   # (« je suis ta mère » : 19 décembre)
         petit = not parent and (bool(re.search(r"\b(fiston|mon fils|ma fille|mon gar[çc]on|ma puce|mon grand|ma grande|mon bébé)\b", autres))
                                 or bool(re.search(voc, lignes[role])))
-        if parent and not age: age = 46
+        if parent and (not age or age < 25): age = 46
         if petit and not (age and age < 18): age = 15 if not re.search(r"\b(doudou|tétine|maternelle|CP|CE1|dessin animé)\b", tout) else 8
         if not age:
             if re.search(r"\b(mamie|papy|grand-m[èe]re|grand-p[èe]re)\b", autres): age = 70

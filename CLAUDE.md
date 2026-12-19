@@ -1139,6 +1139,15 @@
   touchées par les faux noms ; 115 vidéos non publiées dont 43 d'octobre (ancien style) et 67 sous 70 de confiance ; 4 paires de vidéos
   sur le même son encore dans la liste ; budget Modal à 23,66 $ sur 30 $ le 19 du mois ; Silero VAD tombé une fois
   (« torch.jit has no attribute load ») ; vitrine.json / tiktok_studio.json absents (deux 404 sans gravité dans le site).
+  **« Généalogie » refaite le soir du 19 décembre** : les répliques étaient justes, mais confiance 0 : 1. la mère (« Oui je suis ta mère »)
+  dessinée en grand homme chauve : le bébé répond « Mon fils. » et cette réponse comptait comme « on l'appelle mon fils » ; avec un
+  seul doubleur, ce seul indice décidait -> ce que le personnage dit ÊTRE compte fort (`studio.IDENT_F` / `IDENT_H` : « je suis ta
+  mère / ton père / ta sœur… », ×3) et, avec un seul doubleur, les mots ne décident que s'ils sont nets (force ≥ 2) ; 2. fiche de
+  tournage à l'envers (la mère « 10 ans », le bébé « 35 ans ») : `fiche_tournage.controle_regles` remet le genre dit, l'âge d'un parent
+  qui le dit (40 ans) et celui de son enfant (bien plus jeune) ; casting : « je suis ta mère » = parent (`IDENT_PARENT`) ; 3. 11 fausses
+  alertes « synchro » : le contrôle regardait la bouche de la fillette assise à la hauteur de la tête du grand debout (une seule hauteur
+  par scène) -> hauteur de la tête de CHACUN (`cartoon` TETES_YR -> RENDU["tetes_yr"], `verif_finale._tete_y` pour la synchro et les
+  bouches muettes).
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

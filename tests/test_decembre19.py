@@ -240,3 +240,35 @@ class TestAuditComplet19(unittest.TestCase):
     def test_controleur_une_fois_par_soir(self):
         src = open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "garde.yml"), encoding="utf-8").read()
         self.assertIn("Contrôleur du soir : déjà lancé ce soir", src)
+
+
+class TestGenealogieCasting(unittest.TestCase):
+    """« Généalogie » refaite le 19 décembre : la mère (« Oui je suis ta mère ») dessinée en homme, le bébé en adulte dans la fiche,
+    et 11 fausses alertes « synchro » (une fillette assise à côté d'un grand debout)."""
+    def _sk(self):
+        R = [("presentateur", "Papa c'est mon fils."), ("invite", "Oui je suis ta mère. Et t'es mon fils."), ("presentateur", "Mon fils."),
+             ("invite", "Toi, tu es le fils de papa."), ("presentateur", "Fils.")]
+        return {"repliques": [{"p": p, "t": t, "_deb": 2.0 * k, "_fin": 2.0 * k + 1.5} for k, (p, t) in enumerate(R)],
+                "doublage": {"meme_interprete": True}, "_hauteurs_roles": {"invite": 214, "presentateur": 336},
+                "studio": {"personnages": {"invite": {"genre": "h", "age": 15, "genre_vu": "f"}, "presentateur": {"genre": "f", "age": 2}}}}
+
+    def test_je_suis_ta_mere(self):
+        import studio
+        sk = self._sk()
+        self.assertEqual(studio.genre_texte(sk, "invite")[0], "f")
+        self.assertEqual(studio.genre_voix(sk, "invite", sk["studio"]["personnages"]["invite"]), "f")
+
+    def test_fiche_parent_et_enfant(self):
+        import fiche_tournage as FT
+        sk = self._sk()
+        F = {"personnages": {"invite": {"genre": "h", "age": 10}, "presentateur": {"genre": "f", "age": 35}}, "details": [], "animations": [], "repliques": {}, "panneaux": [], "reactions": []}
+        FT.controle_regles(F, sk, FT.indices_texte(sk["repliques"]))
+        self.assertEqual((F["personnages"]["invite"]["genre"], F["personnages"]["invite"]["age"]), ("f", 40))
+        self.assertLess(F["personnages"]["presentateur"]["age"], 18)
+
+    def test_tete_de_chacun(self):
+        import verif_finale as V
+        R = {"tetes_y": {0: 400.0}, "tetes_yr": {"0|presentateur": 1230.0, "0|invite": 400.0}}
+        self.assertEqual(V._tete_y(R, 0, "presentateur"), 1230.0)
+        self.assertEqual(V._tete_y(R, 0, "invite"), 400.0)
+        self.assertEqual(V._tete_y({"tetes_y": {0: 400.0}}, 0, "presentateur"), 400.0)
