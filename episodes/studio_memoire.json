@@ -7128,35 +7128,37 @@
   "cadence": null
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "salon"
+   "hall"
   ],
   "source": "auteur+image",
-  "duree": 29.2,
+  "duree": 76.1,
   "plans": {
-   "large": 13
+   "large": 24
   },
   "mouvements": {
-   "fixe": 13
+   "fixe": 24
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "envoyee": "uniforme",
-   "invite": "capuche"
+   "presentateur": "capuche",
+   "envoyee": "robe",
+   "invite": "debardeur"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.6/10 :  | Réalisateur 8.6/10 :  | Directeur artistique 5.0/10 : 1 s Présence de 3 personnages alors que l'original n'en a qu'un seul qui change.; 6 s Le grand-père a un casque à pointe au ",
-  "fichier": "2026-12-19_00h00_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.8/10 : 21.2 s La honte arrive avec une mauvaise synchro de personnage.; 62.6 s Confusion sur qui parle dans le groupe | Réalisateur 8.5/10 :  | Directeur artistique 7.3/10 :  | Ingénieur d",
+  "fichier": "2026-12-19_00h16_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": true,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": true,
+   "reflets": false,
    "son": true
   },
   "cadence": "normal"
@@ -7164,26 +7166,24 @@
  {
   "moment": "jour",
   "lieux": [
-   "boulangerie"
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 61.8,
+  "duree": 69.8,
   "plans": {
-   "large": 41
+   "large": 37
   },
   "mouvements": {
-   "fixe": 41
+   "fixe": 37
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "debardeur"
+   "presentateur": "debardeur",
+   "invite": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [
-   "pluie"
-  ],
-  "controle": "Humoriste 7.0/10 : 22 s Le gag du brevet manque d'un léger geste de supériorité.; 22 s Manque d'intensité corporelle sur la vantardise du brevet. | Réalisateur 10.0/10 :  | Directeur artistique 10.0/1",
-  "fichier": "2026-12-19_01h24_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 6.0/10 : 4 s Manque de réaction exagérée de l'invité sur le mensonge parental. | Réalisateur 7.8/10 :  | Directeur artistique 5.0/10 : 0 s Le lieu et les personnages ne correspondent pas à l",
+  "fichier": "2026-12-19_01h42_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7197,36 +7197,39 @@
   "cadence": "rapide"
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "magasin"
+   "rue",
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 60.1,
+  "duree": 56.8,
   "plans": {
-   "large": 38
+   "large": 22
   },
   "mouvements": {
-   "fixe": 38
+   "fixe": 22
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "chemise"
+   "presentateur": "debardeur",
+   "invite": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 5.8/10 : 27 s Manque de dynamisme dans les gags écrits. | Réalisateur 6.8/10 : 1 s Le plan unique fixe est bien respecté selon les consignes de l'auteur. | Directeur artistique 4.0/10 : 1 s ",
-  "fichier": "2026-12-19_02h25_emission.mp4",
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 1.2 s Le personnage manque d'une expression de panique plus marquée au début. | Directeur artistique 6.0/10 : 0.4 s Le décor de rue ne correspond pas à l'amb",
+  "fichier": "2026-12-19_02h31_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": true,
-   "tiers": true,
+   "vertige": false,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
-   "grain": false,
+   "grain": true,
    "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]
