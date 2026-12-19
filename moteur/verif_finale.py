@@ -383,6 +383,11 @@ def verifier(video, sk, R):
         journal(f"  [vidéo finie · voix et dessin] {'✔' if not d9 else '✘'} chaque réplique sur la bonne voix, homme / femme d'après la voix"
                 + (f" : {len(d9)} écart(s)" if d9 else ""))
     except Exception as e: journal(f"  contrôle voix et dessin impossible ({str(e)[:120]})"); sautes.append("voix et dessin")
+    try:                                                                   # cohérence des personnages (19 décembre) : ce que dit le
+        d12 = coherence_personnages(sk, R); points += d12                  # dialogue (« je suis ta mère ») contre le dessin
+        journal(f"  [vidéo finie · cohérence des personnages] {'✔' if not d12 else '✘'} homme / femme et âge d'après le dialogue"
+                + (f" : {len(d12)} écart(s)" if d12 else ""))
+    except Exception as e: journal(f"  contrôle de cohérence des personnages impossible ({str(e)[:120]})")
     try:                                                                   # attribution (22 novembre) : l'IMAGE de l'original
         d10 = attribution_image(sk); points += d10                         # contre les répliques de la vidéo finie
         journal(f"  [vidéo finie · attribution] {'✔' if not d10 else '✘'} qui dit chaque phrase, comparé à l'image de l'original"
@@ -730,6 +735,26 @@ def _attribution_n(sk, vue, reps, tous):
     return [d_]
 
 
+def coherence_personnages(sk, R):
+    """Contrôle final (règle du 19 décembre 2026, moteur/coherence.py) : les personnages DESSINÉS (R["fiches"] : genre, âge) comparés à
+    ce que dit le dialogue. Chaque écart = point grave, corrigé par le compte rendu sans IA ni décor neuf (`appliquer_voix`)."""
+    import coherence
+    fic = (R or {}).get("fiches") or {}
+    fic = {r: dict(f, espece=((sk.get("_casting_final") or {}).get(r) or {}).get("fiche", {}).get("espece")) for r, f in fic.items()}
+    out = []
+    for role, champ, avant, apres in coherence.ecarts(sk, fic):
+        if champ == "genre":
+            d = _defaut(0.0, "cohérence des personnages", f"{role} dessiné en {'femme' if avant == 'f' else 'homme'}, alors que le dialogue "
+                        f"dit {'une femme' if apres == 'f' else 'un homme'}", grave=True)
+            d["genre"] = {"role": role, "genre": apres}
+        else:
+            d = _defaut(0.0, "cohérence des personnages", f"{role} dessiné à {int(avant)} ans, alors que le dialogue dit environ {int(apres)} ans "
+                        f"(parent / enfant)", grave=True)
+            d["age_role"] = {"role": role, "age": apres}
+        out.append(d)
+    return out
+
+
 def appliquer_voix(sk, points):
     """Compte rendu (principal.corriger_compte_rendu) : les points « voix et dessin » sont corrigés DIRECTEMENT (sans IA) : chaque
     réplique remise sur la voix entendue, et le genre du personnage d'après sa voix (menus « Changer les personnages », sauf si
@@ -744,6 +769,12 @@ def appliquer_voix(sk, points):
         if isinstance(q, dict) and 0 <= int(q.get("replique", -1)) < len(reps) and not reps[int(q["replique"])].get("_auteur"):
             reps[int(q["replique"])]["p"] = q["role"]; reps[int(q["replique"])]["_voix_corrigee"] = True
             faits.append(f"réplique {int(q['replique']) + 1} -> {q['role']} (voix)")
+        a_ = d.get("age_role")                                             # cohérence des personnages : âge d'après le dialogue
+        if isinstance(a_, dict) and a_.get("role") and isinstance(a_.get("age"), (int, float)):
+            C_ = sk.setdefault("_casting_auteur", {})
+            if not (C_.get(a_["role"]) or {}).get("age"):
+                import coherence
+                C_.setdefault(a_["role"], {})["age"] = coherence.age_auteur(a_["age"]); faits.append(f"{a_['role']} : {C_[a_['role']]['age']} (dialogue)")
         g = d.get("genre")
         if isinstance(g, dict) and g.get("role") and g.get("genre") in ("h", "f"):
             C_ = sk.setdefault("_casting_auteur", {})

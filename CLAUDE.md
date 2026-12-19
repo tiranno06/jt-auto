@@ -1148,6 +1148,18 @@
   alertes « synchro » : le contrôle regardait la bouche de la fillette assise à la hauteur de la tête du grand debout (une seule hauteur
   par scène) -> hauteur de la tête de CHACUN (`cartoon` TETES_YR -> RENDU["tetes_yr"], `verif_finale._tete_y` pour la synchro et les
   bouches muettes).
+- **RÈGLE « cohérence des personnages » (demande de l'auteur du 19 décembre 2026 : « que ce genre de problème n'arrive plus »)** :
+  `moteur/coherence.py` (COHERENCE=0 pour couper) : ce que le DIALOGUE dit de chaque personnage est un fait qui passe avant la voix,
+  l'image et l'IA (seul un choix de l'auteur passe avant) : ce qu'il dit être (« je suis ta mère / ton père / ta sœur / ton fils… »,
+  force 3), ce que l'autre lui dit qu'il est (« t'es mon fils », « tu es ma fille », force 3), comment l'autre l'appelle seulement en
+  VRAI appel (fin de phrase « merci maman », ou début suivi de tu / vous / ton… : « Papa, tu viens ? » ; « Papa, c'est mon fils » parle
+  de papa, pas à lui ; « c'est mon fils » n'est pas un appel ; force 1) ; homme / femme décidé avec 3 points d'avance ; âge : parent
+  ≥ 30 ans, grand-parent ≥ 60, couple ≥ 18, enfant d'un parent présent au moins 18 ans plus jeune. Appliquée à TROIS endroits : casting
+  avant le dessin (`studio.genre_voix` : vote 6 ; âge du casting ramené dans ses bornes), fiche de tournage
+  (`fiche_tournage.controle_regles`), et vidéo finie (`verif_finale.coherence_personnages` : point grave « cohérence des personnages »,
+  corrigé sans IA ni décor neuf par le compte rendu via `appliquer_voix` -> `_casting_auteur` genre / âge (nouvel âge = nouvelle taille),
+  et défaut BLOQUANT de la barrière de qualité s'il reste). Essai sur les 412 vidéos gardées : seule « Généalogie » est signalée (aucune
+  fausse alerte) ; 14 vidéos ont des liens de famille lus dans le dialogue, toutes cohérentes avec leur dessin.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

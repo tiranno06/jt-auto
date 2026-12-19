@@ -264,7 +264,7 @@ class TestGenealogieCasting(unittest.TestCase):
         F = {"personnages": {"invite": {"genre": "h", "age": 10}, "presentateur": {"genre": "f", "age": 35}}, "details": [], "animations": [], "repliques": {}, "panneaux": [], "reactions": []}
         FT.controle_regles(F, sk, FT.indices_texte(sk["repliques"]))
         self.assertEqual((F["personnages"]["invite"]["genre"], F["personnages"]["invite"]["age"]), ("f", 40))
-        self.assertLess(F["personnages"]["presentateur"]["age"], 18)
+        self.assertLessEqual(F["personnages"]["presentateur"]["age"], F["personnages"]["invite"]["age"] - 18)   # son enfant : 18 ans de moins au moins
 
     def test_tete_de_chacun(self):
         import verif_finale as V
@@ -272,3 +272,48 @@ class TestGenealogieCasting(unittest.TestCase):
         self.assertEqual(V._tete_y(R, 0, "presentateur"), 1230.0)
         self.assertEqual(V._tete_y(R, 0, "invite"), 400.0)
         self.assertEqual(V._tete_y({"tetes_y": {0: 400.0}}, 0, "presentateur"), 400.0)
+
+
+class TestCoherencePersonnages(unittest.TestCase):
+    """Règle du 19 décembre (moteur/coherence.py) : ce que le dialogue dit de chaque personnage passe avant la voix et l'image."""
+    def _sk(self, lignes):
+        return {"repliques": [{"p": p, "t": t, "_deb": 2.0 * k, "_fin": 2.0 * k + 1.5} for k, (p, t) in enumerate(lignes)], "doublage": {}}
+
+    def test_faits(self):
+        import coherence as C
+        sk = self._sk([("presentateur", "Papa, c'est mon fils."), ("invite", "Oui je suis ta mère. Et t'es mon fils."),
+                       ("presentateur", "Mon fils."), ("invite", "Oui, je suis ta mère.")])
+        F = C.faits(sk)
+        self.assertEqual(F["invite"]["genre"], "f")                        # « Papa, c'est mon fils » ne l'appelle pas « papa »
+        self.assertEqual(F["presentateur"]["genre"], "h")
+        B = C.bornes_age(F, {"invite": 15, "presentateur": 35})
+        self.assertGreaterEqual(B["invite"][0], 30)
+        self.assertLessEqual(B["presentateur"][1], 12)
+
+    def test_appel_vrai_ou_non(self):
+        import coherence as C
+        F = C.faits(self._sk([("presentateur", "Papa, tu viens manger ?"), ("invite", "J'arrive."), ("presentateur", "Merci papa.")]))
+        self.assertEqual(F["invite"]["votes"]["h"], 2)                      # deux vrais appels (force 1 chacun) : pas encore décidé
+        self.assertIsNone(F["invite"]["genre"])
+        F2 = C.faits(self._sk([("presentateur", "Le papa de Léo est là."), ("invite", "Ah bon.")]))
+        self.assertEqual(F2["invite"]["votes"]["h"], 0)
+
+    def test_controle_final_et_correction(self):
+        import verif_finale as V
+        sk = self._sk([("presentateur", "Papa c'est mon fils."), ("invite", "Oui je suis ta mère. Et t'es mon fils.")])
+        R = {"fiches": {"invite": {"genre": "h", "age": 15}, "presentateur": {"genre": "f", "age": 35}}}
+        pts = V.coherence_personnages(sk, R)
+        self.assertTrue(pts and all(p["grave"] for p in pts))
+        faits = V.appliquer_voix(sk, pts)
+        self.assertEqual(sk["_casting_auteur"]["invite"]["genre"], "f")
+        self.assertEqual(sk["_casting_auteur"]["invite"]["age"], "adulte")
+        self.assertEqual(sk["_casting_auteur"]["presentateur"]["genre"], "h")
+        self.assertTrue(faits)
+        sk2 = dict(sk, _casting_auteur={"invite": {"genre": "h"}})          # jamais contre l'auteur
+        self.assertFalse([p for p in V.coherence_personnages(sk2, R) if (p.get("genre") or {}).get("role") == "invite"])
+
+    def test_interrupteur(self):
+        import coherence as C
+        os.environ["COHERENCE"] = "0"
+        try: self.assertEqual(C.faits(self._sk([("invite", "Je suis ta mère."), ("presentateur", "Oui.")])), {})
+        finally: os.environ.pop("COHERENCE")

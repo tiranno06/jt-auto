@@ -724,6 +724,10 @@ def genre_voix(sk, role, d=None, detail=False):
         if g_txt and force >= 2: votes[g_txt] += min(6.0, 2.0 + 1.5 * force)   # les mots décident (un indice isolé ne suffit pas :
         elif g_txt: votes[g_txt] += 0.5                                     # 19 décembre, « Mon fils. » répondu par le bébé)
     elif g_txt: votes[g_txt] += min(2.0, 0.5 + 0.5 * force)
+    try:                                                                   # ce que le DIALOGUE dit de lui (« je suis ta mère », « t'es mon
+        g_c = (__import__("coherence").faits(sk).get(role) or {}).get("genre")   # fils » : règle du 19 décembre, moteur/coherence.py)
+        if g_c: votes[g_c] += 6.0                                          # passe avant la voix et l'image (seul l'auteur peut le changer)
+    except Exception as _e: __import__("pannes").avale(_e)
     if votes["h"] != votes["f"]: g = "f" if votes["f"] > votes["h"] else "h"
     else:
         vh = (sk.get("_voix_hz") or {}).get(role) or 0
@@ -801,7 +805,7 @@ def casting_auteur(sk, fiches, costumes, roles, graine):
         age = AGES_AUTEUR.get(str(c.get("age") or ""))
         coiff = c.get("cheveux") if c.get("cheveux") in tuple(H_.COIFFURES_H) + tuple(H_.COIFFURES_F) else None
         if g or age or coiff:                                              # nouveau personnage (même graine : il reste reconnaissable)
-            garde = {x: F[x] for x in ("taille", "espece", "c_poil", "silhouette") if x in F}
+            garde = {x: F[x] for x in (("espece", "c_poil", "silhouette") if age else ("taille", "espece", "c_poil", "silhouette")) if x in F}   # (nouvel âge : sa taille)
             F = H_.creer(graine + 31 * k, genre=g or F.get("genre"), age=age or F.get("age"), cheveux=coiff or (F.get("cheveux") if not g else None),
                          c_cheveux=F.get("c_cheveux"), corpulence=F.get("corpulence"))
             F.update(garde)
@@ -856,6 +860,13 @@ def casting(sk, roles, costumes, S, graine):
             elif re.search(r"\b(mon fils|ma fille|mon ch[ée]ri|ma ch[ée]rie|mes enfants)\b", lignes[role]) and "maman" not in tout: age = 44
             elif re.search(r"\b(prof|monsieur|madame|docteur|docteure)\b", autres): age = 45
             elif re.search(r"\b(mec|frérot|wesh|grave|trop styl[ée])\b", lignes[role]): age = 24
+        try:                                                               # âge permis par le dialogue (parent ≥ 30, enfant 18 ans
+            CO_ = __import__("coherence"); F_co = CO_.faits(sk)              # plus jeune que son parent : règle du 19 décembre)
+            if F_co:
+                ages_ = {r_: (int(age_num((P_.get(r_) or {}).get("age"))) if (P_.get(r_) or {}).get("age") else None) for r_ in roles}
+                nv_ = CO_.age_corrige(age if age is not None else 30, CO_.bornes_age(F_co, ages_).get(role))
+                if nv_ is not None: print(f"  cohérence des personnages : {role} {age} -> {nv_} ans (d'après le dialogue)", flush=True); age = nv_
+        except Exception as _e: __import__("pannes").avale(_e)
         c = costumes.get(role) or {}
         style = COIFFURES_HUMAINS.get(c.get("cheveux") or "") or (d.get("cheveux") if d.get("cheveux") in tuple(H_.COIFF_M) + ("chauve",) else None)
         det = c.get("details") or ()
