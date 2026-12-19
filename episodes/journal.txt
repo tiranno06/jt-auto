@@ -4,91 +4,71 @@ Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@yan_animation0/video/7686500966845140256) : on passe directement à la suite
-Chaîne : vidéo 6/10 lancée
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@vignianimation/video/7708846701439765792) : on passe directement à la suite
+Chaîne : vidéo 7/10 lancée
   jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)
-Accroche (ia) : « POV : Expliquer la famille »
-Sketch : « GÉNÉALOGIE ABSURDE », 37 répliques
-  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] small modest cozy living room, sofa, posters on the w
+Essai : sans carton de fin « Abonne-toi »
+Accroche (ia) : « POV : Compter jusqu'à 1 million »
+Sketch : « COMPTER JUSQU'À UN MILLION », 14 répliques
+  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] small modern messy kitchen with washing machine and m
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797640964.349769    3759 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797642132.375813    3812 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797640967.683555    3759 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797642134.916766    3812 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m 622592/3244808[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2686976/6040200[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (0.1:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m4096000/6040200[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.2:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 69.8 s, 37 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  objets : 4 objet(s) retiré(s) (ni dits ni du gag), 3 gardé(s)
-montage : 1 plans (0.1:large>pre/coupe)
+studio : nuit, lieux ['cuisine'], tenues presentateur=tshirt, 0 figurant(s), ambiances ['poussiere', 'vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 75.1 s, 14 répliques, 1 scène(s), personnages ['presentateur']
+  objets : 4 objet(s) retiré(s) (ni dits ni du gag), 5 gardé(s)
+montage : 1 plans (0.2:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 69.8 s, 37 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1047 images)
-  morceau 2095–3142 reçu d'une machine d'aide
-  morceau 3142–4190 reçu d'une machine d'aide
-  morceau 1048–2095 reçu d'une machine d'aide
-  dessin partagé terminé en 4.6 min
+studio : nuit, lieux ['cuisine'], tenues presentateur=tshirt, 0 figurant(s), ambiances ['poussiere', 'vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 75.1 s, 14 répliques, 1 scène(s), personnages ['presentateur']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1127 images)
+  morceau 3381–4508 reçu d'une machine d'aide
+  morceau 2254–3381 reçu d'une machine d'aide
+  morceau 1127–2254 reçu d'une machine d'aide
+  dessin partagé terminé en 6.9 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 6.9/10 — Humoriste 6.0/10 : 4 s Manque de réaction exagérée de l'invité sur le mensonge parental. | Réalisateur 7.8/10 :  | Directeur artistique 5.0/10 : 0 s Le lieu et les personnages ne correspondent pas à l'original (qui se passe dans un lit à barres / environnement bébé). | Ingénieur du son 8.8/10 :  | Spectateur TikTok 6.8/10 : 
-Manque par rapport à la vidéo d'origine : L'original se déroule avec un bébé dans un lit à barres, alors que notre version utilise un salon avec deux adultes/enfants. ; Les personnages de l'original n'ont pas la même morphologie (bébé chauve dans un lit vs grands personnages dans un salon).
-Bouches : 6 réplique(s) où un autre personnage bougeait plus que celui qui parle (5, 22, 24, 26, 28, 30) : redessinées (celui qui écoute reste calme)
-montage : 1 plans (0.1:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 69.8 s, 37 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  redessin partiel : 1527/4190 images à redessiner (2 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Bouches corrigées : 6 → 2 réplique(s) à revoir
+Jury : 1 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 5.0/10 — Humoriste 5.8/10 :  | Réalisateur 6.0/10 :  | Directeur artistique 3.0/10 : 0.4 s Le personnage est un humain en cuisine alors que l'original met en scène un steak haché dans un micro-ondes.; 0.4 s Présence d'une pizza au sol au lieu d'un micro-ondes. | Ingénieur du son 6.0/10 :  | Spectateur TikTok 4.0/10 : 0.4 s Le concept du steak haché dans le micro-ondes n'est pas respecté, cela perturbe la compréhension par rapport aux codes TikTok habituels de la chaîne.
+Manque par rapport à la vidéo d'origine : Le personnage principal doit être un steak haché parlant et faisant croire qu'il cuit dans un micro-ondes. ; Le décor doit être un micro-ondes et non une cuisine avec une pizza au sol.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✘ bouches du bon personnage : 2 réplique(s) à revoir
+  [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 138 mots
-  karaoké contrôlé à l'oreille : 100 mots, écart médian 0.10 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 72 %)
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
+[0;93m2026-12-19 01:14:55.686504317 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  transcription gratuite (Whisper sur la machine) : 228 mots
+  sous-titre « À un million comptez jusqu'à un million  » confirmé par Gemini (la 2e transcription s'était trompée)
+  karaoké contrôlé à l'oreille : 159 mots, écart médian 0.07 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 74 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  2 remarque(s) légère(s) gardée(s) au journal seulement : 9.7 s sous-titre « le fils de papa. » mais on entend « M ; 17.4 s sous-titre « Non, papa c'est ton père. » mais on e
-Contrôle de la vidéo finie : 6 point(s) à vérifier — None s La fiche de tournage indique que le lieu est un salon, ce qu ; None s La fiche indique une ambiance de fête avec des drapeaux colo ; 7.2 s sous-titre « Non, papa c'est mon fils. » mais on entend « Ma ; 8.6 s pendant la réplique de presentateur (« Toi t'est »), c'est u ; 18.6 s sous-titre « Mais papa c'est mon fils. » mais on entend « Ma ; 41.2 s pendant la réplique de presentateur (« Amaël c'est qui pour 
-Compte rendu (tour 1, confiance 28/100) : corrections demandées au robot :
-- La fiche de tournage indique que le lieu est un salon, ce qui n'est pas contredit mais la description du décor mentionne des éléments de bébé (wooden baby crib, blue baby
-- La fiche indique une ambiance de fête avec des drapeaux colorés qui sont absents de la pièce.
-- à 7.2 s : sous-titre « Non, papa c'est mon fils. » mais on entend « Mais papa, je suis ma fille. »
-- à 8.6 s : pendant la réplique de presentateur (« Toi t'est »), c'est un autre personnage qui bouge
-- à 18.6 s : sous-titre « Mais papa c'est mon fils. » mais on entend « Mais papa, je suis ma fille. »
-- à 41.2 s : pendant la réplique de presentateur (« Amaël c'est qui pour toi »), c'est un autre personnage qui bouge
-- à 4.0 s : Manque de réaction exagérée de l'invité sur le mensonge parental.
-- à 0.0 s : Le lieu et les personnages ne correspondent pas à l'original (qui se passe dans un lit à barres / environnement bébé).
-Remarque comprise : L'auteur signale plusieurs incohérences de décor, d'accessoires, de mouvements de personnages, de sous‑titres et d'absence de réaction, ainsi que le fait que le lieu ne correspond pas à l'original.
-Remarque de l'auteur : 2 réplique(s) à rendre à un autre personnage, 6 correction(s) : lieu, reaction, reaction, reaction, jeu, jeu
-Compte rendu : jeu plus marqué à la réplique 5 ; jeu plus marqué à la réplique 26
-montage : 1 plans (0.1:large>pre/coupe)
+  2 remarque(s) légère(s) gardée(s) au journal seulement : 23.6 s on entend « Je t 'ordonne de compter de zéro à un  ; 35.5 s on entend « non, non, je n 'ai pas mieux à faire. 
+Contrôle de la vidéo finie : 1 point(s) à vérifier — None s Il y a une pizza par terre qui n'est pas mentionnée dans les
+Compte rendu (tour 1, confiance 83/100) : corrections demandées au robot :
+- Il y a une pizza par terre qui n'est pas mentionnée dans les objets de la fiche
+- à 0.4 s : Le personnage est un humain en cuisine alors que l'original met en scène un steak haché dans un micro-ondes.
+- à 0.4 s : Présence d'une pizza au sol au lieu d'un micro-ondes.
+- à 0.4 s : Le concept du steak haché dans le micro-ondes n'est pas respecté, cela perturbe la compréhension par rapport aux codes TikTok habituels de la chaîne.
+Remarque comprise : L'auteur signale que la scène montre une pizza au sol et un humain en cuisine, alors que l'original devait présenter un steak haché à l'intérieur d'un micro‑ondes, ce qui n'est pas respecté dans les o
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 2 correction(s) : casting, casting
+Compte rendu : fiche de tournage : repliques.0.objet : None -> pizza (Il y a une pizza par terre qui n'est pas mentionnée dans les objets de la fiche) ; steak haché : steak ; pizza : pizza ; casting de steak haché : age None, taille None, barbe None ; casting de pizza : age None, taille None, barbe None
+montage : 1 plans (0.2:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 69.8 s, 37 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  image 300/4190 (4 processeurs)
-  image 600/4190
-  image 900/4190
-  image 1200/4190
-  image 1500/4190
-  image 1800/4190
-  image 2100/4190
-  image 2400/4190
-  image 2700/4190
-  image 3000/4190
-  image 3300/4190
-  image 3600/4190
-  image 3900/4190
+studio : nuit, lieux ['cuisine'], tenues presentateur=tshirt, 0 figurant(s), ambiances ['poussiere', 'vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 75.1 s, 14 répliques, 1 scène(s), personnages ['presentateur']
+  redessin partiel : 0/4508 images à redessiner (0 passage(s)), le reste repris tel quel
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
@@ -96,64 +76,57 @@ fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
   réseau : erreur 429 passagère, nouvel essai dans 2 s
   transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
-[0;93m2026-12-19 01:13:45.791237935 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-  transcription gratuite (Whisper sur la machine) : 177 mots
+  transcription gratuite (Whisper sur la machine) : 228 mots
   Gemini très demandé (3 refus) : appels secondaires sautés, quota gardé pour les contrôles importants
   Gemini n'a pas pu écouter ()
-  karaoké contrôlé à l'oreille : 75 mots, écart médian 0.09 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 53 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  10 remarque(s) légère(s) gardée(s) au journal seulement : 9.7 s sous-titre « le fils de papa. » mais on entend « p ; 10.1 s sous-titre « Papa c'est mon fils. » mais on entend ; 12.9 s sous-titre « Papa c'est mon fils. » mais on entend ; 14.6 s sous-titre « Mais papa c'est ton père. » mais on e ; 15.5 s sous-titre « Mais papa c'est mon fils. » mais on e ; 18.6 s sous-titre « Mais papa c'est mon fils. » mais on e
-Contrôle de la vidéo finie : 3 point(s) à vérifier — None s L'ambiance de fête et les décorations de fête ne corresponde ; None s La fiche mentionne des objets de bébé absents du salon dessi ; 61.1 s sous-titre « elle s'appelle comment Maman elle s'appelle com
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.8/10 — Humoriste 8.6/10 :  | Réalisateur 7.8/10 :  | Directeur artistique 6.0/10 : 0.4 s L'original montre un bébé dans un lit à barres et une jeune fille, alors que notre version met en scène deux personnages debout dans un salon.; 0.4 s L'âge et l'apparence des personnages ne correspondent pas exactement à l'enfant en couche et sa grande sœur de l'original. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.8/10 : 0.4 s Les sous-titres s'enchaînent rapidement, ce qui demande un effort de lecture soutenu.
-Manque par rapport à la vidéo d'origine : Dans l'original, la scène se passe autour d'un lit à barres avec un bébé en couche et une jeune fille aux cheveux tressés, et non deux personnes debout dans un 
-Compte rendu corrigé : confiance 28 → 64/100, jury 7.8/10
-Compte rendu (tour 2, confiance 64/100) : corrections demandées au robot :
-- L'ambiance de fête et les décorations de fête ne correspondent pas au lieu d'un salon normal.
-- La fiche mentionne des objets de bébé absents du salon dessiné.
-- à 61.1 s : sous-titre « elle s'appelle comment Maman elle s'appelle commen » mais on entend « il s 'appelle comment ouais il va ok et papa il s  »
-- à 0.4 s : L'original montre un bébé dans un lit à barres et une jeune fille, alors que notre version met en scène deux personnages debout dans un salon.
-- à 0.4 s : L'âge et l'apparence des personnages ne correspondent pas exactement à l'enfant en couche et sa grande sœur de l'original.
-- à 0.4 s : Les sous-titres s'enchaînent rapidement, ce qui demande un effort de lecture soutenu.
-Remarque comprise : L'auteur signale que l'ambiance et les décors de fête ne conviennent pas à un salon, que des objets de bébé manquent, que les sous‑titres sont incorrects ou trop rapides, et que les personnages et leu
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 7 correction(s) : lieu, lieu, figurant, reaction, casting, casting, reaction
-Compte rendu : bébé : humain ; grande_sœur : humain ; décor de la scène 1 : salon ; casting de bébé : age 0, taille 0.5, barbe aucune ; casting de grande_sœur : age 5, taille 0.9, barbe aucune
-  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] small modest cozy living room, sofa, posters on the w
-montage : 1 plans (0.1:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=debardeur, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 69.8 s, 37 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  redessin partiel : 0/4190 images à redessiner (0 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  réseau : erreur 429 passagère, nouvel essai dans 2 s
-  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
-  transcription gratuite (Whisper sur la machine) : 177 mots
-  Gemini n'a pas pu écouter ()
-  karaoké contrôlé à l'oreille : 75 mots, écart médian 0.09 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 53 %)
+  karaoké contrôlé à l'oreille : 159 mots, écart médian 0.07 s
+  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 74 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  10 remarque(s) légère(s) gardée(s) au journal seulement : 9.7 s sous-titre « le fils de papa. » mais on entend « p ; 10.1 s sous-titre « Papa c'est mon fils. » mais on entend ; 12.9 s sous-titre « Papa c'est mon fils. » mais on entend ; 14.6 s sous-titre « Mais papa c'est ton père. » mais on e ; 15.5 s sous-titre « Mais papa c'est mon fils. » mais on e ; 18.6 s sous-titre « Mais papa c'est mon fils. » mais on e
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 61.1 s sous-titre « elle s'appelle comment Maman elle s'appelle com
+  2 remarque(s) légère(s) gardée(s) au journal seulement : 23.6 s on entend « Je t 'ordonne de compter de zéro à un  ; 35.5 s on entend « non, non, je n 'ai pas mieux à faire. 
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.2 s sous-titre « À un million comptez jusqu'à un million ça sera
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 5.3/10 — Humoriste 5.8/10 :  | Réalisateur 6.0/10 :  | Directeur artistique 3.0/10 : 0.4 s Le personnage principal n'est pas un steak haché et il n'est pas dans un micro-ondes comme le demande l'auteur. | Ingénieur du son 7.0/10 :  | Spectateur TikTok 4.8/10 : 
+Manque par rapport à la vidéo d'origine : Le personnage unique est un steak haché qui cuit dans un micro-ondes.
+Compte rendu corrigé : confiance 83 → 85/100, jury 5.3/10
+Compte rendu (tour 2, confiance 85/100) : corrections demandées au robot :
+- à 0.2 s : sous-titre « À un million comptez jusqu'à un million ça serait  » mais on entend « non mais écoute »
+- à 0.4 s : Le personnage principal n'est pas un steak haché et il n'est pas dans un micro-ondes comme le demande l'auteur.
+Remarque comprise : L’auteur signale que le sous‑titre de la réplique 0 ne correspond pas à l’audio (« non mais écoute ») et que le personnage principal n’est pas un steak haché ni dans un micro‑ondes.
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 3 correction(s) : contenant, reaction, casting
+Compte rendu : presentateur dans : micro_ondes ; presentateur : humain ; casting de presentateur : age 25, taille 1, barbe aucune
+montage : 1 plans (0.2:large>pre/coupe)
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : nuit, lieux ['cuisine'], tenues presentateur=tshirt, 0 figurant(s), ambiances ['poussiere', 'vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 75.1 s, 14 répliques, 1 scène(s), personnages ['presentateur']
+  redessin partiel : 0/4508 images à redessiner (0 passage(s)), le reste repris tel quel
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
+  transcription gratuite (Whisper sur la machine) : 228 mots
+  Gemini n'a pas pu écouter ()
+  karaoké contrôlé à l'oreille : 159 mots, écart médian 0.07 s
+  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 74 %)
+  [vidéo finie · contrôle IA] 6 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  8 remarque(s) légère(s) gardée(s) au journal seulement : 1.0 s Le personnage est habillé (t-shirt orange et panta ; 3.0 s Le personnage est habillé (t-shirt orange et panta ; 5.0 s Le personnage est habillé (t-shirt orange et panta ; 7.0 s Le personnage est habillé (t-shirt orange et panta ; 9.0 s Le personnage est habillé (t-shirt orange et panta ; 11.0 s Le personnage est habillé (t-shirt orange et panta
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.2 s sous-titre « À un million comptez jusqu'à un million ça sera
 Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 5 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.4/10 — Humoriste 7.6/10 :  | Réalisateur 7.8/10 : 21 s Manque d'expressivité corporelle sur la question de l'identité. | Directeur artistique 6.8/10 : 0.4 s Le décor de salon ne correspond pas du tout au lit à barreaux et à l'ambiance de chambre de bébé de l'original. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 6.8/10 : 0.4 s Le début mériterait une réaction plus marquée pour capter l'attention dès la première seconde.
-Manque par rapport à la vidéo d'origine : Le lit à barreaux et le bébé dans la vidéo originale.
-Compte rendu corrigé : confiance 64 → 88/100, jury 7.4/10
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 6.4/10 — Humoriste 6.8/10 :  | Réalisateur 6.8/10 :  | Directeur artistique 5.0/10 : 0.4 s Le personnage principal est un bonhomme à tête ronde alors que l'original montre un personnage différent dans une cuisine avec d'autres proportions. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 5.8/10 : 
+Manque par rapport à la vidéo d'origine : Dans l'original, le personnage tient un smartphone dans sa main et est positionné devant une machine à laver et un frigo gris dans une cuisine lumineuse. ; Le design du personnage original a des cheveux bruns courts et un style d'illustration très épuré (corps filiforme, short/couche, t-shirt orange).
+Compte rendu corrigé : confiance 85 → 88/100, jury 6.4/10
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×2, appels = {'gemini': 11, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 9, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 52677, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.08}
-⏱️ Temps par étape : Installation de la machine 2.9 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.3 min, Décors 0.0 min, Dessin des images 6.4 min, Contrôle qualité par le jury 0.6 min, Correction des bouches 8.2 min, Contrôle de la vidéo finie 1.1 min, Corrections du compte rendu 22.7 min
-Quota de l'API GitHub : 4572 appels restants
-OK : sortie/2026-12-19_01h42_emission.mp4 (70 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×2, appels = {'gemini': 11, 'groq': 2}, epuisees = ['github'], quota = {'groq': {'reste_jour': 6, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 49122, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.15}
+⏱️ Temps par étape : Installation de la machine 2.7 min, Démarrage du robot 0.2 min, Écoute du son TikTok 0.3 min, Décors 0.0 min, Dessin des images 9.2 min, Contrôle qualité par le jury 3.1 min, Contrôle de la vidéo finie 1.7 min, Corrections du compte rendu 11.4 min
+Quota de l'API GitHub : 4494 appels restants
+OK : sortie/2026-12-19_02h02_emission.mp4 (76 s)

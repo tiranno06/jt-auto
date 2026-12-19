@@ -1,50 +1,5 @@
 [
  {
-  "moment": "matin",
-  "lieux": [
-   "rue",
-   "chambre"
-  ],
-  "source": "auteur+image",
-  "duree": 124.1,
-  "plans": {
-   "moyen": 8,
-   "serre": 19,
-   "tres_serre": 2,
-   "epaule": 9,
-   "contre_plongee": 1
-  },
-  "mouvements": {
-   "fixe": 18,
-   "avance": 6,
-   "zoom_choc": 2,
-   "epaule": 13
-  },
-  "costumes": {
-   "presentateur": "costume",
-   "invite": "costume",
-   "envoyee": "blouse"
-  },
-  "figurants": 2,
-  "ambiances": [
-   "orage",
-   "poussiere"
-  ],
-  "controle": "Humoriste 5.0/10 : 105 s Absence de zoom choc sur la réplique finale pour marquer la chute.; 1 s Ouverture trop plate, manque d'un effet sonore pour lancer le gag. | Réalisateur 4.5/10 : 0.4 s Tête du",
-  "fichier": "2026-10-24_14h27_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": false,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "normal"
- },
- {
   "moment": "jour",
   "lieux": [
    "rue"
@@ -7214,21 +7169,23 @@
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 69.8,
+  "duree": 74.6,
   "plans": {
-   "large": 37
+   "large": 32
   },
   "mouvements": {
-   "fixe": 37
+   "fixe": 32
   },
   "costumes": {
-   "presentateur": "debardeur",
-   "invite": "tshirt"
+   "presentateur": "capuche",
+   "invite": "pull"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 6.0/10 : 4 s Manque de réaction exagérée de l'invité sur le mensonge parental. | Réalisateur 7.8/10 :  | Directeur artistique 5.0/10 : 0 s Le lieu et les personnages ne correspondent pas à l",
-  "fichier": "2026-12-19_01h42_emission.mp4",
+  "ambiances": [
+   "pluie"
+  ],
+  "controle": "Humoriste 7.6/10 :  | Réalisateur 7.0/10 : 1 s Le plan est fixe comme voulu, mais l'interaction visuelle entre les deux personnages est un peu rigide. | Directeur artistique 5.0/10 : 1 s Dans l'origin",
+  "fichier": "2026-12-19_01h23_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7239,6 +7196,41 @@
    "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
+ },
+ {
+  "moment": "nuit",
+  "lieux": [
+   "cuisine"
+  ],
+  "source": "auteur+image",
+  "duree": 75.1,
+  "plans": {
+   "large": 14
+  },
+  "mouvements": {
+   "fixe": 14
+  },
+  "costumes": {
+   "presentateur": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere",
+   "vapeur"
+  ],
+  "controle": "Humoriste 5.8/10 :  | Réalisateur 6.0/10 :  | Directeur artistique 3.0/10 : 0.4 s Le personnage est un humain en cuisine alors que l'original met en scène un steak haché dans un micro-ondes.; 0.4 s Pr",
+  "fichier": "2026-12-19_02h02_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "normal"
  }
 ]
