@@ -479,6 +479,6 @@ def recoudre(sk, journal=journal):
         else:
             src, dst = a, b
         journal(f"    phrase recousue : « {ta[-30:]} » / « {tb[:30]} » -> {src['p']} (celui qui commence la phrase)")
-        dst["p"] = src["p"]; dst["_recousue"] = True; n += 1
+        dst["p"] = src["p"]; dst["_recousue"] = True; src["_recousue"] = True; n += 1   # (les deux moitiés : le contrôle final ne les sépare plus)
     if n: journal(f"  [équipe · casting voix] ✔ {n} phrase(s) coupée(s) entre deux personnages recousue(s) sur un seul")
     return n
