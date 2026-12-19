@@ -34,15 +34,14 @@ def protegee(h, cochee_compte=True):
 def remplacement(ancien, nouveau, mode):
     """Vidéo refaite (demande de l'auteur du 22 novembre 2026 : « remplacer la vidéo dans la liste pour éviter les doublons ») : renvoie
     le fichier à retirer ("" = les deux restent). L'ancienne version déjà PUBLIÉE sur TikTok reste (elle est en ligne). Sinon :
-    corrections demandées par l'auteur (remarque, qui parle, personnages, décors…) -> la nouvelle remplace l'ancienne ; correction
-    automatique du compte rendu -> la plus sûre des deux est gardée (note de confiance). Quand la nouvelle reste, elle porte
+    la nouvelle remplace TOUJOURS l'ancienne (choix de l'auteur du 19 décembre 2026, avant : un compte rendu automatique moins sûr
+    gardait l'ancienne). Elle porte
     "remplace" : elle reprend la place « À publier » de l'ancienne (publication_auto.remplacant, même calcul sur le site)."""
     if protegee(ancien, cochee_compte=False):
         print("Vidéo refaite : l'ancienne version est déjà publiée sur TikTok : les deux restent dans la liste", flush=True); return ""
     c1, c2 = ancien.get("confiance"), nouveau.get("confiance")
-    if mode == "compte_rendu" and isinstance(c1, (int, float)) and isinstance(c2, (int, float)) and c2 < c1:
-        print(f"Compte rendu : confiance {c1} → {c2} : la nouvelle version est moins sûre, elle est retirée (l'ancienne reste)", flush=True)
-        return nouveau.get("fichier") or ""
+    # (choix de l'auteur du 19 décembre 2026 : « les nouvelles doivent systématiquement remplacer les anciennes, pas de doublons » :
+    #  plus d'exception « compte rendu moins sûr », la nouvelle version remplace toujours l'ancienne non publiée)
     nouveau["remplace"] = ancien.get("fichier")
     print(f"Vidéo refaite : {nouveau.get('fichier')} remplace {ancien.get('fichier')} dans la liste" +
           (f" (confiance {c1} → {c2})" if c2 is not None else "") + " ; sa place « À publier » est gardée", flush=True)

@@ -1100,7 +1100,9 @@
   jamais touché ; **la hauteur ne contredit plus l'empreinte vocale** (`equipe.hauteur_finale(…, empreintes=E)`, HAUTEUR_VETO=0 :
   voix distinctes à l'empreinte (< 0,7) et réplique plus proche de son personnage actuel d'au moins 0,05 -> laissée en place). Banc
   d'essai des voix inchangé. Écoute de la réserve refaite toute seule (plans_parole.py dans `pre_ecoute.FICHIERS_ECOUTE`).
-  Tests : tests/test_decembre19.py.
+  Tests : tests/test_decembre19.py. **Vidéo refaite = remplace TOUJOURS l'ancienne** (choix de l'auteur du 19 décembre : « pas de
+  doublons ») : `deuxieme_chance.remplacement` n'a plus l'exception « compte rendu moins sûr -> la nouvelle est retirée » ; seule une
+  ancienne déjà publiée sur TikTok reste (elle est en ligne).
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

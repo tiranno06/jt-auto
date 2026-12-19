@@ -696,7 +696,7 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
     </div>
     <div id="crBloc" style="display:none;margin-top:10px">
       <b>🛠️ Corriger d'après le compte rendu</b>
-      <p class="note" id="crNote">Le robot reprend les problèmes signalés pour cette vidéo (points à vérifier, remarques du jury), les corrige et refait la vidéo sur le même son. La plus sûre des deux versions est gardée (jamais une vidéo publiée ou cochée « À publier »).</p>
+      <p class="note" id="crNote">Le robot reprend les problèmes signalés pour cette vidéo (points à vérifier, remarques du jury), les corrige et refait la vidéo sur le même son. La nouvelle version remplace l'ancienne dans la liste (elle garde sa place « À publier » ; une vidéo déjà publiée sur TikTok reste).</p>
       <button class="second" id="crOk" style="width:100%">🛠️ Corriger les problèmes signalés</button>
     </div>
     <div id="remBloc" style="display:none;margin-top:10px">
@@ -1683,13 +1683,13 @@ $("#remMicro").onclick=()=>{                                               // di
 };
 $("#crOk").onclick=()=>{
   const v=DATA[choisie]; if(!v) return;
-  lancerFlux("emission.yml",$("#crOk"),"🛠️ Le robot corrige les problèmes signalés et refait la vidéo sur le même son (15 à 40 min) ; la plus sûre des deux versions est gardée.",{refaire:v.fichier+"|compte_rendu"},$("#suivi"));
+  lancerFlux("emission.yml",$("#crOk"),"🛠️ Le robot corrige les problèmes signalés et refait la vidéo sur le même son (15 à 40 min) ; la nouvelle version remplace l'ancienne dans la liste.",{refaire:v.fichier+"|compte_rendu"},$("#suivi"));
 };
 $("#tkCorrigerTout").onclick=async()=>{                                    // toutes les vidéos signalées (non publiées), 10 au plus
   if(!lireJeton()){toast("Connectez d'abord la régie (onglet Réglages)");allerOnglet("config");return}
   const l=DATA.filter(v=>v.origine==="tiktok"&&!v.essai&&v.publie!==true&&((v.a_verifier||[]).length||(typeof v.confiance==="number"&&v.confiance<70))).sort((a,b)=>(confiance(a)||0)-(confiance(b)||0)).slice(0,10);
   if(!l.length){toast("Aucune vidéo non publiée avec des problèmes signalés ✓");return}
-  if(!confirm(`Corriger ${l.length} vidéo(s) d'après leur compte rendu ?\n\nElles seront refaites l'une après l'autre sur le même son (20 à 40 min chacune) ; pour chacune, la plus sûre des deux versions est gardée.`)) return;
+  if(!confirm(`Corriger ${l.length} vidéo(s) d'après leur compte rendu ?\n\nElles seront refaites l'une après l'autre sur le même son (20 à 40 min chacune) ; chaque nouvelle version remplace l'ancienne (pas de doublon).`)) return;
   const b=$("#tkCorrigerTout"); b.disabled=true; let ok=0;
   for(const v of l){try{const r=await gh(`/actions/workflows/emission.yml/dispatches`,{method:"POST",body:JSON.stringify({ref:CONF.branche,inputs:{refaire:v.fichier+"|compte_rendu"}})}); if(r.ok) ok++}catch(e){}}
   b.disabled=false; toast(ok?`🛠️ ${ok} vidéo(s) en correction (file d'attente)`:"❌ GitHub a refusé : réessayez");
