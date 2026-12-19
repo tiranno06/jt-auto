@@ -1,560 +1,645 @@
 {
- "titre": "PLAINTE AU VOISIN DU DESSUS",
- "sujet": "PLAINTE AU VOISIN DU DESSUS",
- "ecran": "PLAINTE",
+ "titre": "IMITER LES ACCENTS",
+ "sujet": "IMITER LES ACCENTS",
+ "ecran": "IMITER",
  "invite_nom": "Hubert Rustine",
  "invite_role": "Expert (fictif)",
  "invite_look": "chauve",
  "lieu_direct": "Assemblée",
- "titre_accroche": "POV : Tu te plains du bruit",
- "question": "Vous auriez fait quoi à sa place ?",
+ "titre_accroche": "POV : Débat sur les accents",
+ "question": "Vous trouvez ça raciste d'imiter les accents ?",
  "running_gag": "",
  "verite": "",
  "repliques": [
   {
    "p": "presentateur",
-   "t": "Bonjour, c'est le voisin du dessus.",
-   "_deb": 0.2,
-   "_fin": 1.202,
-   "d": "[annoyed] Bonjour, c'est le voisin du dessus.",
-   "_certitude": 55,
+   "t": "C'est raciste d'imiter les accents. Bah ouais, c'est grave raciste.",
+   "_deb": 0.02,
+   "_fin": 2.365,
+   "d": "[annoyed] C'est raciste d'imiter les accents. Bah ouais, c'est grave raciste.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
    "_mots": [
     [
-     "Bonjour,",
+     "C'est",
      0.0,
-     0.261
+     0.16
     ],
     [
-     "c'est",
-     0.301,
-     0.401
+     "raciste",
+     0.22,
+     0.581
     ],
     [
-     "le",
-     0.401,
-     0.461
-    ],
-    [
-     "voisin",
-     0.461,
-     0.641
-    ],
-    [
-     "du",
-     0.681,
-     0.741
-    ],
-    [
-     "dessus.",
-     0.761,
-     1.002
-    ]
-   ],
-   "_cible": "autre",
-   "_geste": "croises"
-  },
-  {
-   "p": "envoyee",
-   "t": "Et bonsoir.",
-   "_deb": 1.602,
-   "_fin": 2.323,
-   "d": "[shocked] Et bonsoir.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Et",
-     0.0,
-     0.06
-    ],
-    [
-     "bonsoir.",
-     0.12,
-     0.721
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "presentateur",
-   "t": "Je suis vraiment désolé de vous déranger. Mais enfin, de chez moi, on entend vraiment les cris, le lit qui claque, qui craque.",
-   "_deb": 2.624,
-   "_fin": 9.117,
-   "d": "[annoyed] Je suis vraiment désolé de vous déranger. Mais enfin, de chez moi, on entend vraiment les cris, le lit qui claque, qui craque.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Je",
-     0.0,
-     0.04
-    ],
-    [
-     "suis",
-     0.04,
-     0.6
-    ],
-    [
-     "vraiment",
-     0.6,
-     0.861
-    ],
-    [
-     "désolé",
-     0.901,
-     1.181
-    ],
-    [
-     "de",
-     1.261,
-     1.301
-    ],
-    [
-     "vous",
-     1.321,
-     1.421
-    ],
-    [
-     "déranger.",
-     1.441,
-     1.802
-    ],
-    [
-     "Mais",
-     2.263,
-     2.363
-    ],
-    [
-     "enfin,",
-     2.423,
-     2.623
-    ],
-    [
-     "de",
-     3.004,
-     3.064
-    ],
-    [
-     "chez",
-     3.144,
-     3.264
-    ],
-    [
-     "moi,",
-     3.284,
-     3.364
-    ],
-    [
-     "on",
-     3.404,
-     3.464
-    ],
-    [
-     "entend",
-     3.484,
-     3.644
-    ],
-    [
-     "vraiment",
-     3.724,
-     3.965
+     "d'imiter",
+     0.581,
+     0.862
     ],
     [
      "les",
-     4.025,
-     4.125
+     0.922,
+     0.982
     ],
     [
-     "cris,",
-     4.205,
-     4.627
+     "accents.",
+     1.042,
+     1.242
     ],
     [
-     "le",
-     4.627,
-     4.667
+     "Bah",
+     1.283,
+     1.423
     ],
     [
-     "lit",
-     4.747,
-     4.888
-    ],
-    [
-     "qui",
-     4.888,
-     4.968
-    ],
-    [
-     "claque,",
-     5.169,
-     5.61
-    ],
-    [
-     "qui",
-     5.67,
-     5.771
-    ],
-    [
-     "craque.",
-     5.951,
-     6.493
-    ]
-   ],
-   "_cible": "autre",
-   "_geste": "explique"
-  },
-  {
-   "p": "presentateur",
-   "t": "J.",
-   "_deb": 9.739,
-   "_fin": 9.759,
-   "d": "[annoyed] J.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "J.",
-     0.0,
-     0.02
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "presentateur",
-   "t": "'ai rien contre la musique, mais enfin, à 23h, on entend Do Rémi face au Lassodo.",
-   "_deb": 11.221,
-   "_fin": 14.212,
-   "d": "[annoyed] 'ai rien contre la musique, mais enfin, à 23h, on entend Do Rémi face au Lassodo.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "'ai",
-     0.0,
-     0.161
-    ],
-    [
-     "rien",
-     0.181,
-     0.261
-    ],
-    [
-     "contre",
-     0.301,
-     0.442
-    ],
-    [
-     "la",
-     0.482,
-     0.522
-    ],
-    [
-     "musique,",
-     0.602,
-     0.843
-    ],
-    [
-     "mais",
-     0.843,
-     0.943
-    ],
-    [
-     "enfin,",
-     0.984,
-     1.124
-    ],
-    [
-     "à",
-     1.164,
-     1.204
-    ],
-    [
-     "23h,",
-     1.405,
-     1.425
-    ],
-    [
-     "on",
-     1.465,
-     1.505
-    ],
-    [
-     "entend",
-     1.606,
-     1.907
-    ],
-    [
-     "Do",
-     2.027,
-     2.108
-    ],
-    [
-     "Rémi",
-     2.168,
-     2.328
-    ],
-    [
-     "face",
-     2.389,
-     2.549
-    ],
-    [
-     "au",
-     2.549,
-     2.589
-    ],
-    [
-     "Lassodo.",
-     2.69,
-     2.991
-    ]
-   ],
-   "_cible": "autre",
-   "_geste": "explique"
-  },
-  {
-   "p": "presentateur",
-   "t": "Je préfère écouter du jazz, si ça ne vous dérange pas.",
-   "_deb": 14.674,
-   "_fin": 16.675,
-   "d": "[annoyed] Je préfère écouter du jazz, si ça ne vous dérange pas.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Je",
-     0.0,
-     0.06
-    ],
-    [
-     "préfère",
-     0.1,
-     0.361
-    ],
-    [
-     "écouter",
-     0.421,
-     0.642
-    ],
-    [
-     "du",
-     0.682,
-     0.742
-    ],
-    [
-     "jazz,",
-     0.802,
-     1.023
-    ],
-    [
-     "si",
-     1.184,
-     1.264
-    ],
-    [
-     "ça",
-     1.324,
-     1.384
-    ],
-    [
-     "ne",
-     1.405,
-     1.445
-    ],
-    [
-     "vous",
-     1.445,
-     1.545
-    ],
-    [
-     "dérange",
-     1.551,
-     1.837
-    ],
-    [
-     "pas.",
-     1.899,
-     2.001
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "presentateur",
-   "t": "Il n'y a pas de problème, c'est parce qu'on est dimanche.",
-   "_deb": 18.221,
-   "_fin": 20.212,
-   "d": "[neutral] Il n'y a pas de problème, c'est parce qu'on est dimanche.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Il",
-     0.0,
-     0.061
-    ],
-    [
-     "n'y",
-     0.101,
-     0.181
-    ],
-    [
-     "a",
-     0.202,
-     0.222
-    ],
-    [
-     "pas",
-     0.242,
-     0.342
-    ],
-    [
-     "de",
-     0.362,
-     0.423
-    ],
-    [
-     "problème,",
-     0.463,
-     0.845
+     "ouais,",
+     1.423,
+     1.543
     ],
     [
      "c'est",
-     1.126,
-     1.227
+     1.743,
+     1.844
     ],
     [
-     "parce",
-     1.247,
-     1.388
+     "grave",
+     1.844,
+     2.044
     ],
     [
-     "qu'on",
-     1.388,
-     1.528
-    ],
-    [
-     "est",
-     1.528,
-     1.669
-    ],
-    [
-     "dimanche.",
-     1.669,
-     1.991
+     "raciste.",
+     2.044,
+     2.345
     ]
    ],
-   "_cible": "autre"
+   "objet": "bouteille",
+   "_cible": "autre",
+   "_geste": "explique"
   },
   {
-   "p": "envoyee",
-   "t": "La honte.",
-   "_deb": 20.895,
-   "_fin": 21.438,
-   "d": "[shocked] La honte.",
-   "_certitude": 55,
+   "p": "presentateur",
+   "t": "Pourquoi. Enfin c'est juste des imitations. Oh ouais, je sais pas, mais là si t'imiter par exemple l'accent africain, je te dirais gars, t'est sérieux.",
+   "_deb": 2.425,
+   "_fin": 6.8,
+   "d": "[confused] Pourquoi. Enfin c'est juste des imitations. Oh ouais, je sais pas, mais là si t'imiter par exemple l'accent africain, je te dirais gars, t'es sérieux.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
    "_mots": [
     [
-     "La",
+     "Pourquoi.",
+     0.0,
+     0.16
+    ],
+    [
+     "Enfin",
+     0.2,
+     0.34
+    ],
+    [
+     "c'est",
+     0.36,
+     0.521
+    ],
+    [
+     "juste",
+     0.521,
+     0.681
+    ],
+    [
+     "des",
+     0.701,
+     0.801
+    ],
+    [
+     "imitations.",
+     0.841,
+     1.282
+    ],
+    [
+     "Oh",
+     1.342,
+     1.383
+    ],
+    [
+     "ouais,",
+     1.403,
+     1.583
+    ],
+    [
+     "je",
+     1.583,
+     1.623
+    ],
+    [
+     "sais",
+     1.623,
+     1.723
+    ],
+    [
+     "pas,",
+     1.743,
+     1.823
+    ],
+    [
+     "mais",
+     1.843,
+     1.924
+    ],
+    [
+     "là",
+     1.944,
+     2.004
+    ],
+    [
+     "si",
+     2.064,
+     2.124
+    ],
+    [
+     "t'imiter",
+     2.164,
+     2.466
+    ],
+    [
+     "par",
+     2.466,
+     2.547
+    ],
+    [
+     "exemple",
+     2.587,
+     2.808
+    ],
+    [
+     "l'accent",
+     2.808,
+     3.029
+    ],
+    [
+     "africain,",
+     3.069,
+     3.39
+    ],
+    [
+     "je",
+     3.41,
+     3.471
+    ],
+    [
+     "te",
+     3.491,
+     3.551
+    ],
+    [
+     "dirais",
+     3.571,
+     3.752
+    ],
+    [
+     "gars,",
+     3.792,
+     3.993
+    ],
+    [
+     "t'es",
+     3.993,
+     4.053
+    ],
+    [
+     "sérieux.",
+     4.113,
+     4.375
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "haussement"
+  },
+  {
+   "p": "presentateur",
+   "t": "Est-ce que tu trouverais ça raciste.",
+   "_deb": 6.8,
+   "_fin": 7.683,
+   "d": "[neutral] Est-ce que tu trouverais ça raciste.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Est-ce",
+     0.0,
+     0.14
+    ],
+    [
+     "que",
+     0.16,
+     0.22
+    ],
+    [
+     "tu",
+     0.22,
+     0.261
+    ],
+    [
+     "trouverais",
+     0.261,
+     0.522
+    ],
+    [
+     "ça",
+     0.542,
+     0.602
+    ],
+    [
+     "raciste.",
+     0.642,
+     0.883
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "invite",
+   "t": "Mais carrément.",
+   "_deb": 7.683,
+   "_fin": 8.165,
+   "d": "[sarcastic] Mais carrément.",
+   "_certitude": 65,
+   "_mots": [
+    [
+     "Mais",
      0.0,
      0.081
     ],
     [
-     "honte.",
-     0.181,
-     0.543
+     "carrément.",
+     0.141,
+     0.482
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "poing"
+  },
+  {
+   "p": "presentateur",
+   "t": "Et ça marche que avec l'accent qu'un frit. Mais non, avec tous les accents, tu me sortirais l'accent asiatique, je te dirais",
+   "_deb": 8.206,
+   "_fin": 11.621,
+   "d": "[annoyed] Et ça marche que avec l'accent qu'un frit. Mais non, avec tous les accents, tu me sortirais l'accent asiatique, je te dirais",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Et",
+     0.0,
+     0.04
+    ],
+    [
+     "ça",
+     0.04,
+     0.1
+    ],
+    [
+     "marche",
+     0.12,
+     0.261
+    ],
+    [
+     "que",
+     0.281,
+     0.341
+    ],
+    [
+     "avec",
+     0.341,
+     0.441
+    ],
+    [
+     "l'accent",
+     0.462,
+     0.682
+    ],
+    [
+     "qu'un",
+     0.743,
+     0.805
+    ],
+    [
+     "frit.",
+     0.805,
+     0.966
+    ],
+    [
+     "Mais",
+     0.986,
+     1.086
+    ],
+    [
+     "non,",
+     1.106,
+     1.186
+    ],
+    [
+     "avec",
+     1.287,
+     1.488
+    ],
+    [
+     "tous",
+     1.488,
+     1.608
+    ],
+    [
+     "les",
+     1.628,
+     1.688
+    ],
+    [
+     "accents,",
+     1.749,
+     2.05
+    ],
+    [
+     "tu",
+     2.05,
+     2.11
+    ],
+    [
+     "me",
+     2.11,
+     2.15
+    ],
+    [
+     "sortirais",
+     2.19,
+     2.491
+    ],
+    [
+     "l'accent",
+     2.491,
+     2.712
+    ],
+    [
+     "asiatique,",
+     2.752,
+     3.114
+    ],
+    [
+     "je",
+     3.134,
+     3.174
+    ],
+    [
+     "te",
+     3.174,
+     3.214
+    ],
+    [
+     "dirais",
+     3.214,
+     3.415
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "menton"
+  },
+  {
+   "p": "invite",
+   "t": "Pareil. Je comprends pas, pourquoi ça",
+   "_deb": 11.661,
+   "_fin": 12.986,
+   "d": "[annoyed] pareil. Je comprends pas, pourquoi ça",
+   "_hauteur_ok": true,
+   "_certitude": 65,
+   "_mots": [
+    [
+     "pareil.",
+     0.0,
+     0.361
+    ],
+    [
+     "Je",
+     0.381,
+     0.442
+    ],
+    [
+     "comprends",
+     0.482,
+     0.723
+    ],
+    [
+     "pas,",
+     0.743,
+     0.843
+    ],
+    [
+     "pourquoi",
+     0.923,
+     1.164
+    ],
+    [
+     "ça",
+     1.265,
+     1.325
     ]
    ],
    "_cible": "autre",
    "_geste": "mains_hanches"
   },
   {
-   "p": "invite",
-   "t": "Désolé, c'est vrai qu'on y va. Il y va peut-être un petit peu fort en ce moment.",
-   "_deb": 22.943,
-   "_fin": 26.959,
-   "d": "[gene] Désolé, c'est vrai qu'on y va. Il y va peut-être un petit peu fort en ce moment.",
-   "_certitude": 55,
+   "p": "presentateur",
+   "t": "Fait raciste.",
+   "_deb": 13.066,
+   "_fin": 13.809,
+   "d": "[confused] fait raciste.",
+   "_hauteur_ok": true,
+   "_certitude": 95,
    "_mots": [
     [
-     "Désolé,",
+     "fait",
      0.0,
-     0.261
+     0.101
+    ],
+    [
+     "raciste.",
+     0.121,
+     0.743
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "invite",
+   "t": "Bah c'est comme si tu te foutais de leur gueule.",
+   "_deb": 13.791,
+   "_fin": 14.874,
+   "d": "[annoyed] Bah c'est comme si tu te foutais de leur gueule.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Bah",
+     0.018,
+     0.078
     ],
     [
      "c'est",
-     0.361,
-     0.442
+     0.098,
+     0.118
     ],
     [
-     "vrai",
-     0.462,
-     0.562
+     "comme",
+     0.0,
+     0.14
     ],
     [
-     "qu'on",
+     "si",
+     0.16,
+     0.221
+    ],
+    [
+     "tu",
+     0.241,
+     0.341
+    ],
+    [
+     "te",
+     0.341,
+     0.401
+    ],
+    [
+     "foutais",
+     0.421,
+     0.642
+    ],
+    [
+     "de",
      0.642,
-     1.466
+     0.682
     ],
     [
-     "y",
-     1.526,
-     1.546
+     "leur",
+     0.702,
+     0.802
     ],
     [
-     "va.",
-     1.586,
-     1.626
+     "gueule.",
+     0.822,
+     1.083
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "presentateur",
+   "t": "Non, j'essaierais juste de les imiter, c'est pas raciste d'imiter",
+   "_deb": 14.874,
+   "_fin": 17.222,
+   "d": "[neutral] Non, j'essaierais juste de les imiter, c'est pas raciste d'imiter",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Non,",
+     0.0,
+     0.101
     ],
     [
-     "Il",
-     1.626,
-     1.807
+     "j'essaierais",
+     0.121,
+     0.462
     ],
     [
-     "y",
-     1.827,
-     1.847
+     "juste",
+     0.482,
+     0.642
     ],
     [
-     "va",
-     1.908,
-     1.948
+     "de",
+     0.663,
+     0.703
     ],
     [
-     "peut-être",
-     2.55,
-     2.831
+     "les",
+     0.743,
+     0.823
     ],
     [
-     "un",
-     2.871,
-     2.912
+     "imiter,",
+     0.903,
+     1.184
     ],
     [
-     "petit",
-     2.912,
-     3.032
+     "c'est",
+     1.244,
+     1.365
     ],
     [
-     "peu",
-     3.052,
-     3.152
+     "pas",
+     1.405,
+     1.485
     ],
     [
-     "fort",
-     3.213,
-     3.373
+     "raciste",
+     1.566,
+     1.987
     ],
     [
-     "en",
-     3.654,
-     3.715
+     "d'imiter",
+     2.047,
+     2.348
+    ]
+   ],
+   "objet": "bouteille",
+   "_cible": "autre",
+   "_geste": "haussement"
+  },
+  {
+   "p": "invite",
+   "t": "Les gens quand même.",
+   "_deb": 17.262,
+   "_fin": 17.844,
+   "d": "[annoyed] les gens quand même.",
+   "_hauteur_ok": true,
+   "_certitude": 75,
+   "_mots": [
+    [
+     "les",
+     0.0,
+     0.08
     ],
     [
-     "ce",
-     3.755,
-     3.815
+     "gens",
+     0.101,
+     0.241
     ],
     [
-     "moment.",
-     3.855,
-     4.016
+     "quand",
+     0.241,
+     0.381
+    ],
+    [
+     "même.",
+     0.402,
+     0.582
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "presentateur",
+   "t": "Bah...",
+   "_deb": 17.884,
+   "_fin": 19.028,
+   "d": "[annoyed] Bah...",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Bah...",
+     0.0,
+     1.144
     ]
    ],
    "_cible": "autre",
@@ -562,370 +647,523 @@
   },
   {
    "p": "invite",
-   "t": "Désolé, en tout cas, on essaiera que ça ne se reproduise plus.",
-   "_deb": 28.361,
-   "_fin": 30.608,
-   "d": "[gene] Désolé, en tout cas, on essaiera que ça ne se reproduise plus.",
-   "_certitude": 55,
+   "t": "Si, un peu. Si j'imitais un pompier en train de sauver des gens, ça voudrait pas dire que je suis raciste des pompiers, elle est complètement bancale ta",
+   "_deb": 19.048,
+   "_fin": 23.891,
+   "d": "[confused] si, un peu. Si j'imitais un pompier en train de sauver des gens, ça voudrait pas dire que je suis raciste des pompiers, elle est complètement bancale ta",
+   "_hauteur_ok": true,
+   "_certitude": 45,
    "_mots": [
     [
-     "Désolé,",
-     0.0,
-     0.241
-    ],
-    [
-     "en",
-     0.261,
-     0.301
-    ],
-    [
-     "tout",
-     0.301,
-     0.441
-    ],
-    [
-     "cas,",
-     0.441,
-     0.582
-    ],
-    [
-     "on",
-     0.963,
-     1.003
-    ],
-    [
-     "essaiera",
-     1.103,
-     1.344
-    ],
-    [
-     "que",
-     1.424,
-     1.505
-    ],
-    [
-     "ça",
-     1.565,
-     1.625
-    ],
-    [
-     "ne",
-     1.645,
-     1.685
-    ],
-    [
-     "se",
-     1.685,
-     1.745
-    ],
-    [
-     "reproduise",
-     1.765,
-     2.087
-    ],
-    [
-     "plus.",
-     2.127,
-     2.247
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "presentateur",
-   "t": "Non, non, mais il n'y a aucun souci. C'est juste qu'on est dimanche.",
-   "_deb": 30.909,
-   "_fin": 33.538,
-   "d": "[neutral] Non, non, mais il n'y a aucun souci. C'est juste qu'on est dimanche.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Non,",
+     "si,",
      0.0,
      0.1
     ],
     [
-     "non,",
-     0.161,
-     0.261
+     "un",
+     0.261,
+     0.301
     ],
     [
-     "mais",
-     0.361,
-     0.502
-    ],
-    [
-     "il",
-     0.622,
-     0.662
-    ],
-    [
-     "n'y",
-     0.662,
-     0.742
-    ],
-    [
-     "a",
-     0.742,
-     0.762
-    ],
-    [
-     "aucun",
-     0.843,
-     1.023
-    ],
-    [
-     "souci.",
-     1.104,
-     1.344
-    ],
-    [
-     "C'est",
-     1.425,
-     1.525
-    ],
-    [
-     "juste",
-     1.545,
-     1.786
-    ],
-    [
-     "qu'on",
-     1.946,
-     2.107
-    ],
-    [
-     "est",
-     2.147,
-     2.207
-    ],
-    [
-     "dimanche.",
-     2.247,
-     2.629
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "presentateur",
-   "t": "Demain, moi, je me lève tôt. Je ne sais pas pour vous.",
-   "_deb": 34.603,
-   "_fin": 36.138,
-   "d": "[annoyed] Demain, moi, je me lève tôt. Je ne sais pas pour vous.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Demain,",
-     0.0,
-     0.181
-    ],
-    [
-     "moi,",
-     0.242,
-     0.303
-    ],
-    [
-     "je",
+     "peu.",
      0.323,
-     0.404
+     0.423
     ],
     [
-     "me",
-     0.404,
-     0.484
+     "Si",
+     0.564,
+     0.624
     ],
     [
-     "lève",
-     0.484,
-     0.646
+     "j'imitais",
+     0.664,
+     1.006
     ],
     [
-     "tôt.",
-     0.686,
-     0.787
+     "un",
+     1.066,
+     1.106
     ],
     [
-     "Je",
-     0.888,
-     0.949
+     "pompier",
+     1.166,
+     1.467
     ],
     [
-     "ne",
-     0.949,
-     0.989
+     "en",
+     1.508,
+     1.568
     ],
     [
-     "sais",
-     0.989,
-     1.07
+     "train",
+     1.568,
+     1.708
+    ],
+    [
+     "de",
+     1.729,
+     1.769
+    ],
+    [
+     "sauver",
+     1.809,
+     2.01
+    ],
+    [
+     "des",
+     2.03,
+     2.13
+    ],
+    [
+     "gens,",
+     2.15,
+     2.291
+    ],
+    [
+     "ça",
+     2.311,
+     2.411
+    ],
+    [
+     "voudrait",
+     2.411,
+     2.632
     ],
     [
      "pas",
-     1.07,
-     1.171
+     2.632,
+     2.712
     ],
     [
-     "pour",
-     1.191,
-     1.313
+     "dire",
+     2.732,
+     2.853
     ],
     [
-     "vous.",
-     1.373,
-     1.535
+     "que",
+     2.853,
+     2.953
+    ],
+    [
+     "je",
+     2.994,
+     3.034
+    ],
+    [
+     "suis",
+     3.034,
+     3.134
+    ],
+    [
+     "raciste",
+     3.154,
+     3.516
+    ],
+    [
+     "des",
+     3.556,
+     3.636
+    ],
+    [
+     "pompiers,",
+     3.656,
+     3.997
+    ],
+    [
+     "elle",
+     3.997,
+     4.098
+    ],
+    [
+     "est",
+     4.118,
+     4.178
+    ],
+    [
+     "complètement",
+     4.178,
+     4.52
+    ],
+    [
+     "bancale",
+     4.6,
+     4.742
+    ],
+    [
+     "ta",
+     4.742,
+     4.843
     ]
    ],
-   "_cible": "autre"
+   "_prudent": true
   },
   {
    "p": "invite",
-   "t": "Bien sûr, c'est",
-   "_deb": 37.181,
-   "_fin": 37.683,
-   "d": "[neutral] Bien sûr, c'est",
-   "_certitude": 55,
+   "t": "Théorie. Ça n'a rien à voir là, on parle de communauté de personnes.",
+   "_deb": 24.132,
+   "_fin": 26.843,
+   "d": "[annoyed] théorie. Ça n'a rien à voir là, on parle de communauté de personnes.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
    "_mots": [
     [
-     "Bien",
+     "théorie.",
      0.0,
-     0.12
-    ],
-    [
-     "sûr,",
-     0.16,
      0.261
     ],
     [
-     "c'est",
-     0.401,
-     0.502
+     "Ça",
+     0.261,
+     0.381
+    ],
+    [
+     "n'a",
+     0.421,
+     0.462
+    ],
+    [
+     "rien",
+     0.482,
+     0.743
+    ],
+    [
+     "à",
+     0.863,
+     0.883
+    ],
+    [
+     "voir",
+     0.964,
+     1.144
+    ],
+    [
+     "là,",
+     1.205,
+     1.265
+    ],
+    [
+     "on",
+     1.325,
+     1.365
+    ],
+    [
+     "parle",
+     1.405,
+     1.526
+    ],
+    [
+     "de",
+     1.566,
+     1.626
+    ],
+    [
+     "communauté",
+     1.707,
+     2.128
+    ],
+    [
+     "de",
+     2.209,
+     2.249
+    ],
+    [
+     "personnes.",
+     2.329,
+     2.711
     ]
    ],
-   "_cible": "autre"
+   "_cible": "autre",
+   "_geste": "poing"
   },
   {
    "p": "invite",
-   "t": "Normal. Il n'y a aucun problème. On ne se rend pas compte avec le lit, parce que ça, c'est hyper mal à sonoriser.",
-   "_deb": 38.666,
-   "_fin": 42.65,
-   "d": "[gene] normal. Il n'y a aucun problème. On ne se rend pas compte avec le lit, parce que ça, c'est hyper mal à sonoriser.",
-   "_certitude": 55,
+   "t": "Ah oui, j'avais oublié que les pompiers",
+   "_deb": 26.843,
+   "_fin": 27.787,
+   "d": "[sarcastic] Ah oui, j'avais oublié que les pompiers",
+   "_certitude": 60,
    "_mots": [
     [
-     "normal.",
+     "Ah",
+     0.0,
+     0.04
+    ],
+    [
+     "oui,",
+     0.04,
+     0.12
+    ],
+    [
+     "j'avais",
+     0.16,
+     0.321
+    ],
+    [
+     "oublié",
+     0.321,
+     0.482
+    ],
+    [
+     "que",
+     0.522,
+     0.582
+    ],
+    [
+     "les",
+     0.602,
+     0.683
+    ],
+    [
+     "pompiers",
+     0.703,
+     0.944
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "haussement"
+  },
+  {
+   "p": "presentateur",
+   "t": "c'était pas des personnes mais des cyborgs, je suis con.",
+   "_deb": 27.787,
+   "_fin": 29.355,
+   "d": "[sarcastic] c'était pas des personnes mais des cyborgs, je suis con.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "c'était",
      0.0,
      0.22
     ],
     [
-     "Il",
-     0.281,
-     0.321
-    ],
-    [
-     "n'y",
-     0.341,
-     0.381
-    ],
-    [
-     "a",
-     0.421,
-     0.461
-    ],
-    [
-     "aucun",
-     0.481,
-     0.702
-    ],
-    [
-     "problème.",
-     0.702,
-     0.983
-    ],
-    [
-     "On",
-     1.344,
-     1.424
-    ],
-    [
-     "ne",
-     1.485,
-     1.545
-    ],
-    [
-     "se",
-     1.545,
-     1.685
-    ],
-    [
-     "rend",
-     1.725,
-     2.026
-    ],
-    [
      "pas",
-     2.067,
-     2.147
+     0.22,
+     0.301
     ],
     [
-     "compte",
-     2.167,
-     2.347
+     "des",
+     0.321,
+     0.401
     ],
     [
-     "avec",
-     2.388,
-     2.588
+     "personnes",
+     0.421,
+     0.441
     ],
     [
-     "le",
-     2.648,
-     2.709
+     "mais",
+     0.403,
+     0.544
     ],
     [
-     "lit,",
-     2.969,
-     3.09
+     "des",
+     0.805,
+     0.865
     ],
     [
-     "parce",
-     3.13,
-     3.27
+     "cyborgs,",
+     0.905,
+     1.287
+    ],
+    [
+     "je",
+     1.307,
+     1.347
+    ],
+    [
+     "suis",
+     1.347,
+     1.468
+    ],
+    [
+     "con.",
+     1.488,
+     1.568
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "presentateur",
+   "t": "Ah arrête, tu vois très bien ce que je veux dire.",
+   "_deb": 29.436,
+   "_fin": 30.822,
+   "d": "[annoyed] Ah arrête, tu vois très bien ce que je veux dire.",
+   "_hauteur_ok": true,
+   "_certitude": 65,
+   "_mots": [
+    [
+     "Ah",
+     0.0,
+     0.12
+    ],
+    [
+     "arrête,",
+     0.14,
+     0.442
+    ],
+    [
+     "tu",
+     0.522,
+     0.582
+    ],
+    [
+     "vois",
+     0.623,
+     0.723
+    ],
+    [
+     "très",
+     0.723,
+     0.844
+    ],
+    [
+     "bien",
+     0.864,
+     0.964
+    ],
+    [
+     "ce",
+     0.964,
+     1.024
     ],
     [
      "que",
-     3.27,
-     3.331
+     1.024,
+     1.105
     ],
     [
-     "ça,",
-     3.371,
-     3.451
+     "je",
+     1.105,
+     1.165
     ],
     [
-     "c'est",
-     3.491,
-     3.632
+     "veux",
+     1.185,
+     1.265
     ],
     [
-     "hyper",
-     3.632,
-     3.872
+     "dire.",
+     1.285,
+     1.386
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "stop"
+  },
+  {
+   "p": "invite",
+   "t": "En quoi le",
+   "_deb": 30.862,
+   "_fin": 31.123,
+   "d": "[neutral] En quoi le",
+   "_hauteur_ok": true,
+   "_certitude": 75,
+   "_mots": [
+    [
+     "En",
+     0.0,
+     0.04
     ],
     [
-     "mal",
-     3.913,
-     4.013
+     "quoi",
+     0.06,
+     0.141
     ],
     [
-     "à",
-     4.334,
-     4.354
+     "le",
+     0.201,
+     0.261
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "menton"
+  },
+  {
+   "p": "presentateur",
+   "t": "Fait d'essayer d'imiter les formes de langage d'une communauté, ça fait de moi un raciste.",
+   "_deb": 31.184,
+   "_fin": 34.318,
+   "d": "[annoyed] fait d'essayer d'imiter les formes de langage d'une communauté, ça fait de moi un raciste.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "fait",
+     0.0,
+     0.12
     ],
     [
-     "sonoriser.",
-     4.095,
-     4.115
+     "d'essayer",
+     0.14,
+     0.502
+    ],
+    [
+     "d'imiter",
+     0.542,
+     0.904
+    ],
+    [
+     "les",
+     0.944,
+     1.044
+    ],
+    [
+     "formes",
+     1.084,
+     1.285
+    ],
+    [
+     "de",
+     1.307,
+     1.347
+    ],
+    [
+     "langage",
+     1.388,
+     1.669
+    ],
+    [
+     "d'une",
+     1.689,
+     1.829
+    ],
+    [
+     "communauté,",
+     1.869,
+     2.231
+    ],
+    [
+     "ça",
+     2.311,
+     2.391
+    ],
+    [
+     "fait",
+     2.431,
+     2.512
+    ],
+    [
+     "de",
+     2.532,
+     2.572
+    ],
+    [
+     "moi",
+     2.592,
+     2.672
+    ],
+    [
+     "un",
+     2.672,
+     2.712
+    ],
+    [
+     "raciste.",
+     2.873,
+     3.134
     ]
    ],
    "_cible": "autre",
@@ -933,580 +1171,1346 @@
   },
   {
    "p": "invite",
-   "t": "L'immeuble, c'est un enfer. On va faire attention, chérie. Oui.",
-   "_deb": 42.67,
-   "_fin": 48.326,
-   "d": "[gene] L'immeuble, c'est un enfer. On va faire attention, chérie. Oui.",
-   "_certitude": 55,
+   "t": "T'aimerais bien qu'une personne prenne l'accent français devant toi. Ah mais je m'en tamponne la carlingue qui",
+   "_deb": 34.318,
+   "_fin": 37.873,
+   "d": "[annoyed] T'aimerais bien qu'une personne prenne l'accent français devant toi. Ah mais je m'en tamponne la carlingue qui",
+   "_hauteur_ok": true,
+   "_certitude": 65,
    "_mots": [
     [
-     "L'immeuble,",
+     "T'aimerais",
      0.0,
-     1.7
+     0.181
     ],
     [
-     "c'est",
-     2.585,
-     2.706
-    ],
-    [
-     "un",
-     2.726,
-     2.786
-    ],
-    [
-     "enfer.",
-     2.846,
-     3.047
-    ],
-    [
-     "On",
-     3.931,
-     3.971
-    ],
-    [
-     "va",
-     3.991,
-     4.031
-    ],
-    [
-     "faire",
-     4.071,
-     4.172
-    ],
-    [
-     "attention,",
-     4.172,
-     4.412
-    ],
-    [
-     "chérie.",
-     4.633,
-     4.834
-    ],
-    [
-     "Oui.",
-     5.436,
-     5.656
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "invite",
-   "t": "On va faire gaffe. OK, pas de souci. Merci, monsieur.",
-   "_deb": 48.326,
-   "_fin": 50.213,
-   "d": "[gene] On va faire gaffe. OK, pas de souci. Merci, monsieur.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "On",
-     0.0,
-     0.041
-    ],
-    [
-     "va",
-     0.041,
-     0.101
-    ],
-    [
-     "faire",
-     0.121,
+     "bien",
+     0.201,
      0.281
     ],
     [
-     "gaffe.",
+     "qu'une",
      0.301,
      0.482
     ],
     [
-     "OK,",
-     0.643,
+     "personne",
+     0.502,
      0.723
     ],
     [
-     "pas",
-     0.964,
-     1.044
+     "prenne",
+     0.723,
+     0.883
     ],
     [
-     "de",
-     1.044,
+     "l'accent",
+     0.903,
      1.104
     ],
     [
-     "souci.",
-     1.124,
-     1.285
+     "français",
+     1.144,
+     1.385
     ],
     [
-     "Merci,",
-     1.465,
-     1.606
+     "devant",
+     1.405,
+     1.566
     ],
     [
-     "monsieur.",
-     1.646,
-     1.887
+     "toi.",
+     1.586,
+     1.666
+    ],
+    [
+     "Ah",
+     1.746,
+     1.787
+    ],
+    [
+     "mais",
+     1.807,
+     1.907
+    ],
+    [
+     "je",
+     1.947,
+     2.027
+    ],
+    [
+     "m'en",
+     2.088,
+     2.168
+    ],
+    [
+     "tamponne",
+     2.349,
+     2.991
+    ],
+    [
+     "la",
+     3.091,
+     3.111
+    ],
+    [
+     "carlingue",
+     3.073,
+     3.455
+    ],
+    [
+     "qui",
+     3.495,
+     3.555
     ]
    ],
-   "_cible": "autre"
+   "_cible": "autre",
+   "_geste": "explique"
   },
   {
    "p": "presentateur",
-   "t": "Encore une fois, au risque de me répéter, c'est parce qu'on est dimanche.",
-   "_deb": 50.213,
-   "_fin": 52.927,
-   "d": "[annoyed] Encore une fois, au risque de me répéter, c'est parce qu'on est dimanche.",
-   "_certitude": 55,
+   "t": "Imite l'accent français. Ah vas-y, tu me saoules avec tes questions, je te dis juste que imiter les accents ça fait raciste.",
+   "_deb": 37.954,
+   "_fin": 41.508,
+   "d": "[annoyed] imite l'accent français. Ah vas-y, tu me saoules avec tes questions, je te dis juste que imiter les accents ça fait raciste.",
+   "_hauteur_ok": true,
+   "_certitude": 65,
    "_mots": [
     [
-     "Encore",
+     "imite",
      0.0,
      0.18
     ],
     [
-     "une",
-     0.18,
-     0.26
-    ],
-    [
-     "fois,",
-     0.3,
+     "l'accent",
+     0.2,
      0.421
     ],
     [
-     "au",
-     0.782,
-     0.842
+     "français.",
+     0.461,
+     0.743
     ],
     [
-     "risque",
-     0.882,
-     1.063
+     "Ah",
+     0.743,
+     0.783
     ],
     [
-     "de",
-     1.123,
-     1.163
+     "vas-y,",
+     0.783,
+     0.943
+    ],
+    [
+     "tu",
+     0.964,
+     1.084
     ],
     [
      "me",
-     1.183,
-     1.244
+     1.104,
+     1.144
     ],
     [
-     "répéter,",
-     1.324,
-     1.645
+     "saoules",
+     1.144,
+     1.305
     ],
     [
-     "c'est",
-     1.946,
-     2.069
+     "avec",
+     1.305,
+     1.405
     ],
     [
-     "parce",
-     2.069,
-     2.21
+     "tes",
+     1.405,
+     1.466
     ],
     [
-     "qu'on",
-     2.23,
-     2.371
+     "questions,",
+     1.486,
+     1.727
     ],
     [
-     "est",
-     2.371,
-     2.432
+     "je",
+     1.727,
+     1.767
     ],
     [
-     "dimanche.",
-     2.452,
-     2.714
+     "te",
+     1.767,
+     1.827
+    ],
+    [
+     "dis",
+     1.867,
+     1.968
+    ],
+    [
+     "juste",
+     2.008,
+     2.128
+    ],
+    [
+     "que",
+     2.128,
+     2.229
+    ],
+    [
+     "imiter",
+     2.349,
+     2.61
+    ],
+    [
+     "les",
+     2.65,
+     2.711
+    ],
+    [
+     "accents",
+     2.771,
+     3.012
+    ],
+    [
+     "ça",
+     3.032,
+     3.092
+    ],
+    [
+     "fait",
+     3.132,
+     3.233
+    ],
+    [
+     "raciste.",
+     3.253,
+     3.554
     ]
    ],
-   "_cible": "autre"
+   "_cible": "autre",
+   "_geste": "poing"
   },
   {
    "p": "presentateur",
-   "t": "On est d'accord Hier, je n'ai rien dit. Vendredi j'ai rien dit.",
-   "_deb": 53.048,
-   "_fin": 55.636,
-   "d": "[annoyed] On est d'accord Hier, je n'ai rien dit. Vendredi j'ai rien dit.",
-   "_certitude": 55,
+   "t": "C'est dingue quand même, y'a plein de choses comme ça que je comprends pas.",
+   "_deb": 41.548,
+   "_fin": 43.661,
+   "d": "[confused] C'est dingue quand même, y'a plein de choses comme ça que je comprends pas.",
+   "_certitude": 30,
+   "_image_ok": true,
    "_mots": [
     [
-     "On",
+     "C'est",
+     0.0,
+     0.402
+    ],
+    [
+     "dingue",
+     0.404,
+     0.545
+    ],
+    [
+     "quand",
+     0.565,
+     0.686
+    ],
+    [
+     "même,",
+     0.686,
+     0.806
+    ],
+    [
+     "y'a",
+     0.826,
+     0.907
+    ],
+    [
+     "plein",
+     0.927,
+     1.048
+    ],
+    [
+     "de",
+     1.088,
+     1.128
+    ],
+    [
+     "choses",
+     1.148,
+     1.309
+    ],
+    [
+     "comme",
+     1.309,
+     1.449
+    ],
+    [
+     "ça",
+     1.47,
+     1.53
+    ],
+    [
+     "que",
+     1.55,
+     1.671
+    ],
+    [
+     "je",
+     1.691,
+     1.731
+    ],
+    [
+     "comprends",
+     1.751,
+     2.012
+    ],
+    [
+     "pas.",
+     2.032,
+     2.113
+    ]
+   ],
+   "_prudent": true
+  },
+  {
+   "p": "presentateur",
+   "t": "C'est comme si on voulait",
+   "_deb": 43.721,
+   "_fin": 44.284,
+   "d": "[neutral] C'est comme si on voulait",
+   "_hauteur_ok": true,
+   "_certitude": 75,
+   "_mots": [
+    [
+     "C'est",
+     0.0,
+     0.1
+    ],
+    [
+     "comme",
+     0.1,
+     0.221
+    ],
+    [
+     "si",
+     0.221,
+     0.281
+    ],
+    [
+     "on",
+     0.281,
+     0.321
+    ],
+    [
+     "voulait",
+     0.362,
+     0.563
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "invite",
+   "t": "Alimenter un peu plus la merde alors qu'il n'y a aucune raison.",
+   "_deb": 44.284,
+   "_fin": 46.054,
+   "d": "[annoyed] alimenter un peu plus la merde alors qu'il n'y a aucune raison.",
+   "_hauteur_ok": true,
+   "_certitude": 45,
+   "_mots": [
+    [
+     "alimenter",
+     0.0,
+     0.341
+    ],
+    [
+     "un",
+     0.381,
+     0.422
+    ],
+    [
+     "peu",
+     0.442,
+     0.522
+    ],
+    [
+     "plus",
+     0.562,
+     0.683
+    ],
+    [
+     "la",
+     0.743,
+     0.803
+    ],
+    [
+     "merde",
+     0.844,
+     1.004
+    ],
+    [
+     "alors",
+     1.004,
+     1.127
+    ],
+    [
+     "qu'il",
+     1.127,
+     1.228
+    ],
+    [
+     "n'y",
+     1.228,
+     1.268
+    ],
+    [
+     "a",
+     1.268,
+     1.288
+    ],
+    [
+     "aucune",
+     1.368,
+     1.569
+    ],
+    [
+     "raison.",
+     1.609,
+     1.77
+    ]
+   ],
+   "_prudent": true
+  },
+  {
+   "p": "presentateur",
+   "t": "Un truc comme ça, vas-y donne un autre exemple. Ok, est-ce que dire d'une personne noire qu'elle est noire, c'est raciste Wow wow wow wow wow, non non",
+   "_deb": 46.114,
+   "_fin": 51.398,
+   "d": "[confused] Un truc comme ça, vas-y donne un autre exemple. Ok, est-ce que dire d'une personne noire qu'elle est noire, c'est raciste Wow wow wow wow wow, non non",
+   "_certitude": 65,
+   "_mots": [
+    [
+     "Un",
      0.0,
      0.04
     ],
     [
-     "est",
+     "truc",
      0.06,
      0.181
     ],
     [
-     "d'accord",
-     0.181,
-     0.444
+     "comme",
+     0.241,
+     0.382
     ],
     [
-     "Hier,",
-     0.625,
-     0.786
+     "ça,",
+     0.422,
+     0.482
     ],
     [
-     "je",
-     0.827,
-     0.867
+     "vas-y",
+     0.783,
+     0.924
     ],
     [
-     "n'ai",
-     0.867,
-     0.948
+     "donne",
+     1.004,
+     1.125
     ],
     [
-     "rien",
-     0.968,
-     1.109
+     "un",
+     1.145,
+     1.185
     ],
     [
-     "dit.",
-     1.149,
-     1.25
+     "autre",
+     1.205,
+     1.325
     ],
     [
-     "Vendredi",
-     1.796,
-     2.121
+     "exemple.",
+     1.366,
+     1.566
     ],
     [
-     "j'ai",
-     2.141,
-     2.263
+     "Ok,",
+     1.566,
+     1.667
     ],
     [
-     "rien",
-     2.284,
-     2.426
-    ],
-    [
-     "dit.",
-     2.446,
-     2.588
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "presentateur",
-   "t": "Je pense que personne n'a rien dit alors que toute la rue est au courant",
-   "_deb": 56.642,
-   "_fin": 59.118,
-   "d": "[annoyed] Je pense que personne n'a rien dit alors que toute la rue est au courant",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Je",
-     0.0,
-     0.06
-    ],
-    [
-     "pense",
-     0.101,
-     0.242
+     "est-ce",
+     1.847,
+     1.968
     ],
     [
      "que",
-     0.302,
-     0.362
+     1.988,
+     2.068
+    ],
+    [
+     "dire",
+     2.088,
+     2.249
+    ],
+    [
+     "d'une",
+     2.249,
+     2.37
     ],
     [
      "personne",
-     0.443,
-     0.725
+     2.41,
+     2.691
     ],
     [
-     "n'a",
-     0.745,
-     0.846
+     "noire",
+     2.731,
+     2.972
     ],
     [
-     "rien",
-     0.846,
-     1.007
-    ],
-    [
-     "dit",
-     1.047,
-     1.127
-    ],
-    [
-     "alors",
-     1.168,
-     1.329
-    ],
-    [
-     "que",
-     1.349,
-     1.429
-    ],
-    [
-     "toute",
-     1.49,
-     1.651
-    ],
-    [
-     "la",
-     1.691,
-     1.752
-    ],
-    [
-     "rue",
-     1.812,
-     1.953
+     "qu'elle",
+     3.012,
+     3.193
     ],
     [
      "est",
-     1.973,
-     2.074
+     3.213,
+     3.273
     ],
     [
-     "au",
-     2.134,
-     2.174
+     "noire,",
+     3.273,
+     3.534
     ],
     [
-     "courant",
-     2.215,
-     2.476
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "envoyee",
-   "t": "Hier, comment ça hier. Non non.",
-   "_deb": 59.802,
-   "_fin": 61.538,
-   "d": "[shocked] Hier, comment ça hier. Non non.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Hier,",
-     0.0,
-     0.283
+     "c'est",
+     3.594,
+     3.717
     ],
     [
-     "comment",
-     0.484,
-     0.706
+     "raciste",
+     3.717,
+     3.858
     ],
     [
-     "ça",
-     0.747,
-     0.807
+     "Wow",
+     3.878,
+     4.039
     ],
     [
-     "hier.",
-     0.888,
-     1.15
+     "wow",
+     4.099,
+     4.26
     ],
     [
-     "Non",
-     1.453,
-     1.574
+     "wow",
+     4.32,
+     4.481
     ],
     [
-     "non.",
-     1.614,
-     1.736
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "envoyee",
-   "t": "Ah bah...",
-   "_deb": 62.481,
-   "_fin": 62.721,
-   "d": "[neutral] Ah bah...",
-   "_voix_corrigee": true,
-   "_role_scinde": "invite",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Ah",
-     0.0,
-     0.06
+     "wow",
+     4.541,
+     4.702
     ],
     [
-     "bah...",
-     0.14,
-     0.24
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "envoyee",
-   "t": "Mais c'était pas moi.",
-   "_deb": 64.39,
-   "_fin": 65.727,
-   "d": "[shocked] Mais c'était pas moi.",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Mais",
-     0.0,
-     0.74
+     "wow,",
+     4.762,
+     5.023
     ],
     [
-     "c'était",
-     0.836,
-     1.076
+     "non",
+     5.104,
+     5.184
     ],
     [
-     "pas",
-     1.116,
-     1.196
-    ],
-    [
-     "moi.",
-     1.236,
-     1.337
+     "non",
+     5.204,
+     5.284
     ]
    ],
    "_cible": "autre",
-   "_geste": "pointe_d"
+   "_geste": "stop"
   },
   {
    "p": "presentateur",
-   "t": "Mais c'était vous.",
-   "_deb": 65.887,
-   "_fin": 67.269,
-   "d": "[colere] Mais c'était vous.",
-   "_certitude": 55,
+   "t": "Non non là, tu dépasses les limites.",
+   "_deb": 51.419,
+   "_fin": 52.544,
+   "d": "[panique] non non là, tu dépasses les limites.",
+   "_hauteur_ok": true,
+   "_certitude": 95,
    "_mots": [
     [
-     "Mais",
+     "non",
      0.0,
-     0.882
+     0.201
     ],
     [
-     "c'était",
-     0.942,
-     1.182
+     "non",
+     0.221,
+     0.301
     ],
     [
-     "vous.",
-     1.362,
-     1.382
-    ]
-   ],
-   "_cible": "autre"
-  },
-  {
-   "p": "envoyee",
-   "t": "Mais c'était pas moi Tom t'étais pas censé être chez ta mère hier toi",
-   "_deb": 66.69,
-   "_fin": 72.499,
-   "d": "[panique] Mais c'était pas moi Tom t'étais pas censé être chez ta mère hier toi",
-   "chute": true,
-   "_voix_corrigee": true,
-   "_role_scinde": "invite",
-   "_certitude": 55,
-   "_mots": [
-    [
-     "Mais",
-     0.0,
-     1.18
+     "là,",
+     0.321,
+     0.381
     ],
     [
-     "c'était",
-     1.882,
-     2.102
+     "tu",
+     0.462,
+     0.522
     ],
     [
-     "pas",
-     2.142,
-     2.223
+     "dépasses",
+     0.602,
+     0.904
     ],
     [
-     "moi",
-     2.263,
-     2.62
+     "les",
+     0.924,
+     0.984
     ],
     [
-     "Tom",
-     2.62,
-     4.28
-    ],
-    [
-     "t'étais",
-     4.367,
-     4.567
-    ],
-    [
-     "pas",
-     4.607,
-     4.707
-    ],
-    [
-     "censé",
-     4.747,
-     4.948
-    ],
-    [
-     "être",
-     5.008,
-     5.088
-    ],
-    [
-     "chez",
-     5.108,
-     5.188
-    ],
-    [
-     "ta",
-     5.228,
-     5.288
-    ],
-    [
-     "mère",
-     5.348,
-     5.489
-    ],
-    [
-     "hier",
-     5.509,
-     5.669
-    ],
-    [
-     "toi",
-     5.729,
-     5.809
+     "limites.",
+     0.984,
+     1.125
     ]
    ],
    "_cible": "autre",
-   "_geste": "pointe_d"
+   "_geste": "poing"
+  },
+  {
+   "p": "invite",
+   "t": "Mais qu'est-ce qu'il y a. Y'a rien de mal de dire d'un noir qu'il est noir Ou d'un blanc qu'il est blanc, ou d'un asiate qu'il est asiate",
+   "_deb": 52.544,
+   "_fin": 56.584,
+   "d": "[annoyed] Mais qu'est-ce qu'il y a. Y'a rien de mal de dire d'un noir qu'il est noir Ou d'un blanc qu'il est blanc, ou d'un asiat qu'il est asiat",
+   "_hauteur_ok": true,
+   "_certitude": 65,
+   "_mots": [
+    [
+     "Mais",
+     0.0,
+     0.1
+    ],
+    [
+     "qu'est-ce",
+     0.12,
+     0.281
+    ],
+    [
+     "qu'il",
+     0.281,
+     0.382
+    ],
+    [
+     "y",
+     0.422,
+     0.442
+    ],
+    [
+     "a.",
+     0.462,
+     0.482
+    ],
+    [
+     "Y'a",
+     0.603,
+     0.663
+    ],
+    [
+     "rien",
+     0.683,
+     0.804
+    ],
+    [
+     "de",
+     0.804,
+     0.844
+    ],
+    [
+     "mal",
+     0.864,
+     0.964
+    ],
+    [
+     "de",
+     1.125,
+     1.145
+    ],
+    [
+     "dire",
+     1.107,
+     1.248
+    ],
+    [
+     "d'un",
+     1.268,
+     1.368
+    ],
+    [
+     "noir",
+     1.429,
+     1.609
+    ],
+    [
+     "qu'il",
+     1.67,
+     1.79
+    ],
+    [
+     "est",
+     1.83,
+     1.911
+    ],
+    [
+     "noir",
+     1.931,
+     2.092
+    ],
+    [
+     "Ou",
+     2.172,
+     2.212
+    ],
+    [
+     "d'un",
+     2.252,
+     2.353
+    ],
+    [
+     "blanc",
+     2.413,
+     2.554
+    ],
+    [
+     "qu'il",
+     2.594,
+     2.734
+    ],
+    [
+     "est",
+     2.774,
+     2.835
+    ],
+    [
+     "blanc,",
+     2.855,
+     2.995
+    ],
+    [
+     "ou",
+     3.036,
+     3.076
+    ],
+    [
+     "d'un",
+     3.096,
+     3.196
+    ],
+    [
+     "asiat",
+     3.257,
+     3.498
+    ],
+    [
+     "qu'il",
+     3.538,
+     3.658
+    ],
+    [
+     "est",
+     3.658,
+     3.739
+    ],
+    [
+     "asiat",
+     3.779,
+     4.04
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "invite",
+   "t": "Merde, pourquoi on se prend la tête. C'est juste des fesses et tout.",
+   "_deb": 56.664,
+   "_fin": 58.676,
+   "d": "[annoyed] Merde, pourquoi on se prend la tête. C'est juste des fesses et tout.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Merde,",
+     0.0,
+     0.281
+    ],
+    [
+     "pourquoi",
+     0.362,
+     0.543
+    ],
+    [
+     "on",
+     0.543,
+     0.583
+    ],
+    [
+     "se",
+     0.583,
+     0.623
+    ],
+    [
+     "prend",
+     0.643,
+     0.764
+    ],
+    [
+     "la",
+     0.784,
+     0.844
+    ],
+    [
+     "tête.",
+     0.904,
+     1.105
+    ],
+    [
+     "C'est",
+     1.168,
+     1.268
+    ],
+    [
+     "juste",
+     1.288,
+     1.449
+    ],
+    [
+     "des",
+     1.489,
+     1.59
+    ],
+    [
+     "fesses",
+     1.65,
+     1.851
+    ],
+    [
+     "et",
+     1.851,
+     1.891
+    ],
+    [
+     "tout.",
+     1.911,
+     2.012
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "haussement"
+  },
+  {
+   "p": "invite",
+   "t": "Mais pourquoi t'as pas cité les arabes. Les arabes c'est pareil, il y a d'un rebeu qui le rebeu, ça n'est rien de raciste, une fois encore c'est",
+   "_deb": 58.676,
+   "_fin": 62.958,
+   "d": "[annoyed] Mais pourquoi t'as pas cité les arabes. Les arabes c'est pareil, il y a d'un rebeu qui le rebeu, ça n'est rien de raciste, une fois encore c'est",
+   "_hauteur_ok": true,
+   "_certitude": 75,
+   "_mots": [
+    [
+     "Mais",
+     0.0,
+     0.1
+    ],
+    [
+     "pourquoi",
+     0.12,
+     0.301
+    ],
+    [
+     "t'as",
+     0.341,
+     0.421
+    ],
+    [
+     "pas",
+     0.442,
+     0.522
+    ],
+    [
+     "cité",
+     0.542,
+     0.703
+    ],
+    [
+     "les",
+     0.783,
+     0.864
+    ],
+    [
+     "arabes.",
+     0.924,
+     1.125
+    ],
+    [
+     "Les",
+     1.145,
+     1.265
+    ],
+    [
+     "arabes",
+     1.326,
+     1.507
+    ],
+    [
+     "c'est",
+     1.547,
+     1.647
+    ],
+    [
+     "pareil,",
+     1.667,
+     1.888
+    ],
+    [
+     "il",
+     1.928,
+     1.969
+    ],
+    [
+     "y",
+     1.969,
+     1.989
+    ],
+    [
+     "a",
+     1.989,
+     2.009
+    ],
+    [
+     "d'un",
+     2.089,
+     2.17
+    ],
+    [
+     "rebeu",
+     2.21,
+     2.431
+    ],
+    [
+     "qui",
+     2.431,
+     2.511
+    ],
+    [
+     "le",
+     2.551,
+     2.612
+    ],
+    [
+     "rebeu,",
+     2.652,
+     2.672
+    ],
+    [
+     "ça",
+     2.614,
+     2.694
+    ],
+    [
+     "n'est",
+     2.735,
+     2.996
+    ],
+    [
+     "rien",
+     3.056,
+     3.177
+    ],
+    [
+     "de",
+     3.197,
+     3.237
+    ],
+    [
+     "raciste,",
+     3.297,
+     3.679
+    ],
+    [
+     "une",
+     3.679,
+     3.78
+    ],
+    [
+     "fois",
+     3.8,
+     3.9
+    ],
+    [
+     "encore",
+     3.94,
+     4.121
+    ],
+    [
+     "c'est",
+     4.162,
+     4.282
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "invite",
+   "t": "juste un fait.",
+   "_deb": 62.998,
+   "_fin": 63.601,
+   "d": "[neutral] juste un fait.",
+   "_hauteur_ok": true,
+   "_certitude": 95,
+   "_mots": [
+    [
+     "juste",
+     0.0,
+     0.181
+    ],
+    [
+     "un",
+     0.282,
+     0.342
+    ],
+    [
+     "fait.",
+     0.483,
+     0.603
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "explique"
+  },
+  {
+   "p": "presentateur",
+   "t": "Bon bah écoute, je sais pas, il y a des codes et il faut les respecter, voilà.",
+   "_deb": 63.641,
+   "_fin": 66.016,
+   "d": "[neutral] Bon bah écoute, je sais pas, il y a des codes et il faut les respecter, voilà.",
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Bon",
+     0.0,
+     0.061
+    ],
+    [
+     "bah",
+     0.061,
+     0.121
+    ],
+    [
+     "écoute,",
+     0.121,
+     0.302
+    ],
+    [
+     "je",
+     0.402,
+     0.463
+    ],
+    [
+     "sais",
+     0.523,
+     0.623
+    ],
+    [
+     "pas,",
+     0.644,
+     0.824
+    ],
+    [
+     "il",
+     0.885,
+     0.925
+    ],
+    [
+     "y",
+     0.925,
+     0.945
+    ],
+    [
+     "a",
+     0.985,
+     1.005
+    ],
+    [
+     "des",
+     1.066,
+     1.126
+    ],
+    [
+     "codes",
+     1.166,
+     1.407
+    ],
+    [
+     "et",
+     1.407,
+     1.468
+    ],
+    [
+     "il",
+     1.488,
+     1.508
+    ],
+    [
+     "faut",
+     1.47,
+     1.551
+    ],
+    [
+     "les",
+     1.551,
+     1.651
+    ],
+    [
+     "respecter,",
+     1.691,
+     2.073
+    ],
+    [
+     "voilà.",
+     2.234,
+     2.375
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "facepalm"
+  },
+  {
+   "p": "invite",
+   "t": "Non mais j'en ai marre, il y a plein de choses comme ça que je comprends pas et j'ai l'impression que personne n'a la réponse.",
+   "_deb": 66.016,
+   "_fin": 69.137,
+   "d": "[annoyed] Non mais j'en ai marre, il y a plein de choses comme ça que je comprends pas et j'ai l'impression que personne n'a la réponse.",
+   "_hauteur_ok": true,
+   "_certitude": 45,
+   "_mots": [
+    [
+     "Non",
+     0.0,
+     0.08
+    ],
+    [
+     "mais",
+     0.101,
+     0.181
+    ],
+    [
+     "j'en",
+     0.201,
+     0.322
+    ],
+    [
+     "ai",
+     0.342,
+     0.382
+    ],
+    [
+     "marre,",
+     0.463,
+     0.603
+    ],
+    [
+     "il",
+     0.603,
+     0.684
+    ],
+    [
+     "y",
+     0.684,
+     0.704
+    ],
+    [
+     "a",
+     0.704,
+     0.724
+    ],
+    [
+     "plein",
+     0.724,
+     0.845
+    ],
+    [
+     "de",
+     0.845,
+     0.905
+    ],
+    [
+     "choses",
+     0.905,
+     1.066
+    ],
+    [
+     "comme",
+     1.066,
+     1.186
+    ],
+    [
+     "ça",
+     1.207,
+     1.247
+    ],
+    [
+     "que",
+     1.287,
+     1.388
+    ],
+    [
+     "je",
+     1.408,
+     1.448
+    ],
+    [
+     "comprends",
+     1.468,
+     1.689
+    ],
+    [
+     "pas",
+     1.709,
+     1.79
+    ],
+    [
+     "et",
+     1.83,
+     1.87
+    ],
+    [
+     "j'ai",
+     1.89,
+     1.971
+    ],
+    [
+     "l'impression",
+     1.971,
+     2.514
+    ],
+    [
+     "que",
+     2.514,
+     2.534
+    ],
+    [
+     "personne",
+     2.376,
+     2.658
+    ],
+    [
+     "n'a",
+     2.658,
+     2.718
+    ],
+    [
+     "la",
+     2.738,
+     2.799
+    ],
+    [
+     "réponse.",
+     2.839,
+     3.121
+    ]
+   ],
+   "_prudent": true
+  },
+  {
+   "p": "invite",
+   "t": "Mais parce que c'est le cas et personne n'a la réponse.",
+   "_deb": 69.137,
+   "_fin": 70.989,
+   "d": "[neutral] Mais parce que c'est le cas et personne n'a la réponse.",
+   "chute": true,
+   "_hauteur_ok": true,
+   "_certitude": 100,
+   "_mots": [
+    [
+     "Mais",
+     0.0,
+     0.101
+    ],
+    [
+     "parce",
+     0.181,
+     0.362
+    ],
+    [
+     "que",
+     0.403,
+     0.483
+    ],
+    [
+     "c'est",
+     0.524,
+     0.644
+    ],
+    [
+     "le",
+     0.664,
+     0.725
+    ],
+    [
+     "cas",
+     0.745,
+     0.886
+    ],
+    [
+     "et",
+     0.926,
+     1.007
+    ],
+    [
+     "personne",
+     1.047,
+     1.329
+    ],
+    [
+     "n'a",
+     1.349,
+     1.389
+    ],
+    [
+     "la",
+     1.409,
+     1.49
+    ],
+    [
+     "réponse.",
+     1.53,
+     1.852
+    ]
+   ],
+   "_cible": "autre",
+   "_geste": "poing"
   }
  ],
  "bandeau": [],
  "gag": null,
- "legende": "Quand ton voisin vient se plaindre du bruit... mais que la situation dérape.",
+ "legende": "Imiter les accents, raciste ou pas ? Le grand débat continue ! 🤷‍♂️",
  "hashtags": [
   "petitsdramas",
-  "voisin",
-  "bruit",
-  "immeuble",
   "humour",
-  "sketch"
+  "debat",
+  "societecivile",
+  "skit"
  ],
  "sources": [
-  "https://www.tiktok.com/@yan_animation0/video/7633006437387619606"
+  "https://www.tiktok.com/@same_same53/video/7717282495707876641"
  ],
  "decoupage": [
   {
@@ -1535,136 +2539,84 @@
     20,
     21,
     22,
-    23
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
    ],
    "lieu": "",
    "son": "",
    "duree": 0.0,
-   "decor": "small apartment building hallway with beige walls and closed doors with door handle, hallway ceiling light",
-   "titre": "Le voisin râleur"
+   "decor": "small modest minimalist white room with plain background for simple video",
+   "titre": "Le Débat sur les Accents"
   }
  ],
- "commentaire": "Team voisin du dessus ou team voisin du dessous ? 🏢",
+ "commentaire": "Team débat ou team premier degré ? 🤷‍♂️",
  "studio": {
-  "ambiances": [],
-  "cadence": "normal",
-  "plans": [
-   {
-    "plan": "moyen",
-    "replique": 0,
-    "mouvement": "fixe"
-   },
-   {
-    "replique": 1,
-    "plan": "moyen",
-    "mouvement": "fixe"
-   },
-   {
-    "mouvement": "fixe",
-    "plan": "moyen",
-    "replique": 6
-   },
-   {
-    "mouvement": "fixe",
-    "replique": 8,
-    "plan": "moyen"
-   },
-   {
-    "mouvement": "fixe",
-    "replique": 19,
-    "plan": "moyen"
-   },
-   {
-    "plan": "moyen",
-    "mouvement": "fixe",
-    "replique": 22
-   },
-   {
-    "mouvement": "fixe",
-    "plan": "moyen",
-    "replique": 23
-   }
-  ],
   "personnages": {
    "presentateur": {
-    "genre": "h",
     "age": 25,
+    "barbe": "moustache",
+    "corps": 0.5,
+    "espece": "humain",
+    "genre": "h",
     "taille": 1.0,
-    "corpulence": 0.32,
-    "cheveux": "afro",
-    "barbe": "aucune",
-    "genre_vu": "h"
+    "corpulence": 0.12
    },
    "invite": {
-    "genre": "h",
-    "age": 27,
-    "taille": 1.0,
-    "corpulence": 0.32,
-    "cheveux": "chauve",
-    "barbe": "aucune",
-    "genre_vu": "h"
-   },
-   "envoyee": {
-    "genre": "f",
     "age": 25,
-    "taille": 1.0,
-    "corpulence": 0.32,
-    "cheveux": "tresses",
     "barbe": "aucune",
-    "genre_vu": "f"
+    "corps": 0.5,
+    "espece": "humain",
+    "genre": "h",
+    "taille": 1.0,
+    "corpulence": 0.12,
+    "cheveux": "court"
    }
   },
-  "moment": "soir",
-  "gags": [],
+  "moment": "jour",
+  "gags": [
+   "Affiche 'Keep Calm and Don't Imitate'"
+  ],
+  "ambiances": [],
+  "lieux": [
+   "salon"
+  ],
   "costumes": {
    "presentateur": {
-    "haut": "capuche",
-    "c_haut": "gris",
-    "motif": "uni",
     "bas": "pantalon",
+    "c_haut": "violet",
     "chaussures": "baskets",
+    "chapeau": "bob",
+    "cheveux": "tresses",
+    "c_chapeau": "noir",
     "details": [],
-    "cheveux": "court",
-    "c_cheveux": "noir"
+    "haut": "capuche",
+    "motif": "uni"
    },
    "invite": {
-    "haut": "debardeur",
-    "c_haut": "rouge",
-    "motif": "uni",
-    "bas": "short",
+    "bas": "pantalon",
+    "c_haut": "marron",
     "chaussures": "baskets",
-    "details": [],
-    "cheveux": "degarni",
-    "c_cheveux": "marron"
-   },
-   "envoyee": {
-    "haut": "robe",
-    "c_haut": "rose",
-    "motif": "uni",
-    "bas": "jupe",
-    "chaussures": "ballerines",
-    "details": [],
+    "chapeau": "aucune",
     "cheveux": "tresses",
-    "c_cheveux": "noir"
+    "c_cheveux": "brun",
+    "details": [],
+    "haut": "pull",
+    "motif": "uni"
    }
   },
-  "lieux": [
-   "hall"
-  ],
-  "objets": [],
+  "cadence": "normal",
   "tenues_fiche": {
-   "envoyee": {
-    "tenue": "normale",
-    "haut": "robe",
-    "c_haut": "rose",
-    "c_cheveux": "noir",
-    "lunettes": false,
-    "etats": []
-   },
    "invite": {
     "tenue": "normale",
-    "haut": "debardeur",
-    "c_haut": "rouge",
+    "haut": "pull",
+    "c_haut": "violet",
     "c_cheveux": "noir",
     "lunettes": false,
     "etats": []
@@ -1672,7 +2624,7 @@
    "presentateur": {
     "tenue": "normale",
     "haut": "capuche",
-    "c_haut": "gris",
+    "c_haut": "marron",
     "c_cheveux": "noir",
     "lunettes": false,
     "etats": []
@@ -1681,431 +2633,582 @@
   "jeu": [
    {
     "replique": 0,
-    "emotion": "gene",
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique"
+   },
+   {
+    "replique": 1,
+    "emotion": "sceptique",
     "intensite": 1,
-    "geste": "croises"
+    "geste": "haussement"
    },
    {
     "replique": 2,
-    "emotion": "gene",
-    "intensite": 2,
+    "emotion": "neutre",
+    "intensite": 1,
     "geste": "explique"
    },
    {
     "replique": 3,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": ""
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "poing"
    },
    {
     "replique": 4,
-    "emotion": "gene",
+    "emotion": "reflechit",
+    "intensite": 1,
+    "geste": "menton"
+   },
+   {
+    "replique": 5,
+    "emotion": "colere",
+    "intensite": 1,
+    "geste": "mains_hanches"
+   },
+   {
+    "replique": 6,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique"
+   },
+   {
+    "replique": 7,
+    "emotion": "neutre",
     "intensite": 1,
     "geste": "explique"
    },
    {
-    "replique": 5,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": ""
-   },
-   {
-    "replique": 6,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": ""
-   },
-   {
-    "replique": 7,
-    "emotion": "choc",
-    "intensite": 2,
-    "geste": "mains_hanches"
-   },
-   {
     "replique": 8,
-    "emotion": "gene",
-    "intensite": 2,
-    "geste": "gratte_tete"
+    "emotion": "blase",
+    "intensite": 1,
+    "geste": "haussement"
    },
    {
     "replique": 9,
-    "emotion": "gene",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": ""
+    "geste": "explique"
    },
    {
     "replique": 10,
     "emotion": "gene",
     "intensite": 1,
-    "geste": ""
+    "geste": "gratte_tete"
    },
    {
     "replique": 11,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": ""
-   },
-   {
-    "replique": 12,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": ""
-   },
-   {
-    "replique": 13,
-    "emotion": "gene",
+    "emotion": "colere",
     "intensite": 2,
     "geste": "explique"
    },
    {
-    "replique": 14,
-    "emotion": "gene",
+    "replique": 12,
+    "emotion": "colere",
     "intensite": 1,
-    "geste": ""
+    "geste": "poing"
+   },
+   {
+    "replique": 13,
+    "emotion": "sceptique",
+    "intensite": 1,
+    "geste": "haussement"
+   },
+   {
+    "replique": 14,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique"
    },
    {
     "replique": 15,
-    "emotion": "gene",
+    "emotion": "colere",
     "intensite": 1,
-    "geste": ""
+    "geste": "stop"
    },
    {
     "replique": 16,
-    "emotion": "gene",
+    "emotion": "reflechit",
     "intensite": 1,
-    "geste": ""
+    "geste": "menton"
    },
    {
     "replique": 17,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": ""
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique"
    },
    {
     "replique": 18,
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": ""
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique"
    },
    {
     "replique": 19,
-    "emotion": "choc",
+    "emotion": "colere",
     "intensite": 2,
-    "geste": ""
+    "geste": "poing"
    },
    {
     "replique": 20,
-    "emotion": "gene",
+    "emotion": "blase",
     "intensite": 1,
-    "geste": ""
+    "geste": "haussement"
    },
    {
     "replique": 21,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "pointe_d"
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
    },
    {
     "replique": 22,
-    "emotion": "gene",
+    "emotion": "neutre",
     "intensite": 1,
-    "geste": ""
+    "geste": "explique"
    },
    {
     "replique": 23,
     "emotion": "colere",
     "intensite": 3,
-    "geste": "pointe_d"
+    "geste": "stop"
+   },
+   {
+    "replique": 24,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "poing"
+   },
+   {
+    "replique": 25,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 26,
+    "emotion": "blase",
+    "intensite": 1,
+    "geste": "haussement"
+   },
+   {
+    "replique": 27,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 28,
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique"
+   },
+   {
+    "replique": 29,
+    "emotion": "fatigue",
+    "intensite": 1,
+    "geste": "facepalm"
+   },
+   {
+    "replique": 30,
+    "emotion": "fatigue",
+    "intensite": 2,
+    "geste": "explique"
+   },
+   {
+    "replique": 31,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "poing"
    }
   ],
   "reactions": [
    {
-    "n": 2,
-    "qui": "envoyee",
-    "mot": "cris",
-    "reaction": "gene"
+    "n": 0,
+    "qui": "invite",
+    "mot": "raciste",
+    "reaction": "sceptique"
    },
    {
-    "n": 7,
-    "qui": "invite",
-    "mot": "honte",
-    "reaction": "gene"
+    "n": 3,
+    "qui": "presentateur",
+    "mot": "carrément",
+    "reaction": "yeux_au_ciel"
+   },
+   {
+    "n": 11,
+    "qui": "presentateur",
+    "mot": "pompier",
+    "reaction": "sceptique"
    },
    {
     "n": 23,
     "qui": "invite",
-    "mot": "mère",
+    "mot": "noire",
     "reaction": "choque"
+   },
+   {
+    "n": 29,
+    "qui": "invite",
+    "mot": "respecter",
+    "reaction": "sceptique"
    }
   ],
   "animations": [],
   "panneaux": [],
   "ecran_tel": "",
-  "lumiere_ambiance": "dim indoor warm hallway lighting",
+  "lumiere_ambiance": "bright flat studio lighting",
   "interieur": true,
   "decor_fiche": {
-   "lieu": "hall",
-   "lieu_precis": "small apartment building hallway with beige walls and closed doors",
-   "details": [
-    "closed apartment door",
-    "door handle",
-    "hallway ceiling light"
-   ],
+   "lieu": "salon",
+   "lieu_precis": "minimalist white room with plain background for simple video",
+   "details": [],
    "niveau": "modeste",
-   "ambiance": "gene",
+   "ambiance": "dispute",
    "occasion": "",
    "meteo": "",
-   "moment": "soir",
+   "moment": "jour",
    "interieur": true
   }
  },
  "doublage": {
-  "piste": "/tmp/tmpbt8dolre/p1797635571_7633006437387619606_v112901277_f0.wav",
-  "duree": 73.26,
-  "source": "https://www.tiktok.com/@yan_animation0/video/7633006437387619606",
-  "auteur": "yan_animation0",
-  "contexte": "Un jeune homme vient se plaindre du bruit insupportable de ses voisins du dessus, qui finissent par avouer maladroitement la vérité.",
-  "evenements": [
-   [
-    17.0,
-    19.0,
-    "laughter"
-   ],
-   [
-    19.0,
-    21.0,
-    "crying"
-   ],
-   [
-    20.0,
-    22.0,
-    "laughter"
-   ],
-   [
-    27.0,
-    29.0,
-    "laughter"
-   ]
-  ],
+  "piste": "/tmp/tmpg2kp7yyy/piste.wav",
+  "duree": 71.96,
+  "source": "https://www.tiktok.com/@same_same53/video/7717282495707876641",
+  "auteur": "same_same53",
+  "contexte": "Deux amis discutent dans un salon minimaliste pour savoir si imiter les accents est considéré comme du racisme.",
+  "evenements": [],
   "visuel": {
-   "gestes": [
-    [
-     0.5,
-     0.48,
-     1.0
-    ]
-   ],
-   "duree": 73.5,
-   "nb_plans": 24,
-   "duree_plan": 3.06,
-   "coupes": [
-    1.5,
-    3.0,
-    10.0,
-    11.5,
-    16.5,
-    18.0,
-    20.5,
-    27.5,
-    28.5,
-    31.0,
-    34.0,
-    35.5,
-    37.0,
-    41.0,
-    42.5,
-    50.5,
-    54.5,
-    56.0,
-    59.5,
-    64.5,
-    65.0,
-    66.0,
-    67.0
-   ],
+   "gestes": [],
+   "duree": 72.0,
+   "nb_plans": 1,
+   "duree_plan": 72.0,
+   "coupes": [],
    "plans": {
     "tres_serre": 0.0,
-    "serre": 0.605,
-    "moyen": 0.388,
-    "large": 0.007
+    "serre": 0.0,
+    "moyen": 0.007,
+    "large": 0.993
    },
    "camera": {
-    "fixe": 0.992,
+    "fixe": 1.0,
     "avance": 0.0,
-    "recul": 0.008,
+    "recul": 0.0,
     "travelling": 0.0,
     "epaule": 0.0
    },
-   "nb_personnes": 2,
-   "personnes": [
-    {
-     "place": "centre",
-     "presence": 0.701,
-     "habit": [
-      80,
-      77,
-      74
-     ],
-     "cheveux": [
-      5,
-      4,
-      3
-     ],
-     "sourire": 0.0,
-     "taille": 0.184,
-     "tete_penchee": 1.5,
-     "regard_cote": 0.0
-    },
-    {
-     "place": "droite",
-     "presence": 0.565,
-     "habit": [
-      180,
-      123,
-      80
-     ],
-     "cheveux": [
-      165,
-      110,
-      69
-     ],
-     "sourire": 0.0,
-     "taille": 0.156,
-     "tete_penchee": 1.8,
-     "regard_cote": 0.0
-    },
-    {
-     "place": "gauche",
-     "presence": 0.293,
-     "habit": [
-      136,
-      37,
-      64
-     ],
-     "cheveux": [
-      30,
-      18,
-      17
-     ],
-     "sourire": 0.0,
-     "taille": 0.141,
-     "tete_penchee": 0.7,
-     "regard_cote": 0.0
-    }
-   ],
+   "nb_personnes": 1,
+   "personnes": [],
    "visages": true,
    "sourires": 0.0,
-   "energie": 0.053,
+   "energie": 0.129,
    "mur": [
-    171,
-    143,
-    121
+    0,
+    0,
+    0
    ],
    "palette": [
     [
-     176,
-     145,
-     119,
-     0.328
+     0,
+     0,
+     0,
+     0.577
     ],
     [
-     77,
-     65,
-     61,
-     0.227
+     253,
+     253,
+     253,
+     0.39
     ],
     [
-     148,
-     107,
-     84,
-     0.204
+     113,
+     64,
+     120,
+     0.011
     ],
     [
-     144,
-     44,
-     67,
-     0.092
+     42,
+     40,
+     40,
+     0.011
     ],
     [
-     25,
-     14,
-     11,
-     0.083
+     173,
+     79,
+     10,
+     0.006
     ],
     [
-     231,
-     225,
-     221,
-     0.066
+     166,
+     166,
+     166,
+     0.004
     ]
    ],
    "lumiere": {
-    "luminosite": 135.9,
-    "chaleur": 44.3,
-    "saturation": 88.9
+    "luminosite": 102.3,
+    "chaleur": 1.1,
+    "saturation": 3.5
    },
-   "moment": "soir",
+   "moment": "jour",
    "postures": []
   },
   "audio": {
-   "duree": 73.3,
-   "nb_voix": 3,
+   "duree": 72.0,
+   "nb_voix": 2,
    "voix": [
     {
-     "hz": 117,
-     "genre": "h",
-     "part": 0.43
-    },
-    {
-     "hz": 131,
+     "hz": 162,
      "genre": "h",
      "part": 0.49
     },
     {
-     "hz": 212,
+     "hz": 232,
      "genre": "f",
-     "part": 0.08
+     "part": 0.51
     }
    ],
-   "debit": 4.24,
-   "blanc_moyen": 0.86,
-   "coupes": 2,
-   "dynamique_db": 24.6,
-   "cris": 0.005,
-   "musique": 1.63,
-   "impacts": 42,
-   "impacts_10s": 5.73,
-   "graves": 14,
-   "aigus": 28,
-   "sur_vanne": 14,
-   "evenements": {
-    "laughter": 3,
-    "crying": 1
-   },
+   "debit": 5.94,
+   "blanc_moyen": 0.06,
+   "coupes": 16,
+   "dynamique_db": 15.7,
+   "cris": 0.016,
+   "musique": 0.41,
+   "impacts": 88,
+   "impacts_10s": 12.23,
+   "graves": 22,
+   "aigus": 66,
+   "sur_vanne": 31,
+   "evenements": {},
    "emotions": {
-    "annoyed": 9,
-    "gene": 5,
-    "shocked": 4,
-    "neutral": 4,
-    "colere": 1,
+    "annoyed": 16,
+    "neutral": 7,
+    "confused": 5,
+    "sarcastic": 3,
     "panique": 1
    }
   },
-  "silences": [
+  "silences": [],
+  "video_origine": "/tmp/tmpg2kp7yyy/src.mp4",
+  "debut": 0.0,
+  "titre": "TikTok video #7717282495707876641",
+  "lieu_ia": "salon",
+  "meme_interprete": false,
+  "legende_ecran": "Vous trouves ca raciste d'imiter les accents ?",
+  "accroche_originale": "Vous trouves ca raciste d'imiter les accents ?",
+  "musique": 0.085,
+  "date_source": "20261209",
+  "vues_source": 2782,
+  "ressemblance": 0.858,
+  "nb_vus": 2,
+  "vue": [
    [
-    9.425,
-    11.335
+    0.02,
+    1.26,
+    0,
+    1.0
+   ],
+   [
+    1.3,
+    2.37,
+    1,
+    0.35
+   ],
+   [
+    2.42,
+    2.58,
+    0,
+    1.0
+   ],
+   [
+    2.62,
+    3.71,
+    1,
+    0.35
+   ],
+   [
+    3.77,
+    6.8,
+    0,
+    1.0
+   ],
+   [
+    6.8,
+    7.68,
+    0,
+    1.0
+   ],
+   [
+    7.68,
+    8.16,
+    1,
+    0.35
+   ],
+   [
+    8.21,
+    9.17,
+    0,
+    1.0
+   ],
+   [
+    9.19,
+    12.02,
+    0,
+    1.0
+   ],
+   [
+    12.04,
+    13.81,
+    0,
+    1.0
+   ],
+   [
+    13.81,
+    14.87,
+    1,
+    0.35
+   ],
+   [
+    14.87,
+    17.84,
+    0,
+    1.0
+   ],
+   [
+    17.88,
+    19.03,
+    0,
+    1.0
+   ],
+   [
+    19.05,
+    19.47,
+    1,
+    0.35
+   ],
+   [
+    19.61,
+    24.39,
+    0,
+    1.0
+   ],
+   [
+    24.39,
+    26.84,
+    1,
+    0.35
+   ],
+   [
+    26.84,
+    29.36,
+    0,
+    1.0
+   ],
+   [
+    29.44,
+    30.82,
+    1,
+    0.35
+   ],
+   [
+    30.86,
+    34.32,
+    0,
+    1.0
+   ],
+   [
+    34.32,
+    35.98,
+    0,
+    1.0
+   ],
+   [
+    36.06,
+    38.7,
+    1,
+    0.35
+   ],
+   [
+    38.7,
+    41.51,
+    1,
+    0.35
+   ],
+   [
+    41.55,
+    43.66,
+    0,
+    1.0
+   ],
+   [
+    43.72,
+    46.05,
+    0,
+    1.0
+   ],
+   [
+    46.11,
+    47.68,
+    1,
+    0.35
+   ],
+   [
+    47.68,
+    52.54,
+    0,
+    1.0
+   ],
+   [
+    52.54,
+    53.03,
+    1,
+    1.0
+   ],
+   [
+    53.15,
+    57.77,
+    0,
+    1.0
+   ],
+   [
+    57.83,
+    58.68,
+    1,
+    0.35
+   ],
+   [
+    58.68,
+    59.8,
+    0,
+    1.0
+   ],
+   [
+    59.82,
+    63.6,
+    1,
+    0.35
+   ],
+   [
+    63.64,
+    66.02,
+    0,
+    1.0
+   ],
+   [
+    66.02,
+    69.14,
+    0,
+    1.0
+   ],
+   [
+    69.14,
+    70.99,
+    1,
+    0.35
    ]
   ],
-  "video_origine": "/tmp/tmpbt8dolre/p1797635571_7633006437387619606_v112901277_f1.mp4",
-  "debut": 0.816,
-  "titre": "Titre : problème d'insonorisation #animation #fyp #humour #drole_vide...",
-  "lieu_ia": "hall",
-  "meme_interprete": false,
-  "musique": 0.125,
-  "date_source": "20260426",
-  "vues_source": 125800,
-  "nb_vus": 3,
   "format": "dialogue"
  },
  "fiche": {
@@ -2138,3905 +3241,2382 @@
      20,
      21,
      22,
-     23
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
     ],
     "lieu": "",
     "son": "",
     "duree": 0.0,
-    "decor": "small apartment building hallway with beige walls and closed doors with door handle, hallway ceiling light",
-    "titre": "Le voisin râleur"
+    "decor": "small modest minimalist white room with plain background for simple video",
+    "titre": "Le Débat sur les Accents"
    }
   ]
  },
  "_monte": true,
- "_jeu_original": {
-  "expr": {
-   "presentateur": [
-    [
-     0.12,
-     0.08,
-     0.24,
-     0.01,
-     0.35,
-     0.0,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     -1.4,
-     0.29
-    ],
-    [
-     0.38,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.32,
-     0.0,
-     0.0,
-     0.0,
-     0.04,
-     0.24,
-     0.3
-    ],
-    [
-     0.62,
-     0.18,
-     0.93,
-     0.0,
-     0.0,
-     0.5,
-     0.01,
-     0.01,
-     0.0,
-     0.05,
-     0.1,
-     0.29
-    ],
-    [
-     0.88,
-     0.11,
-     0.94,
-     0.0,
-     0.0,
-     0.55,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.84,
-     0.29
-    ],
-    [
-     1.12,
-     0.25,
-     0.91,
-     0.0,
-     0.0,
-     0.5,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     -0.1,
-     0.29
-    ],
-    [
-     1.38,
-     0.24,
-     0.92,
-     0.0,
-     0.0,
-     0.45,
-     0.0,
-     0.0,
-     0.0,
-     0.07,
-     0.28,
-     0.3
-    ],
-    [
-     3.0,
-     0.24,
-     0.88,
-     0.0,
-     0.0,
-     0.5,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.25,
-     0.3
-    ],
-    [
-     3.25,
-     0.05,
-     0.9,
-     0.0,
-     0.0,
-     0.59,
-     0.01,
-     0.01,
-     0.0,
-     0.03,
-     0.19,
-     0.29
-    ],
-    [
-     3.5,
-     0.34,
-     0.89,
-     0.0,
-     0.0,
-     0.45,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     -0.12,
-     0.31
-    ],
-    [
-     3.75,
-     0.17,
-     0.87,
-     0.0,
-     0.0,
-     0.62,
-     0.02,
-     0.0,
-     0.0,
-     0.06,
-     0.62,
-     0.28
-    ],
-    [
-     4.0,
-     0.0,
-     0.95,
-     0.0,
-     0.0,
-     0.59,
-     0.01,
-     0.0,
-     0.0,
-     0.02,
-     0.57,
-     0.31
-    ],
-    [
-     4.25,
-     0.12,
-     0.75,
-     0.0,
-     0.0,
-     0.5,
-     0.02,
-     0.0,
-     0.0,
-     0.03,
-     0.12,
-     0.31
-    ],
-    [
-     4.5,
-     0.1,
-     0.9,
-     0.0,
-     0.0,
-     0.54,
-     0.0,
-     0.01,
-     0.0,
-     0.04,
-     0.76,
-     0.28
-    ],
-    [
-     4.75,
-     0.09,
-     0.9,
-     0.0,
-     0.0,
-     0.54,
-     0.0,
-     0.01,
-     0.0,
-     0.04,
-     0.74,
-     0.29
-    ],
-    [
-     5.0,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.44,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.12,
-     0.31
-    ],
-    [
-     5.25,
-     0.11,
-     0.82,
-     0.0,
-     0.0,
-     0.67,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     0.8,
-     0.28
-    ],
-    [
-     5.5,
-     0.35,
-     0.85,
-     0.0,
-     0.0,
-     0.45,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.12,
-     0.3
-    ],
-    [
-     5.75,
-     0.29,
-     0.84,
-     0.0,
-     0.0,
-     0.53,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     0.29,
-     0.29
-    ],
-    [
-     6.0,
-     0.16,
-     0.82,
-     0.0,
-     0.0,
-     0.65,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.87,
-     0.27
-    ],
-    [
-     6.25,
-     0.33,
-     0.89,
-     0.0,
-     0.0,
-     0.56,
-     0.02,
-     0.0,
-     0.0,
-     0.02,
-     0.09,
-     0.29
-    ],
-    [
-     6.5,
-     0.18,
-     0.88,
-     0.0,
-     0.0,
-     0.57,
-     0.02,
-     0.0,
-     0.0,
-     0.08,
-     0.61,
-     0.29
-    ],
-    [
-     6.75,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.52,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.15,
-     0.32
-    ],
-    [
-     7.0,
-     0.29,
-     0.88,
-     0.0,
-     0.0,
-     0.56,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.09,
-     0.3
-    ],
-    [
-     7.25,
-     0.2,
-     0.8,
-     0.0,
-     0.0,
-     0.63,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.87,
-     0.29
-    ],
-    [
-     7.5,
-     0.29,
-     0.91,
-     0.0,
-     0.0,
-     0.48,
-     0.01,
-     0.0,
-     0.0,
-     0.07,
-     -0.01,
-     0.3
-    ],
-    [
-     7.75,
-     0.21,
-     0.82,
-     0.0,
-     0.0,
-     0.61,
-     0.02,
-     0.0,
-     0.0,
-     0.07,
-     0.57,
-     0.29
-    ],
-    [
-     8.0,
-     0.29,
-     0.91,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     0.01,
-     0.3
-    ],
-    [
-     8.25,
-     0.18,
-     0.92,
-     0.0,
-     0.0,
-     0.49,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     0.97,
-     0.3
-    ],
-    [
-     8.5,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.51,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.3,
-     0.31
-    ],
-    [
-     8.75,
-     0.23,
-     0.93,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     0.1,
-     0.3
-    ],
-    [
-     9.0,
-     0.14,
-     0.91,
-     0.0,
-     0.0,
-     0.49,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     0.79,
-     0.29
-    ],
-    [
-     9.25,
-     0.14,
-     0.92,
-     0.0,
-     0.0,
-     0.52,
-     0.0,
-     0.01,
-     0.0,
-     0.06,
-     1.02,
-     0.31
-    ],
-    [
-     9.5,
-     0.13,
-     0.91,
-     0.0,
-     0.0,
-     0.43,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     0.61,
-     0.29
-    ],
-    [
-     11.25,
-     0.34,
-     0.87,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     -0.13,
-     0.3
-    ],
-    [
-     11.5,
-     0.15,
-     0.89,
-     0.0,
-     0.0,
-     0.56,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     0.41,
-     0.28
-    ],
-    [
-     11.75,
-     0.35,
-     0.9,
-     0.0,
-     0.0,
-     0.51,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     -0.04,
-     0.31
-    ],
-    [
-     12.0,
-     0.19,
-     0.84,
-     0.0,
-     0.0,
-     0.6,
-     0.02,
-     0.0,
-     0.0,
-     0.06,
-     0.39,
-     0.28
-    ],
-    [
-     12.25,
-     0.0,
-     0.92,
-     0.0,
-     0.0,
-     0.51,
-     0.01,
-     0.0,
-     0.0,
-     0.07,
-     0.27,
-     0.31
-    ],
-    [
-     12.5,
-     0.0,
-     0.93,
-     0.0,
-     0.0,
-     0.55,
-     0.03,
-     0.0,
-     0.0,
-     0.05,
-     0.25,
-     0.32
-    ],
-    [
-     12.75,
-     0.26,
-     0.91,
-     0.0,
-     0.0,
-     0.58,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.72,
-     0.31
-    ],
-    [
-     13.0,
-     0.0,
-     0.92,
-     0.0,
-     0.0,
-     0.51,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     0.05,
-     0.31
-    ],
-    [
-     13.25,
-     0.09,
-     0.12,
-     0.03,
-     0.3,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.06,
-     0.06,
-     0.3
-    ],
-    [
-     13.5,
-     0.0,
-     0.93,
-     0.0,
-     0.0,
-     0.57,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     0.45,
-     0.31
-    ],
-    [
-     13.75,
-     0.02,
-     0.9,
-     0.0,
-     0.0,
-     0.42,
-     0.0,
-     0.0,
-     0.0,
-     0.07,
-     0.39,
-     0.29
-    ],
-    [
-     14.0,
-     0.35,
-     0.88,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.17,
-     0.3
-    ],
-    [
-     14.25,
-     0.0,
-     0.93,
-     0.0,
-     0.0,
-     0.57,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.29,
-     0.3
-    ],
-    [
-     14.5,
-     0.26,
-     0.93,
-     0.0,
-     0.0,
-     0.53,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     1.24,
-     0.3
-    ],
-    [
-     14.75,
-     0.21,
-     0.84,
-     0.0,
-     0.0,
-     0.64,
-     0.02,
-     0.0,
-     0.0,
-     0.06,
-     0.68,
-     0.29
-    ],
-    [
-     15.0,
-     0.0,
-     0.93,
-     0.0,
-     0.0,
-     0.58,
-     0.02,
-     0.0,
-     0.0,
-     0.04,
-     0.28,
-     0.3
-    ],
-    [
-     15.25,
-     0.41,
-     0.87,
-     0.0,
-     0.0,
-     0.56,
-     0.02,
-     0.0,
-     0.0,
-     0.03,
-     0.22,
-     0.29
-    ],
-    [
-     15.5,
-     0.21,
-     0.83,
-     0.0,
-     0.0,
-     0.65,
-     0.02,
-     0.0,
-     0.0,
-     0.06,
-     0.79,
-     0.29
-    ],
-    [
-     15.75,
-     0.24,
-     0.93,
-     0.0,
-     0.0,
-     0.53,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     1.14,
-     0.3
-    ],
-    [
-     16.0,
-     0.16,
-     0.87,
-     0.0,
-     0.0,
-     0.67,
-     0.03,
-     0.0,
-     0.0,
-     0.04,
-     0.94,
-     0.28
-    ],
-    [
-     18.0,
-     0.41,
-     0.9,
-     0.0,
-     0.0,
-     0.5,
-     0.02,
-     0.0,
-     0.0,
-     0.04,
-     -0.7,
-     0.3
-    ],
-    [
-     18.25,
-     0.18,
-     0.81,
-     0.0,
-     0.0,
-     0.55,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     0.48,
-     0.28
-    ],
-    [
-     18.5,
-     0.32,
-     0.87,
-     0.0,
-     0.0,
-     0.54,
-     0.02,
-     0.0,
-     0.0,
-     0.05,
-     -0.28,
-     0.3
-    ],
-    [
-     18.75,
-     0.25,
-     0.79,
-     0.0,
-     0.0,
-     0.62,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.41,
-     0.28
-    ],
-    [
-     19.0,
-     0.17,
-     0.82,
-     0.0,
-     0.0,
-     0.55,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     -0.55,
-     0.29
-    ],
-    [
-     19.25,
-     0.22,
-     0.88,
-     0.0,
-     0.0,
-     0.54,
-     0.0,
-     0.0,
-     0.0,
-     0.03,
-     0.95,
-     0.28
-    ],
-    [
-     19.5,
-     0.0,
-     0.93,
-     0.0,
-     0.0,
-     0.48,
-     0.02,
-     0.0,
-     0.0,
-     0.04,
-     0.09,
-     0.31
-    ],
-    [
-     19.75,
-     0.14,
-     0.89,
-     0.0,
-     0.0,
-     0.53,
-     0.0,
-     0.0,
-     0.0,
-     0.07,
-     0.72,
-     0.3
-    ],
-    [
-     20.0,
-     0.02,
-     0.89,
-     0.0,
-     0.0,
-     0.37,
-     0.0,
-     0.0,
-     0.0,
-     0.09,
-     -1.2,
-     0.3
-    ],
-    [
-     30.88,
-     0.27,
-     0.89,
-     0.0,
-     0.0,
-     0.51,
-     0.01,
-     0.01,
-     0.0,
-     0.03,
-     -0.07,
-     0.3
-    ],
-    [
-     31.12,
-     0.3,
-     0.83,
-     0.0,
-     0.0,
-     0.65,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     0.66,
-     0.29
-    ],
-    [
-     31.38,
-     0.26,
-     0.88,
-     0.0,
-     0.0,
-     0.54,
-     0.01,
-     0.01,
-     0.0,
-     0.04,
-     -0.22,
-     0.29
-    ],
-    [
-     31.62,
-     0.16,
-     0.91,
-     0.0,
-     0.0,
-     0.56,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.25,
-     0.29
-    ],
-    [
-     31.88,
-     0.3,
-     0.89,
-     0.0,
-     0.0,
-     0.55,
-     0.01,
-     0.01,
-     0.0,
-     0.04,
-     -0.3,
-     0.29
-    ],
-    [
-     32.12,
-     0.28,
-     0.91,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     -0.76,
-     0.3
-    ],
-    [
-     32.38,
-     0.32,
-     0.85,
-     0.0,
-     0.0,
-     0.62,
-     0.05,
-     0.0,
-     0.0,
-     0.02,
-     0.28,
-     0.28
-    ],
-    [
-     32.62,
-     0.35,
-     0.86,
-     0.0,
-     0.0,
-     0.52,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     0.17,
-     0.3
-    ],
-    [
-     32.88,
-     0.26,
-     0.84,
-     0.0,
-     0.0,
-     0.63,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.57,
-     0.29
-    ],
-    [
-     33.12,
-     0.0,
-     0.95,
-     0.0,
-     0.0,
-     0.5,
-     0.01,
-     0.0,
-     0.0,
-     0.02,
-     0.35,
-     0.31
-    ],
-    [
-     33.38,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.5,
-     0.01,
-     0.0,
-     0.0,
-     0.02,
-     0.2,
-     0.31
-    ],
-    [
-     33.62,
-     0.11,
-     0.93,
-     0.0,
-     0.0,
-     0.53,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     0.82,
-     0.29
-    ],
-    [
-     33.88,
-     0.11,
-     0.93,
-     0.0,
-     0.0,
-     0.53,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     0.84,
-     0.29
-    ],
-    [
-     35.12,
-     0.33,
-     0.91,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     -0.7,
-     0.3
-    ],
-    [
-     35.38,
-     0.28,
-     0.82,
-     0.0,
-     0.0,
-     0.59,
-     0.02,
-     0.0,
-     0.0,
-     0.05,
-     0.06,
-     0.28
-    ],
-    [
-     35.62,
-     0.23,
-     0.91,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.01,
-     0.0,
-     0.05,
-     -0.76,
-     0.29
-    ],
-    [
-     35.88,
-     0.15,
-     0.84,
-     0.0,
-     0.0,
-     0.65,
-     0.01,
-     0.0,
-     0.0,
-     0.02,
-     0.46,
-     0.28
-    ],
-    [
-     36.12,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.54,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.48,
-     0.31
-    ],
-    [
-     36.38,
-     0.11,
-     0.88,
-     0.0,
-     0.0,
-     0.51,
-     0.0,
-     0.01,
-     0.0,
-     0.04,
-     0.61,
-     0.29
-    ],
-    [
-     50.25,
-     0.15,
-     0.91,
-     0.0,
-     0.0,
-     0.41,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     -0.53,
-     0.29
-    ],
-    [
-     50.5,
-     0.18,
-     0.87,
-     0.0,
-     0.0,
-     0.54,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     0.59,
-     0.28
-    ],
-    [
-     50.75,
-     0.17,
-     0.91,
-     0.0,
-     0.0,
-     0.48,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     -0.54,
-     0.29
-    ],
-    [
-     51.0,
-     0.16,
-     0.92,
-     0.0,
-     0.0,
-     0.54,
-     0.01,
-     0.0,
-     0.0,
-     0.02,
-     0.42,
-     0.27
-    ],
-    [
-     51.25,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.56,
-     0.01,
-     0.0,
-     0.0,
-     0.01,
-     0.53,
-     0.3
-    ],
-    [
-     51.5,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.43,
-     0.02,
-     0.0,
-     0.0,
-     0.04,
-     -0.35,
-     0.3
-    ],
-    [
-     51.75,
-     0.22,
-     0.93,
-     0.0,
-     0.0,
-     0.54,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     1.07,
-     0.3
-    ],
-    [
-     52.0,
-     0.23,
-     0.93,
-     0.0,
-     0.0,
-     0.54,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     1.02,
-     0.3
-    ],
-    [
-     52.25,
-     0.01,
-     0.93,
-     0.0,
-     0.0,
-     0.51,
-     0.0,
-     0.0,
-     0.0,
-     0.06,
-     -0.1,
-     0.29
-    ],
-    [
-     52.5,
-     0.22,
-     0.89,
-     0.0,
-     0.0,
-     0.52,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.32,
-     0.29
-    ],
-    [
-     52.75,
-     0.27,
-     0.88,
-     0.0,
-     0.0,
-     0.54,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.2,
-     0.28
-    ],
-    [
-     53.0,
-     0.13,
-     0.89,
-     0.0,
-     0.0,
-     0.57,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     0.74,
-     0.28
-    ],
-    [
-     53.25,
-     0.29,
-     0.89,
-     0.0,
-     0.0,
-     0.55,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.26,
-     0.29
-    ],
-    [
-     53.5,
-     0.14,
-     0.9,
-     0.0,
-     0.0,
-     0.56,
-     0.01,
-     0.0,
-     0.0,
-     0.06,
-     0.69,
-     0.28
-    ],
-    [
-     53.75,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.55,
-     0.01,
-     0.0,
-     0.0,
-     0.03,
-     0.04,
-     0.3
-    ],
-    [
-     54.0,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.57,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.21,
-     0.3
-    ],
-    [
-     55.75,
-     0.32,
-     0.92,
-     0.0,
-     0.0,
-     0.49,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     -0.36,
-     0.3
-    ],
-    [
-     56.0,
-     0.15,
-     0.93,
-     0.0,
-     0.0,
-     0.52,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     0.84,
-     0.3
-    ],
-    [
-     56.25,
-     0.18,
-     0.93,
-     0.0,
-     0.0,
-     0.53,
-     0.0,
-     0.01,
-     0.0,
-     0.05,
-     0.8,
-     0.3
-    ],
-    [
-     56.5,
-     0.31,
-     0.88,
-     0.0,
-     0.0,
-     0.56,
-     0.03,
-     0.0,
-     0.0,
-     0.04,
-     0.12,
-     0.3
-    ],
-    [
-     56.75,
-     0.23,
-     0.85,
-     0.0,
-     0.0,
-     0.63,
-     0.03,
-     0.0,
-     0.0,
-     0.06,
-     0.5,
-     0.3
-    ],
-    [
-     57.0,
-     0.15,
-     0.89,
-     0.0,
-     0.0,
-     0.54,
-     0.01,
-     0.01,
-     0.0,
-     0.02,
-     -0.23,
-     0.29
-    ],
-    [
-     57.25,
-     0.37,
-     0.88,
-     0.0,
-     0.0,
-     0.55,
-     0.02,
-     0.0,
-     0.0,
-     0.04,
-     0.01,
-     0.3
-    ],
-    [
-     57.5,
-     0.26,
-     0.86,
-     0.0,
-     0.0,
-     0.62,
-     0.02,
-     0.0,
-     0.0,
-     0.05,
-     0.78,
-     0.29
-    ],
-    [
-     57.75,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.54,
-     0.01,
-     0.0,
-     0.0,
-     0.04,
-     0.43,
-     0.3
-    ],
-    [
-     58.0,
-     0.08,
-     0.18,
-     0.01,
-     0.26,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.03,
-     -0.16,
-     0.3
-    ],
-    [
-     58.25,
-     0.0,
-     0.94,
-     0.0,
-     0.0,
-     0.43,
-     0.01,
-     0.0,
-     0.0,
-     0.05,
-     0.25,
-     0.3
-    ],
-    [
-     58.5,
-     0.0,
-     0.93,
-     0.0,
-     0.0,
-     0.56,
-     0.02,
-     0.0,
-     0.0,
-     0.05,
-     0.1,
-     0.31
-    ],
-    [
-     58.75,
-     0.24,
-     0.91,
-     0.0,
-     0.0,
-     0.56,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     0.79,
-     0.29
-    ],
-    [
-     59.0,
-     0.01,
-     0.94,
-     0.0,
-     0.0,
-     0.51,
-     0.0,
-     0.0,
-     0.0,
-     0.08,
-     0.23,
-     0.3
-    ]
-   ],
-   "invite": [
-    [
-     40.88,
-     0.27,
-     0.92,
-     0.0,
-     0.0,
-     0.55,
-     0.0,
-     0.0,
-     0.0,
-     0.06,
-     0.66,
-     0.3
-    ],
-    [
-     41.12,
-     0.27,
-     0.92,
-     0.0,
-     0.0,
-     0.55,
-     0.0,
-     0.0,
-     0.0,
-     0.06,
-     0.66,
-     0.3
-    ],
-    [
-     41.38,
-     0.2,
-     0.91,
-     0.0,
-     0.0,
-     0.57,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     0.75,
-     0.3
-    ],
-    [
-     41.62,
-     0.25,
-     0.93,
-     0.0,
-     0.0,
-     0.54,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     0.88,
-     0.3
-    ],
-    [
-     41.88,
-     0.28,
-     0.93,
-     0.0,
-     0.0,
-     0.51,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     0.76,
-     0.29
-    ],
-    [
-     42.12,
-     0.22,
-     0.92,
-     0.0,
-     0.0,
-     0.54,
-     0.0,
-     0.0,
-     0.0,
-     0.06,
-     0.73,
-     0.3
-    ],
-    [
-     42.75,
-     0.22,
-     0.86,
-     0.0,
-     0.01,
-     0.33,
-     0.0,
-     0.0,
-     0.0,
-     0.02,
-     -6.48,
-     0.35
-    ],
-    [
-     43.0,
-     0.39,
-     0.04,
-     0.05,
-     0.48,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.03,
-     -3.83,
-     0.29
-    ],
-    [
-     43.25,
-     0.34,
-     0.8,
-     0.0,
-     0.01,
-     0.34,
-     0.0,
-     0.0,
-     0.0,
-     0.07,
-     -5.2,
-     0.33
-    ],
-    [
-     43.5,
-     0.28,
-     0.85,
-     0.0,
-     0.01,
-     0.32,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     -5.41,
-     0.33
-    ],
-    [
-     43.75,
-     0.27,
-     0.8,
-     0.0,
-     0.01,
-     0.35,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     -5.81,
-     0.33
-    ],
-    [
-     44.0,
-     0.37,
-     0.81,
-     0.0,
-     0.0,
-     0.41,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     -5.11,
-     0.32
-    ],
-    [
-     44.25,
-     0.26,
-     0.87,
-     0.0,
-     0.01,
-     0.33,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     -5.49,
-     0.34
-    ],
-    [
-     44.5,
-     0.28,
-     0.82,
-     0.0,
-     0.0,
-     0.37,
-     0.0,
-     0.0,
-     0.0,
-     0.04,
-     -5.51,
-     0.32
-    ],
-    [
-     44.75,
-     0.37,
-     0.77,
-     0.0,
-     0.0,
-     0.38,
-     0.0,
-     0.0,
-     0.0,
-     0.07,
-     -4.45,
-     0.33
-    ],
-    [
-     45.0,
-     0.6,
-     0.63,
-     0.0,
-     0.0,
-     0.38,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     -1.35,
-     0.29
-    ],
-    [
-     45.25,
-     0.3,
-     0.83,
-     0.0,
-     0.0,
-     0.38,
-     0.0,
-     0.0,
-     0.0,
-     0.04,
-     -5.43,
-     0.33
-    ],
-    [
-     45.5,
-     0.19,
-     0.82,
-     0.0,
-     0.0,
-     0.41,
-     0.0,
-     0.0,
-     0.0,
-     0.03,
-     -5.32,
-     0.34
-    ],
-    [
-     45.75,
-     0.44,
-     0.78,
-     0.0,
-     0.0,
-     0.38,
-     0.0,
-     0.0,
-     0.0,
-     0.06,
-     -4.18,
-     0.33
-    ],
-    [
-     46.0,
-     0.43,
-     0.79,
-     0.0,
-     0.0,
-     0.38,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     -4.21,
-     0.33
-    ],
-    [
-     46.25,
-     0.66,
-     0.66,
-     0.0,
-     0.0,
-     0.38,
-     0.0,
-     0.0,
-     0.0,
-     0.08,
-     -1.33,
-     0.28
-    ],
-    [
-     46.5,
-     0.39,
-     0.77,
-     0.0,
-     0.0,
-     0.38,
-     0.0,
-     0.0,
-     0.0,
-     0.07,
-     -4.64,
-     0.33
-    ],
-    [
-     46.75,
-     0.31,
-     0.81,
-     0.0,
-     0.01,
-     0.31,
-     0.0,
-     0.0,
-     0.0,
-     0.05,
-     -5.41,
-     0.33
-    ]
-   ]
-  },
-  "mains": {}
+ "_hauteurs_roles": {
+  "presentateur": 165,
+  "invite": 244
  },
  "_rhubarb": [
   [
    0.0,
-   0.17,
-   null
-  ],
-  [
-   0.17,
-   0.44,
-   "U"
-  ],
-  [
-   0.44,
-   0.51,
-   "F"
-  ],
-  [
-   0.51,
-   0.58,
+   0.28,
    "T"
   ],
   [
-   0.58,
-   0.72,
-   "U"
-  ],
-  [
-   0.72,
-   0.79,
-   "T"
-  ],
-  [
-   0.79,
-   0.86,
+   0.28,
+   0.35,
    "A"
   ],
   [
-   0.86,
-   1.59,
+   0.35,
+   0.63,
    "T"
   ],
   [
-   1.59,
-   1.7,
-   "E"
-  ],
-  [
-   1.7,
-   1.77,
-   "T"
-  ],
-  [
-   1.77,
-   1.86,
+   0.63,
+   0.72,
    "M"
   ],
   [
-   1.86,
-   1.98,
-   "U"
-  ],
-  [
-   1.98,
-   2.03,
-   "O"
-  ],
-  [
-   2.03,
-   2.1,
+   0.72,
+   1.04,
    "T"
   ],
   [
-   2.1,
-   2.24,
-   "E"
-  ],
-  [
-   2.24,
-   2.31,
-   "O"
-  ],
-  [
-   2.31,
-   2.38,
+   1.04,
+   1.11,
    "F"
   ],
   [
-   2.38,
-   2.57,
+   1.11,
+   1.18,
+   "U"
+  ],
+  [
+   1.18,
+   1.26,
    "M"
   ],
   [
-   2.57,
-   2.72,
-   "U"
-  ],
-  [
-   2.72,
-   3.14,
-   "T"
-  ],
-  [
-   3.14,
-   3.21,
-   "F"
-  ],
-  [
-   3.21,
-   3.35,
-   "T"
-  ],
-  [
-   3.35,
-   3.44,
-   "M"
-  ],
-  [
-   3.44,
-   3.6,
-   "T"
-  ],
-  [
-   3.6,
-   3.74,
-   "U"
-  ],
-  [
-   3.74,
-   4.09,
-   "T"
-  ],
-  [
-   4.09,
-   4.16,
-   "O"
-  ],
-  [
-   4.16,
-   4.37,
-   "U"
-  ],
-  [
-   4.37,
-   4.51,
-   "T"
-  ],
-  [
-   4.51,
-   4.89,
-   null
-  ],
-  [
-   4.89,
-   5.05,
-   "T"
-  ],
-  [
-   5.05,
-   5.19,
-   "F"
-  ],
-  [
-   5.19,
-   5.33,
-   "O"
-  ],
-  [
-   5.33,
-   5.68,
-   "T"
-  ],
-  [
-   5.68,
-   5.96,
-   "U"
-  ],
-  [
-   5.96,
-   6.1,
+   1.26,
+   1.36,
    "E"
   ],
   [
-   6.1,
-   6.24,
+   1.36,
+   1.5,
+   "O"
+  ],
+  [
+   1.5,
+   1.58,
+   "M"
+  ],
+  [
+   1.58,
+   1.83,
    "T"
   ],
   [
-   6.24,
-   6.38,
+   1.83,
+   1.97,
+   "A"
+  ],
+  [
+   1.97,
+   2.11,
+   "T"
+  ],
+  [
+   2.11,
+   2.39,
+   "T"
+  ],
+  [
+   2.39,
+   2.6,
+   "U"
+  ],
+  [
+   2.6,
+   2.73,
+   "M"
+  ],
+  [
+   2.73,
+   2.78,
    "F"
   ],
   [
-   6.38,
+   2.78,
+   2.96,
+   "T"
+  ],
+  [
+   2.96,
+   3.24,
+   "U"
+  ],
+  [
+   3.24,
+   3.31,
+   "T"
+  ],
+  [
+   3.31,
+   3.39,
+   "M"
+  ],
+  [
+   3.39,
+   3.59,
+   "T"
+  ],
+  [
+   3.59,
+   3.66,
+   "E"
+  ],
+  [
+   3.66,
+   3.8,
+   "O"
+  ],
+  [
+   3.8,
+   4.01,
+   "U"
+  ],
+  [
+   4.01,
+   4.14,
+   "M"
+  ],
+  [
+   4.14,
+   4.22,
+   "T"
+  ],
+  [
+   4.22,
+   4.29,
+   "M"
+  ],
+  [
+   4.29,
+   4.36,
+   "T"
+  ],
+  [
+   4.36,
+   4.42,
+   "E"
+  ],
+  [
+   4.42,
+   4.63,
+   "T"
+  ],
+  [
+   4.63,
+   4.71,
+   "M"
+  ],
+  [
+   4.71,
+   4.78,
+   "U"
+  ],
+  [
+   4.78,
+   4.85,
+   "M"
+  ],
+  [
+   4.85,
+   5.0,
+   "E"
+  ],
+  [
+   5.0,
+   5.07,
+   "F"
+  ],
+  [
+   5.07,
+   5.14,
+   "O"
+  ],
+  [
+   5.14,
+   5.21,
+   "E"
+  ],
+  [
+   5.21,
+   5.42,
+   "T"
+  ],
+  [
+   5.42,
+   5.49,
+   "A"
+  ],
+  [
+   5.49,
+   5.58,
+   "M"
+  ],
+  [
+   5.58,
+   5.81,
+   "T"
+  ],
+  [
+   5.81,
+   6.02,
+   "U"
+  ],
+  [
+   6.02,
+   6.09,
+   "E"
+  ],
+  [
+   6.09,
+   6.16,
+   "T"
+  ],
+  [
+   6.16,
+   6.3,
+   "E"
+  ],
+  [
+   6.3,
+   6.37,
+   "T"
+  ],
+  [
+   6.37,
    6.45,
-   "E"
-  ],
-  [
-   6.45,
-   6.53,
    "M"
   ],
   [
-   6.53,
-   7.19,
+   6.45,
+   6.62,
    "T"
   ],
   [
-   7.19,
-   7.26,
+   6.62,
+   6.69,
+   "E"
+  ],
+  [
+   6.69,
+   6.76,
+   "T"
+  ],
+  [
+   6.76,
+   6.9,
    "F"
   ],
   [
-   7.26,
-   7.4,
+   6.9,
+   6.97,
+   "T"
+  ],
+  [
+   6.97,
+   7.1,
+   "M"
+  ],
+  [
+   7.1,
+   7.42,
+   "T"
+  ],
+  [
+   7.42,
+   7.49,
+   "E"
+  ],
+  [
+   7.49,
+   7.84,
+   "T"
+  ],
+  [
+   7.84,
+   7.98,
+   "E"
+  ],
+  [
+   7.98,
+   8.05,
+   "T"
+  ],
+  [
+   8.05,
+   8.12,
    "U"
   ],
   [
-   7.4,
-   7.81,
+   8.12,
+   8.19,
+   "O"
+  ],
+  [
+   8.19,
+   8.33,
    "T"
   ],
   [
-   7.81,
-   8.27,
-   "E"
+   8.33,
+   8.4,
+   "A"
   ],
   [
-   8.27,
-   8.8,
+   8.4,
+   8.61,
    "T"
   ],
   [
-   8.8,
-   8.87,
+   8.61,
+   8.68,
+   "F"
+  ],
+  [
+   8.68,
+   8.75,
    "E"
   ],
   [
-   8.87,
+   8.75,
+   8.96,
+   "T"
+  ],
+  [
+   8.96,
+   9.08,
+   "M"
+  ],
+  [
+   9.08,
    9.15,
    "T"
   ],
   [
    9.15,
-   9.53,
-   null
+   9.42,
+   "O"
   ],
   [
-   9.53,
-   9.61,
-   "M"
+   9.42,
+   9.49,
+   "U"
   ],
   [
-   9.61,
-   9.84,
-   "E"
-  ],
-  [
-   9.84,
-   11.1,
-   "T"
-  ],
-  [
-   11.1,
-   11.18,
-   "M"
-  ],
-  [
-   11.18,
-   11.28,
-   "E"
-  ],
-  [
-   11.28,
-   11.35,
-   "T"
-  ],
-  [
-   11.35,
-   11.49,
-   "A"
-  ],
-  [
-   11.49,
-   11.77,
-   "E"
-  ],
-  [
-   11.77,
-   12.05,
-   "T"
-  ],
-  [
-   12.05,
-   12.13,
-   "M"
-  ],
-  [
-   12.13,
-   12.23,
-   "E"
-  ],
-  [
-   12.23,
-   12.3,
+   9.49,
+   9.56,
    "F"
   ],
   [
-   12.3,
-   12.44,
+   9.56,
+   9.84,
+   "U"
+  ],
+  [
+   9.84,
+   9.98,
+   "E"
+  ],
+  [
+   9.98,
+   10.05,
+   "F"
+  ],
+  [
+   10.05,
+   10.19,
+   "U"
+  ],
+  [
+   10.19,
+   10.26,
+   "T"
+  ],
+  [
+   10.26,
+   10.35,
+   "M"
+  ],
+  [
+   10.35,
+   10.39,
+   "F"
+  ],
+  [
+   10.39,
+   10.47,
+   "M"
+  ],
+  [
+   10.47,
+   10.74,
+   "E"
+  ],
+  [
+   10.74,
+   10.88,
+   "F"
+  ],
+  [
+   10.88,
+   10.95,
+   "O"
+  ],
+  [
+   10.95,
+   11.02,
+   "F"
+  ],
+  [
+   11.02,
+   11.23,
+   "T"
+  ],
+  [
+   11.23,
+   11.37,
+   "U"
+  ],
+  [
+   11.37,
+   11.44,
+   "E"
+  ],
+  [
+   11.44,
+   11.51,
+   "O"
+  ],
+  [
+   11.51,
+   11.59,
+   "M"
+  ],
+  [
+   11.59,
+   11.76,
+   "E"
+  ],
+  [
+   11.76,
+   12.11,
+   "T"
+  ],
+  [
+   12.11,
+   12.19,
+   "M"
+  ],
+  [
+   12.19,
+   12.28,
+   "O"
+  ],
+  [
+   12.28,
+   12.36,
+   "M"
+  ],
+  [
+   12.36,
+   12.45,
    "A"
   ],
   [
-   12.44,
-   12.51,
-   "U"
-  ],
-  [
-   12.51,
-   12.58,
-   "T"
-  ],
-  [
-   12.58,
-   12.7,
+   12.45,
+   12.6,
    "M"
   ],
   [
-   12.7,
-   12.81,
+   12.6,
+   12.66,
    "T"
   ],
   [
-   12.81,
-   12.88,
-   "O"
-  ],
-  [
-   12.88,
-   12.95,
-   "U"
-  ],
-  [
-   12.95,
-   13.09,
-   "T"
-  ],
-  [
-   13.09,
-   13.17,
-   "M"
-  ],
-  [
-   13.17,
-   13.29,
-   "U"
-  ],
-  [
-   13.29,
-   13.43,
-   "T"
-  ],
-  [
-   13.43,
-   13.51,
-   "M"
-  ],
-  [
-   13.51,
-   13.66,
-   "T"
-  ],
-  [
-   13.66,
-   14.29,
-   "U"
-  ],
-  [
-   14.29,
-   14.61,
-   null
-  ],
-  [
-   14.61,
-   14.94,
-   "T"
-  ],
-  [
-   14.94,
-   15.01,
+   12.66,
+   12.86,
    "A"
   ],
   [
-   15.01,
-   15.09,
-   "M"
-  ],
-  [
-   15.09,
-   15.56,
+   12.86,
+   13.0,
    "T"
   ],
   [
-   15.56,
-   15.63,
-   "E"
+   13.0,
+   13.07,
+   "F"
   ],
   [
-   15.63,
-   15.7,
-   "T"
-  ],
-  [
-   15.7,
-   15.91,
-   "U"
-  ],
-  [
-   15.91,
-   16.05,
-   "T"
-  ],
-  [
-   16.05,
-   16.12,
-   "E"
-  ],
-  [
-   16.12,
-   16.26,
-   "T"
-  ],
-  [
-   16.26,
-   16.4,
+   13.07,
+   13.28,
    "O"
   ],
   [
-   16.4,
-   16.48,
+   13.28,
+   13.56,
+   "T"
+  ],
+  [
+   13.56,
+   13.63,
+   "E"
+  ],
+  [
+   13.63,
+   13.7,
+   "F"
+  ],
+  [
+   13.7,
+   13.91,
+   "E"
+  ],
+  [
+   13.91,
+   13.98,
+   "U"
+  ],
+  [
+   13.98,
+   14.08,
    "M"
   ],
   [
-   16.48,
-   16.58,
+   14.08,
+   14.16,
+   "F"
+  ],
+  [
+   14.16,
+   14.24,
+   "M"
+  ],
+  [
+   14.24,
+   14.35,
+   "U"
+  ],
+  [
+   14.35,
+   14.42,
+   "T"
+  ],
+  [
+   14.42,
+   14.63,
+   "E"
+  ],
+  [
+   14.63,
+   14.77,
    "O"
   ],
   [
-   16.58,
-   16.65,
-   "U"
-  ],
-  [
-   16.65,
-   16.86,
-   "M"
-  ],
-  [
-   16.86,
-   17.59,
+   14.77,
+   14.84,
    "T"
   ],
   [
-   17.59,
-   17.8,
+   14.84,
+   14.98,
+   "A"
+  ],
+  [
+   14.98,
+   15.19,
+   "T"
+  ],
+  [
+   15.19,
+   15.26,
+   "F"
+  ],
+  [
+   15.26,
+   15.33,
    "E"
   ],
   [
-   17.8,
-   17.87,
-   "T"
-  ],
-  [
-   17.87,
-   18.01,
-   "M"
-  ],
-  [
-   18.01,
-   18.18,
-   "T"
-  ],
-  [
-   18.18,
-   18.31,
-   "M"
-  ],
-  [
-   18.31,
-   18.35,
-   "T"
-  ],
-  [
-   18.35,
-   18.43,
-   "M"
-  ],
-  [
-   18.43,
-   18.95,
+   15.33,
+   15.75,
    "U"
   ],
   [
-   18.95,
-   19.15,
+   15.75,
+   15.83,
    "M"
   ],
   [
-   19.15,
-   19.3,
-   "E"
-  ],
-  [
-   19.3,
-   19.37,
+   15.83,
+   16.12,
    "T"
   ],
   [
-   19.37,
+   16.12,
+   16.2,
+   "M"
+  ],
+  [
+   16.2,
+   16.4,
+   "A"
+  ],
+  [
+   16.4,
+   16.54,
+   "E"
+  ],
+  [
+   16.54,
+   16.89,
+   "T"
+  ],
+  [
+   16.89,
+   17.03,
+   "E"
+  ],
+  [
+   17.03,
+   17.31,
+   "T"
+  ],
+  [
+   17.31,
+   17.38,
+   "F"
+  ],
+  [
+   17.38,
+   17.52,
+   "O"
+  ],
+  [
+   17.52,
+   17.59,
+   "E"
+  ],
+  [
+   17.59,
+   17.68,
+   "M"
+  ],
+  [
+   17.68,
+   17.77,
+   "O"
+  ],
+  [
+   17.77,
+   18.51,
+   "M"
+  ],
+  [
+   18.51,
+   18.56,
+   "E"
+  ],
+  [
+   18.56,
+   18.6,
+   "O"
+  ],
+  [
+   18.6,
+   18.74,
+   "T"
+  ],
+  [
+   18.74,
+   19.09,
+   "U"
+  ],
+  [
+   19.09,
+   19.23,
+   "E"
+  ],
+  [
+   19.23,
+   19.3,
+   "O"
+  ],
+  [
+   19.3,
    19.43,
    "M"
   ],
   [
    19.43,
-   19.53,
-   "E"
-  ],
-  [
-   19.53,
-   19.6,
-   "F"
-  ],
-  [
-   19.6,
-   20.09,
-   "T"
-  ],
-  [
-   20.09,
-   20.23,
-   "F"
-  ],
-  [
-   20.23,
-   20.39,
-   null
-  ],
-  [
-   20.39,
-   20.78,
-   "T"
-  ],
-  [
-   20.78,
-   20.99,
-   "E"
-  ],
-  [
-   20.99,
-   21.13,
-   "O"
-  ],
-  [
-   21.13,
-   21.2,
+   19.81,
    "U"
   ],
   [
-   21.2,
-   21.38,
-   "M"
-  ],
-  [
-   21.38,
-   21.49,
-   "F"
-  ],
-  [
-   21.49,
-   21.56,
+   19.81,
+   20.02,
    "T"
   ],
   [
-   21.56,
-   21.64,
-   "M"
-  ],
-  [
-   21.64,
-   22.1,
-   "E"
-  ],
-  [
-   22.1,
-   22.17,
-   "U"
-  ],
-  [
-   22.17,
-   22.24,
+   20.02,
+   20.09,
    "O"
   ],
   [
-   22.24,
-   22.38,
+   20.09,
+   20.25,
    "M"
   ],
   [
-   22.38,
+   20.25,
+   20.43,
+   "T"
+  ],
+  [
+   20.43,
+   20.5,
+   "E"
+  ],
+  [
+   20.5,
+   20.57,
+   "O"
+  ],
+  [
+   20.57,
+   20.71,
+   "E"
+  ],
+  [
+   20.71,
+   20.78,
+   "F"
+  ],
+  [
+   20.78,
+   20.85,
+   "U"
+  ],
+  [
+   20.85,
+   20.93,
+   "M"
+  ],
+  [
+   20.93,
+   21.22,
+   "T"
+  ],
+  [
+   21.22,
+   21.36,
+   "O"
+  ],
+  [
+   21.36,
+   21.5,
+   "F"
+  ],
+  [
+   21.5,
+   21.57,
+   "T"
+  ],
+  [
+   21.57,
+   21.65,
+   "M"
+  ],
+  [
+   21.65,
+   21.77,
+   "U"
+  ],
+  [
+   21.77,
+   21.98,
+   "T"
+  ],
+  [
+   21.98,
+   22.19,
+   "U"
+  ],
+  [
+   22.19,
+   22.26,
+   "A"
+  ],
+  [
+   22.26,
    22.47,
    "T"
   ],
   [
    22.47,
-   22.75,
-   "E"
-  ],
-  [
-   22.75,
-   23.38,
-   "T"
-  ],
-  [
-   23.38,
-   23.45,
+   22.61,
    "F"
   ],
   [
-   23.45,
-   24.22,
+   22.61,
+   23.26,
    "T"
   ],
   [
-   24.22,
-   24.29,
-   "E"
+   23.26,
+   23.28,
+   "M"
   ],
   [
-   24.29,
-   24.41,
-   null
-  ],
-  [
-   24.41,
-   24.45,
+   23.28,
+   23.36,
    "T"
   ],
   [
-   24.45,
-   24.49,
-   "F"
+   23.36,
+   23.43,
+   "M"
   ],
   [
-   24.49,
-   24.56,
+   23.43,
+   23.51,
    "O"
   ],
   [
-   24.56,
-   24.63,
+   23.51,
+   23.66,
+   "M"
+  ],
+  [
+   23.66,
+   23.73,
+   "T"
+  ],
+  [
+   23.73,
+   24.01,
    "E"
   ],
   [
-   24.63,
-   24.71,
+   24.01,
+   24.09,
    "M"
   ],
   [
-   24.71,
-   24.9,
-   "T"
-  ],
-  [
-   24.9,
-   25.02,
-   "M"
-  ],
-  [
-   25.02,
-   25.1,
-   "E"
-  ],
-  [
-   25.1,
-   25.3,
-   "M"
-  ],
-  [
-   25.3,
-   25.77,
-   "T"
-  ],
-  [
-   25.77,
-   25.85,
-   "M"
-  ],
-  [
-   25.85,
-   26.07,
-   "T"
-  ],
-  [
-   26.07,
-   26.21,
-   "F"
-  ],
-  [
-   26.21,
-   26.28,
+   24.09,
+   24.34,
    "U"
   ],
   [
-   26.28,
-   26.35,
-   "F"
-  ],
-  [
-   26.35,
-   26.62,
-   null
-  ],
-  [
-   26.62,
-   26.74,
+   24.34,
+   24.41,
    "T"
   ],
   [
-   26.74,
-   26.81,
+   24.41,
+   24.55,
    "E"
   ],
   [
-   26.81,
-   26.9,
+   24.55,
+   24.69,
+   "T"
+  ],
+  [
+   24.69,
+   24.78,
    "M"
   ],
   [
-   26.9,
-   26.95,
-   "T"
-  ],
-  [
-   26.95,
-   27.06,
-   "A"
-  ],
-  [
-   27.06,
-   27.2,
-   "T"
-  ],
-  [
-   27.2,
-   27.34,
-   "F"
-  ],
-  [
-   27.34,
-   27.48,
+   24.78,
+   24.87,
    "E"
   ],
   [
-   27.48,
-   27.62,
+   24.87,
+   24.95,
+   "M"
+  ],
+  [
+   24.95,
+   25.06,
    "T"
   ],
   [
-   27.62,
-   27.91,
-   null
-  ],
-  [
-   27.91,
-   28.2,
-   "T"
-  ],
-  [
-   28.2,
-   28.41,
+   25.06,
+   25.2,
    "U"
   ],
   [
-   28.41,
-   28.48,
+   25.2,
+   25.27,
+   "E"
+  ],
+  [
+   25.27,
+   25.34,
+   "T"
+  ],
+  [
+   25.34,
+   25.41,
+   "U"
+  ],
+  [
+   25.41,
+   25.49,
+   "M"
+  ],
+  [
+   25.49,
+   25.57,
+   "O"
+  ],
+  [
+   25.57,
+   25.71,
+   "M"
+  ],
+  [
+   25.71,
+   25.82,
+   "T"
+  ],
+  [
+   25.82,
+   25.9,
+   "M"
+  ],
+  [
+   25.9,
+   26.01,
+   "T"
+  ],
+  [
+   26.01,
+   26.03,
+   "M"
+  ],
+  [
+   26.03,
+   26.09,
+   "T"
+  ],
+  [
+   26.09,
+   26.14,
+   "M"
+  ],
+  [
+   26.14,
+   26.68,
+   "T"
+  ],
+  [
+   26.68,
+   26.82,
+   "E"
+  ],
+  [
+   26.82,
+   26.89,
+   "U"
+  ],
+  [
+   26.89,
+   26.96,
+   "T"
+  ],
+  [
+   26.96,
+   27.1,
+   "U"
+  ],
+  [
+   27.1,
+   27.31,
+   "T"
+  ],
+  [
+   27.31,
+   27.45,
+   "U"
+  ],
+  [
+   27.45,
+   27.59,
+   "O"
+  ],
+  [
+   27.59,
+   27.8,
+   "T"
+  ],
+  [
+   27.8,
+   27.99,
+   "M"
+  ],
+  [
+   27.99,
+   28.1,
+   "T"
+  ],
+  [
+   28.1,
+   28.24,
+   "E"
+  ],
+  [
+   28.24,
+   28.31,
    "F"
   ],
   [
-   28.48,
+   28.31,
+   28.38,
+   "U"
+  ],
+  [
+   28.38,
+   28.46,
+   "M"
+  ],
+  [
+   28.46,
    28.69,
    "T"
   ],
   [
    28.69,
-   28.9,
+   28.77,
+   "M"
+  ],
+  [
+   28.77,
+   29.01,
    "E"
   ],
   [
-   28.9,
-   28.97,
+   29.01,
+   29.08,
+   "T"
+  ],
+  [
+   29.08,
+   29.22,
+   "U"
+  ],
+  [
+   29.22,
+   29.36,
+   "O"
+  ],
+  [
+   29.36,
+   29.5,
+   "A"
+  ],
+  [
+   29.5,
+   29.57,
+   "E"
+  ],
+  [
+   29.57,
+   29.65,
+   "M"
+  ],
+  [
+   29.65,
+   29.73,
+   "E"
+  ],
+  [
+   29.73,
+   30.01,
+   "T"
+  ],
+  [
+   30.01,
+   30.36,
+   "U"
+  ],
+  [
+   30.36,
+   30.43,
+   "T"
+  ],
+  [
+   30.43,
+   30.51,
+   "M"
+  ],
+  [
+   30.51,
+   30.84,
+   "T"
+  ],
+  [
+   30.84,
+   30.98,
+   "M"
+  ],
+  [
+   30.98,
+   31.15,
+   "U"
+  ],
+  [
+   31.15,
+   31.22,
    "F"
   ],
   [
-   28.97,
-   29.11,
+   31.22,
+   31.5,
+   "T"
+  ],
+  [
+   31.5,
+   31.71,
    "E"
   ],
   [
-   29.11,
-   29.4,
-   "M"
-  ],
-  [
-   29.4,
-   29.57,
+   31.71,
+   32.2,
    "T"
   ],
   [
-   29.57,
-   29.64,
-   "E"
+   32.2,
+   32.27,
+   "F"
   ],
   [
-   29.64,
-   30.06,
-   "T"
-  ],
-  [
-   30.06,
-   30.14,
-   "M"
-  ],
-  [
-   30.14,
-   30.32,
-   "U"
-  ],
-  [
-   30.32,
-   30.39,
-   "T"
-  ],
-  [
-   30.39,
-   30.63,
-   "M"
-  ],
-  [
-   30.63,
-   30.97,
-   "T"
-  ],
-  [
-   30.97,
-   31.11,
-   "E"
-  ],
-  [
-   31.11,
-   31.18,
+   32.27,
+   32.34,
    "O"
   ],
   [
-   31.18,
-   31.25,
-   "U"
+   32.34,
+   32.42,
+   "M"
   ],
   [
-   31.25,
-   31.53,
-   "T"
-  ],
-  [
-   31.53,
-   31.6,
-   "E"
-  ],
-  [
-   31.6,
-   31.74,
-   "O"
-  ],
-  [
-   31.74,
-   31.88,
-   "E"
-  ],
-  [
-   31.88,
-   32.09,
-   "U"
-  ],
-  [
-   32.09,
-   32.37,
-   "T"
-  ],
-  [
-   32.37,
+   32.42,
    32.51,
    "U"
   ],
   [
    32.51,
-   32.59,
-   "M"
-  ],
-  [
-   32.59,
-   32.83,
+   32.58,
    "O"
   ],
   [
-   32.83,
-   32.9,
+   32.58,
+   32.66,
+   "M"
+  ],
+  [
+   32.66,
+   32.78,
    "E"
   ],
   [
-   32.9,
-   33.0,
-   "M"
-  ],
-  [
-   33.0,
-   33.2,
+   32.78,
+   33.13,
    "T"
   ],
   [
-   33.2,
-   33.28,
+   33.13,
+   33.21,
    "M"
   ],
   [
-   33.28,
-   33.33,
-   "O"
-  ],
-  [
-   33.33,
-   33.52,
+   33.21,
+   33.32,
    "U"
   ],
   [
-   33.52,
-   33.59,
-   "F"
-  ],
-  [
-   33.59,
-   33.97,
-   null
-  ],
-  [
-   33.97,
-   34.17,
+   33.32,
+   33.53,
    "T"
   ],
   [
-   34.17,
-   34.24,
-   "E"
-  ],
-  [
-   34.24,
-   34.58,
-   null
-  ],
-  [
-   34.58,
-   34.64,
-   "T"
-  ],
-  [
-   34.64,
-   34.72,
+   33.53,
+   33.63,
    "M"
   ],
   [
-   34.72,
-   34.77,
-   "E"
+   33.63,
+   33.72,
+   "T"
   ],
   [
-   34.77,
-   34.88,
+   33.72,
+   33.8,
+   "M"
+  ],
+  [
+   33.8,
+   33.96,
    "O"
   ],
   [
-   34.88,
-   34.95,
-   "T"
-  ],
-  [
-   34.95,
-   35.02,
-   "F"
-  ],
-  [
-   35.02,
-   35.16,
-   "T"
-  ],
-  [
-   35.16,
-   35.58,
+   33.96,
+   34.03,
    "U"
   ],
   [
-   35.58,
-   35.68,
-   "M"
+   34.03,
+   34.1,
+   "E"
   ],
   [
-   35.68,
-   35.81,
+   34.1,
+   34.45,
    "T"
   ],
   [
-   35.81,
+   34.45,
+   34.59,
+   "E"
+  ],
+  [
+   34.59,
+   34.73,
+   "T"
+  ],
+  [
+   34.73,
+   34.81,
+   "M"
+  ],
+  [
+   34.81,
+   34.93,
+   "T"
+  ],
+  [
+   34.93,
+   35.14,
+   "E"
+  ],
+  [
+   35.14,
+   35.21,
+   "T"
+  ],
+  [
+   35.21,
+   35.28,
+   "E"
+  ],
+  [
+   35.28,
+   35.35,
+   "F"
+  ],
+  [
+   35.35,
+   35.56,
+   "O"
+  ],
+  [
+   35.56,
+   35.63,
+   "F"
+  ],
+  [
+   35.63,
+   35.71,
+   "M"
+  ],
+  [
+   35.71,
+   35.8,
+   "O"
+  ],
+  [
+   35.8,
+   35.91,
+   "M"
+  ],
+  [
+   35.91,
    35.95,
    "U"
   ],
   [
    35.95,
-   36.16,
+   36.13,
    "T"
   ],
   [
-   36.16,
-   36.57,
-   null
+   36.13,
+   36.34,
+   "U"
   ],
   [
-   36.57,
-   36.69,
+   36.34,
+   36.42,
+   "M"
+  ],
+  [
+   36.42,
+   36.67,
    "T"
   ],
   [
-   36.69,
-   36.9,
+   36.67,
+   36.71,
+   "O"
+  ],
+  [
+   36.71,
+   36.85,
+   "U"
+  ],
+  [
+   36.85,
+   36.93,
+   "M"
+  ],
+  [
+   36.93,
+   37.0,
+   "T"
+  ],
+  [
+   37.0,
+   37.56,
    "E"
   ],
   [
-   36.9,
-   37.39,
+   37.56,
+   37.7,
+   "A"
+  ],
+  [
+   37.7,
+   37.84,
    "T"
   ],
   [
-   37.39,
-   37.46,
+   37.84,
+   37.95,
+   "M"
+  ],
+  [
+   37.95,
+   38.18,
    "E"
   ],
   [
-   37.46,
-   37.53,
+   38.18,
+   38.25,
+   "T"
+  ],
+  [
+   38.25,
+   38.46,
    "F"
   ],
   [
-   37.53,
-   37.74,
-   "T"
-  ],
-  [
-   37.74,
-   37.82,
-   "M"
-  ],
-  [
-   37.82,
-   37.95,
-   "T"
-  ],
-  [
-   37.95,
-   38.04,
-   "M"
-  ],
-  [
-   38.04,
-   38.58,
-   "T"
-  ],
-  [
-   38.58,
-   38.65,
-   "E"
-  ],
-  [
-   38.65,
-   38.72,
-   "A"
-  ],
-  [
-   38.72,
-   38.8,
-   "M"
-  ],
-  [
-   38.8,
-   38.87,
-   "A"
-  ],
-  [
-   38.87,
-   38.93,
-   "E"
-  ],
-  [
-   38.93,
-   39.0,
-   "T"
-  ],
-  [
-   39.0,
-   39.14,
-   "U"
-  ],
-  [
-   39.14,
-   39.21,
-   "T"
-  ],
-  [
-   39.21,
-   39.29,
-   "M"
-  ],
-  [
-   39.29,
-   39.49,
-   "U"
-  ],
-  [
-   39.49,
-   39.56,
-   "E"
-  ],
-  [
-   39.56,
-   39.65,
-   "M"
-  ],
-  [
-   39.65,
-   40.07,
-   "T"
-  ],
-  [
-   40.07,
-   40.49,
+   38.46,
+   38.53,
    "O"
   ],
   [
-   40.49,
-   40.56,
+   38.53,
+   38.6,
    "T"
   ],
   [
-   40.56,
-   40.7,
-   "A"
-  ],
-  [
-   40.7,
-   40.77,
-   "O"
-  ],
-  [
-   40.77,
-   40.84,
+   38.6,
+   38.74,
    "E"
   ],
   [
-   40.84,
-   40.98,
+   38.74,
+   39.02,
    "T"
   ],
   [
-   40.98,
-   41.12,
-   "A"
-  ],
-  [
-   41.12,
-   41.19,
-   "T"
-  ],
-  [
-   41.19,
-   41.47,
+   39.02,
+   39.23,
    "U"
   ],
   [
-   41.47,
+   39.23,
+   39.31,
+   "M"
+  ],
+  [
+   39.31,
+   39.6,
+   "T"
+  ],
+  [
+   39.6,
+   39.67,
+   "U"
+  ],
+  [
+   39.67,
+   39.74,
+   "F"
+  ],
+  [
+   39.74,
+   40.02,
+   "U"
+  ],
+  [
+   40.02,
+   40.37,
+   "T"
+  ],
+  [
+   40.37,
+   40.51,
+   "E"
+  ],
+  [
+   40.51,
+   40.79,
+   "T"
+  ],
+  [
+   40.79,
+   40.86,
+   "F"
+  ],
+  [
+   40.86,
+   40.93,
+   "O"
+  ],
+  [
+   40.93,
+   41.14,
+   "T"
+  ],
+  [
+   41.14,
+   41.28,
+   "E"
+  ],
+  [
+   41.28,
    41.56,
-   "M"
+   "T"
   ],
   [
    41.56,
-   41.76,
-   "T"
-  ],
-  [
-   41.76,
-   41.83,
+   41.63,
    "E"
   ],
   [
-   41.83,
-   42.32,
+   41.63,
+   42.19,
    "T"
   ],
   [
-   42.32,
-   42.42,
+   42.19,
+   42.27,
    "M"
   ],
   [
-   42.42,
-   42.5,
+   42.27,
+   42.48,
    "T"
   ],
   [
-   42.5,
-   42.61,
-   "M"
-  ],
-  [
-   42.61,
-   42.65,
-   "E"
-  ],
-  [
-   42.65,
-   42.69,
+   42.48,
+   42.55,
    "A"
   ],
   [
-   42.69,
-   43.25,
+   42.55,
+   42.63,
+   "M"
+  ],
+  [
+   42.63,
+   42.82,
    "T"
   ],
   [
-   43.25,
-   43.32,
-   "O"
+   42.82,
+   43.03,
+   "F"
   ],
   [
-   43.32,
-   43.81,
+   43.03,
+   43.24,
+   "T"
+  ],
+  [
+   43.24,
+   43.31,
    "U"
   ],
   [
-   43.81,
+   43.31,
+   43.45,
+   "O"
+  ],
+  [
+   43.45,
+   43.61,
+   "M"
+  ],
+  [
+   43.61,
    43.95,
    "T"
   ],
   [
    43.95,
-   44.09,
+   44.33,
+   "E"
+  ],
+  [
+   44.33,
+   44.35,
+   "M"
+  ],
+  [
+   44.35,
+   44.42,
    "U"
   ],
   [
-   44.09,
-   44.17,
+   44.42,
+   44.49,
    "M"
   ],
   [
-   44.17,
-   44.22,
-   "E"
+   44.49,
+   44.62,
+   "O"
   ],
   [
-   44.22,
-   44.47,
-   "T"
-  ],
-  [
-   44.47,
-   44.61,
-   "E"
-  ],
-  [
-   44.61,
-   44.89,
-   "T"
-  ],
-  [
-   44.89,
-   45.03,
-   "F"
-  ],
-  [
-   45.03,
-   45.17,
-   "E"
-  ],
-  [
-   45.17,
-   45.24,
-   "T"
-  ],
-  [
-   45.24,
-   45.31,
-   "F"
-  ],
-  [
-   45.31,
-   45.38,
-   "T"
-  ],
-  [
-   45.38,
-   45.46,
+   44.62,
+   44.91,
    "M"
   ],
   [
-   45.46,
-   45.5,
-   "A"
+   44.91,
+   44.99,
+   "T"
   ],
   [
-   45.5,
+   44.99,
+   45.06,
+   "O"
+  ],
+  [
+   45.06,
+   45.14,
+   "M"
+  ],
+  [
+   45.14,
+   45.2,
+   "E"
+  ],
+  [
+   45.2,
+   45.33,
+   "T"
+  ],
+  [
+   45.33,
+   45.54,
+   "E"
+  ],
+  [
+   45.54,
    45.61,
-   "F"
+   "O"
   ],
   [
    45.61,
-   45.75,
-   "E"
-  ],
-  [
-   45.75,
-   45.84,
-   "M"
-  ],
-  [
-   45.84,
-   46.18,
-   "T"
-  ],
-  [
-   46.18,
-   46.43,
-   "E"
-  ],
-  [
-   46.43,
-   46.57,
-   "T"
-  ],
-  [
-   46.57,
-   46.64,
+   45.89,
    "U"
   ],
   [
-   46.64,
-   46.71,
+   45.89,
+   46.03,
    "T"
   ],
   [
-   46.71,
-   46.78,
-   "F"
-  ],
-  [
-   46.78,
-   46.86,
-   "M"
-  ],
-  [
-   46.86,
-   46.93,
+   46.03,
+   46.1,
    "O"
   ],
   [
-   46.93,
-   47.0,
-   "U"
-  ],
-  [
-   47.0,
-   47.08,
+   46.1,
+   46.26,
    "M"
   ],
   [
-   47.08,
-   47.25,
-   "E"
-  ],
-  [
-   47.25,
-   47.53,
+   46.26,
+   46.52,
    "T"
   ],
   [
-   47.53,
-   47.61,
+   46.52,
+   46.66,
+   "O"
+  ],
+  [
+   46.66,
+   46.73,
+   "U"
+  ],
+  [
+   46.73,
+   47.01,
+   "T"
+  ],
+  [
+   47.01,
+   47.12,
    "M"
+  ],
+  [
+   47.12,
+   47.33,
+   "T"
+  ],
+  [
+   47.33,
+   47.4,
+   "F"
+  ],
+  [
+   47.4,
+   47.54,
+   "T"
+  ],
+  [
+   47.54,
+   47.61,
+   "A"
   ],
   [
    47.61,
-   47.71,
-   "O"
-  ],
-  [
-   47.71,
-   48.2,
+   48.03,
    "T"
   ],
   [
-   48.2,
-   48.37,
+   48.03,
+   48.31,
+   "U"
+  ],
+  [
+   48.31,
+   48.38,
+   "T"
+  ],
+  [
+   48.38,
+   48.46,
    "M"
   ],
   [
-   48.37,
-   48.43,
-   "O"
-  ],
-  [
-   48.43,
-   48.55,
-   "F"
-  ],
-  [
-   48.55,
-   48.69,
+   48.46,
+   48.59,
    "E"
   ],
   [
-   48.69,
-   48.83,
-   "F"
+   48.59,
+   48.73,
+   "U"
   ],
   [
-   48.83,
-   48.9,
-   "T"
+   48.73,
+   48.85,
+   "M"
   ],
   [
-   48.9,
+   48.85,
    48.97,
-   "O"
+   "U"
   ],
   [
    48.97,
-   49.11,
-   "E"
-  ],
-  [
-   49.11,
-   49.18,
+   49.39,
    "T"
   ],
   [
-   49.18,
-   49.26,
-   "M"
-  ],
-  [
-   49.26,
-   49.62,
-   "T"
-  ],
-  [
-   49.62,
-   49.69,
-   "E"
-  ],
-  [
-   49.69,
-   49.8,
-   "M"
-  ],
-  [
-   49.8,
-   49.84,
-   "T"
-  ],
-  [
-   49.84,
-   50.16,
+   49.39,
+   49.46,
    "U"
   ],
   [
-   50.16,
+   49.46,
+   49.53,
+   "A"
+  ],
+  [
+   49.53,
+   49.6,
+   "E"
+  ],
+  [
+   49.6,
+   49.74,
+   "T"
+  ],
+  [
+   49.74,
+   49.88,
+   "E"
+  ],
+  [
+   49.88,
+   50.02,
+   "T"
+  ],
+  [
+   50.02,
+   50.09,
+   "O"
+  ],
+  [
+   50.09,
+   50.23,
+   "T"
+  ],
+  [
+   50.23,
+   50.3,
+   "U"
+  ],
+  [
+   50.3,
    50.37,
-   "O"
+   "T"
   ],
   [
    50.37,
-   50.45,
-   "M"
-  ],
-  [
-   50.45,
-   50.56,
-   "F"
-  ],
-  [
-   50.56,
-   50.7,
-   "A"
-  ],
-  [
-   50.7,
-   50.77,
-   "E"
-  ],
-  [
-   50.77,
-   50.91,
-   "M"
-  ],
-  [
-   50.91,
-   51.37,
+   50.51,
    "U"
   ],
   [
-   51.37,
-   51.4,
-   "M"
-  ],
-  [
-   51.4,
-   51.48,
+   50.51,
+   50.58,
    "T"
   ],
   [
-   51.48,
-   51.56,
-   "M"
+   50.58,
+   50.72,
+   "U"
   ],
   [
-   51.56,
-   51.93,
+   50.72,
+   50.79,
    "T"
   ],
   [
-   51.93,
-   52.12,
-   null
+   50.79,
+   50.86,
+   "F"
   ],
   [
-   52.12,
-   52.16,
-   "T"
+   50.86,
+   50.93,
+   "U"
   ],
   [
-   52.16,
-   52.24,
+   50.93,
+   51.0,
+   "O"
+  ],
+  [
+   51.0,
+   51.14,
    "M"
   ],
   [
-   52.24,
+   51.14,
+   51.24,
+   "T"
+  ],
+  [
+   51.24,
+   51.33,
+   "M"
+  ],
+  [
+   51.33,
+   51.39,
+   "T"
+  ],
+  [
+   51.39,
+   51.45,
+   "F"
+  ],
+  [
+   51.45,
+   51.52,
+   "O"
+  ],
+  [
+   51.52,
+   51.6,
+   "M"
+  ],
+  [
+   51.6,
+   51.71,
+   "O"
+  ],
+  [
+   51.71,
+   51.78,
+   "U"
+  ],
+  [
+   51.78,
+   51.99,
+   "T"
+  ],
+  [
+   51.99,
+   52.07,
+   "M"
+  ],
+  [
+   52.07,
+   52.22,
+   "E"
+  ],
+  [
+   52.22,
    52.36,
-   "A"
+   "U"
   ],
   [
    52.36,
-   52.71,
+   52.43,
    "T"
   ],
   [
-   52.71,
-   52.83,
+   52.43,
+   52.55,
    "M"
   ],
   [
-   52.83,
-   52.95,
-   "F"
-  ],
-  [
-   52.95,
-   53.09,
+   52.55,
+   52.99,
    "T"
   ],
   [
-   53.09,
-   53.17,
+   52.99,
+   53.06,
+   "O"
+  ],
+  [
+   53.06,
+   53.13,
+   "T"
+  ],
+  [
+   53.13,
+   53.41,
+   "E"
+  ],
+  [
+   53.41,
+   53.62,
+   "T"
+  ],
+  [
+   53.62,
+   53.76,
+   "E"
+  ],
+  [
+   53.76,
+   53.86,
+   "A"
+  ],
+  [
+   53.86,
+   53.9,
+   "E"
+  ],
+  [
+   53.9,
+   53.99,
    "M"
   ],
   [
-   53.17,
-   53.47,
+   53.99,
+   54.06,
+   "U"
+  ],
+  [
+   54.06,
+   54.13,
    "E"
   ],
   [
-   53.47,
-   53.63,
+   54.13,
+   54.2,
    "T"
   ],
   [
-   53.63,
-   53.77,
-   "T"
-  ],
-  [
-   53.77,
-   54.05,
-   "E"
-  ],
-  [
-   54.05,
-   54.19,
-   "T"
-  ],
-  [
-   54.19,
+   54.2,
    54.27,
-   "M"
+   "F"
   ],
   [
    54.27,
-   54.38,
+   54.41,
+   "T"
+  ],
+  [
+   54.41,
+   54.53,
+   "M"
+  ],
+  [
+   54.53,
+   54.63,
+   "A"
+  ],
+  [
+   54.63,
+   54.7,
    "U"
   ],
   [
-   54.38,
-   54.67,
+   54.7,
+   54.77,
    "T"
   ],
   [
-   54.67,
-   54.75,
+   54.77,
+   54.84,
+   "E"
+  ],
+  [
+   54.84,
+   55.0,
    "M"
   ],
   [
-   54.75,
-   54.96,
-   "A"
+   55.0,
+   55.08,
+   "O"
   ],
   [
-   54.96,
-   55.03,
-   "T"
-  ],
-  [
-   55.03,
-   55.24,
-   "T"
-  ],
-  [
-   55.24,
-   55.38,
-   "E"
-  ],
-  [
-   55.38,
-   55.45,
-   "T"
-  ],
-  [
-   55.45,
-   55.52,
+   55.08,
+   55.2,
    "F"
   ],
   [
-   55.52,
-   55.66,
+   55.2,
+   55.32,
    "T"
   ],
   [
-   55.66,
-   55.8,
-   "E"
-  ],
-  [
-   55.8,
-   55.87,
+   55.32,
+   55.53,
    "A"
   ],
   [
-   55.87,
-   56.01,
-   "M"
-  ],
-  [
-   56.01,
-   56.13,
-   "F"
-  ],
-  [
-   56.13,
-   56.27,
+   55.53,
+   55.81,
    "E"
   ],
   [
-   56.27,
-   56.39,
-   null
-  ],
-  [
-   56.39,
-   56.45,
+   55.81,
+   55.88,
    "T"
   ],
   [
-   56.45,
+   55.88,
+   55.95,
+   "E"
+  ],
+  [
+   55.95,
+   56.23,
+   "T"
+  ],
+  [
+   56.23,
+   56.3,
+   "E"
+  ],
+  [
+   56.3,
+   56.44,
+   "T"
+  ],
+  [
+   56.44,
    56.51,
-   "F"
+   "E"
   ],
   [
    56.51,
-   56.65,
-   "U"
-  ],
-  [
-   56.65,
-   56.75,
-   "M"
-  ],
-  [
-   56.75,
-   56.92,
+   56.58,
    "T"
   ],
   [
-   56.92,
-   57.0,
+   56.58,
+   56.69,
    "M"
   ],
   [
-   57.0,
-   57.15,
-   "E"
+   56.69,
+   56.84,
+   "T"
   ],
   [
-   57.15,
-   57.29,
+   56.84,
+   56.98,
+   "O"
+  ],
+  [
+   56.98,
+   57.12,
    "U"
   ],
   [
-   57.29,
-   57.36,
-   "E"
+   57.12,
+   57.19,
+   "O"
   ],
   [
-   57.36,
-   57.5,
+   57.19,
+   57.27,
+   "M"
+  ],
+  [
+   57.27,
+   57.37,
    "A"
   ],
   [
-   57.5,
-   57.57,
+   57.37,
+   57.44,
    "T"
   ],
   [
-   57.57,
-   57.64,
+   57.44,
+   57.52,
+   "M"
+  ],
+  [
+   57.52,
+   57.59,
    "O"
   ],
   [
-   57.64,
-   57.71,
+   57.59,
+   58.15,
+   "T"
+  ],
+  [
+   58.15,
+   58.22,
+   "E"
+  ],
+  [
+   58.22,
+   58.36,
    "F"
   ],
   [
-   57.71,
-   57.78,
+   58.36,
+   58.43,
+   "E"
+  ],
+  [
+   58.43,
+   58.71,
    "T"
   ],
   [
-   57.78,
-   57.92,
-   "A"
-  ],
-  [
-   57.92,
-   57.99,
-   "T"
-  ],
-  [
-   57.99,
-   58.18,
+   58.71,
+   58.99,
    "U"
   ],
   [
-   58.18,
-   58.23,
-   "O"
-  ],
-  [
-   58.23,
-   58.41,
-   "E"
-  ],
-  [
-   58.41,
-   58.48,
-   "O"
-  ],
-  [
-   58.48,
-   58.62,
-   "T"
-  ],
-  [
-   58.62,
-   58.69,
-   "E"
-  ],
-  [
-   58.69,
-   58.77,
+   58.99,
+   59.07,
    "M"
   ],
   [
-   58.77,
-   59.04,
-   "O"
+   59.07,
+   59.14,
+   "E"
   ],
   [
-   59.04,
-   59.18,
+   59.14,
+   59.21,
    "T"
   ],
   [
-   59.18,
-   59.3,
+   59.21,
+   59.29,
    "M"
   ],
   [
-   59.3,
-   59.4,
-   "E"
-  ],
-  [
-   59.4,
-   59.47,
+   59.29,
+   59.66,
    "T"
   ],
   [
-   59.47,
-   59.74,
-   null
+   59.66,
+   59.73,
+   "A"
   ],
   [
-   59.74,
-   59.8,
-   "T"
+   59.73,
+   59.94,
+   "U"
   ],
   [
-   59.8,
-   60.07,
-   "E"
+   59.94,
+   60.15,
+   "O"
   ],
   [
-   60.07,
-   60.14,
+   60.15,
+   60.22,
    "F"
   ],
   [
-   60.14,
-   60.35,
+   60.22,
+   60.5,
+   "O"
+  ],
+  [
+   60.5,
+   60.57,
+   "U"
+  ],
+  [
+   60.57,
+   60.64,
    "E"
   ],
   [
-   60.35,
-   60.43,
+   60.64,
+   60.72,
    "M"
   ],
   [
-   60.43,
-   60.59,
-   "T"
+   60.72,
+   60.79,
+   "E"
   ],
   [
-   60.59,
+   60.79,
+   60.86,
+   "O"
+  ],
+  [
+   60.86,
+   60.94,
+   "M"
+  ],
+  [
+   60.94,
+   61.08,
+   "U"
+  ],
+  [
+   61.08,
    61.22,
-   "E"
+   "O"
   ],
   [
    61.22,
-   61.32,
-   "A"
-  ],
-  [
-   61.32,
-   61.36,
-   "E"
-  ],
-  [
-   61.36,
-   61.44,
-   "M"
-  ],
-  [
-   61.44,
-   61.6,
-   "E"
-  ],
-  [
-   61.6,
-   61.67,
-   "O"
-  ],
-  [
-   61.67,
-   62.12,
-   null
-  ],
-  [
-   62.12,
-   62.34,
-   "T"
-  ],
-  [
-   62.34,
-   62.41,
-   "E"
-  ],
-  [
-   62.41,
-   62.51,
-   "A"
-  ],
-  [
-   62.51,
-   62.55,
-   "E"
-  ],
-  [
-   62.55,
-   62.63,
-   "M"
-  ],
-  [
-   62.63,
-   62.69,
-   "O"
-  ],
-  [
-   62.69,
-   62.74,
+   61.29,
    "U"
   ],
   [
-   62.74,
-   63.27,
+   61.29,
+   61.37,
    "M"
   ],
   [
-   63.27,
-   63.32,
+   61.37,
+   61.6,
    "U"
   ],
   [
-   63.32,
-   63.36,
+   61.6,
+   61.81,
    "T"
   ],
   [
-   63.36,
-   63.5,
+   61.81,
+   61.89,
+   "M"
+  ],
+  [
+   61.89,
+   61.97,
+   "T"
+  ],
+  [
+   61.97,
+   62.04,
    "E"
   ],
   [
-   63.5,
-   63.57,
-   "T"
+   62.04,
+   62.25,
+   "U"
   ],
   [
-   63.57,
-   63.64,
+   62.25,
+   62.44,
+   "M"
+  ],
+  [
+   62.44,
+   62.51,
    "F"
   ],
   [
-   63.64,
-   64.14,
-   "M"
+   62.51,
+   62.58,
+   "O"
   ],
   [
-   64.14,
-   64.42,
-   "T"
-  ],
-  [
-   64.42,
-   64.56,
-   "U"
-  ],
-  [
-   64.56,
-   64.99,
-   "M"
-  ],
-  [
-   64.99,
-   65.08,
-   "T"
-  ],
-  [
-   65.08,
-   65.22,
+   62.58,
+   62.79,
    "E"
   ],
   [
-   65.22,
+   62.79,
+   62.93,
+   "T"
+  ],
+  [
+   62.93,
+   63.07,
+   "U"
+  ],
+  [
+   63.07,
+   63.14,
+   "T"
+  ],
+  [
+   63.14,
+   63.28,
+   "E"
+  ],
+  [
+   63.28,
+   63.35,
+   "O"
+  ],
+  [
+   63.35,
+   63.48,
+   "E"
+  ],
+  [
+   63.48,
+   63.59,
+   "T"
+  ],
+  [
+   63.59,
+   64.08,
+   "U"
+  ],
+  [
+   64.08,
+   64.15,
+   "T"
+  ],
+  [
+   64.15,
+   64.23,
+   "M"
+  ],
+  [
+   64.23,
+   64.34,
+   "T"
+  ],
+  [
+   64.34,
+   64.41,
+   "E"
+  ],
+  [
+   64.41,
+   64.55,
+   "T"
+  ],
+  [
+   64.55,
+   64.63,
+   "M"
+  ],
+  [
+   64.63,
+   64.71,
+   "T"
+  ],
+  [
+   64.71,
+   64.92,
+   "U"
+  ],
+  [
+   64.92,
+   65.13,
+   "M"
+  ],
+  [
+   65.13,
+   65.18,
+   "U"
+  ],
+  [
+   65.18,
    65.36,
    "T"
   ],
@@ -6047,247 +5627,202 @@
   ],
   [
    65.44,
-   65.51,
-   "E"
-  ],
-  [
-   65.51,
-   65.64,
+   65.84,
    "T"
   ],
   [
-   65.64,
-   65.71,
+   65.84,
+   65.98,
    "U"
   ],
   [
-   65.71,
-   65.78,
-   "O"
-  ],
-  [
-   65.78,
-   66.27,
+   65.98,
+   66.05,
    "T"
   ],
   [
-   66.27,
-   66.34,
-   "U"
+   66.05,
+   66.13,
+   "M"
   ],
   [
-   66.34,
+   66.13,
+   66.4,
+   "T"
+  ],
+  [
+   66.4,
    66.48,
-   "T"
+   "M"
   ],
   [
    66.48,
-   66.66,
-   null
-  ],
-  [
-   66.66,
-   66.76,
-   "T"
-  ],
-  [
-   66.76,
-   66.9,
+   66.53,
    "U"
   ],
   [
-   66.9,
-   67.18,
-   "T"
+   66.53,
+   66.58,
+   "E"
   ],
   [
-   67.18,
-   67.25,
+   66.58,
+   66.69,
+   "M"
+  ],
+  [
+   66.69,
+   66.87,
+   "A"
+  ],
+  [
+   66.87,
+   67.01,
    "U"
   ],
   [
-   67.25,
-   67.39,
-   "E"
-  ],
-  [
-   67.39,
-   67.53,
+   67.01,
+   67.15,
    "T"
   ],
   [
-   67.53,
-   67.7,
-   null
+   67.15,
+   67.22,
+   "F"
   ],
   [
-   67.7,
-   68.12,
-   "T"
-  ],
-  [
-   68.12,
-   68.19,
-   "A"
-  ],
-  [
-   68.19,
-   68.41,
-   "E"
-  ],
-  [
-   68.41,
-   68.69,
-   "T"
-  ],
-  [
-   68.69,
-   68.77,
+   67.22,
+   67.35,
    "M"
   ],
   [
-   68.77,
-   68.89,
-   "E"
-  ],
-  [
-   68.89,
-   68.97,
-   "M"
-  ],
-  [
-   68.97,
-   69.05,
-   "A"
-  ],
-  [
-   69.05,
-   69.19,
+   67.35,
+   67.48,
    "T"
   ],
   [
-   69.19,
-   69.27,
+   67.48,
+   67.54,
    "M"
   ],
   [
-   69.27,
-   69.39,
+   67.54,
+   67.6,
    "O"
   ],
   [
-   69.39,
-   69.46,
+   67.6,
+   67.68,
+   "M"
+  ],
+  [
+   67.68,
+   67.76,
+   "O"
+  ],
+  [
+   67.76,
+   67.97,
    "T"
   ],
   [
-   69.46,
-   69.67,
-   "U"
+   67.97,
+   68.04,
+   "E"
   ],
   [
-   69.67,
-   70.02,
+   68.04,
+   68.18,
+   "F"
+  ],
+  [
+   68.18,
+   68.31,
+   "M"
+  ],
+  [
+   68.31,
+   68.45,
+   "E"
+  ],
+  [
+   68.45,
+   68.52,
    "T"
   ],
   [
-   70.02,
-   70.2,
-   null
+   68.52,
+   68.59,
+   "E"
   ],
   [
-   70.2,
+   68.59,
+   68.67,
+   "M"
+  ],
+  [
+   68.67,
+   68.86,
+   "E"
+  ],
+  [
+   68.86,
+   69.14,
+   "T"
+  ],
+  [
+   69.14,
+   69.28,
+   "E"
+  ],
+  [
+   69.28,
+   69.36,
+   "M"
+  ],
+  [
+   69.36,
+   69.92,
+   "T"
+  ],
+  [
+   69.92,
+   70.06,
+   "E"
+  ],
+  [
+   70.06,
    70.27,
    "T"
   ],
   [
    70.27,
    70.34,
-   "U"
+   "F"
   ],
   [
    70.34,
    70.55,
-   "T"
+   "E"
   ],
   [
    70.55,
-   70.84,
-   null
+   70.62,
+   "O"
   ],
   [
-   70.84,
-   70.91,
-   "T"
-  ],
-  [
-   70.91,
-   71.04,
+   70.62,
+   70.9,
    "U"
   ],
   [
-   71.04,
-   71.1,
-   "M"
+   70.9,
+   70.97,
+   "F"
   ],
   [
-   71.1,
-   71.16,
-   "T"
-  ],
-  [
-   71.16,
-   71.24,
-   "M"
-  ],
-  [
-   71.24,
-   71.35,
-   "E"
-  ],
-  [
-   71.35,
-   71.7,
-   "T"
-  ],
-  [
-   71.7,
-   71.77,
-   "U"
-  ],
-  [
-   71.77,
-   71.85,
-   "M"
-  ],
-  [
-   71.85,
-   72.16,
-   "E"
-  ],
-  [
-   72.16,
-   72.24,
-   "M"
-  ],
-  [
-   72.24,
-   72.89,
-   "U"
-  ],
-  [
-   72.89,
-   73.1,
-   "T"
-  ],
-  [
-   73.1,
-   73.18,
-   "M"
-  ],
-  [
-   73.18,
-   73.23,
+   70.97,
+   71.96,
    null
   ]
  ],
@@ -6310,7 +5845,7 @@
    "poste": "ingé son",
    "controle": "mots à une vitesse possible",
    "ok": true,
-   "detail": "3 mot(s) trop courts",
+   "detail": "2 mot(s) trop courts",
    "revoir": false
   },
   {
@@ -6331,21 +5866,35 @@
    "poste": "ingé son",
    "controle": "deux transcriptions d'accord",
    "ok": true,
-   "detail": "78 % de mots identiques, 4 doute(s), 2 tranché(s) par une 3e écoute, 1 corrigé(s)",
+   "detail": "83 % de mots identiques, 2 doute(s), 2 tranché(s) par une 3e écoute, 0 corrigé(s)",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "témoin image (qui parle dans l'original)",
    "ok": true,
-   "detail": "42/42 phrases lisibles (Gemini (vidéo entière), visages, qui parle à l'image (Light-ASD), silhouettes (SAM 2), mouvements)",
+   "detail": "34/34 phrases lisibles (Gemini (vidéo entière), mouvements)",
    "revoir": false
   },
   {
    "poste": "casting voix",
-   "controle": "plusieurs personnages joués par la même voix",
+   "controle": "fil du dialogue repris (son + texte + image)",
    "ok": true,
-   "detail": "3 personnages vus dans l'original",
+   "detail": "voix proches (0.86)",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "parole répartie entre les personnages",
+   "ok": true,
+   "detail": "2 voix, la plus bavarde dit 53 %",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "témoin hauteur de la voix (phrase par phrase)",
+   "ok": true,
+   "detail": "voix à [166, 240] Hz : 17 phrase(s) remise(s) sur la bonne voix (corrigé)",
    "revoir": false
   },
   {
@@ -6366,7 +5915,7 @@
    "poste": "scripte",
    "controle": "autant de personnages que de voix",
    "ok": true,
-   "detail": "3 voix, 3 personnage(s)",
+   "detail": "2 voix, 2 personnage(s)",
    "revoir": false
   },
   {
@@ -6401,21 +5950,28 @@
    "poste": "monteur",
    "controle": "un personnage ne parle jamais deux fois en même temps",
    "ok": true,
-   "detail": "1 corrigé(s)",
+   "detail": "",
    "revoir": false
   },
   {
    "poste": "casting voix",
-   "controle": "un personnage qui en cache deux",
+   "controle": "contrôle par la hauteur de la voix (réplique par réplique)",
    "ok": true,
-   "detail": "2 réplique(s) de invite (198 Hz, l'autre voix à 109 Hz) rendue(s) à envoyee (corrigé)",
+   "detail": "{'presentateur': 165, 'invite': 244} Hz : toutes du bon côté",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "dernier contrôle des voix",
+   "ok": true,
+   "detail": "voix moyennes trop proches (0.87) : le son ne tranche pas, le dialogue décide",
    "revoir": false
   },
   {
    "poste": "casting voix",
    "controle": "certitude de chaque réplique",
    "ok": true,
-   "detail": "toutes sûres",
+   "detail": "4 réplique(s) incertaine(s) (à vérifier avec « Corriger qui parle »)",
    "revoir": false
   },
   {
@@ -6441,263 +5997,317 @@
   }
  ],
  "_fiche": {
-  "lieu": "hall",
-  "lieu_precis": "small apartment building hallway with beige walls and closed doors",
+  "lieu": "salon",
+  "lieu_precis": "minimalist white room with plain background for simple video",
   "interieur": true,
-  "moment": "soir",
+  "moment": "jour",
   "meteo": "",
   "occasion": "",
-  "ambiance": "gene",
+  "ambiance": "dispute",
   "niveau": "modeste",
-  "details": [
-   "closed apartment door",
-   "door handle",
-   "hallway ceiling light"
-  ],
-  "lumiere": "dim indoor warm hallway lighting",
+  "details": [],
+  "lumiere": "bright flat studio lighting",
   "panneaux": [],
   "ecran_tel": "",
   "animations": [],
   "personnages": {
-   "envoyee": {
-    "genre": "f",
-    "age": 25,
-    "corpulence": "moyen",
-    "taille": "moyen",
-    "cheveux": "tresses",
-    "c_cheveux": "noir",
-    "barbe": "aucune",
-    "lunettes": false,
-    "tenue": "normale",
-    "haut": "robe",
-    "c_haut": "rose",
-    "etat_tenue": []
-   },
    "invite": {
     "genre": "h",
-    "age": 27,
-    "corpulence": "moyen",
+    "age": 25,
+    "corpulence": "mince",
     "taille": "moyen",
-    "cheveux": "chauve",
+    "cheveux": "court",
     "c_cheveux": "noir",
     "barbe": "aucune",
     "lunettes": false,
     "tenue": "normale",
-    "haut": "debardeur",
-    "c_haut": "rouge",
+    "haut": "pull",
+    "c_haut": "violet",
     "etat_tenue": []
    },
    "presentateur": {
     "genre": "h",
     "age": 25,
-    "corpulence": "moyen",
+    "corpulence": "mince",
     "taille": "moyen",
-    "cheveux": "afro",
+    "cheveux": "tresses",
     "c_cheveux": "noir",
-    "barbe": "aucune",
+    "barbe": "moustache",
     "lunettes": false,
     "tenue": "normale",
     "haut": "capuche",
-    "c_haut": "gris",
+    "c_haut": "marron",
     "etat_tenue": []
    }
   },
   "repliques": {
    "0": {
-    "emotion": "gene",
-    "intensite": 1,
-    "geste": "croises",
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique",
     "cible": "autre"
    },
    "1": {
+    "emotion": "sceptique",
     "intensite": 1,
+    "geste": "haussement",
     "cible": "autre"
    },
    "2": {
-    "emotion": "gene",
-    "intensite": 2,
+    "emotion": "neutre",
+    "intensite": 1,
     "geste": "explique",
     "cible": "autre"
    },
    "3": {
-    "emotion": "gene",
-    "intensite": 1,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "poing",
     "cible": "autre"
    },
    "4": {
-    "emotion": "gene",
+    "emotion": "reflechit",
+    "intensite": 1,
+    "geste": "menton",
+    "cible": "autre"
+   },
+   "5": {
+    "emotion": "colere",
+    "intensite": 1,
+    "geste": "mains_hanches",
+    "cible": "autre"
+   },
+   "6": {
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique",
+    "cible": "autre"
+   },
+   "7": {
+    "emotion": "neutre",
     "intensite": 1,
     "geste": "explique",
     "cible": "autre"
    },
-   "5": {
-    "emotion": "gene",
-    "intensite": 1,
-    "cible": "autre"
-   },
-   "6": {
-    "emotion": "gene",
-    "intensite": 1,
-    "cible": "autre"
-   },
-   "7": {
-    "emotion": "choc",
-    "intensite": 2,
-    "geste": "mains_hanches",
-    "cible": "autre"
-   },
    "8": {
-    "emotion": "gene",
-    "intensite": 2,
-    "geste": "gratte_tete",
+    "emotion": "blase",
+    "intensite": 1,
+    "geste": "haussement",
     "cible": "autre"
    },
    "9": {
-    "emotion": "gene",
+    "emotion": "neutre",
     "intensite": 1,
+    "geste": "explique",
     "cible": "autre"
    },
    "10": {
     "emotion": "gene",
     "intensite": 1,
+    "geste": "gratte_tete",
     "cible": "autre"
    },
    "11": {
-    "emotion": "gene",
-    "intensite": 1,
-    "cible": "autre"
-   },
-   "12": {
-    "emotion": "gene",
-    "intensite": 1,
-    "cible": "autre"
-   },
-   "13": {
-    "emotion": "gene",
+    "emotion": "colere",
     "intensite": 2,
     "geste": "explique",
     "cible": "autre"
    },
-   "14": {
-    "emotion": "gene",
+   "12": {
+    "emotion": "colere",
     "intensite": 1,
+    "geste": "poing",
+    "cible": "autre"
+   },
+   "13": {
+    "emotion": "sceptique",
+    "intensite": 1,
+    "geste": "haussement",
+    "cible": "autre"
+   },
+   "14": {
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique",
     "cible": "autre"
    },
    "15": {
-    "emotion": "gene",
+    "emotion": "colere",
     "intensite": 1,
+    "geste": "stop",
     "cible": "autre"
    },
    "16": {
-    "emotion": "gene",
+    "emotion": "reflechit",
     "intensite": 1,
+    "geste": "menton",
     "cible": "autre"
    },
    "17": {
-    "emotion": "gene",
-    "intensite": 1,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique",
     "cible": "autre"
    },
    "18": {
-    "emotion": "gene",
-    "intensite": 1,
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "explique",
     "cible": "autre"
    },
    "19": {
-    "emotion": "choc",
+    "emotion": "colere",
     "intensite": 2,
+    "geste": "poing",
     "cible": "autre"
    },
    "20": {
-    "emotion": "gene",
+    "emotion": "blase",
     "intensite": 1,
+    "geste": "haussement",
     "cible": "autre"
    },
    "21": {
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": "pointe_d",
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique",
     "cible": "autre"
    },
    "22": {
-    "emotion": "gene",
+    "emotion": "neutre",
     "intensite": 1,
+    "geste": "explique",
     "cible": "autre"
    },
    "23": {
     "emotion": "colere",
     "intensite": 3,
-    "geste": "pointe_d",
+    "geste": "stop",
+    "cible": "autre"
+   },
+   "24": {
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "poing",
+    "cible": "autre"
+   },
+   "25": {
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique",
+    "cible": "autre"
+   },
+   "26": {
+    "emotion": "blase",
+    "intensite": 1,
+    "geste": "haussement",
+    "cible": "autre"
+   },
+   "27": {
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique",
+    "cible": "autre"
+   },
+   "28": {
+    "emotion": "neutre",
+    "intensite": 1,
+    "geste": "explique",
+    "cible": "autre"
+   },
+   "29": {
+    "emotion": "fatigue",
+    "intensite": 1,
+    "geste": "facepalm",
+    "cible": "autre"
+   },
+   "30": {
+    "emotion": "fatigue",
+    "intensite": 2,
+    "geste": "explique",
+    "cible": "autre"
+   },
+   "31": {
+    "emotion": "colere",
+    "intensite": 2,
+    "geste": "poing",
     "cible": "autre"
    }
   },
   "reactions": [
    {
-    "n": 2,
-    "qui": "envoyee",
-    "mot": "cris",
-    "reaction": "gene"
+    "n": 0,
+    "qui": "invite",
+    "mot": "raciste",
+    "reaction": "sceptique"
    },
    {
-    "n": 7,
-    "qui": "invite",
-    "mot": "honte",
-    "reaction": "gene"
+    "n": 3,
+    "qui": "presentateur",
+    "mot": "carrément",
+    "reaction": "yeux_au_ciel"
+   },
+   {
+    "n": 11,
+    "qui": "presentateur",
+    "mot": "pompier",
+    "reaction": "sceptique"
    },
    {
     "n": 23,
     "qui": "invite",
-    "mot": "mère",
+    "mot": "noire",
     "reaction": "choque"
+   },
+   {
+    "n": 29,
+    "qui": "invite",
+    "mot": "respecter",
+    "reaction": "sceptique"
    }
   ],
   "source": "video",
   "controles": 0
  },
  "_essais": {
-  "question": "oui"
+  "question": "non",
+  "accroche": "ia"
  },
- "_accroche": "POV : Tu te plains du bruit",
+ "_accroche": "POV : Débat sur les accents",
  "_accroche_source": "ia",
  "_decors_semi": [
   0
  ],
  "_decors_cles": {
-  "0": "8b49f16bf3540324"
+  "0": "3c6464ea2ba62267"
  },
  "_voix_hz": {
-  "presentateur": 128,
-  "invite": 106,
-  "envoyee": 220
+  "presentateur": 161,
+  "invite": 230
  },
  "_voix_genre": {
   "presentateur": "h",
-  "invite": "h",
-  "envoyee": "h"
+  "invite": "f"
  },
  "_voix_timbre": {
-  "presentateur": 996,
-  "invite": 995,
-  "envoyee": 1069
+  "presentateur": 1031,
+  "invite": 1027
  },
  "_voix_mesuree": [
   "presentateur",
-  "invite",
-  "envoyee"
+  "invite"
  ],
  "_voix_ina": {
   "presentateur": "h",
   "invite": "h"
  },
  "_voix_vtl": {
-  "presentateur": 17.21,
-  "invite": 17.61,
-  "envoyee": 16.92
+  "presentateur": 17.13,
+  "invite": 17.2
  },
  "_voix_vtl_genre": {
   "presentateur": "h",
-  "invite": "h",
-  "envoyee": "h"
+  "invite": "h"
  },
  "_voix_timbre_genre": {
   "presentateur": "h",
@@ -6708,39 +6318,110 @@
    "fiche": {
     "genre": "h",
     "age": 25,
-    "corpulence": 0.32,
+    "corpulence": 0.12,
     "taille": 1.04,
     "peau": [
-     255,
-     226,
-     200
+     214,
+     160,
+     118
     ],
-    "visage": "ovale",
+    "visage": "rond",
     "iris": [
      110,
      75,
      45
     ],
-    "yeux": 0.9442445154133305,
-    "nez": "fin",
-    "levres": 0.8205402539055525,
-    "sourcils": 1.1098074072613056,
-    "cheveux": "court",
+    "yeux": 0.9674809218588445,
+    "nez": "droit",
+    "levres": 1.0590581459571,
+    "sourcils": 1.2169504149675543,
+    "cheveux": "court_texture",
     "c_cheveux": [
-     40,
-     40,
-     46
+     35,
+     30,
+     32
     ],
-    "barbe": "trois_jours",
+    "barbe": "moustache",
     "lunettes": "",
     "maquillage": false
    },
    "costume": {
     "haut": "capuche",
     "c_haut": [
-     150,
-     150,
-     158
+     140,
+     80,
+     170
+    ],
+    "motif": "uni",
+    "bas": "pantalon",
+    "c_bas": [
+     70,
+     100,
+     150
+    ],
+    "chaussures": "baskets",
+    "c_chaussures": [
+     240,
+     240,
+     240
+    ],
+    "details": [],
+    "chapeau": "bob",
+    "c_chapeau": [
+     40,
+     40,
+     46
+    ],
+    "c_motif": [
+     100,
+     57,
+     122
+    ],
+    "cheveux": "tresses",
+    "c_cheveux": [
+     35,
+     30,
+     32
+    ]
+   }
+  },
+  "invite": {
+   "fiche": {
+    "genre": "h",
+    "age": 25,
+    "corpulence": 0.12,
+    "taille": 1.04,
+    "peau": [
+     246,
+     205,
+     172
+    ],
+    "visage": "ovale",
+    "iris": [
+     80,
+     50,
+     30
+    ],
+    "yeux": 0.9160307189057808,
+    "nez": "droit",
+    "levres": 1.1063143591505522,
+    "sourcils": 1.121441613509078,
+    "cheveux": "banane",
+    "c_cheveux": [
+     90,
+     60,
+     40
+    ],
+    "barbe": "trois_jours",
+    "lunettes": "",
+    "maquillage": false
+   },
+   "costume": {
+    "haut": "pull",
+    "c_haut": [
+     130,
+     90,
+     60
     ],
     "motif": "uni",
     "bas": "pantalon",
@@ -6757,166 +6438,45 @@
     ],
     "details": [],
     "c_motif": [
-     108,
-     108,
-     113
-    ],
-    "cheveux": "court",
-    "c_cheveux": [
-     40,
-     40,
-     46
-    ]
-   }
-  },
-  "envoyee": {
-   "fiche": {
-    "genre": "f",
-    "age": 25,
-    "corpulence": 0.32,
-    "taille": 0.97,
-    "peau": [
-     255,
-     226,
-     200
-    ],
-    "visage": "carre",
-    "iris": [
-     60,
-     110,
-     150
-    ],
-    "yeux": 0.9591423142790795,
-    "nez": "droit",
-    "levres": 1.3861935518476964,
-    "sourcils": 1.1036037108151708,
-    "cheveux": "tresses",
-    "c_cheveux": [
-     40,
-     40,
-     46
-    ],
-    "barbe": "",
-    "lunettes": "",
-    "maquillage": false
-   },
-   "costume": {
-    "haut": "robe",
-    "c_haut": [
-     240,
-     150,
-     180
-    ],
-    "motif": "uni",
-    "bas": "jupe",
-    "c_bas": [
-     70,
-     100,
-     150
-    ],
-    "chaussures": "ballerines",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [],
-    "c_motif": [
-     172,
-     108,
-     129
-    ],
-    "cheveux": "tresses",
-    "c_cheveux": [
-     40,
-     40,
-     46
-    ]
-   }
-  },
-  "invite": {
-   "fiche": {
-    "genre": "h",
-    "age": 27,
-    "corpulence": 0.32,
-    "taille": 1.04,
-    "peau": [
-     214,
-     160,
-     118
-    ],
-    "visage": "ovale",
-    "iris": [
-     120,
-     120,
-     110
-    ],
-    "yeux": 1.0736453709958063,
-    "nez": "rond",
-    "levres": 1.0426015093593448,
-    "sourcils": 1.365188029560321,
-    "cheveux": "degarni",
-    "c_cheveux": [
-     130,
-     90,
-     60
-    ],
-    "barbe": "trois_jours",
-    "lunettes": "",
-    "maquillage": false
-   },
-   "costume": {
-    "haut": "debardeur",
-    "c_haut": [
-     220,
-     60,
-     60
-    ],
-    "motif": "uni",
-    "bas": "short",
-    "c_bas": [
-     70,
-     100,
-     150
-    ],
-    "chaussures": "baskets",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [],
-    "c_motif": [
-     158,
-     43,
+     93,
+     64,
      43
     ],
-    "cheveux": "degarni",
+    "cheveux": "tresses",
     "c_cheveux": [
-     130,
-     90,
-     60
+     70,
+     45,
+     32
     ]
    }
   }
  },
  "_type_couverture": "reaction",
  "realisation": {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
-   "hall"
+   "salon"
   ],
-  "gags": [],
+  "gags": [
+   "Affiche 'Keep Calm and Don't Imitate'"
+  ],
   "ambiances": [
-   "poussiere"
+   "pluie"
   ],
   "source": "auteur+image",
   "tenues": {
    "presentateur": "capuche",
-   "envoyee": "robe",
-   "invite": "debardeur"
+   "invite": "pull"
   },
   "plans": [
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
+   "large/fixe",
    "large/fixe",
    "large/fixe",
    "large/fixe",
@@ -6944,12 +6504,10 @@
   ]
  },
  "_recette": {
-  "lieu": "hall",
+  "lieu": "salon",
   "animal": false,
-  "persos": 3,
+  "persos": 2,
   "partie": false
  },
- "_controles_sautes": [
-  "qui parle d'après l'image de l'original (image illisible)"
- ]
+ "_controles_sautes": []
 }
