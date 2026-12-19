@@ -5,165 +5,98 @@ Type de vidéo : gag éclair (~15 s)
   openrouter : openrouter 429 : {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter epuise, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@charly.bse/video/7695770460457323808) : on passe directement à la suite
-  jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)
-Accroche (original) : « POV : t'es expert en psychologie inversée »
-Sketch : « PSYCHOLOGIE INVERSÉE RATÉE », 20 répliques
-Personnages distingués : envoyee : haut d'une autre couleur
-  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] small modest cozy living room with beige sofa and fra
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jawedyoussef/video/7696179594713435424) : on passe directement à la suite
+Essai : sans carton de fin « Abonne-toi »
+Sketch : « LE MCDO EN CACHETTE », 26 répliques
+  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] comfortable well furnished cozy living room, sofa, po
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797646840.530156    3752 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797646745.976807    3957 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797646842.342850    3752 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797646748.465830    3957 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m 557056/3244808[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2555904/6040200[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-Personnages distingués : envoyee : haut d'une autre couleur
-montage : 1 plans (0.1:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.2:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=tshirt, envoyee=veste_jean, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.7 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 2 défaut(s) — 25.25 s tete_coupee (presentateur), 25.75 s tete_coupee (presentateur)
-  objets : 4 objet(s) retiré(s) (ni dits ni du gag), 2 gardé(s)
-Personnages distingués : envoyee : haut d'une autre couleur
-montage : 1 plans (0.1:large>pre/coupe)
+studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.3 s, 26 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  objets : 3 objet(s) retiré(s) (ni dits ni du gag), 4 gardé(s)
+montage : 1 plans (0.2:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=tshirt, envoyee=veste_jean, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.7 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 2 défaut(s) — 25.25 s tete_coupee (presentateur), 25.75 s tete_coupee (presentateur)
-  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~1114 images)
+studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.3 s, 26 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~904 images)
+  morceau 1810–2714 reçu d'une machine d'aide
   release des morceaux relue (refaite entre-temps), nouvel essai
-  morceau 1114–2229 reçu d'une machine d'aide
-  morceau 2229–3343 reçu d'une machine d'aide
-  dessin partagé terminé en 5.3 min
+  morceau 2714–3619 reçu d'une machine d'aide
+  morceau 905–1810 reçu d'une machine d'aide
+  dessin partagé terminé en 4.2 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury qualité (ia) : 6.4/10 — Humoriste 6.0/10 : 25 s La réaction de surprise manque d'intensité face à l'inversion soudaine.; 26 s Le personnage écoute passivement sans renforcer le gag. | Réalisateur 7.0/10 : 1 s Le personnage présentateur est un peu trop près du bord supérieur.; 25.2 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 4.0/10 : 1 s Il y a 3 personnages au lieu de 2 dans l'original (un homme en bleu, une femme au milieu, un homme en rouge). L'original ne comporte qu'un homme et une femme.; 1 s Le décor comporte trois personnes ce qui alourdit la scène par rapport au face-à-face d'origine. | Ingénieur du son 8.0/10 :  | Spectateur TikTok 7.0/10 : 55 s L'écran final de fin diverge de l'original (barres de mire à la fin).
-Manque par rapport à la vidéo d'origine : Le duo d'origine est composé d'un homme sur un canapé et d'une femme sur un fauteuil, alors qu'ici il y a trois personnages debout. ; La fin de la vidéo originale montre un écran de mire coloré, pas un logo jaune.
-Corrections tirées des remarques du jury : lieux_separes
-Corrections du jury (tour 1) : un décor pour chaque personnage (lieux séparés)
-  lieux séparés proposés par l'IA refusés : rien dans le son ne dit qu'ils se parlent à distance
-Personnages distingués : envoyee : haut d'une autre couleur
-montage : 1 plans (0.1:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=tshirt, envoyee=veste_jean, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.7 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 2 défaut(s) — 25.25 s tete_coupee (presentateur), 25.75 s tete_coupee (presentateur)
-  redessin partiel : 0/3343 images à redessiner (0 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury qualité (ia) : 5.1/10 — Humoriste 4.0/10 : 25 s La mise en scène avec trois personnages embrouille la dynamique de couple initiale. | Réalisateur 5.8/10 : 25.2 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 4.0/10 : 1 s Présence de trois personnages au lieu de deux (un homme et une femme) comme dans l'original. | Ingénieur du son 7.0/10 :  | Spectateur TikTok 5.0/10 : 1 s On ne comprend pas pourquoi il y a un troisième personnage inutile au milieu.
-Manque par rapport à la vidéo d'origine : Dans l'original, il n'y a que deux personnages (un homme et une femme). Ici, il y a trois personnages, ce qui fausse totalement la dynamique de la conversation  ; Le décor de la chambre à la fin (plans 14 et 15) diffère de l'original.
-La version corrigée n'est pas meilleure : on garde la première.
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (2 remarque(s))
-  réseau : erreur 429 passagère, nouvel essai dans 2 s
-  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
-[0;93m2026-12-19 02:30:01.577913281 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-  transcription gratuite (Whisper sur la machine) : 221 mots
-  karaoké contrôlé à l'oreille : 191 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 91 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  2 remarque(s) légère(s) gardée(s) au journal seulement : 25.2 s tete coupee (presentateur) ; 25.8 s tete coupee (presentateur)
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 0.0 s Il y a une cheminée dans le salon qui n'est pas mentionnée d
-Compte rendu (tour 1, confiance 80/100) : corrections demandées au robot :
-- à 0.0 s : Il y a une cheminée dans le salon qui n'est pas mentionnée dans les détails de la fiche.
-- à 25.0 s : La réaction de surprise manque d'intensité face à l'inversion soudaine.
-- à 26.0 s : Le personnage écoute passivement sans renforcer le gag.
-- à 1.0 s : Le personnage présentateur est un peu trop près du bord supérieur.
-- à 25.2 s : tête de presentateur coupée par le bord de l'image (large)
-- à 1.0 s : Il y a 3 personnages au lieu de 2 dans l'original (un homme en bleu, une femme au milieu, un homme en rouge). L'original ne comporte qu'un homme et une femme.
-- à 1.0 s : Le décor comporte trois personnes ce qui alourdit la scène par rapport au face-à-face d'origine.
-- à 55.0 s : L'écran final de fin diverge de l'original (barres de mire à la fin).
-Remarque comprise : Il faut retirer le 3e personnage (garder un homme et une femme), supprimer la cheminée du salon, intensifier la réaction de surprise à l'inversion, renforcer le gag de l'écoute passive, corriger le ca
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 8 correction(s) : casting, casting, lieu, jeu, jeu, reaction, reaction, reaction
-Compte rendu : figurant : None ; figurant : None ; casting de figurant : age 30, taille 1, barbe aucune ; casting de figurant : age 30, taille 1, barbe aucune ; jeu plus marqué à la réplique 13 ; jeu plus marqué à la réplique 14
-Personnages distingués : envoyee : haut d'une autre couleur
-montage : 1 plans (0.1:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=tshirt, envoyee=veste_jean, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.7 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 2 défaut(s) — 25.25 s tete_coupee (presentateur), 25.75 s tete_coupee (presentateur)
-  image 300/3343 (4 processeurs)
-  image 600/3343
-  image 900/3343
-  image 1200/3343
-  image 1500/3343
-  image 1800/3343
-  image 2100/3343
-  image 2400/3343
-  image 2700/3343
-  image 3000/3343
-  image 3300/3343
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (2 remarque(s))
-  réseau : erreur 429 passagère, nouvel essai dans 2 s
-  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
-  transcription gratuite (Whisper sur la machine) : 221 mots
-  karaoké contrôlé à l'oreille : 191 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 91 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  2 remarque(s) légère(s) gardée(s) au journal seulement : 25.2 s tete coupee (presentateur) ; 25.8 s tete coupee (presentateur)
-Contrôle de la vidéo finie : 0 point(s) à vérifier
 Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
 Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 5.9/10 — Humoriste 5.8/10 : 26.2 s Confusion dans les rôles avec la présence du troisième personnage superflu. | Réalisateur 6.8/10 : 25.2 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 4.0/10 : 0.4 s Présence de 3 personnages (un chauve, une blonde, un brun) au lieu des 2 personnages de l'original. | Ingénieur du son 7.0/10 :  | Spectateur TikTok 5.8/10 : 
-Manque par rapport à la vidéo d'origine : Il y a 3 personnages au lieu de 2 dans la vidéo originale. ; Le décor du salon ne correspond pas exactement à l'original.
-Compte rendu corrigé : confiance 80 → 90/100, jury 5.9/10
-Compte rendu (tour 2, confiance 90/100) : corrections demandées au robot :
-- à 26.2 s : Confusion dans les rôles avec la présence du troisième personnage superflu.
-- à 25.2 s : tête de presentateur coupée par le bord de l'image (large)
-- à 0.4 s : Présence de 3 personnages (un chauve, une blonde, un brun) au lieu des 2 personnages de l'original.
-Remarque comprise : L'auteur signale trois problèmes : à 0.4 s il y a trois personnages (bald, blonde, brown) au lieu de deux, à 25.2 s la tête du présentateur est coupée, et à 26.2 s un troisième personnage superflu cré
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 3 correction(s) : casting, reaction, reaction
-Compte rendu : figurant_extra : None ; casting de figurant_extra : age 30, taille 1, barbe aucune
-Personnages distingués : envoyee : haut d'une autre couleur
-montage : 1 plans (0.1:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=tshirt, envoyee=veste_jean, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 55.7 s, 20 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 2 défaut(s) — 25.25 s tete_coupee (presentateur), 25.75 s tete_coupee (presentateur)
-  redessin partiel : 0/3343 images à redessiner (0 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+Jury qualité (ia) : 8.3/10 — Humoriste 8.0/10 : 28.5 s Manque une petite mimique gênée sur le présentateur au moment de dire qu'il n'est pas chaud pour la salade.; 28.5 s Le jeu d'acteur mériterait un poil plus d'hésitation comique. | Réalisateur 8.8/10 :  | Directeur artistique 7.0/10 : 1 s Le design cartoon est bien mené, mais l'original met en scène de vraies personnes, l'adaptation reste toutefois très fidèle dans l'esprit. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 8.8/10 : 
+Manque par rapport à la vidéo d'origine : Il manque les lunettes de soleil posées sur la tête de la femme comme dans la vidéo d'origine.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (2 remarque(s))
-  réseau : erreur 429 passagère, nouvel essai dans 2 s
-  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
-  transcription gratuite (Whisper sur la machine) : 221 mots
-  karaoké contrôlé à l'oreille : 191 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 91 %)
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 210 mots
+  karaoké contrôlé à l'oreille : 116 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 80 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
-  2 remarque(s) légère(s) gardée(s) au journal seulement : 25.2 s tete coupee (presentateur) ; 25.8 s tete coupee (presentateur)
-Contrôle de la vidéo finie : 0 point(s) à vérifier
-Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 5.9/10 — Humoriste 6.6/10 :  | Réalisateur 6.8/10 : 0.4 s Présence de 3 personnages au lieu de 2 comme dans l'original.; 25.2 s tête de presentateur coupée par le bord de l'image (large) | Directeur artistique 4.0/10 : 0.4 s Il y a 3 personnages au lieu des 2 personnes de la vidéo d'origine.; 43.1 s Le décor du salon ne correspond pas à la chambre de la fin de l'original. | Ingénieur du son 6.8/10 :  | Spectateur TikTok 5.0/10 : 0.4 s On est perdu avec trois personnages fixes alors que l'original en a deux.; 55.1 s Écran de fin générique au lieu des mires de test de l'original.
-Manque par rapport à la vidéo d'origine : Il y a un troisième personnage parasite qui n'existe pas dans l'original. ; La scène finale se déroule dans la chambre avec un lit dans l'original, ici on reste dans le salon. ; L'écran de fin montre des mires de test en couleurs dans l'original, remplacé par un logo ici.
-Corrections tirées des remarques du jury : lieux_separes
-Compte rendu : la version corrigée n'est pas meilleure (90 → 90) : on garde la première
+  1 remarque(s) légère(s) gardée(s) au journal seulement : 39.7 s on entend « Ah non du coup, » sans sous-titre
+Contrôle de la vidéo finie : 1 point(s) à vérifier — 39.0 s sous-titre « Bah non du coup. » mais on entend « Tu as pris 
+Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
+- à 39.0 s : sous-titre « Bah non du coup. » mais on entend « Tu as pris un petit truc ? »
+- à 28.5 s : Manque une petite mimique gênée sur le présentateur au moment de dire qu'il n'est pas chaud pour la salade.
+- à 28.5 s : Le jeu d'acteur mériterait un poil plus d'hésitation comique.
+- à 1.0 s : Le design cartoon est bien mené, mais l'original met en scène de vraies personnes, l'adaptation reste toutefois très fidèle dans l'esprit.
+Remarque comprise : À 39.0 s, la réplique « Bah non du coup. » doit être rendue au présentateur (et non l'invitée), et le présentateur doit marquer une mimique gênée et un peu d'hésitation comique au moment de dire qu'il
+Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 2 correction(s) : reaction, jeu
+Compte rendu : jeu plus marqué à la réplique 12
+montage : 1 plans (0.2:large>pre/coupe)
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=polo, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 60.3 s, 26 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+  image 300/3619 (4 processeurs)
+  image 600/3619
+  image 900/3619
+  image 1200/3619
+  image 1500/3619
+  image 1800/3619
+  image 2100/3619
+  image 2400/3619
+  image 2700/3619
+  image 3000/3619
+  image 3300/3619
+  image 3600/3619
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 210 mots
+  karaoké contrôlé à l'oreille : 116 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 80 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 4 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  1 remarque(s) légère(s) gardée(s) au journal seulement : 39.7 s on entend « Ah non du coup, » sans sous-titre
+Contrôle de la vidéo finie : 5 point(s) à vérifier — 0.0 s les personnages n'ont pas de smartphone sur la table au débu ; 2.0 s l'invite porte des lunettes de soleil sur les yeux, pas seul ; 32.0 s le sac de fast-food emporté n'est pas présent sur la table c ; 39.0 s sous-titre « Bah non du coup. » mais on entend « Tu as aimé  ; 52.0 s le frigo ouvert avec la salade dedans n'est pas visible à l'
+Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 9.7/10 — Humoriste 8.6/10 :  | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : 
+Manque par rapport à la vidéo d'origine : Il manque le sac McDo visible à la main dans les derniers plans chez notre personnage féminin.
+Compte rendu : la version corrigée n'est pas meilleure (88 → 40) : on garde la première
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×11, groq ×2, appels = {'gemini': 11, 'groq': 2}, epuisees = ['github', 'openrouter'], quota = {'groq': {'reste_jour': 0, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 54168, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.0}
-⏱️ Temps par étape : Installation de la machine 2.3 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.3 min, Décors 0.0 min, Dessin des images 6.4 min, Contrôle qualité par le jury 0.4 min, Nouvelle version corrigée par le jury 2.3 min, Contrôle de la vidéo finie 0.9 min, Corrections du compte rendu 13.0 min
-Quota de l'API GitHub : 4986 appels restants
-OK : sortie/2026-12-19_03h20_emission.mp4 (56 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×8, groq ×1, appels = {'gemini': 8, 'groq': 1}, epuisees = ['github', 'openrouter'], quota = {'groq': {'reste_jour': 55, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 30812, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.0}
+⏱️ Temps par étape : Installation de la machine 2.4 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.2 min, Décors 0.0 min, Dessin des images 6.1 min, Contrôle qualité par le jury 3.4 min, Contrôle de la vidéo finie 1.0 min, Corrections du compte rendu 17.9 min
+Quota de l'API GitHub : 4950 appels restants
+OK : sortie/2026-12-19_03h18_emission.mp4 (61 s)
