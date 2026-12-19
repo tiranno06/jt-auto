@@ -1,49 +1,5 @@
 [
  {
-  "moment": "matin",
-  "lieux": [
-   "classe"
-  ],
-  "source": "robot",
-  "duree": 10.0,
-  "plans": {
-   "large": 1,
-   "serre": 4,
-   "epaule": 1,
-   "moyen": 1,
-   "tres_serre": 2
-  },
-  "mouvements": {
-   "fixe": 5,
-   "epaule": 1,
-   "recul": 1,
-   "avance": 2
-  },
-  "costumes": {
-   "presentateur": "gilet",
-   "envoyee": "pull",
-   "invite": "chemise"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "pluie",
-   "poussiere"
-  ],
-  "controle": "ok",
-  "fichier": "2026-10-24_00h13_emission.mp4",
-  "cine": {
-   "focus": true,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": false,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": null
- },
- {
   "moment": "soir",
   "lieux": [
    "rue",
@@ -7203,6 +7159,41 @@
   ],
   "controle": "Humoriste 8.4/10 :  | Réalisateur 7.0/10 : 1 s Le plan unique est fixe comme demandé, mais l'interaction entre les deux personnages est trop rigide.; 21 s Le personnage écoute passivement sans réactio",
   "fichier": "2026-12-19_16h11_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 67.1,
+  "plans": {
+   "large": 29
+  },
+  "mouvements": {
+   "fixe": 29
+  },
+  "costumes": {
+   "presentateur": "tshirt",
+   "invite": "debardeur"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere"
+  ],
+  "controle": "Humoriste 9.6/10 :  | Réalisateur 7.8/10 : 16 s Manque d'une réaction corporelle plus marquée du présentateur lorsqu'on lui annonce qu'il est le père. | Directeur artistique 7.0/10 : 1 s Le style aqua",
+  "fichier": "2026-12-19_20h18_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,

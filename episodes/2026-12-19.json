@@ -159,14 +159,15 @@
    ],
    "objet": "telephone",
    "_cible": "autre",
-   "_geste": "pointe_d"
+   "_geste": "pointe_d",
+   "_plan_ok": true
   },
   {
    "p": "presentateur",
    "t": "Mais",
    "_deb": 9.583,
    "_fin": 9.783,
-   "_certitude": 100,
+   "_certitude": 85,
    "_voix_corrigee": true,
    "_mots": [
     [
@@ -175,14 +176,15 @@
      0.14
     ]
    ],
-   "_plan_ok": true
+   "_plan_ok": true,
+   "_hauteur_ok": true
   },
   {
    "p": "invite",
    "t": "non papa c'est ton père",
    "_deb": 10.284,
    "_fin": 11.407,
-   "_certitude": 100,
+   "_certitude": 85,
    "_voix_corrigee": true,
    "_mots": [
     [
@@ -267,15 +269,16 @@
     ]
    ],
    "_cible": "autre",
-   "_geste": "pointe_d"
+   "_geste": "pointe_d",
+   "_plan_ok": true
   },
   {
-   "p": "presentateur",
+   "p": "invite",
    "t": "Non papa c'est mon fils. Et moi je suis quoi alors.",
    "_deb": 16.003,
    "_fin": 19.987,
    "d": "[annoyed] Non papa c'est mon fils. Et moi je suis quoi alors.",
-   "_certitude": 45,
+   "_certitude": 90,
    "_image_ok": true,
    "_mots": [
     [
@@ -335,7 +338,9 @@
     ]
    ],
    "_prudent": true,
-   "_calme": true
+   "_calme": true,
+   "_hauteur_ok": true,
+   "_plan_ok": true
   },
   {
    "p": "invite",
@@ -457,10 +462,11 @@
      0.942,
      2.445
     ]
-   ]
+   ],
+   "_plan_ok": true
   },
   {
-   "p": "invite",
+   "p": "presentateur",
    "t": "Ma mère.",
    "_deb": 32.357,
    "_fin": 32.497,
@@ -958,17 +964,18 @@
      0.613
     ]
    ],
-   "_calme": true
+   "_calme": true,
+   "_plan_ok": true
   },
   {
    "p": "invite",
-   "t": "Maman s'appelle comment Maman.",
+   "t": "Maman s'appelle comment",
    "_deb": 60.352,
-   "_fin": 62.502,
-   "d": "[annoyed] Maman s'appelle comment Maman.",
+   "_fin": 61.075,
    "_voix_corrigee": true,
    "_hauteur_ok": true,
-   "_certitude": 80,
+   "_certitude": 85,
+   "_plan_ok": true,
    "_mots": [
     [
      "Maman",
@@ -984,11 +991,23 @@
      "comment",
      0.543,
      0.723
-    ],
+    ]
+   ]
+  },
+  {
+   "p": "presentateur",
+   "t": "Maman.",
+   "_deb": 61.618,
+   "_fin": 62.502,
+   "_voix_corrigee": true,
+   "_hauteur_ok": true,
+   "_certitude": 85,
+   "_plan_ok": true,
+   "_mots": [
     [
      "Maman.",
-     1.266,
-     2.15
+     0.0,
+     0.884
     ]
    ]
   },
@@ -1087,7 +1106,8 @@
     24,
     25,
     26,
-    27
+    27,
+    28
    ],
    "lieu": "",
    "son": "",
@@ -1101,21 +1121,23 @@
   "moment": "jour",
   "personnages": {
    "presentateur": {
-    "age": 35,
+    "age": 2,
     "barbe": "aucune",
     "corpulence": 0.12,
     "espece": "humain",
     "genre": "f",
-    "taille": 0.86
+    "taille": 0.8,
+    "cheveux": "courts"
    },
    "invite": {
-    "age": 10,
+    "age": 15,
     "barbe": "aucune",
     "corpulence": 0.12,
     "espece": "humain",
     "genre": "h",
-    "taille": 1.0,
-    "genre_vu": "f"
+    "taille": 1.7,
+    "genre_vu": "f",
+    "cheveux": "mi-longs"
    }
   },
   "costumes": {
@@ -1209,12 +1231,6 @@
     "geste": "pointe_d"
    },
    {
-    "replique": 4,
-    "emotion": "neutre",
-    "intensite": 1,
-    "geste": ""
-   },
-   {
     "replique": 5,
     "emotion": "colere",
     "intensite": 2,
@@ -1245,12 +1261,6 @@
     "geste": ""
    },
    {
-    "replique": 10,
-    "emotion": "colere",
-    "intensite": 2,
-    "geste": ""
-   },
-   {
     "replique": 11,
     "emotion": "neutre",
     "intensite": 1,
@@ -1266,12 +1276,6 @@
     "replique": 13,
     "emotion": "neutre",
     "intensite": 1,
-    "geste": ""
-   },
-   {
-    "replique": 14,
-    "emotion": "colere",
-    "intensite": 2,
     "geste": ""
    },
    {
@@ -1341,16 +1345,34 @@
     "geste": ""
    },
    {
-    "replique": 26,
+    "replique": 27,
     "emotion": "neutre",
     "intensite": 1,
     "geste": ""
    },
    {
-    "replique": 27,
+    "replique": 28,
     "emotion": "colere",
     "intensite": 1,
     "geste": ""
+   },
+   {
+    "replique": 4,
+    "emotion": "colere",
+    "geste": "secoue la tete violemment",
+    "intensite": 8
+   },
+   {
+    "replique": 10,
+    "emotion": "refus",
+    "geste": "baisse les yeux et se tord les mains",
+    "intensite": 6
+   },
+   {
+    "replique": 14,
+    "emotion": "insistance",
+    "geste": "pointe le doigt vers le presentateur",
+    "intensite": 9
    }
   ],
   "reactions": [
@@ -1408,7 +1430,7 @@
   }
  },
  "doublage": {
-  "piste": "/tmp/tmpiktdp0gl/piste.wav",
+  "piste": "/tmp/tmpcwz9dxo7/piste.wav",
   "duree": 65.73,
   "source": "https://www.tiktok.com/@yan_animation0/video/7686500966845140256",
   "auteur": "yan_animation0",
@@ -1840,8 +1862,9 @@
   "plans_parole": {
    "cadres": 2,
    "rattaches": 2,
-   "accord": 0.88,
-   "changees": 3
+   "accord": 0.96,
+   "changees": 2,
+   "coupees": 1
   }
  },
  "fiche": {
@@ -1878,7 +1901,8 @@
      24,
      25,
      26,
-     27
+     27,
+     28
     ],
     "lieu": "",
     "son": "",
@@ -1890,8 +1914,8 @@
  },
  "_monte": true,
  "_hauteurs_roles": {
-  "invite": 209,
-  "presentateur": 331
+  "invite": 214,
+  "presentateur": 336
  },
  "_rhubarb": [
   [
@@ -3794,6 +3818,27 @@
    "ok": true,
    "detail": "",
    "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "contrôle par la hauteur de la voix (réplique par réplique)",
+   "ok": true,
+   "detail": "{'invite': 214, 'presentateur': 336} Hz : toutes du bon côté",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage)",
+   "ok": true,
+   "detail": "toutes à leur place (voix 0.28)",
+   "revoir": false
+  },
+  {
+   "poste": "casting voix",
+   "controle": "certitude de chaque réplique",
+   "ok": true,
+   "detail": "1 réplique(s) incertaine(s) (à vérifier avec « Corriger qui parle »)",
+   "revoir": false
   }
  ],
  "_fiche": {
@@ -3965,11 +4010,11 @@
     "emotion": "neutre",
     "intensite": 1
    },
-   "26": {
+   "27": {
     "emotion": "neutre",
     "intensite": 1
    },
-   "27": {
+   "28": {
     "emotion": "colere",
     "intensite": 1
    }
@@ -4024,15 +4069,15 @@
  },
  "_voix_hz": {
   "presentateur": 334,
-  "invite": 208
+  "invite": 223
  },
  "_voix_genre": {
   "presentateur": "f",
   "invite": "f"
  },
  "_voix_timbre": {
-  "presentateur": 925,
-  "invite": 1101
+  "presentateur": 928,
+  "invite": 1100
  },
  "_voix_mesuree": [
   "presentateur",
@@ -4051,16 +4096,15 @@
   "invite": "f"
  },
  "_voix_timbre_genre": {
-  "presentateur": "h",
-  "invite": "f"
+  "presentateur": "h"
  },
  "_casting_final": {
   "presentateur": {
    "fiche": {
     "genre": "f",
-    "age": 35,
+    "age": 2,
     "corpulence": 0.12,
-    "taille": 0.8341999999999999,
+    "taille": 0.776,
     "peau": [
      255,
      226,
@@ -4084,7 +4128,7 @@
     ],
     "barbe": "",
     "lunettes": "rondes",
-    "maquillage": true
+    "maquillage": false
    },
    "costume": {
     "haut": "tshirt",
@@ -4123,9 +4167,9 @@
   "invite": {
    "fiche": {
     "genre": "h",
-    "age": 10,
+    "age": 15,
     "corpulence": 0.12,
-    "taille": 1.04,
+    "taille": 1.3,
     "peau": [
      214,
      160,
@@ -4204,6 +4248,7 @@
    "invite": "debardeur"
   },
   "plans": [
+   "large/fixe",
    "large/fixe",
    "large/fixe",
    "large/fixe",

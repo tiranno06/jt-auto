@@ -34020,5 +34020,275 @@
    8
   ],
   "fin_carte": false
+ },
+ {
+  "date": "2026-12-19",
+  "format": "libre",
+  "titre": "LIENS DE FAMILLE ABSURDES",
+  "sources": [
+   "https://www.tiktok.com/@yan_animation0/video/7686500966845140256"
+  ],
+  "note": 0,
+  "decision": "vidéo manuelle (bande son d'une vidéo TikTok)",
+  "accroche": "Non papa c'est mon fils non",
+  "mots": [
+   "absurdes",
+   "famille",
+   "liens"
+  ],
+  "empreinte": [
+   "absurde",
+   "alors",
+   "amael",
+   "appelle",
+   "famille",
+   "fils",
+   "frere",
+   "liens",
+   "maman",
+   "mere",
+   "papa",
+   "pareil",
+   "pere",
+   "petit",
+   "suis"
+  ],
+  "voix": "bande son TikTok",
+  "gag": false,
+  "controle_video": "Humoriste 9.6/10 :  | Réalisateur 7.8/10 : 16 s Manque d'une réaction corporelle plus marquée du présentateur lorsqu'on lui annonce qu'il est le père. | Directeur artistique 7.0/10 : 1 s Le style aquarelle et traits noirs est respecté, mais les proportions des personnages un peu basiques.; 40 s Le décor de salon est cohérent mais manque de petits détails humoristiques en arrière-plan. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 9.6/10 : ",
+  "running_gag": "",
+  "duree": 67.8,
+  "fichier": "2026-12-19_20h18_emission.mp4",
+  "tag": "emissions-2026-12",
+  "legende": "Quand tu essaies d'expliquer la généalogie à un bébé têtu qui comprend tout de travers.\n\nVous auriez fait quoi face à ce bébé ?\n\n🔔 Abonne-toi : une nouvelle histoire chaque jour !\n\n🎧 Son original : @yan_animation0\n\n#petitsdramas #freresoeur #famille #parents #parentsvsenfants #amour #bebe #humourtoons #couple #animation #francophone #humourfrancophone #humour #humourfrancais #relation",
+  "publie": null,
+  "commentaire": "Team fils ou team père ? 😂",
+  "style_accroche": null,
+  "couverture_ms": 1870,
+  "outils": {
+   "claude": "secours",
+   "mistral": "ok",
+   "gemini": "ok",
+   "groq": "ok",
+   "ia": "groq ×2, gemini ×9",
+   "appels": {
+    "groq": 2,
+    "gemini": 9
+   },
+   "epuisees": [
+    "github",
+    "openrouter"
+   ],
+   "quota": {
+    "groq": {
+     "reste_jour": 21,
+     "limite_jour": 100
+    }
+   },
+   "voix": "tiktok",
+   "decors": "ia",
+   "eco": false
+  },
+  "jury": {
+   "note": 8.6,
+   "source": "ia",
+   "notes": {
+    "humoriste": 9.6,
+    "realisateur": 7.8,
+    "directeur_artistique": 7.0,
+    "son": 8.8,
+    "spectateur": 9.6
+   },
+   "remarques": [
+    "Manque d'une réaction corporelle plus marquée du présentateur lorsqu'on lui annonce qu'il est le père.",
+    "Le style aquarelle et traits noirs est respecté, mais les proportions des personnages un peu basiques.",
+    "Le décor de salon est cohérent mais manque de petits détails humoristiques en arrière-plan."
+   ],
+   "corrigees": [
+    "casting de invite : age 15"
+   ],
+   "manques": []
+  },
+  "refait_de": "2026-12-19_16h11_emission.mp4",
+  "manuel": true,
+  "web": true,
+  "a_verifier": [
+   {
+    "t": null,
+    "poste": "fidélité à l'audio",
+    "quoi": "Le lieu du tournage est un salon, mais la description de la fiche mentionne des objets de bébé (crib, baby toys) alors qu'il n'y a pas de bébé dans la scène.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "lieu",
+      "valeur": "salon avec canapé et table basse",
+      "raison": "Le lieu du tournage est un salon, mais la description de la fiche mentionne des objets de bébé (crib"
+     }
+    ]
+   },
+   {
+    "t": null,
+    "poste": "fidélité à l'audio",
+    "quoi": "La fiche indique l'âge de l'invité à 10 ans et du présentateur à 35 ans, mais les personnages dessinés sont un père et sa jeune fille (environ 4 ans).",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "personnages.invite.tenue",
+      "valeur": "fille de 4 ans",
+      "raison": "La fiche indique l'âge de l'invité à 10 ans et du présentateur à 35 ans, mais les personnages dessin"
+     }
+    ]
+   },
+   {
+    "t": 0.5,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Non papa c'est mon fils non »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 0
+   },
+   {
+    "t": 3.9,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Papa c'est mon »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 1
+   },
+   {
+    "t": 5.8,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Non papa c'est mon fils Papa c'est mon f »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 3
+   },
+   {
+    "t": 11.7,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Papa c'est mon fils Papa c'est mon fils. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 6
+   },
+   {
+    "t": 36.6,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Non. C'est papa mon fils. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 14
+   },
+   {
+    "t": 41.1,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Petit frère. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 16
+   },
+   {
+    "t": 43.6,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Et papa, c'est mon fils. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 18
+   },
+   {
+    "t": 47.3,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Si. Papa, c'est mon fils. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 20
+   },
+   {
+    "t": 47.3,
+    "poste": "sous-titres",
+    "quoi": "sous-titre « Si. Papa, c'est mon fils. » mais on entend « toi tu es le fils de papa »",
+    "grave": true
+   },
+   {
+    "t": 52.4,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Mon fils. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 22
+   },
+   {
+    "t": 57.5,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Fils. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 24
+   },
+   {
+    "t": 61.6,
+    "poste": "synchro",
+    "quoi": "pendant la réplique de presentateur (« Maman. »), c'est un autre personnage qui bouge",
+    "grave": true,
+    "i": 26
+   }
+  ],
+  "confiance": 0,
+  "equipe": "25/25 contrôles bons",
+  "filiere": "tiktok",
+  "source_audio": "https://www.tiktok.com/@yan_animation0/video/7686500966845140256",
+  "theme": "Bande son : https://www.tiktok.com/@yan_animation0/video/7686500966845140256",
+  "titre_source": "Papa c'est mon fils #tiktokfrance🇨🇵 #humour #familyfun #pap #enfant ",
+  "musique": 0.203,
+  "date_source": "20260917",
+  "vues_source": 39200,
+  "couts": {
+   "claude_usd": 0.0,
+   "claude_jetons": 36335,
+   "cache_lu": 0,
+   "eleven_caracteres": 0,
+   "gpu_s": 0,
+   "total_usd": 0.0,
+   "modal_mesure_usd": 0.2
+  },
+  "temps": {
+   "Installation de la machine": 150.4,
+   "Démarrage du robot": 22.2,
+   "Écoute du son TikTok": 51.7,
+   "Décors": 0.6,
+   "Dessin des images": 374.6,
+   "Contrôle qualité par le jury": 22.5,
+   "Nouvelle version corrigée par le jury": 926.6,
+   "Correction des bouches": 862.8,
+   "Contrôle de la vidéo finie": 116.7,
+   "Corrections du compte rendu": 1335.8
+  },
+  "temps_lents": [
+   "Correction des bouches"
+  ],
+  "type_couverture": "reaction",
+  "recette": {
+   "lieu": "salon",
+   "animal": false,
+   "persos": 2,
+   "partie": false
+  },
+  "titre_affiche": "POV : Expliquer la famille",
+  "accroche_source": "ia",
+  "essais": {
+   "question": "non"
+  },
+  "jury_axes": {
+   "technique": 9.0,
+   "dessin": 8.0,
+   "fidelite": 7.0,
+   "animation": 7.0,
+   "jeu": 7.0,
+   "comprehension": 8.0,
+   "humour": 8.0,
+   "retention": 8.0
+  },
+  "jury_gains": [
+   {
+    "avant": 8.3,
+    "apres": 8.6,
+    "corrections": [
+     "casting de invite : age 15"
+    ]
+   }
+  ],
+  "incertaines": [],
+  "fin_carte": false,
+  "remplace": "2026-12-19_16h11_emission.mp4"
  }
 ]
