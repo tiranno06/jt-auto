@@ -1,5 +1,5 @@
 {
- "moyenne": 463,
+ "moyenne": 464,
  "videos": 69,
  "plus": [
   {
@@ -35,14 +35,14 @@
   {
    "critere": "Lieu",
    "valeur": "classe",
-   "vues": 250,
+   "vues": 251,
    "n": 4,
    "fois": 0.54
   },
   {
    "critere": "Lieu",
    "valeur": "bureau",
-   "vues": 264,
+   "vues": 265,
    "n": 3,
    "fois": 0.57
   },
@@ -56,7 +56,7 @@
   {
    "critere": "Couverture",
    "valeur": "le début",
-   "vues": 290,
+   "vues": 291,
    "n": 11,
    "fois": 0.63
   }
@@ -71,7 +71,7 @@
    ],
    [
     "@jawedyoussef",
-    461,
+    462,
     11,
     1.0
    ],
@@ -95,7 +95,7 @@
    ],
    [
     "@eliotlehanneur",
-    398,
+    399,
     5,
     0.86
    ],
@@ -161,19 +161,19 @@
    ],
    [
     "salon",
-    337,
+    338,
     11,
     0.73
    ],
    [
     "bureau",
-    264,
+    265,
     3,
     0.57
    ],
    [
     "classe",
-    250,
+    251,
     4,
     0.54
    ]
@@ -181,7 +181,7 @@
   "animal": [
    [
     "non",
-    418,
+    419,
     46,
     0.9
    ]
@@ -195,7 +195,7 @@
    ],
    [
     "3 personnages",
-    311,
+    312,
     10,
     0.67
    ]
@@ -211,11 +211,11 @@
     "la réaction",
     452,
     14,
-    0.98
+    0.97
    ],
    [
     "le début",
-    290,
+    291,
     11,
     0.63
    ]
@@ -251,7 +251,7 @@
    ],
    [
     "français seul",
-    290,
+    291,
     17,
     0.63
    ]
@@ -259,7 +259,7 @@
   "fin": [
    [
     "sans carton (boucle directe)",
-    526,
+    528,
     10,
     1.14
    ],
@@ -292,14 +292,14 @@
    ],
    [
     "français seul",
-    290,
+    291,
     17
    ]
   ],
   "Carton de fin": [
    [
     "sans carton (boucle directe)",
-    526,
+    528,
     10
    ],
    [
@@ -326,7 +326,22 @@
   ],
   "communs": []
  },
- "maj": "2026-12-18T20:41+00:00",
+ "essais_controles": {
+  "Carton « Abonne-toi » à la fin": {
+   "variantes": {
+    "True": [
+     11,
+     227
+    ],
+    "False": [
+     10,
+     328
+    ]
+   },
+   "verdict": "pas encore assez de vidéos (il en faut 15 de chaque côté)"
+  }
+ },
+ "maj": "2026-12-19T00:42+00:00",
  "mots": {
   "audio": 0.82,
   "toujours": 1.86,
@@ -340,51 +355,51 @@
  },
  "hashtags": {
   "drole": 0.76,
-  "animation": 0.86,
   "comedie": 0.66,
-  "travail": 0.79,
-  "dessinanime": 0.76,
-  "bureau": 0.81,
-  "cartoon": 0.7,
   "sketch": 0.74,
-  "entretien": 0.6,
-  "humour": 0.85,
   "viedebureau": 0.9,
-  "couple": 1.01,
-  "relation": 0.8,
-  "food": 0.75,
-  "nourriture": 0.75,
+  "bureau": 0.81,
+  "humour": 0.85,
+  "entretien": 0.6,
+  "cartoon": 0.7,
+  "dessinanime": 0.76,
+  "animation": 0.86,
+  "travail": 0.79,
   "amour": 1.03,
+  "food": 0.75,
+  "relation": 0.8,
+  "couple": 1.01,
+  "nourriture": 0.75,
   "medecin": 0.92,
   "sante": 0.92,
-  "argent": 0.76,
-  "fyp": 0.89,
-  "tiktokfrance": 1.03,
-  "pourtoi": 0.8,
   "skit": 0.83,
+  "pourtoi": 0.8,
   "doublage": 0.75,
-  "freresoeur": 1.09,
+  "fyp": 0.89,
+  "argent": 0.76,
+  "tiktokfrance": 1.03,
   "famille": 1.04,
+  "freresoeur": 1.09,
   "pov": 1.78,
   "parents": 1.04,
-  "humournoir": 0.57,
   "parentsvsenfants": 1.04,
+  "humournoir": 0.57,
   "absurde": 0.62,
   "voiture": 0.67,
   "permis": 0.66,
+  "lycee": 1.44,
+  "eleves": 1.44,
+  "prof": 1.44,
   "colere": 1.06,
   "ecole": 1.38,
-  "eleves": 1.44,
-  "lycee": 1.44,
-  "prof": 1.44,
-  "bff": 0.54,
-  "amitie": 0.54,
   "potes": 0.54,
+  "amitie": 0.54,
+  "bff": 0.54,
   "malaise": 1.25,
-  "gene": 0.72,
-  "reseauxsociaux": 1.17,
-  "telephone": 0.77,
   "delire": 0.71,
+  "reseauxsociaux": 1.17,
+  "gene": 0.72,
+  "telephone": 0.77,
   "fourire": 0.93,
   "mdr": 0.93,
   "fete": 0.55,
