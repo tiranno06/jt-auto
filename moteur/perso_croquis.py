@@ -91,7 +91,7 @@ def traits(F):
     if isinstance(F.get("traits"), dict): return dict(F["traits"])
     cle = "|".join(str(F.get(k)) for k in ("genre", "age", "cheveux", "c_cheveux", "taille", "silhouette"))
     h = int(hashlib.md5(cle.encode()).hexdigest()[:8], 16)
-    age = int(F.get("age") or 30)
+    age = int(__import__("studio").age_num(F.get("age")))
     t = {"nez": ("c", "rond", "long", "retrousse")[h % 4], "sourcils": (0.85, 1.0, 1.35)[(h >> 3) % 3],
          "yeux": (0.92, 1.0, 1.08)[(h >> 5) % 3], "ecart": (0.39, 0.42, 0.45)[(h >> 7) % 3], "bouche": (0.9, 1.0, 1.12)[(h >> 9) % 3],
          "graine": h % 1000}

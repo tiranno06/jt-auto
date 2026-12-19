@@ -42,6 +42,15 @@ def _images(video):
 
 
 # ------------------------------------------------------------------ 1. synchro des bouches
+def _tete_y(R, sc, role=None):
+    """Hauteur de la tête de CE personnage dans la scène (cartoon : « tetes_yr », audit du 19 décembre 2026 : une fillette assise à
+    côté d'un grand debout ; la seule hauteur de la scène était celle du grand, sa bouche à elle n'était jamais regardée et le contrôle
+    criait « c'est un autre personnage qui bouge » 11 fois), sinon la hauteur commune de la scène."""
+    yr = R.get("tetes_yr") or {}
+    if role is not None and f"{sc}|{role}" in yr: return yr[f"{sc}|{role}"]
+    return (R.get("tetes_y") or {}).get(sc) or (R.get("tetes_y") or {}).get(str(sc))
+
+
 def synchro(video, R, fr=None, fps=None, son=None):
     """Défauts de synchro + décalage son / image mesuré (s, > 0 : l'image est en retard sur le son)."""
     if fr is None: fr, fps = _images(video)
@@ -49,8 +58,8 @@ def synchro(video, R, fr=None, fps=None, son=None):
     sig, sr = son; out = []
     if not fr or not R.get("ph") or not R.get("xs"): return out, 0.0
     W0, H0 = 1080, 1920; k = L / W0
-    def boite(sc, x):
-        ty = (R.get("tetes_y") or {}).get(sc)
+    def boite(sc, x, role=None):
+        ty = _tete_y(R, sc, role)
         y0, y1 = (int((ty - 160) * k), int((ty + 260) * k)) if ty else (int(H_ * 0.22), int(H_ * 0.62))
         return max(0, y0), min(H_, y1), max(0, int((x - 130) * k)), min(L, int((x + 130) * k))
     mouv = np.zeros(len(fr)); voix = np.zeros(len(fr))
@@ -60,7 +69,7 @@ def synchro(video, R, fr=None, fps=None, son=None):
         sc, p = q.get("scene"), q.get("p"); xs = (R["xs"].get(sc) or R["xs"].get(str(sc)) or {})
         if p not in xs or q.get("plan") not in (None, "large") or float(q["fin"]) - float(q["deb"]) < 0.5: continue
         a, b = int(float(q["deb"]) * fps) + 1, min(len(fr), int(float(q["fin"]) * fps))
-        parle = boite(sc, xs[p]); autres = [boite(sc, x) for r, x in xs.items() if r != p and abs(x - xs[p]) > 200]
+        parle = boite(sc, xs[p], p); autres = [boite(sc, x, r) for r, x in xs.items() if r != p and abs(x - xs[p]) > 200]
         S = A = 0.0
         for i in range(a, b):
             d = np.abs(fr[i] - fr[i - 1]) > 12
@@ -93,8 +102,8 @@ def bouches_muettes(R, fr, fps, mesures=None):
     avec les répliques où c'est le plus fort. mesures : dict rempli avec les chiffres (essais). BOUCHE_MUETTE=0 pour couper."""
     if os.environ.get("BOUCHE_MUETTE", "1") == "0" or not fr or not R.get("ph") or not R.get("xs"): return []
     k = L / 1080.0; out = []
-    def bouche(sc, x):
-        ty = (R.get("tetes_y") or {}).get(sc) or (R.get("tetes_y") or {}).get(str(sc))
+    def bouche(sc, x, role=None):
+        ty = _tete_y(R, sc, role)
         if not ty: return None
         y0, y1 = int((ty + 15) * k), int((ty + 115) * k)
         return max(0, y0), min(H_, y1), max(0, int((x - 75) * k)), min(L, int((x + 75) * k))
@@ -104,7 +113,7 @@ def bouches_muettes(R, fr, fps, mesures=None):
         if p not in xs or q.get("plan") not in (None, "large") or float(q["fin"]) - float(q["deb"]) < 0.5: continue
         a, b = int(float(q["deb"]) * fps) + 1, min(len(fr), int(float(q["fin"]) * fps))
         for r, x in xs.items():
-            bx = bouche(sc, x)
+            bx = bouche(sc, x, r)
             if not bx: continue
             y0, y1, x0, x1 = bx; S, n = 0.0, 0
             for i in range(a, b):
@@ -551,6 +560,50 @@ def dialogue_logique(sk):
     return [d_]
 
 
+MOTS_PHRASE = {"je", "j", "tu", "t", "il", "elle", "on", "nous", "vous", "ils", "est", "es", "suis", "ai", "as", "pas", "quand", "ton",
+               "ta", "tes", "te", "mon", "ma", "me", "et", "voila", "ben", "bah", "oui", "non", "c", "cest", "qui", "que", "quoi", "alors",
+               "mais", "si", "comment", "pourquoi", "tres", "va", "vas", "fait", "faut", "plus", "trop", "ou"}
+ETIQ_ACCORD = 0.65    # part des répliques étiquetées déjà sur le bon personnage pour que les noms écrits soient crus
+
+
+def _lettres_nom(t): return re.sub(r"[^a-z0-9]", "", __import__("unicodedata").normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode())
+
+
+def etiquettes_fiables(et, reps, journal=print):
+    """Garde-fou (audit du 19 décembre 2026 : 16 vidéos avaient des répliques déplacées vers « Pipi », « BABy », « HEURe? », « J'ai pas
+    du tout », « SCRABBLE », « Alors laisse la repartir »… : les SOUS-TITRES incrustés en capitales de l'original, coupés en morceaux,
+    étaient pris pour des noms de personnages). Une étiquette dont le texte est PRONONCÉ au même moment (± 1,5 s) est un sous-titre :
+    retirée (dès qu'un tiers de ses apparitions est entendu). Plus de 4 noms différents : ce n'est pas un nom par personnage, aucun
+    n'est gardé. Renvoie les étiquettes gardées."""
+    mots = []
+    for r in reps:
+        try: a0 = float(r["_deb"])
+        except (KeyError, TypeError, ValueError): continue
+        for m in r.get("_mots") or []:
+            try: mots.append((a0 + float(m[1]), a0 + float(m[2]), _lettres_nom(m[0])))
+            except (TypeError, ValueError, IndexError): continue
+    par_nom = {}
+    for a, b, n in et: par_nom.setdefault(n, []).append((float(a), float(b)))
+    gardes, sous_titres = set(), []
+    for n, occ in par_nom.items():
+        ln = _lettres_nom(n)
+        if len(ln) < 2: continue
+        mots_n = re.findall(r"[a-z]+", __import__("unicodedata").normalize("NFKD", str(n).lower()).encode("ascii", "ignore").decode())
+        if re.search(r"[?!]", str(n)) or any(w in MOTS_PHRASE for w in mots_n):   # « HEURe? », « IL EST QUEIE », « Ben voila » :
+            sous_titres.append(n); continue                                # un morceau de phrase, pas un nom
+        dits = 0
+        for a, b in occ:
+            autour = "".join(w for x, y, w in mots if y >= a - 1.5 and x <= b + 1.5)
+            if ln in autour: dits += 1
+        if mots and dits >= max(1, len(occ) / 3): sous_titres.append(n)
+        else: gardes.add(n)
+    if sous_titres: journal(f"  texte écrit à l'écran pris pour des sous-titres (il est prononcé), pas pour des noms : {', '.join(sorted(sous_titres))[:150]}")
+    if len(gardes) > 4:
+        journal(f"  {len(gardes)} textes courts différents écrits à l'écran : ce ne sont pas des noms de personnages")
+        return []
+    return [e for e in et if e[2] in gardes]
+
+
 def attribuer_par_etiquettes(sk, appliquer=True, journal=print):
     """Le NOM écrit à l'écran par le créateur (« Lamine Yamal », « Hansi Flick », « Été 2026 » : sk["doublage"]["etiquettes"], lu
     par ocr.etiquettes) dit qui parle pendant ce plan : chaque réplique va au personnage dont le nom est affiché en son milieu ;
@@ -563,6 +616,8 @@ def attribuer_par_etiquettes(sk, appliquer=True, journal=print):
     et = ((sk or {}).get("doublage") or {}).get("etiquettes") or []
     reps = sk.get("repliques") or []
     if not et or not reps: return {}
+    et = etiquettes_fiables(et, reps, journal)
+    if not et: return {}
     def nom_a(t):
         return next((n for a, b, n in et if float(a) - 0.3 <= t <= float(b) + 0.3), None)
     idx = [i for i, r in enumerate(reps) if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ") and r.get("_deb") is not None]
@@ -583,7 +638,12 @@ def attribuer_par_etiquettes(sk, appliquer=True, journal=print):
     for perm in itertools.permutations(roles, len(noms)):
         m_ = dict(zip(noms, perm)); sc = sum(1 for i in classes if reps[i]["p"] == m_[cl[i]])
         if sc > score: meilleur, score = m_, sc
-    out = {i: meilleur[cl[i]] for i in classes if reps[i]["p"] != meilleur[cl[i]] and not reps[i].get("_auteur")}
+    if score < ETIQ_ACCORD * len(classes):                                 # (audit du 19 décembre) un vrai nom affiché CONFIRME la plupart
+        journal(f"  noms écrits à l'écran ({', '.join(n for n in noms if n != '∅')}) : d'accord avec seulement {score}/{len(classes)} "
+                f"répliques, ce ne sont pas des noms de personnages : rien de changé")
+        return {}                                                          # des répliques et en corrige quelques-unes ; sinon c'est du texte
+    out = {i: meilleur[cl[i]] for i in classes if reps[i]["p"] != meilleur[cl[i]] and not reps[i].get("_auteur")
+           and not reps[i].get("_plan_ok") and not reps[i].get("_recousue")}
     if appliquer:
         for i, role in out.items(): reps[i]["p"] = role; reps[i]["_etiquette"] = True
         sk["_noms_roles"] = {r_: n for n, r_ in meilleur.items() if n != "∅"}

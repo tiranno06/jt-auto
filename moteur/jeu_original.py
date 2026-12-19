@@ -136,6 +136,9 @@ def appliquer(p, jeu, role, tm, parle, exagere=1.25):
     """Nuance la pose du moteur avec le jeu de l'original (modifie p)."""
     if jeu is None: return
     v = jeu.valeurs(role, tm)
+    if v:                                                                  # (audit 19 déc. : « truth value of an array is ambiguous »
+        try: v = {k_: float(np.mean(x_)) for k_, x_ in v.items()}         # 3 fois au registre : une valeur arrivait en tableau)
+        except (TypeError, ValueError, AttributeError): v = None
     forte = p.get("emo") not in (None, "neutre", "ecoute")
     if v:
         k = max(0.8, min(1.6, exagere))

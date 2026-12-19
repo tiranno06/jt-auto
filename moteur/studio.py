@@ -60,6 +60,22 @@ GESTES = {
 }
 POSES = {k: v[0] for k, v in GESTES.items()}
 
+
+AGES_MOTS = {"bebe": 1, "bébé": 1, "enfant": 8, "petit": 8, "gamin": 9, "ado": 15, "adolescent": 15, "jeune": 22, "adulte": 35,
+             "senior": 70, "vieux": 75, "vieille": 75, "age": 70, "âgé": 70, "âgée": 70, "grand-pere": 75, "grand-mere": 75}
+
+
+def age_num(v, defaut=30):
+    """Âge en nombre (audit du 19 décembre 2026 : une IA écrivait « enfant » au lieu d'un âge et le compte rendu plantait :
+    « could not convert string to float: 'enfant' »)."""
+    if v in (None, ""): return defaut
+    try: return float(v)
+    except (TypeError, ValueError): pass
+    t = str(v).lower().strip()
+    m = re.search(r"\d+", t)
+    if m: return float(m.group(0))
+    return float(next((a for k, a in AGES_MOTS.items() if k in t), defaut))
+
 def _h(*xs):
     return int(hashlib.md5("|".join(map(str, xs)).encode()).hexdigest()[:8], 16)
 
@@ -619,6 +635,11 @@ ROLE_H = r"\b(ma barbe|me raser|ma femme|ma meuf|ma copine|mon rasoir|entre mecs
 _AP = r"(?:^|[,.!?…]\s*)(?:eh |oh |allez |bah |mais )?({})(?=\s*(?:[,.!?…]|$))"
 APPEL_F = _AP.format(r"ma ch[ée]rie|ma belle|ma reine|madame|ma fille|ma puce|la miss|frangine|ma bichette|mademoiselle")
 APPEL_H = _AP.format(r"fr[ée]rot|mon fr[èe]re|mon gars|mon pote|monsieur|mon fils|fiston|bro|mon reuf|mon poto|mon grand|boloss|mec|gros")
+# Ce que le personnage dit qu'IL EST (19 décembre 2026, « Généalogie » : « Oui je suis ta mère » dessinée en homme, parce que le bébé
+# répondait « Mon fils. » et que cette réponse comptait comme « on l'appelle mon fils »).
+IDENT_F = r"\bje suis (ta|votre) (m[èe]re|maman|s(?:œ|oe)ur|femme|copine|grand-m[èe]re|mamie|tante|fille|cousine)\b"
+IDENT_H = r"\bje suis (ton|votre) (p[èe]re|papa|fr[èe]re|mari|copain|grand-p[èe]re|papy|oncle|fils|cousin)\b"
+IDENT_PARENT = r"\bje suis (ta|ton|votre) (m[èe]re|maman|p[èe]re|papa|grand-m[èe]re|grand-p[èe]re|mamie|papy)\b"
 TITRE_F = r"\b(les meufs|les filles|les femmes|les copines|les nanas|les daronnes|ma m[èe]re et moi)\b"
 TITRE_H = r"\b(les mecs|les gars|les hommes|les potes|les darons|les keumés)\b"
 
@@ -650,6 +671,7 @@ def genre_texte(sk, role):
     titre = (str(d.get("legende_ecran") or "") + " " + str(d.get("titre") or "")).lower()
     f = 2 * len(re.findall(ROLE_F, siennes)) + sum(len(re.findall(APPEL_F, a)) for a in appels) + len(re.findall(ACCORD_F, siennes))
     h = 2 * len(re.findall(ROLE_H, siennes)) + sum(len(re.findall(APPEL_H, a)) for a in appels) + len(re.findall(ACCORD_H, siennes))
+    f += 3 * len(re.findall(IDENT_F, siennes)); h += 3 * len(re.findall(IDENT_H, siennes))
     if re.search(TITRE_F, titre): f += 2
     if re.search(TITRE_H, titre): h += 2
     if f == h: return None, 0
@@ -687,7 +709,7 @@ def genre_voix(sk, role, d=None, detail=False):
     g_pr = (sk.get("_voix_vtl_genre") or {}).get(role)                      # Praat : longueur du conduit vocal
     if g_pr in votes: votes[g_pr] += 1
     H_ = sk.get("_hauteurs_roles") or {}                                   # hauteurs bien séparées (équipe.hauteur_finale, 21 novembre) :
-    if role in H_ and len(H_) == 2 and float(d.get("age") or 30) >= 13:   # la voix grave = l'homme, l'aiguë = la femme
+    if role in H_ and len(H_) == 2 and age_num(d.get("age")) >= 13:   # la voix grave = l'homme, l'aiguë = la femme
         r_autre = next(r_ for r_ in H_ if r_ != role); autre = H_[r_autre]; moi = H_[role]
         P_ = ((sk.get("studio") or {}).get("personnages") or {}) if isinstance(sk.get("studio"), dict) else {}
         vu_autre = GENRES_TXT.get(str((P_.get(r_autre) or {}).get("genre_vu") or "").strip().lower())
@@ -699,7 +721,8 @@ def genre_voix(sk, role, d=None, detail=False):
     if un_acteur(sk) or force >= 4:                                        # un acteur joue tous les rôles (audit du 23 novembre), ou
                                                                            # les mots ne laissent aucun doute (« ma robe », « m'épiler ») :
         votes = {k: v * 0.35 for k, v in votes.items()}                    # la voix et l'allure sont les siennes, pas celles du rôle
-        if g_txt: votes[g_txt] += min(6.0, 2.0 + 1.5 * force)              # les mots décident
+        if g_txt and force >= 2: votes[g_txt] += min(6.0, 2.0 + 1.5 * force)   # les mots décident (un indice isolé ne suffit pas :
+        elif g_txt: votes[g_txt] += 0.5                                     # 19 décembre, « Mon fils. » répondu par le bébé)
     elif g_txt: votes[g_txt] += min(2.0, 0.5 + 0.5 * force)
     if votes["h"] != votes["f"]: g = "f" if votes["f"] > votes["h"] else "h"
     else:
@@ -748,7 +771,7 @@ def distinguer(fiches, costumes, roles, garder=(), couleur_imposee=()):
                     fiches[cible] = fb = dict(fb, lunettes=None); faits.append(f"{cible} : sans lunettes")
                 else:
                     choix = [c for c in (H_.COIFFURES_F if fb.get("genre") == "f" else H_.COIFFURES_H)
-                             if c not in (fa.get("cheveux"), "chauve", "degarni") or (c == "degarni" and float(fb.get("age") or 30) >= 50)]
+                             if c not in (fa.get("cheveux"), "chauve", "degarni") or (c == "degarni" and age_num(fb.get("age")) >= 50)]
                     if choix:
                         k = sum(ord(ch) for ch in str(cible)) % len(choix)
                         fiches[cible] = fb = dict(fb, cheveux=choix[k]); faits.append(f"{cible} : coiffure {choix[k]}")
@@ -817,15 +840,15 @@ def casting(sk, roles, costumes, S, graine):
         d = P_.get(role) if isinstance(P_.get(role), dict) else {}
         genre = genre_voix(sk, role, d)
         age = None
-        try: age = int(d["age"]) if d.get("age") else None
+        try: age = int(age_num(d["age"])) if d.get("age") else None
         except (TypeError, ValueError): age = None
         autres = " ".join(v for r, v in lignes.items() if r != role)          # comment les autres l'appellent
         # enfant / ado d'après le dialogue : on l'appelle « fiston », « mon fils »… ou il appelle l'autre « papa », « maman »
         voc = r"(^|[.!?…]\s+)(papa|maman)\s*,|,\s*(papa|maman)\s*([.!?…]|$)"   # « Papa, … » ou « …, papa. » : on parle À son parent
-        parent = bool(re.search(voc, autres))
+        parent = bool(re.search(voc, autres)) or bool(re.search(IDENT_PARENT, lignes[role]))   # (« je suis ta mère » : 19 décembre)
         petit = not parent and (bool(re.search(r"\b(fiston|mon fils|ma fille|mon gar[çc]on|ma puce|mon grand|ma grande|mon bébé)\b", autres))
                                 or bool(re.search(voc, lignes[role])))
-        if parent and not age: age = 46
+        if parent and (not age or age < 25): age = 46
         if petit and not (age and age < 18): age = 15 if not re.search(r"\b(doudou|tétine|maternelle|CP|CE1|dessin animé)\b", tout) else 8
         if not age:
             if re.search(r"\b(mamie|papy|grand-m[èe]re|grand-p[èe]re)\b", autres): age = 70
@@ -1100,7 +1123,7 @@ def accorder_roles(sk, genres=None):
         if not isinstance(d, dict): return False
         g = genres.get(r)
         if g in ("h", "f") and d.get("genre") in ("h", "f") and d["genre"] != g: return False
-        try: age = float(d.get("age") or 30)
+        try: age = age_num(d.get("age"))
         except (TypeError, ValueError): age = 30
         return not (jeune(r) and age >= 18)
     faits = 0
@@ -1274,7 +1297,7 @@ def compagnons(sk, dec, lieux, moment, graine):
         if re.search(r"m[èe]re no[ëe]l", tout):                            # tenue de mère Noël : rouge, bonnet rouge
             c.update(haut="robe", c_haut=NOMS_COULEURS["rouge"], c_motif=M._fonce(NOMS_COULEURS["rouge"], 0.72), motif="uni",
                      chapeau="bonnet", c_chapeau=NOMS_COULEURS["rouge"], bas="jupe", c_bas=NOMS_COULEURS["rouge"])
-        try: age = int(f.get("age") or 0) or None
+        try: age = int(age_num(f.get("age"), 0)) or None
         except (TypeError, ValueError): age = None
         cheveux = None
         if genre == "f" and (c.get("chapeau") or re.search(r"\b(apprêt|bien foutue|belle|sexy|canon)", tout)):

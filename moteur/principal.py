@@ -248,7 +248,8 @@ EN_REPRISE = [False]                                                       # cet
 
 def main():
     import progression as PR                                               # avancement en direct sur le site (barre de progression)
-    PR.TYPE[0] = "tiktok" if (FILIERE == "tiktok" or THEME.startswith("TIKTOK::")) else "sketch"
+    PR.TYPE[0] = "tiktok" if (FILIERE == "tiktok" or THEME.startswith("TIKTOK::")
+                              or (ANCIEN or {}).get("filiere") == "tiktok") else "sketch"   # (audit 19 déc. : une vidéo TikTok refaite s'affichait « 🎭 Sketch »)
     import reprise as RP
     SUITE_NOM, CHAINE_ORIG = RP.demandee(); S = None                        # reprise d'une fabrication mise en pause (limite de temps)
     if not SUITE_NOM:                                                      # relance par le garde d'une fabrication coupée par surprise :

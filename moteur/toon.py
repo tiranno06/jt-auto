@@ -982,7 +982,7 @@ def dessiner(img, P, p):
     loin_i = 1 if d > 0 else 0
     larg_b = MANCHE * R
     if K.get("croise", 0) > 0.5: formes = ("ouverte", "ouverte")          # bras croisés : mains à plat sur les biceps (référence)
-    majeur = float(p.get("age") or P.get("age") or 30) >= 18
+    majeur = __import__("studio").age_num(p.get("age") or P.get("age")) >= 18
     tatou_i = (sum(map(ord, str(C.get("c_haut")))) % 2) if ("tatouage" in det and majeur) else None
     def deco_bras(i):                                                      # tatouage et bracelets sur l'avant-bras nu (idées 11)
         e_, c_, m_ = bras[i]

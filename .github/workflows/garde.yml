@@ -110,7 +110,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$(TZ=Europe/Paris date +%H)" = "21" ] && [ "$(date -u +%M)" -lt 30 ]; then
-            gh workflow run controleur.yml -R "$GITHUB_REPOSITORY" && echo "Contrôleur du soir lancé."
+            # une seule fois par soir (audit du 19 décembre : le garde passe 2 à 3 fois entre 21 h et 21 h 30, contrôleur lancé 2-3 fois)
+            DEJA="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/controleur.yml/runs?per_page=5" --jq "[.workflow_runs[] | select(.created_at > \"$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)\")] | length" 2>/dev/null || echo 0)"
+            if [ "${DEJA:-0}" = "0" ]; then gh workflow run controleur.yml -R "$GITHUB_REPOSITORY" && echo "Contrôleur du soir lancé."
+            else echo "Contrôleur du soir : déjà lancé ce soir."; fi
           fi
 
       - name: Publication automatique (une vidéo cochée par jour, à l'heure choisie dans l'onglet TikTok)

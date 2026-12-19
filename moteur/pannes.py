@@ -17,6 +17,7 @@ BANAL = re.compile(r"(\b0 erreur|aucune erreur|sans erreur|✔|rien à enregistr
                    r": gemini[\w.\-]* n'a pas répondu \(|"                    # un modèle essayé parmi d'autres (l'échec final a sa ligne)
                    r"par l'IA refusés?|de l'IA refusées?|crédit ElevenLabs épuisé|quota_exceeded|"   # garde-fous qui ont joué, repli prévu
                    r"refusé \(ne colle pas|HTTP Error 503|Service Unavailable|n'existe plus \(404\)|"   # (21 novembre) décor de la banque écarté
+                   r"garder le quota|free-models-per-day|Rate limit reached for model|Request too large for model|"   # (19 déc.) quota gratuit
                    r"Error 429: Too Many Requests|gemini[\w.\-]* : HTTP Error 404|Gemini gemini[\w.\-]* n'a pas répondu \(HTTP Error 404)", re.I)                  # exprès ; Google saturé ou limite à la minute : relais vers le suivant
 # Pas des pannes (registre du 19 novembre 2026) : messages techniques des bibliothèques (TensorFlow, MediaPipe, transformers,
 # onnxruntime, avertissements Python) et TEXTES DE L'IA recopiés au journal (avis du jury, scène reconstituée, manques par rapport à

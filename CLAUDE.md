@@ -1120,6 +1120,34 @@
   de GitHub avant de le prendre (étiquette « nom-video/<nom> », atomique : la 2e fabrication reçoit « existe déjà » et prend
   « emission2 ») ; réservation impossible -> numéro tiré du numéro de la fabrication ; réservations de plus de 2 jours effacées ;
   NOM_RESERVE=0 pour l'ancien. Aucune collision avant celle-ci dans l'historique.
+- **Audit complet du 19 décembre 2026 au soir (demande de l'auteur : code, site, robots, données)** : code (pyflakes : aucune vraie
+  erreur), 414 tests, site en ligne ouvert dans un navigateur (téléphone 420 px et PC 1280 px : aucune erreur de code, aucun
+  débordement ; ESLint « no-undef » propre ; tous les `$("#…")` existent), robots GitHub (5 jours : tous réussis sauf 2 coupures du
+  réseau de GitHub), secrets (aucun dans le dépôt), registre des pannes, historique. **Réglé** : 1. **noms écrits à l'écran** : les
+  sous-titres incrustés en capitales de l'original étaient pris pour des noms de personnages (« Pipi », « BABy », « HEURe? », « J'ai pas
+  du tout », « SCRABBLE »…) et avaient déplacé des répliques dans 16 vidéos (8 encore dans la liste, 2 publiées) ->
+  `verif_finale.etiquettes_fiables` (texte prononcé au même moment = sous-titre ; « ? », « ! » ou mot de phrase (`MOTS_PHRASE` : je,
+  est, pas, voilà…) = morceau de phrase ; plus de 4 textes différents = aucun nom) et les noms doivent CONFIRMER au moins 65 % des
+  répliques déjà placées (`ETIQ_ACCORD`) ; jamais contre une réplique confirmée par l'image (`_plan_ok`) ou recousue ;
+  verif_finale.py ajouté à `pre_ecoute.FICHIERS_ECOUTE` (réserve réécoutée) ; 2. **contrôleur du soir lancé 2-3 fois** le même soir
+  (le garde passe plusieurs fois entre 21 h et 21 h 30) : une seule fois (garde.yml regarde s'il a tourné dans les 3 dernières heures) ;
+  3. barre de progression : une vidéo TikTok refaite s'affichait « 🎭 Sketch » (`principal`, filière de la vidéo refaite) ; 4. âge écrit
+  en mots par l'IA (« enfant ») : le compte rendu plantait (`studio.age_num`, aussi dans perso_croquis et toon) ; 5. « erreur avalée
+  dans cartoon.pose : truth value… » (`jeu_original.appliquer` : valeurs ramenées à des nombres) ; 6. registre des pannes : « Gemini n'a pas
+  pu écouter () » = appel secondaire sauté pour garder le quota (message clair, pas une panne), quotas gratuits d'OpenRouter et de Groq
+  (relais prévu) plus comptés. **Restent à décider par l'auteur** (rapport rangé hors du dépôt) : refaire les 8 vidéos de la liste
+  touchées par les faux noms ; 115 vidéos non publiées dont 43 d'octobre (ancien style) et 67 sous 70 de confiance ; 4 paires de vidéos
+  sur le même son encore dans la liste ; budget Modal à 23,66 $ sur 30 $ le 19 du mois ; Silero VAD tombé une fois
+  (« torch.jit has no attribute load ») ; vitrine.json / tiktok_studio.json absents (deux 404 sans gravité dans le site).
+  **« Généalogie » refaite le soir du 19 décembre** : les répliques étaient justes, mais confiance 0 : 1. la mère (« Oui je suis ta mère »)
+  dessinée en grand homme chauve : le bébé répond « Mon fils. » et cette réponse comptait comme « on l'appelle mon fils » ; avec un
+  seul doubleur, ce seul indice décidait -> ce que le personnage dit ÊTRE compte fort (`studio.IDENT_F` / `IDENT_H` : « je suis ta
+  mère / ton père / ta sœur… », ×3) et, avec un seul doubleur, les mots ne décident que s'ils sont nets (force ≥ 2) ; 2. fiche de
+  tournage à l'envers (la mère « 10 ans », le bébé « 35 ans ») : `fiche_tournage.controle_regles` remet le genre dit, l'âge d'un parent
+  qui le dit (40 ans) et celui de son enfant (bien plus jeune) ; casting : « je suis ta mère » = parent (`IDENT_PARENT`) ; 3. 11 fausses
+  alertes « synchro » : le contrôle regardait la bouche de la fillette assise à la hauteur de la tête du grand debout (une seule hauteur
+  par scène) -> hauteur de la tête de CHACUN (`cartoon` TETES_YR -> RENDU["tetes_yr"], `verif_finale._tete_y` pour la synchro et les
+  bouches muettes).
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

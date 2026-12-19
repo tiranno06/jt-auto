@@ -71,7 +71,7 @@ def _id(url):
 # -> la version est maintenant l'EMPREINTE des fichiers qui font l'écoute : tout changement de l'un d'eux jette les vieilles écoutes.
 FICHIERS_ECOUTE = ("doublage.py", "equipe.py", "locuteurs.py", "attribution.py", "video_ia.py", "ecoute.py", "fiche_tournage.py",
                    "qui_parle_lasd.py", "visages.py", "regard.py", "personnes_vues.py", "ocr.py", "objets_vus.py", "gag_visuel.py",
-                   "studio.py", "plans_parole.py")
+                   "studio.py", "plans_parole.py", "verif_finale.py")
 
 
 def version_ecoute():
