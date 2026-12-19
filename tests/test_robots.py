@@ -12,8 +12,8 @@ class TestRobots(unittest.TestCase):
         anc = {"fichier": "a.mp4", "confiance": 60, "publie": None}
         nouv = {"fichier": "b.mp4", "confiance": 80}
         self.assertEqual(DC.remplacement(anc, nouv, "remarque"), "a.mp4"); self.assertEqual(nouv["remplace"], "a.mp4")
-        moins = {"fichier": "c.mp4", "confiance": 40}                          # compte rendu moins sûr : la nouvelle est retirée
-        self.assertEqual(DC.remplacement(anc, moins, "compte_rendu"), "c.mp4"); self.assertNotIn("remplace", moins)
+        moins = {"fichier": "c.mp4", "confiance": 40}                          # compte rendu moins sûr : remplace QUAND MÊME (auteur, 19 déc.)
+        self.assertEqual(DC.remplacement(anc, moins, "compte_rendu"), "a.mp4"); self.assertEqual(moins["remplace"], "a.mp4")
         n2 = {"fichier": "d.mp4", "confiance": 10}                             # demandé par l'auteur : remplace même moins sûre
         self.assertEqual(DC.remplacement(anc, n2, "qui"), "a.mp4")
         pub = {"fichier": "a.mp4", "publie": True}                             # déjà sur TikTok : les deux restent
