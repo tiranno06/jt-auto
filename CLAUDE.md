@@ -1072,6 +1072,9 @@
   **simplifier** (P19 : `equipe.temoins_legers`, TEMOINS_LEGERS=0 : vraies personnes lues par les visages ET Light-ASD -> silhouettes
   et mouvements pas consultés ; sous-titres anglais : l'essai s'arrêtait déjà seul après 10 vidéos ; `moteur/interrupteurs.py` écrit
   docs/interrupteurs.md = tous les interrupteurs du robot au même endroit). Tests : tests/test_decembre18.py.
+  **Salve du 18 décembre au soir** : la 2e IA qui relit la fiche de tournage (`fiche_tournage.controle_ia`) voyait les noms internes
+  des rôles et a changé le père en femme « car le nom envoyée est féminin » : elle ne voit plus que des noms neutres (perso1, perso2…,
+  remis sur les vrais rôles dans ses corrections) et la consigne lui interdit d'en tirer un genre ou un âge.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.
