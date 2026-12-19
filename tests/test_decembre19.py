@@ -78,6 +78,11 @@ class TestRecoudre(unittest.TestCase):
                             {"p": "presentateur", "t": "Béluga !", "_deb": 4.55, "_fin": 5.0}]}
         self.assertEqual(AT.recoudre(sk, journal=lambda m: None), 1)
         self.assertEqual([r["p"] for r in sk["repliques"]], ["invite", "invite", "invite", "presentateur"])
+        self.assertTrue(sk["repliques"][0]["_recousue"] and sk["repliques"][1]["_recousue"])   # le contrôle final ne les sépare plus
+
+    def test_controle_final_respecte_les_phrases_recousues(self):
+        src = open(os.path.join(os.path.dirname(__file__), "..", "moteur", "verif_finale.py"), encoding="utf-8").read()
+        i = src.index("def voix_dessin"); self.assertIn('a.get("_recousue")', src[i:i + 3000])
 
     def test_auteur_et_pause(self):
         import attribution as AT

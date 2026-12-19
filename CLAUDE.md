@@ -1103,6 +1103,10 @@
   Tests : tests/test_decembre19.py. **Vidéo refaite = remplace TOUJOURS l'ancienne** (choix de l'auteur du 19 décembre : « pas de
   doublons ») : `deuxieme_chance.remplacement` n'a plus l'exception « compte rendu moins sûr -> la nouvelle est retirée » ; seule une
   ancienne déjà publiée sur TikTok reste (elle est en ligne).
+  **Vidéos refaites le 19 décembre** : le contrôle final « voix et dessin » (`verif_finale.voix_dessin`, hauteur seule) et sa correction
+  automatique défaisaient les phrases recousues et les corrections de l'image (« t'habiller, tu vas où ? » rendu à la femme parce que
+  l'homme monte dans les aigus) : il ne conteste plus une réplique `_plan_ok`, `_recousue` (les deux moitiés sont marquées) ni de
+  l'auteur ; le contrôle « attribution » non plus.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

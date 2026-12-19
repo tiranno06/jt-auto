@@ -418,6 +418,7 @@ def voix_dessin(video, sk):
     t_, f_ = _LO.f0_trames(son, sr) if len(H0) == 2 else (None, None)
     for i, (a, b) in enumerate(zip(reps0, sk2["repliques"])):
         if a.get("p") != b.get("p"):
+            if a.get("_plan_ok") or a.get("_recousue") or a.get("_auteur"): continue   # 19 déc. : l'image du plan / la phrase recousue décident
             if t_ is not None and len(t_) and a.get("_deb") is not None:  # 2e mesure (choix de l'auteur du 5 décembre, idée 10 : « Contrôle de
                 k_ = (t_ >= float(a["_deb"])) & (t_ <= float(a["_fin"])) & _LO.parle(f_)   # police » recalé à tort) : la MAJORITÉ des trames
                 if k_.sum() >= 10 and b["p"] in H0 and a["p"] in H0:      # de voix doit être plus près de la voix entendue que de l'autre
@@ -617,7 +618,7 @@ def attribution_image(sk):
             if o > best: best, k_ = o, i
         if k_ is None or best < 0.5 * (float(b) - float(a)): continue
         r = reps[k_]
-        if r.get("_hauteur_ok") or r.get("_plan_ok") or r.get("_auteur") or c is None: continue
+        if r.get("_hauteur_ok") or r.get("_plan_ok") or r.get("_recousue") or r.get("_auteur") or c is None: continue
         if r.get("_certitude") is not None and r["_certitude"] < 50 and os.environ.get("CERTITUDE", "1") != "0": continue   # (P8 : déjà signalée « incertaine »)
         paires.append((int(c), roles.index(r["p"]), k_))
     if len(paires) < 4: return []
@@ -656,7 +657,7 @@ def _attribution_n(sk, vue, reps, tous):
             if o > best: best, k_ = o, i
         if k_ is None or best < 0.5 * (float(b) - float(a)): continue
         r = reps[k_]
-        if r.get("_hauteur_ok") or r.get("_plan_ok") or r.get("_auteur"): continue
+        if r.get("_hauteur_ok") or r.get("_plan_ok") or r.get("_recousue") or r.get("_auteur"): continue
         paires.append((carte[int(c)] == r["p"], k_))
     if len(paires) < 6: return []
     contre = sorted({k for ok, k in paires if not ok})
