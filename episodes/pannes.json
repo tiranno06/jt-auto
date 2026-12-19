@@ -11,7 +11,7 @@
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:\"Rate limit exceeded: free-models-per-day. Add N credits to unlock N free model requests per day: <lie": {
-  "n": 26,
+  "n": 27,
   "premiere": "2026-11-26",
   "derniere": "2026-12-19",
   "exemple": "openrouter : openrouter 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai",
@@ -21,7 +21,7 @@
    "2026-12-07": 1,
    "2026-12-08": 2,
    "2026-12-14": 6,
-   "2026-12-19": 14
+   "2026-12-19": 15
   }
  },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
@@ -98,7 +98,7 @@
   }
  },
  "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)": {
-  "n": 23,
+  "n": 24,
   "premiere": "2026-12-01",
   "derniere": "2026-12-19",
   "exemple": "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)",
@@ -111,7 +111,7 @@
    "2026-12-08": 1,
    "2026-12-14": 3,
    "2026-12-18": 2,
-   "2026-12-19": 7
+   "2026-12-19": 8
   }
  },
  "erreur avalée dans cartoon.pose : ValueError «…»": {
@@ -171,7 +171,7 @@
   }
  },
  "Gemini n'a pas pu écouter ()": {
-  "n": 14,
+  "n": 15,
   "premiere": "2026-12-14",
   "derniere": "2026-12-19",
   "exemple": "Gemini n'a pas pu écouter ()",
@@ -179,7 +179,7 @@
   "jours": {
    "2026-12-14": 6,
    "2026-12-18": 1,
-   "2026-12-19": 7
+   "2026-12-19": 8
   }
  },
  "bloc N–N non sauvegardé (<urlopen error EOF occurred in violation of protocol (_ssl.c:N)>)": {
@@ -228,6 +228,16 @@
   "derniere": "2026-12-19",
   "exemple": "noms des personnages écrits sur l'original : C'EST NECESSAIRE POUR, L'EXISTENCE D'UNE POLICE, LEVERITABLEPROBLEME, MASSACRE DE1.000.000, MIGNONNEA VOS, PLANTERVOTRE QUINOA, POUR PROTESTERCONTRE, QU'ELLECREVEPOUR, QUI PROTEGELELEVAGE, SERPEN",
   "etape": "casting voix",
+  "jours": {
+   "2026-12-19": 1
+  }
+ },
+ "Silero VAD indisponible (module «…» has no attribute 'load')": {
+  "n": 1,
+  "premiere": "2026-12-19",
+  "derniere": "2026-12-19",
+  "exemple": "Silero VAD indisponible (module 'torch.jit' has no attribute 'load')",
+  "etape": "",
   "jours": {
    "2026-12-19": 1
   }

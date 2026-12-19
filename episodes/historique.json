@@ -33795,5 +33795,205 @@
   ],
   "fin_carte": false,
   "remplace": "2026-12-19_14h18_emission.mp4"
+ },
+ {
+  "date": "2026-12-19",
+  "format": "libre",
+  "titre": "LIENS DE FAMILLE ABSURDES",
+  "sources": [
+   "https://www.tiktok.com/@yan_animation0/video/7686500966845140256"
+  ],
+  "note": 0,
+  "decision": "vidéo manuelle (bande son d'une vidéo TikTok)",
+  "accroche": "Non papa c'est mon fils non",
+  "mots": [
+   "bande",
+   "tiktok"
+  ],
+  "empreinte": [
+   "absurde",
+   "alors",
+   "amael",
+   "appelle",
+   "famille",
+   "fils",
+   "frere",
+   "liens",
+   "maman",
+   "mere",
+   "papa",
+   "pareil",
+   "pere",
+   "petit",
+   "suis"
+  ],
+  "voix": "bande son TikTok",
+  "gag": false,
+  "controle_video": "Humoriste 8.4/10 :  | Réalisateur 7.0/10 : 1 s Le plan unique est fixe comme demandé, mais l'interaction entre les deux personnages est trop rigide.; 21 s Le personnage écoute passivement sans réaction corporelle marquée. | Directeur artistique 4.0/10 : 1 s L'adulte est dessiné avec une moustache/barbe et l'enfant ressemble à un adulte miniature, ce qui trahit la dynamique originale parent/enfant minuscule dans un lit à barreau.; 1 s Le décor est un salon avec un canapé alors que l'original se p",
+  "running_gag": "",
+  "duree": 67.8,
+  "fichier": "2026-12-19_16h11_emission.mp4",
+  "tag": "emissions-2026-12",
+  "legende": "Quand tu essaies d'expliquer la généalogie à un bébé têtu qui comprend tout de travers.\n\nVous auriez fait quoi face à ce bébé ?\n\n🔔 Abonne-toi : une nouvelle histoire chaque jour !\n\n🎧 Son original : @yan_animation0\n\n#petitsdramas #freresoeur #famille #parents #parentsvsenfants #amour #bebe #humourtoons #couple #animation #francophone #humourfrancophone #humour #humourfrancais #relation",
+  "publie": null,
+  "commentaire": "Team fils ou team père ? 😂",
+  "style_accroche": null,
+  "couverture_ms": 1870,
+  "outils": {
+   "claude": "secours",
+   "mistral": "ok",
+   "gemini": "ok",
+   "groq": "ok",
+   "ia": "gemini ×10, groq ×2",
+   "appels": {
+    "gemini": 10,
+    "groq": 2
+   },
+   "epuisees": [
+    "github",
+    "openrouter"
+   ],
+   "quota": {
+    "groq": {
+     "reste_jour": 37,
+     "limite_jour": 100
+    }
+   },
+   "voix": "tiktok",
+   "decors": "ia",
+   "eco": false
+  },
+  "jury": {
+   "note": 7.6,
+   "source": "ia",
+   "notes": {
+    "humoriste": 8.4,
+    "realisateur": 7.0,
+    "directeur_artistique": 4.0,
+    "son": 9.6,
+    "spectateur": 8.6
+   },
+   "remarques": [
+    "Le plan unique est fixe comme demandé, mais l'interaction entre les deux personnages est trop rigide.",
+    "Le personnage écoute passivement sans réaction corporelle marquée.",
+    "L'adulte est dessiné avec une moustache/barbe et l'enfant ressemble à un adulte miniature, ce qui trahit la dynamique originale parent/enfan",
+    "Le décor est un salon avec un canapé alors que l'original se passe dans une chambre avec un lit à barreau.",
+    "Le présentateur adulte devrait être un enfant dans un lit à barreaux comme dans l'original.",
+    "presentateur est appelé « fiston / mon fils » mais il est dessiné en adulte"
+   ],
+   "corrigees": [],
+   "manques": [
+    "Dans l'original, l'adulte est un tout-petit bébé/enfant dans un lit à barreaux et l'autre personnage est une femme qui se penche sur le lit. Il faut placer la s"
+   ]
+  },
+  "manuel": true,
+  "theme": "Bande son : https://www.tiktok.com/@yan_animation0/video/7686500966845140256",
+  "web": true,
+  "a_verifier": [
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "Le lieu indiqué dans la fiche est 'salon', mais il n'y a pas de meuble caractéristique d'un salon (canapé à la place, ce qui conviendrait mieux). De plus, les détails com",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "lieu",
+      "valeur": "salon avec canapé",
+      "raison": "Le lieu indiqué dans la fiche est 'salon', mais il n'y a pas de meuble caractéristique d'un salon (c"
+     }
+    ]
+   },
+   {
+    "t": 0.0,
+    "poste": "fidélité à l'audio",
+    "quoi": "Le personnage présentateur est indiqué comme une femme de 35 ans (f, 35 ans), mais le dessin montre un petit garçon/fille ou un enfant, ce qui contredit l'âge indiqué.",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "personnages.presentateur.age",
+      "valeur": "enfant",
+      "raison": "Le personnage présentateur est indiqué comme une femme de 35 ans (f, 35 ans), mais le dessin montre "
+     }
+    ]
+   },
+   {
+    "t": 47.3,
+    "poste": "sous-titres",
+    "quoi": "sous-titre « Si. Papa, c'est mon fils. » mais on entend « toi tu es le »",
+    "grave": true
+   },
+   {
+    "t": 60.4,
+    "poste": "sous-titres",
+    "quoi": "sous-titre « Maman s'appelle comment Maman. » mais on entend « s 'appelle comment mais là ok et »",
+    "grave": true
+   }
+  ],
+  "confiance": 52,
+  "equipe": "22/22 contrôles bons",
+  "filiere": "tiktok",
+  "source_audio": "https://www.tiktok.com/@yan_animation0/video/7686500966845140256",
+  "titre_source": "Papa c'est mon fils #tiktokfrance🇨🇵 #humour #familyfun #pap #enfant ",
+  "musique": 0.203,
+  "date_source": "20260917",
+  "vues_source": 39200,
+  "couts": {
+   "claude_usd": 0.0,
+   "claude_jetons": 58731,
+   "cache_lu": 0,
+   "eleven_caracteres": 0,
+   "gpu_s": 0,
+   "total_usd": 0.0,
+   "modal_mesure_usd": 0.2
+  },
+  "temps": {
+   "Installation de la machine": 142.7,
+   "Démarrage du robot": 22.0,
+   "Écoute du son TikTok": 611.7,
+   "Décors": 0.6,
+   "Dessin des images": 346.7,
+   "Contrôle qualité par le jury": 26.4,
+   "Nouvelle version corrigée par le jury": 459.0,
+   "Correction des bouches": 288.1,
+   "Contrôle de la vidéo finie": 74.5,
+   "Corrections du compte rendu": 698.0
+  },
+  "type_couverture": "reaction",
+  "recette": {
+   "lieu": "salon",
+   "animal": false,
+   "persos": 2,
+   "partie": false
+  },
+  "titre_affiche": "POV : Expliquer la famille",
+  "accroche_source": "ia",
+  "essais": {
+   "question": "non"
+  },
+  "jury_axes": {
+   "technique": 8.0,
+   "dessin": 8.0,
+   "fidelite": 3.0,
+   "animation": 7.0,
+   "jeu": null,
+   "comprehension": 8.0,
+   "humour": 6.0,
+   "retention": 7.0
+  },
+  "jury_gains": [
+   {
+    "avant": 7.6,
+    "apres": 7.1,
+    "corrections": [
+     "casting de presentateur : age 15",
+     "un décor pour chaque personnage (lieux séparés)"
+    ],
+    "gardee": false
+   }
+  ],
+  "incertaines": [
+   8
+  ],
+  "fin_carte": false
  }
 ]
