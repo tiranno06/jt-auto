@@ -60,6 +60,22 @@ GESTES = {
 }
 POSES = {k: v[0] for k, v in GESTES.items()}
 
+
+AGES_MOTS = {"bebe": 1, "bébé": 1, "enfant": 8, "petit": 8, "gamin": 9, "ado": 15, "adolescent": 15, "jeune": 22, "adulte": 35,
+             "senior": 70, "vieux": 75, "vieille": 75, "age": 70, "âgé": 70, "âgée": 70, "grand-pere": 75, "grand-mere": 75}
+
+
+def age_num(v, defaut=30):
+    """Âge en nombre (audit du 19 décembre 2026 : une IA écrivait « enfant » au lieu d'un âge et le compte rendu plantait :
+    « could not convert string to float: 'enfant' »)."""
+    if v in (None, ""): return defaut
+    try: return float(v)
+    except (TypeError, ValueError): pass
+    t = str(v).lower().strip()
+    m = re.search(r"\d+", t)
+    if m: return float(m.group(0))
+    return float(next((a for k, a in AGES_MOTS.items() if k in t), defaut))
+
 def _h(*xs):
     return int(hashlib.md5("|".join(map(str, xs)).encode()).hexdigest()[:8], 16)
 
@@ -687,7 +703,7 @@ def genre_voix(sk, role, d=None, detail=False):
     g_pr = (sk.get("_voix_vtl_genre") or {}).get(role)                      # Praat : longueur du conduit vocal
     if g_pr in votes: votes[g_pr] += 1
     H_ = sk.get("_hauteurs_roles") or {}                                   # hauteurs bien séparées (équipe.hauteur_finale, 21 novembre) :
-    if role in H_ and len(H_) == 2 and float(d.get("age") or 30) >= 13:   # la voix grave = l'homme, l'aiguë = la femme
+    if role in H_ and len(H_) == 2 and age_num(d.get("age")) >= 13:   # la voix grave = l'homme, l'aiguë = la femme
         r_autre = next(r_ for r_ in H_ if r_ != role); autre = H_[r_autre]; moi = H_[role]
         P_ = ((sk.get("studio") or {}).get("personnages") or {}) if isinstance(sk.get("studio"), dict) else {}
         vu_autre = GENRES_TXT.get(str((P_.get(r_autre) or {}).get("genre_vu") or "").strip().lower())
@@ -748,7 +764,7 @@ def distinguer(fiches, costumes, roles, garder=(), couleur_imposee=()):
                     fiches[cible] = fb = dict(fb, lunettes=None); faits.append(f"{cible} : sans lunettes")
                 else:
                     choix = [c for c in (H_.COIFFURES_F if fb.get("genre") == "f" else H_.COIFFURES_H)
-                             if c not in (fa.get("cheveux"), "chauve", "degarni") or (c == "degarni" and float(fb.get("age") or 30) >= 50)]
+                             if c not in (fa.get("cheveux"), "chauve", "degarni") or (c == "degarni" and age_num(fb.get("age")) >= 50)]
                     if choix:
                         k = sum(ord(ch) for ch in str(cible)) % len(choix)
                         fiches[cible] = fb = dict(fb, cheveux=choix[k]); faits.append(f"{cible} : coiffure {choix[k]}")
@@ -817,7 +833,7 @@ def casting(sk, roles, costumes, S, graine):
         d = P_.get(role) if isinstance(P_.get(role), dict) else {}
         genre = genre_voix(sk, role, d)
         age = None
-        try: age = int(d["age"]) if d.get("age") else None
+        try: age = int(age_num(d["age"])) if d.get("age") else None
         except (TypeError, ValueError): age = None
         autres = " ".join(v for r, v in lignes.items() if r != role)          # comment les autres l'appellent
         # enfant / ado d'après le dialogue : on l'appelle « fiston », « mon fils »… ou il appelle l'autre « papa », « maman »
@@ -1100,7 +1116,7 @@ def accorder_roles(sk, genres=None):
         if not isinstance(d, dict): return False
         g = genres.get(r)
         if g in ("h", "f") and d.get("genre") in ("h", "f") and d["genre"] != g: return False
-        try: age = float(d.get("age") or 30)
+        try: age = age_num(d.get("age"))
         except (TypeError, ValueError): age = 30
         return not (jeune(r) and age >= 18)
     faits = 0
@@ -1274,7 +1290,7 @@ def compagnons(sk, dec, lieux, moment, graine):
         if re.search(r"m[èe]re no[ëe]l", tout):                            # tenue de mère Noël : rouge, bonnet rouge
             c.update(haut="robe", c_haut=NOMS_COULEURS["rouge"], c_motif=M._fonce(NOMS_COULEURS["rouge"], 0.72), motif="uni",
                      chapeau="bonnet", c_chapeau=NOMS_COULEURS["rouge"], bas="jupe", c_bas=NOMS_COULEURS["rouge"])
-        try: age = int(f.get("age") or 0) or None
+        try: age = int(age_num(f.get("age"), 0)) or None
         except (TypeError, ValueError): age = None
         cheveux = None
         if genre == "f" and (c.get("chapeau") or re.search(r"\b(apprêt|bien foutue|belle|sexy|canon)", tout)):

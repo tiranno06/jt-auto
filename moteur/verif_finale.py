@@ -551,6 +551,50 @@ def dialogue_logique(sk):
     return [d_]
 
 
+MOTS_PHRASE = {"je", "j", "tu", "t", "il", "elle", "on", "nous", "vous", "ils", "est", "es", "suis", "ai", "as", "pas", "quand", "ton",
+               "ta", "tes", "te", "mon", "ma", "me", "et", "voila", "ben", "bah", "oui", "non", "c", "cest", "qui", "que", "quoi", "alors",
+               "mais", "si", "comment", "pourquoi", "tres", "va", "vas", "fait", "faut", "plus", "trop", "ou"}
+ETIQ_ACCORD = 0.65    # part des répliques étiquetées déjà sur le bon personnage pour que les noms écrits soient crus
+
+
+def _lettres_nom(t): return re.sub(r"[^a-z0-9]", "", __import__("unicodedata").normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode())
+
+
+def etiquettes_fiables(et, reps, journal=print):
+    """Garde-fou (audit du 19 décembre 2026 : 16 vidéos avaient des répliques déplacées vers « Pipi », « BABy », « HEURe? », « J'ai pas
+    du tout », « SCRABBLE », « Alors laisse la repartir »… : les SOUS-TITRES incrustés en capitales de l'original, coupés en morceaux,
+    étaient pris pour des noms de personnages). Une étiquette dont le texte est PRONONCÉ au même moment (± 1,5 s) est un sous-titre :
+    retirée (dès qu'un tiers de ses apparitions est entendu). Plus de 4 noms différents : ce n'est pas un nom par personnage, aucun
+    n'est gardé. Renvoie les étiquettes gardées."""
+    mots = []
+    for r in reps:
+        try: a0 = float(r["_deb"])
+        except (KeyError, TypeError, ValueError): continue
+        for m in r.get("_mots") or []:
+            try: mots.append((a0 + float(m[1]), a0 + float(m[2]), _lettres_nom(m[0])))
+            except (TypeError, ValueError, IndexError): continue
+    par_nom = {}
+    for a, b, n in et: par_nom.setdefault(n, []).append((float(a), float(b)))
+    gardes, sous_titres = set(), []
+    for n, occ in par_nom.items():
+        ln = _lettres_nom(n)
+        if len(ln) < 2: continue
+        mots_n = re.findall(r"[a-z]+", __import__("unicodedata").normalize("NFKD", str(n).lower()).encode("ascii", "ignore").decode())
+        if re.search(r"[?!]", str(n)) or any(w in MOTS_PHRASE for w in mots_n):   # « HEURe? », « IL EST QUEIE », « Ben voila » :
+            sous_titres.append(n); continue                                # un morceau de phrase, pas un nom
+        dits = 0
+        for a, b in occ:
+            autour = "".join(w for x, y, w in mots if y >= a - 1.5 and x <= b + 1.5)
+            if ln in autour: dits += 1
+        if mots and dits >= max(1, len(occ) / 3): sous_titres.append(n)
+        else: gardes.add(n)
+    if sous_titres: journal(f"  texte écrit à l'écran pris pour des sous-titres (il est prononcé), pas pour des noms : {', '.join(sorted(sous_titres))[:150]}")
+    if len(gardes) > 4:
+        journal(f"  {len(gardes)} textes courts différents écrits à l'écran : ce ne sont pas des noms de personnages")
+        return []
+    return [e for e in et if e[2] in gardes]
+
+
 def attribuer_par_etiquettes(sk, appliquer=True, journal=print):
     """Le NOM écrit à l'écran par le créateur (« Lamine Yamal », « Hansi Flick », « Été 2026 » : sk["doublage"]["etiquettes"], lu
     par ocr.etiquettes) dit qui parle pendant ce plan : chaque réplique va au personnage dont le nom est affiché en son milieu ;
@@ -563,6 +607,8 @@ def attribuer_par_etiquettes(sk, appliquer=True, journal=print):
     et = ((sk or {}).get("doublage") or {}).get("etiquettes") or []
     reps = sk.get("repliques") or []
     if not et or not reps: return {}
+    et = etiquettes_fiables(et, reps, journal)
+    if not et: return {}
     def nom_a(t):
         return next((n for a, b, n in et if float(a) - 0.3 <= t <= float(b) + 0.3), None)
     idx = [i for i, r in enumerate(reps) if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ") and r.get("_deb") is not None]
@@ -583,7 +629,12 @@ def attribuer_par_etiquettes(sk, appliquer=True, journal=print):
     for perm in itertools.permutations(roles, len(noms)):
         m_ = dict(zip(noms, perm)); sc = sum(1 for i in classes if reps[i]["p"] == m_[cl[i]])
         if sc > score: meilleur, score = m_, sc
-    out = {i: meilleur[cl[i]] for i in classes if reps[i]["p"] != meilleur[cl[i]] and not reps[i].get("_auteur")}
+    if score < ETIQ_ACCORD * len(classes):                                 # (audit du 19 décembre) un vrai nom affiché CONFIRME la plupart
+        journal(f"  noms écrits à l'écran ({', '.join(n for n in noms if n != '∅')}) : d'accord avec seulement {score}/{len(classes)} "
+                f"répliques, ce ne sont pas des noms de personnages : rien de changé")
+        return {}                                                          # des répliques et en corrige quelques-unes ; sinon c'est du texte
+    out = {i: meilleur[cl[i]] for i in classes if reps[i]["p"] != meilleur[cl[i]] and not reps[i].get("_auteur")
+           and not reps[i].get("_plan_ok") and not reps[i].get("_recousue")}
     if appliquer:
         for i, role in out.items(): reps[i]["p"] = role; reps[i]["_etiquette"] = True
         sk["_noms_roles"] = {r_: n for n, r_ in meilleur.items() if n != "∅"}

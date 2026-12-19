@@ -48,6 +48,7 @@ def generer(corps, timeout=240, tours=3, pause=20.0, max_modeles=None, valide=No
         if not _ECONOMIE_DIT[0]:
             print(f"  Gemini très demandé ({REFUS[0]} refus) : appels secondaires sautés, quota gardé pour les contrôles importants", flush=True)
             _ECONOMIE_DIT[0] = True
+        DERNIERE_ERREUR[0] = "appel secondaire sauté pour garder le quota"   # (audit 19 déc. : « Gemini n'a pas pu écouter () » au registre)
         return None
     try: tours = max(1, int(os.environ.get("GEMINI_TOURS") or tours))
     except ValueError: pass

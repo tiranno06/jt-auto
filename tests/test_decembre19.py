@@ -177,3 +177,66 @@ class TestNomUnique(unittest.TestCase):                                    # deu
         with unittest.mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("GITHUB_RUN_ID", None)
             self.assertEqual(NV.choisir("2026-12-19", "14h20", set(), lambda n: None), "2026-12-19_14h20_emission")
+
+
+class TestAuditComplet19(unittest.TestCase):
+    """Audit complet du 19 décembre 2026 (code, site, robots, données)."""
+    def _reps(self):
+        reps, t = [], 0.0
+        for k in range(8):
+            p = "presentateur" if k % 2 == 0 else "invite"
+            mots = [["Oui", 0.0, 0.3], ["ou", 0.3, 0.5], ["non", 0.5, 0.9]] if k == 3 else [["Bonjour", 0.0, 0.5], ["toi", 0.5, 0.9]]
+            reps.append({"p": p, "t": " ".join(m[0] for m in mots), "_deb": t, "_fin": t + 1.0, "_mots": mots, "_certitude": 90}); t += 2.0
+        return reps
+
+    def test_sous_titres_pas_des_noms(self):
+        import verif_finale as V
+        reps = self._reps()
+        et = [[6.0, 7.0, "OUI OU NON"], [6.0, 7.0, "OUI OU NON"], [1.0, 1.5, "Quand ton copain te"], [3.0, 3.5, "HEURe?"],
+              [0.0, 1.0, "Cupidon"], [4.0, 5.0, "Cupidon"]]
+        g = {e[2] for e in V.etiquettes_fiables(et, reps, journal=lambda m: None)}
+        self.assertEqual(g, {"Cupidon"})                                   # prononcé, morceau de phrase, « ? » : retirés
+        trop = [[float(k), k + 0.5, f"Nom{k}x"] for k in range(6)]
+        self.assertEqual(V.etiquettes_fiables(trop, reps, journal=lambda m: None), [])
+
+    def test_noms_qui_contredisent_tout(self):
+        import verif_finale as V
+        reps = self._reps()                                                # répliques alternées p / i
+        et = [[r["_deb"], r["_fin"], "Alpha" if k < 4 else "Beta"] for k, r in enumerate(reps)]   # étiquettes sans rapport
+        sk = {"repliques": reps, "doublage": {"etiquettes": et}}
+        self.assertEqual(V.attribuer_par_etiquettes(sk, journal=lambda m: None), {})
+        et_ok = [[r["_deb"], r["_fin"], "Alpha" if r["p"] == "presentateur" else "Beta"] for r in reps]
+        reps2 = self._reps(); reps2[2]["p"] = "invite"                     # une réplique à corriger, les noms confirment le reste
+        sk2 = {"repliques": reps2, "doublage": {"etiquettes": et_ok}}
+        self.assertEqual(V.attribuer_par_etiquettes(sk2, journal=lambda m: None), {2: "presentateur"})
+
+    def test_age_en_mots(self):
+        import studio
+        self.assertEqual(studio.age_num("enfant"), 8.0)
+        self.assertEqual(studio.age_num("35 ans"), 35.0)
+        self.assertEqual(studio.age_num(None), 30)
+        self.assertEqual(studio.age_num("n'importe quoi", 40), 40.0)
+
+    def test_jeu_original_valeurs_en_tableau(self):
+        import jeu_original
+        class J:
+            def valeurs(self, role, tm): return {k: np.array([0.1, 0.2]) for k in ("sourire", "bas", "grand", "bee", "moue", "haut", "plisse", "roll", "yaw", "pitch")}
+            def main(self, role, tm): return None, 0
+        p = {"emo": "neutre"}
+        jeu_original.appliquer(p, J(), "presentateur", 1.0, True)          # ne plante plus
+        self.assertIn("tilt", p)
+
+    def test_registre_relais_pas_des_pannes(self):
+        import pannes
+        for t in ["IA groq indisponible (groq 413 : Request too large for model qwen) : on passe à l'IA suivante",
+                  "openrouter : openrouter 429 : Rate limit exceeded: free-models-per-day",
+                  "Gemini n'a pas pu écouter (appel secondaire sauté pour garder le quota)"]:
+            self.assertTrue(pannes.BANAL.search(t), t)
+
+    def test_type_tiktok_pour_une_video_refaite(self):
+        src = open(os.path.join(os.path.dirname(__file__), "..", "moteur", "principal.py"), encoding="utf-8").read()
+        self.assertIn('(ANCIEN or {}).get("filiere") == "tiktok"', src)
+
+    def test_controleur_une_fois_par_soir(self):
+        src = open(os.path.join(os.path.dirname(__file__), "..", ".github", "workflows", "garde.yml"), encoding="utf-8").read()
+        self.assertIn("Contrôleur du soir : déjà lancé ce soir", src)
