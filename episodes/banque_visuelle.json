@@ -44911,6 +44911,274 @@
   "video": "2026-11-23_20h15_emission.mp4"
  },
  {
+  "date": "2026-11-23",
+  "source": "https://www.tiktok.com/@vignianimation/video/7708846701439765792",
+  "auteur": "vignianimation",
+  "visuel": {
+   "gestes": [],
+   "duree": 74.5,
+   "nb_plans": 1,
+   "duree_plan": 74.5,
+   "coupes": [],
+   "plans": {
+    "tres_serre": 0.0,
+    "serre": 0.0,
+    "moyen": 0.517,
+    "large": 0.483
+   },
+   "camera": {
+    "fixe": 1.0,
+    "avance": 0.0,
+    "recul": 0.0,
+    "travelling": 0.0,
+    "epaule": 0.0
+   },
+   "nb_personnes": 1,
+   "personnes": [
+    {
+     "place": "gauche",
+     "presence": 0.517,
+     "habit": [
+      222,
+      91,
+      27
+     ],
+     "cheveux": [
+      27,
+      27,
+      27
+     ],
+     "sourire": 0.0,
+     "taille": 0.103,
+     "tete_penchee": 1.1,
+     "regard_cote": 0.338
+    }
+   ],
+   "visages": true,
+   "sourires": 0.0,
+   "energie": 0.135,
+   "mur": [
+    209,
+    191,
+    179
+   ],
+   "palette": [
+    [
+     222,
+     199,
+     181,
+     0.418
+    ],
+    [
+     184,
+     175,
+     173,
+     0.21
+    ],
+    [
+     234,
+     236,
+     238,
+     0.12
+    ],
+    [
+     30,
+     21,
+     19,
+     0.09
+    ],
+    [
+     203,
+     128,
+     79,
+     0.088
+    ],
+    [
+     106,
+     97,
+     95,
+     0.072
+    ]
+   ],
+   "lumiere": {
+    "luminosite": 190.7,
+    "chaleur": 31.7,
+    "saturation": 50.3
+   },
+   "moment": "jour",
+   "postures": []
+  },
+  "audio": {
+   "duree": 74.4,
+   "nb_voix": 2,
+   "voix": [
+    {
+     "hz": 125,
+     "genre": "h",
+     "part": 0.41
+    },
+    {
+     "hz": 138,
+     "genre": "h",
+     "part": 0.59
+    }
+   ],
+   "debit": 3.7,
+   "blanc_moyen": 0.68,
+   "coupes": 2,
+   "dynamique_db": 16.4,
+   "cris": 0.004,
+   "musique": 0.4,
+   "impacts": 34,
+   "impacts_10s": 4.57,
+   "graves": 13,
+   "aigus": 21,
+   "sur_vanne": 6,
+   "evenements": {
+    "laughter": 3,
+    "crying": 1
+   },
+   "emotions": {
+    "sceptique": 4,
+    "blase": 3,
+    "colere": 3,
+    "neutre": 3,
+    "joie": 2,
+    "annoyed": 1,
+    "reflechit": 1,
+    "penseur": 1
+   }
+  },
+  "claude": {
+   "lieux": [
+    "rue",
+    "salon"
+   ],
+   "moment": "nuit",
+   "costumes": {
+    "presentateur": {
+     "bas": "calecon",
+     "c_haut": "orange",
+     "chaussures": "chaussons",
+     "cheveux": "ondule",
+     "c_cheveux": "noir",
+     "details": [
+      "boucles_oreilles"
+     ],
+     "haut": "tshirt",
+     "motif": "uni"
+    },
+    "invite": {
+     "bas": "pantalon",
+     "c_haut": "gris",
+     "chaussures": "ville",
+     "cheveux": "court",
+     "c_cheveux": "brun",
+     "details": [],
+     "haut": "chemise",
+     "motif": "uni"
+    }
+   },
+   "objets": [
+    {
+     "objet": "telephone",
+     "replique": 0
+    },
+    {
+     "replique": 3,
+     "objet": "telephone"
+    },
+    {
+     "replique": 7,
+     "objet": "telephone"
+    },
+    {
+     "objet": "telephone",
+     "replique": 12
+    },
+    {
+     "objet": "telephone",
+     "replique": 18
+    }
+   ],
+   "gags": [
+    "Post-it sur le frigo : Compter les moutons c'est has been"
+   ],
+   "ambiances": [
+    "poussiere"
+   ],
+   "plans": [
+    {
+     "geste": "explique",
+     "reaction": "sceptique",
+     "plan": "moyen",
+     "replique": 0,
+     "mouvement": "fixe"
+    },
+    {
+     "replique": 3,
+     "plan": "moyen",
+     "mouvement": "fixe",
+     "reaction": "aucune",
+     "geste": "telephone"
+    },
+    {
+     "geste": "poing",
+     "plan": "moyen",
+     "replique": 7,
+     "mouvement": "fixe",
+     "reaction": "ecoute"
+    },
+    {
+     "mouvement": "fixe",
+     "replique": 18,
+     "plan": "moyen",
+     "geste": "desespoir",
+     "reaction": "choque"
+    }
+   ]
+  },
+  "realisation": {
+   "moment": "nuit",
+   "lieux": [
+    "rue",
+    "salon"
+   ],
+   "gags": [
+    "Post-it sur le frigo : Compter les moutons c'est has been"
+   ],
+   "ambiances": [
+    "poussiere"
+   ],
+   "source": "auteur+image",
+   "tenues": {
+    "invite": "chemise"
+   },
+   "plans": [
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe"
+   ]
+  },
+  "video": "2026-11-23_23h16_emission.mp4"
+ },
+ {
   "date": "2026-11-24",
   "source": "https://www.tiktok.com/@brutuslerobuste/video/7680214792698727713",
   "auteur": "brutuslerobuste",
@@ -56152,6 +56420,379 @@
  },
  {
   "date": "2026-12-14",
+  "source": "https://www.tiktok.com/@yan_animation0/video/7633006437387619606",
+  "auteur": "yan_animation0",
+  "visuel": {
+   "gestes": [
+    [
+     0.5,
+     0.48,
+     1.0
+    ]
+   ],
+   "duree": 75.5,
+   "nb_plans": 24,
+   "duree_plan": 3.15,
+   "coupes": [
+    1.5,
+    3.0,
+    11.5,
+    13.5,
+    18.5,
+    20.0,
+    22.5,
+    29.5,
+    30.5,
+    33.0,
+    36.0,
+    37.5,
+    38.5,
+    43.0,
+    44.5,
+    52.5,
+    56.5,
+    58.0,
+    61.5,
+    66.5,
+    67.0,
+    68.0,
+    69.0
+   ],
+   "plans": {
+    "tres_serre": 0.0,
+    "serre": 0.589,
+    "moyen": 0.404,
+    "large": 0.007
+   },
+   "camera": {
+    "fixe": 0.992,
+    "avance": 0.0,
+    "recul": 0.008,
+    "travelling": 0.0,
+    "epaule": 0.0
+   },
+   "nb_personnes": 2,
+   "personnes": [
+    {
+     "place": "centre",
+     "presence": 0.715,
+     "habit": [
+      80,
+      77,
+      74
+     ],
+     "cheveux": [
+      5,
+      4,
+      2
+     ],
+     "sourire": 0.0,
+     "taille": 0.184,
+     "tete_penchee": 1.5,
+     "regard_cote": 0.0
+    },
+    {
+     "place": "droite",
+     "presence": 0.563,
+     "habit": [
+      181,
+      124,
+      81
+     ],
+     "cheveux": [
+      165,
+      110,
+      69
+     ],
+     "sourire": 0.0,
+     "taille": 0.156,
+     "tete_penchee": 1.8,
+     "regard_cote": 0.0
+    },
+    {
+     "place": "gauche",
+     "presence": 0.278,
+     "habit": [
+      136,
+      37,
+      64
+     ],
+     "cheveux": [
+      30,
+      18,
+      17
+     ],
+     "sourire": 0.0,
+     "taille": 0.141,
+     "tete_penchee": 0.8,
+     "regard_cote": 0.0
+    }
+   ],
+   "visages": true,
+   "sourires": 0.0,
+   "energie": 0.054,
+   "mur": [
+    169,
+    139,
+    116
+   ],
+   "palette": [
+    [
+     176,
+     144,
+     118,
+     0.327
+    ],
+    [
+     77,
+     65,
+     62,
+     0.23
+    ],
+    [
+     148,
+     106,
+     84,
+     0.196
+    ],
+    [
+     142,
+     43,
+     66,
+     0.095
+    ],
+    [
+     24,
+     14,
+     11,
+     0.085
+    ],
+    [
+     231,
+     225,
+     221,
+     0.067
+    ]
+   ],
+   "lumiere": {
+    "luminosite": 135.8,
+    "chaleur": 44.2,
+    "saturation": 88.8
+   },
+   "moment": "soir",
+   "postures": []
+  },
+  "audio": {
+   "duree": 75.2,
+   "nb_voix": 3,
+   "voix": [
+    {
+     "hz": 129,
+     "genre": "h",
+     "part": 0.36
+    },
+    {
+     "hz": 136,
+     "genre": "h",
+     "part": 0.55
+    },
+    {
+     "hz": 151,
+     "genre": "h",
+     "part": 0.09
+    }
+   ],
+   "debit": 4.69,
+   "blanc_moyen": 0.49,
+   "coupes": 1,
+   "dynamique_db": 23.6,
+   "cris": 0.003,
+   "musique": 1.43,
+   "impacts": 70,
+   "impacts_10s": 9.31,
+   "graves": 25,
+   "aigus": 45,
+   "sur_vanne": 28,
+   "evenements": {
+    "[rire]": 2
+   },
+   "emotions": {
+    "defensive": 5,
+    "reassuring": 4,
+    "accusing": 3,
+    "denying": 2,
+    "annoyed": 1,
+    "polite": 1,
+    "sarcastic": 1,
+    "frustrated": 1
+   }
+  },
+  "claude": {
+   "lieux": [
+    "hall"
+   ],
+   "moment": "soir",
+   "costumes": {
+    "presentateur": {
+     "haut": "sweat",
+     "c_haut": "gris",
+     "motif": "uni",
+     "bas": "jean",
+     "chaussures": "baskets",
+     "details": [
+      "appareil_dentaire",
+      "lunettes_vue"
+     ],
+     "chapeau": null,
+     "cheveux": "court",
+     "c_cheveux": "noir"
+    },
+    "invite": {
+     "haut": "debardeur",
+     "c_haut": "rose",
+     "motif": "uni",
+     "bas": "short",
+     "chaussures": "baskets",
+     "details": [
+      "poils_aisselles"
+     ],
+     "chapeau": null,
+     "cheveux": "tresses",
+     "c_cheveux": "noir"
+    },
+    "envoyee": {
+     "haut": "debardeur",
+     "c_haut": "rouge",
+     "motif": "uni",
+     "bas": "short",
+     "chaussures": "baskets",
+     "details": [
+      "poils_aisselles"
+     ],
+     "chapeau": null,
+     "cheveux": "chauve",
+     "c_cheveux": "noir"
+    }
+   },
+   "objets": [
+    {
+     "replique": 3,
+     "objet": "telephone"
+    },
+    {
+     "replique": 17,
+     "objet": "clés"
+    }
+   ],
+   "gags": [
+    "Affiche : 'Silence, on dort !'",
+    "Post-it sur la porte : 'Ne pas déranger (sauf dimanche)'",
+    "Tapis avec tache de café en forme de lit"
+   ],
+   "ambiances": [
+    "neon"
+   ],
+   "plans": [
+    {
+     "replique": 0,
+     "plan": "serre",
+     "mouvement": "fixe",
+     "geste": "pointe_g",
+     "reaction": "choc"
+    },
+    {
+     "replique": 3,
+     "plan": "moyen",
+     "mouvement": "fixe",
+     "geste": "gratte_tete",
+     "reaction": "sceptique"
+    },
+    {
+     "replique": 8,
+     "plan": "serre",
+     "mouvement": "fixe",
+     "geste": "facepalm",
+     "reaction": "gene"
+    },
+    {
+     "replique": 23,
+     "plan": "large",
+     "mouvement": "fixe",
+     "geste": "bras_ouverts",
+     "reaction": "confused"
+    },
+    {
+     "replique": 35,
+     "plan": "tres_serre",
+     "mouvement": "zoom_choc",
+     "geste": "desespoir",
+     "reaction": "panique"
+    }
+   ]
+  },
+  "realisation": {
+   "moment": "soir",
+   "lieux": [
+    "hall"
+   ],
+   "gags": [
+    "Affiche : 'Silence, on dort !'",
+    "Post-it sur la porte : 'Ne pas déranger (sauf dimanche)'",
+    "Tapis avec tache de café en forme de lit"
+   ],
+   "ambiances": [
+    "neon",
+    "poussiere"
+   ],
+   "source": "auteur+image",
+   "tenues": {
+    "presentateur": "pull",
+    "invite": "debardeur",
+    "envoyee": "debardeur"
+   },
+   "plans": [
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe"
+   ]
+  },
+  "video": "2026-12-14_15h17_emission.mp4"
+ },
+ {
+  "date": "2026-12-14",
   "source": "https://www.tiktok.com/@aguerin30/video/7683941612359142688",
   "auteur": "aguerin30",
   "visuel": {
@@ -57014,303 +57655,795 @@
  },
  {
   "date": "2026-12-18",
-  "source": "https://www.tiktok.com/@yan_animation0/video/7633006437387619606",
-  "auteur": "yan_animation0",
+  "source": "https://www.tiktok.com/@vincedessine/video/7611919394477772055",
+  "auteur": "vincedessine",
   "visuel": {
-   "gestes": [
-    [
-     0.5,
-     0.48,
-     1.0
-    ]
-   ],
-   "duree": 73.5,
-   "nb_plans": 24,
-   "duree_plan": 3.06,
+   "gestes": [],
+   "duree": 26.8,
+   "nb_plans": 18,
+   "duree_plan": 1.49,
    "coupes": [
-    1.5,
-    3.0,
-    10.0,
-    11.5,
-    16.5,
-    18.0,
-    20.5,
-    27.5,
-    28.5,
-    31.0,
-    34.0,
-    35.5,
-    37.0,
-    41.0,
-    42.5,
-    50.5,
-    54.5,
-    56.0,
-    59.5,
-    64.5,
-    65.0,
-    66.0,
-    67.0
+    1.03,
+    2.06,
+    3.61,
+    4.64,
+    6.19,
+    7.73,
+    11.34,
+    12.89,
+    14.44,
+    15.98,
+    17.02,
+    19.08,
+    20.11,
+    21.14,
+    22.69,
+    24.75,
+    26.3
    ],
    "plans": {
     "tres_serre": 0.0,
-    "serre": 0.605,
-    "moyen": 0.388,
-    "large": 0.007
+    "serre": 0.0,
+    "moyen": 0.0,
+    "large": 1.0
    },
    "camera": {
-    "fixe": 0.992,
+    "fixe": 1.0,
     "avance": 0.0,
-    "recul": 0.008,
+    "recul": 0.0,
     "travelling": 0.0,
     "epaule": 0.0
    },
-   "nb_personnes": 2,
-   "personnes": [
-    {
-     "place": "centre",
-     "presence": 0.701,
-     "habit": [
-      80,
-      77,
-      74
-     ],
-     "cheveux": [
-      5,
-      4,
-      3
-     ],
-     "sourire": 0.0,
-     "taille": 0.184,
-     "tete_penchee": 1.5,
-     "regard_cote": 0.0
-    },
-    {
-     "place": "droite",
-     "presence": 0.565,
-     "habit": [
-      180,
-      123,
-      80
-     ],
-     "cheveux": [
-      165,
-      110,
-      69
-     ],
-     "sourire": 0.0,
-     "taille": 0.156,
-     "tete_penchee": 1.8,
-     "regard_cote": 0.0
-    },
-    {
-     "place": "gauche",
-     "presence": 0.293,
-     "habit": [
-      136,
-      37,
-      64
-     ],
-     "cheveux": [
-      30,
-      18,
-      17
-     ],
-     "sourire": 0.0,
-     "taille": 0.141,
-     "tete_penchee": 0.7,
-     "regard_cote": 0.0
-    }
-   ],
-   "visages": true,
+   "nb_personnes": 0,
+   "personnes": [],
+   "visages": false,
    "sourires": 0.0,
-   "energie": 0.053,
+   "energie": 0.95,
    "mur": [
-    171,
-    143,
-    121
+    250,
+    249,
+    249
    ],
    "palette": [
     [
-     176,
-     145,
-     119,
-     0.328
+     251,
+     249,
+     249,
+     0.692
     ],
     [
-     77,
-     65,
-     61,
-     0.227
-    ],
-    [
-     148,
-     107,
-     84,
-     0.204
-    ],
-    [
-     144,
-     44,
-     67,
-     0.092
-    ],
-    [
-     25,
      14,
+     9,
      11,
-     0.083
+     0.112
     ],
     [
-     231,
-     225,
-     221,
-     0.066
+     102,
+     86,
+     82,
+     0.094
+    ],
+    [
+     245,
+     172,
+     150,
+     0.049
+    ],
+    [
+     219,
+     69,
+     33,
+     0.03
+    ],
+    [
+     181,
+     176,
+     174,
+     0.023
     ]
    ],
    "lumiere": {
-    "luminosite": 135.9,
-    "chaleur": 44.3,
-    "saturation": 88.9
+    "luminosite": 208.7,
+    "chaleur": 13.7,
+    "saturation": 38.5
    },
-   "moment": "soir",
+   "moment": "jour",
    "postures": []
   },
   "audio": {
-   "duree": 73.3,
-   "nb_voix": 3,
+   "duree": 26.4,
+   "nb_voix": 4,
    "voix": [
     {
-     "hz": 117,
-     "genre": "h",
-     "part": 0.43
-    },
-    {
-     "hz": 131,
-     "genre": "h",
-     "part": 0.49
-    },
-    {
-     "hz": 212,
+     "hz": 276,
      "genre": "f",
-     "part": 0.08
+     "part": 0.31
+    },
+    {
+     "hz": 199,
+     "genre": "f",
+     "part": 0.23
+    },
+    {
+     "hz": 263,
+     "genre": "f",
+     "part": 0.09
+    },
+    {
+     "hz": 258,
+     "genre": "f",
+     "part": 0.36
     }
    ],
-   "debit": 4.24,
-   "blanc_moyen": 0.86,
-   "coupes": 2,
-   "dynamique_db": 24.6,
-   "cris": 0.005,
-   "musique": 1.63,
-   "impacts": 42,
-   "impacts_10s": 5.73,
-   "graves": 14,
-   "aigus": 28,
-   "sur_vanne": 14,
+   "debit": 3.41,
+   "blanc_moyen": 0.85,
+   "coupes": 5,
+   "dynamique_db": 16.0,
+   "cris": 0.035,
+   "musique": 0.41,
+   "impacts": 3,
+   "impacts_10s": 1.14,
+   "graves": 0,
+   "aigus": 3,
+   "sur_vanne": 1,
    "evenements": {
-    "laughter": 3,
-    "crying": 1
+    "scream": 1
    },
    "emotions": {
-    "annoyed": 9,
-    "gene": 5,
-    "shocked": 4,
-    "neutral": 4,
-    "colere": 1,
-    "panique": 1
+    "neutral": 6,
+    "joy": 1,
+    "curious": 1,
+    "annoyed": 1,
+    "proud": 1,
+    "shocked": 1,
+    "angry": 1,
+    "happy": 1
    }
   },
   "claude": {
    "lieux": [
-    "hall"
+    "salon"
    ],
-   "moment": "soir",
+   "moment": "jour",
    "costumes": {
     "presentateur": {
+     "haut": "tshirt",
+     "c_haut": "orange",
+     "motif": "uni",
+     "bas": "jean",
+     "chaussures": "baskets",
+     "details": [],
+     "cheveux": "court",
+     "c_cheveux": "chatain"
+    },
+    "invite": {
      "haut": "capuche",
-     "c_haut": "gris",
+     "c_haut": "blanc",
      "motif": "uni",
      "bas": "pantalon",
      "chaussures": "baskets",
      "details": [],
      "cheveux": "court",
-     "c_cheveux": "noir"
-    },
-    "invite": {
-     "haut": "debardeur",
-     "c_haut": "rouge",
-     "motif": "uni",
-     "bas": "short",
-     "chaussures": "baskets",
-     "details": [],
-     "cheveux": "degarni",
-     "c_cheveux": "marron"
+     "c_cheveux": "chatain"
     },
     "envoyee": {
-     "haut": "robe",
-     "c_haut": "rose",
+     "haut": "uniforme",
+     "c_haut": "gris",
      "motif": "uni",
-     "bas": "jupe",
-     "chaussures": "ballerines",
-     "details": [],
-     "cheveux": "tresses",
-     "c_cheveux": "noir"
+     "bas": "pantalon",
+     "chaussures": "baskets",
+     "details": [
+      "lunettes_soleil",
+      "moustache"
+     ],
+     "chapeau": "casque_chantier",
+     "c_chapeau": "noir",
+     "cheveux": "court",
+     "c_cheveux": "gris"
     }
    },
-   "objets": [],
-   "gags": [],
+   "objets": [
+    {
+     "replique": 2,
+     "objet": "telecommande"
+    }
+   ],
+   "gags": [
+    "Licorne magique"
+   ],
    "ambiances": [],
    "plans": [
     {
-     "plan": "moyen",
+     "plan": "large",
      "replique": 0,
      "mouvement": "fixe"
     },
     {
-     "replique": 1,
      "plan": "moyen",
+     "replique": 1,
      "mouvement": "fixe"
     },
     {
+     "plan": "serre",
      "mouvement": "fixe",
-     "plan": "moyen",
-     "replique": 6
+     "replique": 4
     },
     {
      "mouvement": "fixe",
-     "replique": 8,
+     "replique": 7,
      "plan": "moyen"
-    },
-    {
-     "mouvement": "fixe",
-     "replique": 19,
-     "plan": "moyen"
-    },
-    {
-     "plan": "moyen",
-     "mouvement": "fixe",
-     "replique": 22
-    },
-    {
-     "mouvement": "fixe",
-     "plan": "moyen",
-     "replique": 23
     }
    ]
   },
   "realisation": {
-   "moment": "soir",
+   "moment": "jour",
    "lieux": [
-    "hall"
+    "salon"
    ],
-   "gags": [],
+   "gags": [
+    "Licorne magique"
+   ],
+   "ambiances": [],
+   "source": "auteur+image",
+   "tenues": {
+    "presentateur": "tshirt",
+    "envoyee": "uniforme",
+    "invite": "capuche"
+   },
+   "plans": [
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe"
+   ]
+  },
+  "video": "2026-12-19_00h00_emission.mp4"
+ },
+ {
+  "date": "2026-12-19",
+  "source": "https://www.tiktok.com/@yan_animation0/video/7659460933000989985",
+  "auteur": "yan_animation0",
+  "visuel": {
+   "gestes": [
+    [
+     1.5,
+     0.44,
+     0.35
+    ],
+    [
+     3.0,
+     0.44,
+     0.37
+    ],
+    [
+     4.0,
+     0.56,
+     1.0
+    ],
+    [
+     5.0,
+     0.55,
+     1.0
+    ],
+    [
+     10.5,
+     0.56,
+     0.52
+    ],
+    [
+     11.5,
+     0.55,
+     0.54
+    ],
+    [
+     13.5,
+     0.45,
+     0.42
+    ],
+    [
+     14.5,
+     0.55,
+     1.0
+    ],
+    [
+     17.0,
+     0.55,
+     1.0
+    ],
+    [
+     19.0,
+     0.57,
+     1.0
+    ],
+    [
+     27.0,
+     0.56,
+     1.0
+    ],
+    [
+     37.5,
+     0.55,
+     1.0
+    ],
+    [
+     41.0,
+     0.56,
+     0.43
+    ],
+    [
+     50.0,
+     0.25,
+     0.39
+    ],
+    [
+     51.0,
+     0.44,
+     0.38
+    ],
+    [
+     53.0,
+     0.55,
+     0.35
+    ],
+    [
+     56.0,
+     0.56,
+     0.52
+    ],
+    [
+     57.0,
+     0.73,
+     0.7
+    ],
+    [
+     58.5,
+     0.78,
+     0.72
+    ],
+    [
+     59.5,
+     0.28,
+     0.8
+    ]
+   ],
+   "duree": 60.5,
+   "nb_plans": 35,
+   "duree_plan": 1.73,
+   "coupes": [
+    1.0,
+    3.5,
+    5.5,
+    7.5,
+    8.5,
+    9.0,
+    12.5,
+    14.0,
+    15.5,
+    16.5,
+    17.5,
+    18.5,
+    20.0,
+    20.5,
+    24.5,
+    26.0,
+    28.5,
+    32.0,
+    33.0,
+    37.0,
+    38.5,
+    40.0,
+    42.0,
+    44.5,
+    45.5,
+    46.0,
+    47.5,
+    49.5,
+    50.5,
+    52.0,
+    53.5,
+    55.5,
+    56.5,
+    60.0
+   ],
+   "plans": {
+    "tres_serre": 0.512,
+    "serre": 0.471,
+    "moyen": 0.0,
+    "large": 0.017
+   },
+   "camera": {
+    "fixe": 0.628,
+    "avance": 0.14,
+    "recul": 0.105,
+    "travelling": 0.023,
+    "epaule": 0.105
+   },
+   "nb_personnes": 2,
+   "personnes": [
+    {
+     "place": "centre",
+     "presence": 0.934,
+     "habit": [
+      148,
+      60,
+      80
+     ],
+     "cheveux": [
+      79,
+      74,
+      73
+     ],
+     "sourire": 0.0,
+     "taille": 0.361,
+     "tete_penchee": 1.6,
+     "regard_cote": 0.274
+    },
+    {
+     "place": "gauche",
+     "presence": 0.421,
+     "habit": [
+      145,
+      62,
+      81
+     ],
+     "cheveux": [
+      68,
+      59,
+      62
+     ],
+     "sourire": 0.02,
+     "taille": 0.168,
+     "tete_penchee": 12.2,
+     "regard_cote": 0.941
+    }
+   ],
+   "visages": true,
+   "sourires": 0.006,
+   "energie": 0.371,
+   "mur": [
+    163,
+    147,
+    131
+   ],
+   "palette": [
+    [
+     165,
+     147,
+     131,
+     0.62
+    ],
+    [
+     198,
+     187,
+     192,
+     0.117
+    ],
+    [
+     82,
+     68,
+     66,
+     0.102
+    ],
+    [
+     142,
+     82,
+     79,
+     0.094
+    ],
+    [
+     43,
+     30,
+     29,
+     0.051
+    ],
+    [
+     250,
+     246,
+     247,
+     0.016
+    ]
+   ],
+   "lumiere": {
+    "luminosite": 154.2,
+    "chaleur": 30.6,
+    "saturation": 57.2
+   },
+   "moment": "soir",
+   "postures": []
+  },
+  "audio": {
+   "duree": 60.4,
+   "nb_voix": 2,
+   "voix": [
+    {
+     "hz": 137,
+     "genre": "h",
+     "part": 0.57
+    },
+    {
+     "hz": 121,
+     "genre": "h",
+     "part": 0.43
+    }
+   ],
+   "debit": 5.4,
+   "blanc_moyen": 0.24,
+   "coupes": 3,
+   "dynamique_db": 24.6,
+   "cris": 0.005,
+   "musique": 0.41,
+   "impacts": 48,
+   "impacts_10s": 7.95,
+   "graves": 6,
+   "aigus": 42,
+   "sur_vanne": 25,
+   "evenements": {},
+   "emotions": {
+    "neutral": 27,
+    "annoyed": 5,
+    "colere": 3,
+    "shocked": 2,
+    "confused": 2,
+    "sarcastic": 1,
+    "crying": 1
+   }
+  },
+  "claude": {
+   "lieux": [
+    "boulangerie"
+   ],
+   "moment": "jour",
+   "costumes": {
+    "presentateur": {
+     "bas": "pantalon",
+     "c_haut": "rouge",
+     "chaussures": "baskets",
+     "cheveux": "court",
+     "details": [],
+     "haut": "tshirt"
+    },
+    "invite": {
+     "bas": "pantalon",
+     "c_haut": "blanc",
+     "chaussures": "baskets",
+     "cheveux": "rase",
+     "details": [],
+     "haut": "debardeur"
+    }
+   },
+   "objets": [],
+   "gags": [
+    "CHRISTIANO R DOIT ARRETER LE FOOT Oui ou Non?",
+    "Pipi"
+   ],
+   "ambiances": [],
+   "plans": [
+    {
+     "mouvement": "fixe",
+     "replique": 0,
+     "plan": "serre"
+    },
+    {
+     "mouvement": "fixe",
+     "plan": "serre",
+     "replique": 1
+    },
+    {
+     "replique": 2,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "plan": "serre",
+     "replique": 3,
+     "mouvement": "fixe"
+    },
+    {
+     "mouvement": "fixe",
+     "plan": "serre",
+     "replique": 4
+    },
+    {
+     "replique": 5,
+     "plan": "serre",
+     "mouvement": "fixe"
+    },
+    {
+     "plan": "serre",
+     "replique": 6,
+     "mouvement": "fixe"
+    },
+    {
+     "mouvement": "fixe",
+     "plan": "serre",
+     "replique": 7
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 8
+    },
+    {
+     "replique": 9,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "replique": 10,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "plan": "serre",
+     "replique": 11,
+     "mouvement": "fixe"
+    },
+    {
+     "mouvement": "fixe",
+     "plan": "serre",
+     "replique": 12
+    },
+    {
+     "replique": 13,
+     "plan": "serre",
+     "mouvement": "fixe"
+    },
+    {
+     "replique": 14,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "replique": 15,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 16
+    },
+    {
+     "plan": "serre",
+     "replique": 17,
+     "mouvement": "fixe"
+    },
+    {
+     "plan": "serre",
+     "replique": 18,
+     "mouvement": "fixe"
+    },
+    {
+     "mouvement": "fixe",
+     "replique": 19,
+     "plan": "serre"
+    },
+    {
+     "replique": 20,
+     "plan": "serre",
+     "mouvement": "fixe"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 21
+    },
+    {
+     "replique": 22,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "plan": "serre",
+     "replique": 23,
+     "mouvement": "fixe"
+    },
+    {
+     "replique": 24,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 25
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 26
+    },
+    {
+     "replique": 27,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "mouvement": "fixe",
+     "plan": "serre",
+     "replique": 28
+    },
+    {
+     "mouvement": "fixe",
+     "replique": 29,
+     "plan": "serre"
+    },
+    {
+     "mouvement": "fixe",
+     "plan": "serre",
+     "replique": 30
+    },
+    {
+     "replique": 31,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 32
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 33
+    },
+    {
+     "plan": "serre",
+     "replique": 34,
+     "mouvement": "fixe"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 35
+    },
+    {
+     "plan": "serre",
+     "replique": 36,
+     "mouvement": "fixe"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 37
+    },
+    {
+     "replique": 38,
+     "mouvement": "fixe",
+     "plan": "serre"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "replique": 39
+    }
+   ]
+  },
+  "realisation": {
+   "moment": "jour",
+   "lieux": [
+    "boulangerie"
+   ],
+   "gags": [
+    "CHRISTIANO R DOIT ARRETER LE FOOT Oui ou Non?",
+    "Pipi"
+   ],
    "ambiances": [
-    "poussiere"
+    "pluie"
    ],
    "source": "auteur+image",
    "tenues": {
-    "presentateur": "capuche",
-    "envoyee": "robe",
+    "presentateur": "tshirt",
     "invite": "debardeur"
    },
    "plans": [
@@ -57337,190 +58470,6 @@
     "large/fixe",
     "large/fixe",
     "large/fixe",
-    "large/fixe"
-   ]
-  },
-  "video": "2026-12-19_00h16_emission.mp4"
- },
- {
-  "date": "2026-12-19",
-  "source": "https://www.tiktok.com/@same_same53/video/7717282495707876641",
-  "auteur": "same_same53",
-  "visuel": {
-   "gestes": [],
-   "duree": 72.0,
-   "nb_plans": 1,
-   "duree_plan": 72.0,
-   "coupes": [],
-   "plans": {
-    "tres_serre": 0.0,
-    "serre": 0.0,
-    "moyen": 0.007,
-    "large": 0.993
-   },
-   "camera": {
-    "fixe": 1.0,
-    "avance": 0.0,
-    "recul": 0.0,
-    "travelling": 0.0,
-    "epaule": 0.0
-   },
-   "nb_personnes": 1,
-   "personnes": [],
-   "visages": true,
-   "sourires": 0.0,
-   "energie": 0.129,
-   "mur": [
-    0,
-    0,
-    0
-   ],
-   "palette": [
-    [
-     0,
-     0,
-     0,
-     0.577
-    ],
-    [
-     253,
-     253,
-     253,
-     0.39
-    ],
-    [
-     113,
-     64,
-     120,
-     0.011
-    ],
-    [
-     42,
-     40,
-     40,
-     0.011
-    ],
-    [
-     173,
-     79,
-     10,
-     0.006
-    ],
-    [
-     166,
-     166,
-     166,
-     0.004
-    ]
-   ],
-   "lumiere": {
-    "luminosite": 102.3,
-    "chaleur": 1.1,
-    "saturation": 3.5
-   },
-   "moment": "jour",
-   "postures": []
-  },
-  "audio": {
-   "duree": 72.0,
-   "nb_voix": 2,
-   "voix": [
-    {
-     "hz": 162,
-     "genre": "h",
-     "part": 0.49
-    },
-    {
-     "hz": 232,
-     "genre": "f",
-     "part": 0.51
-    }
-   ],
-   "debit": 5.94,
-   "blanc_moyen": 0.06,
-   "coupes": 16,
-   "dynamique_db": 15.7,
-   "cris": 0.016,
-   "musique": 0.41,
-   "impacts": 88,
-   "impacts_10s": 12.23,
-   "graves": 22,
-   "aigus": 66,
-   "sur_vanne": 31,
-   "evenements": {},
-   "emotions": {
-    "annoyed": 16,
-    "neutral": 7,
-    "confused": 5,
-    "sarcastic": 3,
-    "panique": 1
-   }
-  },
-  "claude": {
-   "lieux": [
-    "salon"
-   ],
-   "moment": "jour",
-   "costumes": {
-    "presentateur": {
-     "bas": "pantalon",
-     "c_haut": "violet",
-     "chaussures": "baskets",
-     "chapeau": "bob",
-     "cheveux": "tresses",
-     "c_chapeau": "noir",
-     "details": [],
-     "haut": "capuche",
-     "motif": "uni"
-    },
-    "invite": {
-     "bas": "pantalon",
-     "c_haut": "marron",
-     "chaussures": "baskets",
-     "chapeau": "aucune",
-     "cheveux": "tresses",
-     "c_cheveux": "brun",
-     "details": [],
-     "haut": "pull",
-     "motif": "uni"
-    }
-   },
-   "gags": [
-    "Affiche 'Keep Calm and Don't Imitate'"
-   ],
-   "ambiances": []
-  },
-  "realisation": {
-   "moment": "jour",
-   "lieux": [
-    "salon"
-   ],
-   "gags": [
-    "Affiche 'Keep Calm and Don't Imitate'"
-   ],
-   "ambiances": [
-    "pluie"
-   ],
-   "source": "auteur+image",
-   "tenues": {
-    "presentateur": "capuche",
-    "invite": "pull"
-   },
-   "plans": [
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
-    "large/fixe",
     "large/fixe",
     "large/fixe",
     "large/fixe",
@@ -57541,27 +58490,104 @@
     "large/fixe"
    ]
   },
-  "video": "2026-12-19_01h23_emission.mp4"
+  "video": "2026-12-19_01h24_emission.mp4"
  },
  {
   "date": "2026-12-19",
-  "source": "https://www.tiktok.com/@vignianimation/video/7708846701439765792",
+  "source": "https://www.tiktok.com/@vignianimation/video/7682124897128074529",
   "auteur": "vignianimation",
   "visuel": {
-   "gestes": [],
-   "duree": 74.5,
-   "nb_plans": 1,
-   "duree_plan": 74.5,
-   "coupes": [],
+   "gestes": [
+    [
+     3.0,
+     0.66,
+     0.86
+    ],
+    [
+     5.0,
+     0.66,
+     1.0
+    ],
+    [
+     24.0,
+     0.66,
+     0.84
+    ],
+    [
+     27.0,
+     0.66,
+     0.82
+    ],
+    [
+     30.5,
+     0.66,
+     0.83
+    ],
+    [
+     44.5,
+     0.66,
+     0.87
+    ],
+    [
+     46.0,
+     0.66,
+     0.91
+    ]
+   ],
+   "duree": 58.0,
+   "nb_plans": 41,
+   "duree_plan": 1.41,
+   "coupes": [
+    1.5,
+    2.5,
+    4.5,
+    5.5,
+    6.5,
+    8.0,
+    10.5,
+    12.5,
+    13.5,
+    15.0,
+    16.0,
+    17.0,
+    17.5,
+    18.5,
+    19.5,
+    21.0,
+    23.0,
+    29.5,
+    30.0,
+    31.0,
+    32.0,
+    32.5,
+    33.0,
+    35.0,
+    36.0,
+    37.5,
+    39.5,
+    41.0,
+    41.5,
+    46.5,
+    47.0,
+    48.0,
+    48.5,
+    49.0,
+    49.5,
+    51.5,
+    52.0,
+    55.0,
+    56.0,
+    56.5
+   ],
    "plans": {
     "tres_serre": 0.0,
     "serre": 0.0,
-    "moyen": 0.436,
-    "large": 0.564
+    "moyen": 0.284,
+    "large": 0.716
    },
    "camera": {
-    "fixe": 1.0,
-    "avance": 0.0,
+    "fixe": 0.987,
+    "avance": 0.013,
     "recul": 0.0,
     "travelling": 0.0,
     "epaule": 0.0
@@ -57569,182 +58595,228 @@
    "nb_personnes": 1,
    "personnes": [
     {
-     "place": "gauche",
-     "presence": 0.436,
+     "place": "droite",
+     "presence": 0.284,
      "habit": [
-      222,
-      91,
-      27
+      93,
+      96,
+      90
      ],
      "cheveux": [
-      27,
-      27,
-      27
+      28,
+      28,
+      28
      ],
      "sourire": 0.0,
-     "taille": 0.103,
-     "tete_penchee": 1.1,
-     "regard_cote": 0.323
+     "taille": 0.095,
+     "tete_penchee": 0.2,
+     "regard_cote": 0.0
     }
    ],
    "visages": true,
    "sourires": 0.0,
-   "energie": 0.125,
+   "energie": 0.134,
    "mur": [
-    210,
-    191,
-    178
+    197,
+    159,
+    121
    ],
    "palette": [
     [
-     222,
-     199,
-     181,
-     0.421
-    ],
-    [
-     183,
-     174,
-     172,
-     0.208
-    ],
-    [
-     234,
-     236,
-     238,
-     0.12
-    ],
-    [
-     29,
-     21,
-     19,
-     0.09
-    ],
-    [
-     203,
+     206,
+     168,
      128,
-     79,
-     0.088
+     0.34
     ],
     [
-     105,
-     96,
-     94,
-     0.072
+     175,
+     141,
+     106,
+     0.238
+    ],
+    [
+     72,
+     66,
+     45,
+     0.18
+    ],
+    [
+     133,
+     103,
+     76,
+     0.129
+    ],
+    [
+     22,
+     19,
+     15,
+     0.068
+    ],
+    [
+     246,
+     240,
+     234,
+     0.044
     ]
    ],
    "lumiere": {
-    "luminosite": 190.7,
-    "chaleur": 31.7,
-    "saturation": 51.0
+    "luminosite": 154.9,
+    "chaleur": 56.1,
+    "saturation": 93.8
    },
-   "moment": "jour",
-   "postures": []
+   "moment": "soir",
+   "postures": [
+    [
+     0.5,
+     1.5,
+     0.66,
+     "telephone"
+    ],
+    [
+     7.0,
+     8.0,
+     0.63,
+     "menton"
+    ],
+    [
+     34.0,
+     35.0,
+     0.65,
+     "telephone"
+    ],
+    [
+     41.5,
+     43.0,
+     0.64,
+     "telephone"
+    ],
+    [
+     45.0,
+     46.0,
+     0.63,
+     "desespoir"
+    ]
+   ]
   },
   "audio": {
-   "duree": 74.1,
+   "duree": 57.7,
    "nb_voix": 2,
    "voix": [
     {
-     "hz": 126,
+     "hz": 141,
      "genre": "h",
-     "part": 0.8
+     "part": 0.63
     },
     {
-     "hz": 148,
+     "hz": 141,
      "genre": "h",
-     "part": 0.2
+     "part": 0.37
     }
    ],
-   "debit": 3.51,
-   "blanc_moyen": 0.56,
-   "coupes": 0,
-   "dynamique_db": 16.4,
-   "cris": 0.003,
-   "musique": 0.46,
-   "impacts": 31,
-   "impacts_10s": 4.19,
-   "graves": 10,
-   "aigus": 21,
-   "sur_vanne": 9,
-   "evenements": {
-    "crying": 2,
-    "laughter": 1
-   },
+   "debit": 5.54,
+   "blanc_moyen": 0.44,
+   "coupes": 10,
+   "dynamique_db": 25.3,
+   "cris": 0.01,
+   "musique": 0.41,
+   "impacts": 45,
+   "impacts_10s": 7.8,
+   "graves": 5,
+   "aigus": 40,
+   "sur_vanne": 29,
+   "evenements": {},
    "emotions": {
-    "fatigue": 4,
-    "neutre": 3,
-    "annoyed": 2,
-    "colere": 2,
-    "reflechit": 1,
-    "confus": 1,
-    "choc": 1
+    "neutral": 26,
+    "annoyed": 4,
+    "confused": 4,
+    "colere": 3,
+    "sarcastic": 1
    }
   },
   "claude": {
    "lieux": [
-    "cuisine"
+    "magasin"
    ],
-   "moment": "nuit",
+   "moment": "jour",
    "costumes": {
     "presentateur": {
-     "bas": "jogging",
-     "c_haut": "orange",
+     "bas": "pantalon",
+     "c_haut": "noir",
      "chaussures": "baskets",
-     "cheveux": "court_texture",
-     "c_cheveux": "noir",
+     "cheveux": "court",
+     "details": [
+      "boucles_oreilles"
+     ],
      "haut": "tshirt",
      "motif": "uni"
     },
     "invite": {
      "bas": "pantalon",
-     "c_haut": "blanc",
+     "c_chapeau": "rouge",
+     "c_haut": "rouge",
+     "chapeau": "casquette",
      "chaussures": "baskets",
      "cheveux": "court",
-     "c_cheveux": "brun",
-     "haut": "sweat",
+     "details": [
+      "badge",
+      "logo"
+     ],
+     "haut": "chemise",
      "motif": "uni"
     }
    },
    "objets": [
     {
-     "objet": "telephone",
-     "replique": 0
+     "objet": "bouteille",
+     "replique": 2
     }
    ],
    "gags": [
-    "0 à 1 000 000"
+    "Le total augmente à chaque phrase",
+    "Le prix d'ami version arnaque"
    ],
-   "ambiances": [
-    "poussiere"
-   ],
-   "plans": [
-    {
-     "plan": "moyen",
-     "reaction": "aucune",
-     "mouvement": "fixe",
-     "geste": "telephone",
-     "replique": 0
-    }
-   ]
+   "ambiances": []
   },
   "realisation": {
-   "moment": "nuit",
+   "moment": "jour",
    "lieux": [
-    "cuisine"
+    "magasin"
    ],
    "gags": [
-    "0 à 1 000 000"
+    "Le total augmente à chaque phrase",
+    "Le prix d'ami version arnaque"
    ],
-   "ambiances": [
-    "poussiere",
-    "vapeur"
-   ],
+   "ambiances": [],
    "source": "auteur+image",
    "tenues": {
-    "presentateur": "tshirt"
+    "presentateur": "tshirt",
+    "invite": "chemise"
    },
    "plans": [
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
     "large/fixe",
     "large/fixe",
     "large/fixe",
@@ -57761,6 +58833,6 @@
     "large/fixe"
    ]
   },
-  "video": "2026-12-19_02h02_emission.mp4"
+  "video": "2026-12-19_02h25_emission.mp4"
  }
 ]
