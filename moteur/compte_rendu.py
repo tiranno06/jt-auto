@@ -28,7 +28,7 @@ def texte(points=None, jury=None, equipe=None):
     for p in points or []:
         q = str(p.get("quoi") or "").strip()
         if not q or re.search(r"saut d'image|clignotement|décalage", q, re.I): continue   # techniques : rien à corriger dans la mise en scène
-        if p.get("qui") or p.get("genre"): continue                        # voix et dessin : corrigé directement (verif_finale.appliquer_voix)
+        if p.get("qui") or p.get("genre") or p.get("age_role"): continue                        # voix et dessin : corrigé directement (verif_finale.appliquer_voix)
         if p.get("poste") in ("attribution", "bouches"): continue                       # (image de l'original : signalé, jamais « corrigé » par une IA qui lit le texte)
         lignes.append((f"à {float(p['t']):.1f} s : " if p.get("t") is not None else "") + q)
     for k, v in (jury or {}).items():

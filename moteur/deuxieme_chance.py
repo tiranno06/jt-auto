@@ -83,7 +83,7 @@ def decider(historique, entree, url, premiere=""):
 # RECALÉE : rangée avec les essais (« 🧪 Essais » du site, effacée au bout de 3 jours, jamais proposée à la publication) et une
 # nouvelle vidéo est lancée sur un AUTRE son (REMPLACANTES_MAX = 2 remplaçantes à la suite au plus). Un lien collé par l'auteur ou une
 # vidéo refaite à sa demande n'est jamais recalée (il garde la main). BARRIERE=0 pour couper.
-BLOQUANTS = ("attribution", "voix et dessin", "synchro", "bouches", "dialogue")
+BLOQUANTS = ("attribution", "voix et dessin", "synchro", "bouches", "dialogue", "cohérence des personnages")
 
 
 def remplacantes_max():

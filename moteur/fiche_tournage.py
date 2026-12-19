@@ -363,16 +363,15 @@ def controle_regles(F, sk, ind):
         g_vote = studio.genre_voix(sk, r, (sk.get("studio") or {}).get("personnages", {}).get(r) if isinstance((sk.get("studio") or {}).get("personnages"), dict) else {})
         if g_vote and p.get("genre") and p["genre"] != g_vote and sk.get("_voix_timbre"):
             fixe(f"{r} genre", p["genre"], g_vote, "vote des voix"); p["genre"] = g_vote
-        siennes = " ".join(str(x.get("t") or "") for x in reps if x.get("p") == r).lower()   # « je suis ta mère » (19 décembre) :
-        g_dit = "f" if re.search(studio.IDENT_F, siennes) else "h" if re.search(studio.IDENT_H, siennes) else None   # ce qu'il dit être
-        if g_dit and p.get("genre") and p["genre"] != g_dit: fixe(f"{r} genre", p["genre"], g_dit, "il le dit"); p["genre"] = g_dit
-        if re.search(studio.IDENT_PARENT, siennes) and (p.get("age") or 40) < 25: fixe(f"{r} âge", p.get("age"), 40, "parent, il le dit"); p["age"] = 40
-        for r2, p2 in F["personnages"].items():                           # l'autre dit « je suis ta mère » : je suis son enfant, donc
-            if r2 == r: continue                                           # bien plus jeune que lui
-            s2 = " ".join(str(x.get("t") or "") for x in reps if x.get("p") == r2).lower()
-            a2 = p2.get("age") if isinstance(p2.get("age"), (int, float)) else 40
-            if re.search(studio.IDENT_PARENT, s2) and isinstance(p.get("age"), (int, float)) and p["age"] > a2 - 15:
-                nv = max(8, int(a2) - 28); fixe(f"{r} âge", p["age"], nv, "son parent le dit"); p["age"] = nv
+        try:                                                               # ce que le dialogue dit de lui (moteur/coherence.py)
+            CO_ = __import__("coherence"); F_co = CO_.faits(sk)
+            g_dit = (F_co.get(r) or {}).get("genre")
+            if g_dit and p.get("genre") and p["genre"] != g_dit: fixe(f"{r} genre", p["genre"], g_dit, "dit dans le dialogue"); p["genre"] = g_dit
+            if F_co:
+                ages_ = {r_: (p_.get("age") if isinstance(p_.get("age"), (int, float)) else None) for r_, p_ in F["personnages"].items()}
+                nv = CO_.age_corrige(p.get("age") if isinstance(p.get("age"), (int, float)) else None, CO_.bornes_age(F_co, ages_).get(r))
+                if nv is not None: fixe(f"{r} âge", p.get("age"), nv, "dit dans le dialogue"); p["age"] = nv
+        except Exception as _e: __import__("pannes").avale(_e)
         if p.get("age", 30) < 16 and p.get("barbe") not in (None, "aucune"): fixe(f"{r} barbe", p["barbe"], "aucune", "enfant"); p["barbe"] = "aucune"
         if p.get("genre") == "f" and p.get("barbe") not in (None, "aucune"): fixe(f"{r} barbe", p["barbe"], "aucune", "femme"); p["barbe"] = "aucune"
         ten = p.get("tenue")
