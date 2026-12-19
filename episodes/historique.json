@@ -34001,5 +34001,168 @@
   "incertaines": [],
   "fin_carte": false,
   "remplace": "2026-12-19_03h18_emission.mp4"
+ },
+ {
+  "date": "2026-12-19",
+  "format": "libre",
+  "titre": "GÉNÉALOGIE ABSURDE",
+  "sources": [
+   "https://www.tiktok.com/@yan_animation0/video/7686500966845140256"
+  ],
+  "note": 0,
+  "decision": "vidéo manuelle (bande son d'une vidéo TikTok)",
+  "accroche": "Toi t'est mon fils.",
+  "mots": [
+   "absurde",
+   "genealogie"
+  ],
+  "empreinte": [
+   "absurde",
+   "alors",
+   "amael",
+   "appelle",
+   "fils",
+   "frere",
+   "genealo",
+   "maman",
+   "mere",
+   "papa",
+   "pareil",
+   "pere",
+   "petit",
+   "piche",
+   "suis"
+  ],
+  "voix": "bande son TikTok",
+  "gag": false,
+  "controle_video": "Humoriste 7.8/10 :  | Réalisateur 8.8/10 :  | Directeur artistique 8.0/10 : 1 s Les tenues des personnages restent cohérentes avec le style simple demandé. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.8/10 : ",
+  "running_gag": "",
+  "duree": 70.5,
+  "fichier": "2026-12-19_14h18_emission.mp4",
+  "tag": "emissions-2026-12",
+  "legende": "Quand tu tentes d'expliquer la généalogie à un bébé un peu trop têtu.\n\nVous auriez abandonné au bout de combien de minutes ?\n\n🔔 Abonne-toi : une nouvelle histoire chaque jour !\n\n🎧 Son original : @yan_animation0\n\n#petitsdramas #freresoeur #famille #parents #parentsvsenfants #amour #couple #bebe #francophone #humourfrancophone #animation #humourfrancais #humour #relation #drole",
+  "publie": null,
+  "commentaire": "Team logique implacable ou team embrouille familiale ? 🤯",
+  "style_accroche": null,
+  "couverture_ms": 740,
+  "outils": {
+   "claude": "secours",
+   "mistral": "ok",
+   "gemini": "ok",
+   "groq": "ok",
+   "ia": "groq ×1, gemini ×5",
+   "appels": {
+    "groq": 1,
+    "gemini": 5
+   },
+   "epuisees": [
+    "github",
+    "groq",
+    "openrouter"
+   ],
+   "quota": {
+    "groq": {
+     "reste_jour": 48,
+     "limite_jour": 100
+    }
+   },
+   "voix": "tiktok",
+   "decors": "ia",
+   "eco": false
+  },
+  "jury": {
+   "note": 8.2,
+   "source": "ia",
+   "notes": {
+    "humoriste": 7.8,
+    "realisateur": 8.8,
+    "directeur_artistique": 8.0,
+    "son": 8.8,
+    "spectateur": 7.8
+   },
+   "remarques": [
+    "Les tenues des personnages restent cohérentes avec le style simple demandé."
+   ],
+   "corrigees": [],
+   "manques": []
+  },
+  "refait_de": "2026-12-19_12h32_emission.mp4",
+  "web": true,
+  "a_verifier": [
+   {
+    "t": null,
+    "poste": "fidélité à l'audio",
+    "quoi": "Le lieu indiqué dans la fiche (salon) est correct mais la fiche mentionne une ambiance de fête et des décors de fête absents",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "ambiance",
+      "valeur": "normale",
+      "raison": "Le lieu indiqué dans la fiche (salon) est correct mais la fiche mentionne une ambiance de fête et de"
+     }
+    ]
+   },
+   {
+    "t": 61.1,
+    "poste": "sous-titres",
+    "quoi": "sous-titre « elle s'appelle comment Maman elle s'appelle commen » mais on entend « Ma maman, elle s'appelle comment ? Maïva. OK. Et p »",
+    "grave": true
+   }
+  ],
+  "confiance": 76,
+  "equipe": "30/30 contrôles bons",
+  "filiere": "tiktok",
+  "source_audio": "https://www.tiktok.com/@yan_animation0/video/7686500966845140256",
+  "theme": "Bande son : https://www.tiktok.com/@yan_animation0/video/7686500966845140256",
+  "titre_source": "Papa c'est mon fils #tiktokfrance🇨🇵 #humour #familyfun #pap #enfant ",
+  "musique": 0.338,
+  "date_source": "20260917",
+  "vues_source": 39200,
+  "couts": {
+   "claude_usd": 0.0,
+   "claude_jetons": 17549,
+   "cache_lu": 0,
+   "eleven_caracteres": 0,
+   "gpu_s": 0,
+   "total_usd": 0.0,
+   "modal_mesure_usd": 0.07
+  },
+  "temps": {
+   "Installation de la machine": 160.0,
+   "Démarrage du robot": 19.5,
+   "Écoute du son TikTok": 33.8,
+   "Décors": 0.7,
+   "Dessin des images": 347.4,
+   "Contrôle qualité par le jury": 222.3,
+   "Contrôle de la vidéo finie": 108.6,
+   "Corrections du compte rendu": 33.5
+  },
+  "type_couverture": "debut",
+  "recette": {
+   "lieu": "chambre",
+   "animal": false,
+   "persos": 2,
+   "partie": false
+  },
+  "titre_affiche": "POV : Expliquer la famille",
+  "accroche_source": "ia",
+  "essais": {
+   "question": "non"
+  },
+  "jury_axes": {
+   "technique": 9.0,
+   "dessin": 8.0,
+   "fidelite": 5.0,
+   "animation": 7.0,
+   "jeu": 8.0,
+   "comprehension": 8.0,
+   "humour": 7.0,
+   "retention": 7.0
+  },
+  "incertaines": [
+   35
+  ],
+  "fin_carte": true,
+  "remplace": "2026-12-19_12h32_emission.mp4"
  }
 ]
