@@ -1,70 +1,122 @@
-Modal : 23.43 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 23.36 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
-Type de vidéo : sketch long (+1 min)
+Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
   openrouter : openrouter 429 : {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter epuise, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
-Remarque comprise : Le présentateur a échangé deux répliques avec l'invitée (16 et 17) et l'invitée doit porter ses lunettes sur les yeux, avec une réaction appuyée sur le moment gênant.
-Remarque de l'auteur : 2 réplique(s) à rendre à un autre personnage, 3 correction(s) : lieu, costume, reaction
-Remarque de l'auteur appliquée : tenue de invite
+  IA groq indisponible (groq 429 : {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m674dng2ejgrq8t5dr) : on passe à la suivante
+Remarque comprise : Corrections sur les lieux, l'éclairage, l'expression de gêne, la couleur du haut et les sous-titres.
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 6 correction(s) : lieu, lieu, jeu, jeu, jeu, costume
+Remarque de l'auteur appliquée : jeu plus marqué à la réplique 13, jeu plus marqué à la réplique 15, jeu plus marqué à la réplique 16, tenue de presentateur
   son téléchargé (yt-dlp --impersonate chrome)
-  témoin hauteur : voix à 145 Hz et 226 Hz bien séparées, 2 phrase(s) remise(s) sur la bonne voix : Bébé, je vais commander du McDo, tu veux ; Non mais t 'inquiète, c 'est rien, de to
-  [équipe · casting voix] ✔ contrôle par la hauteur de la voix (réplique par réplique) : {'presentateur': 146, 'invite': 225} Hz : toutes du bon côté
-  [équipe · casting voix] ✔ dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage) : toutes à leur place (voix 0.32)
+  témoin hauteur : voix à 123 Hz et 239 Hz bien séparées, 2 phrase(s) remise(s) sur la bonne voix : Pourquoi tu veux t 'habiller, tu vas où? ; Bah, essaye de réfléchir un peu quand mê
+    voix corrigée par la hauteur : réplique 20 (écoute,) -> invite
+  [équipe · casting voix] ✔ contrôle par la hauteur de la voix (réplique par réplique) : {'invite': 126, 'presentateur': 240} Hz : 1 réplique(s) remise(s) sur la bonne voix (corrigé)
+  [équipe · casting voix] ✔ dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage) : toutes à leur place (voix 0.41)
   [équipe · casting voix] ✔ certitude de chaque réplique : toutes sûres
-  plans de l'original : montage pas assez lié à la parole (couverture 20%, accord 100%) : rien de changé
-    phrase recousue : « ais commander du McDo, tu veux » / « quelque chose? » -> presentateur (celui qui commence la phrase)
-    phrase recousue : « te, c'est rien, de toute façon » / « j'ai ma salade au frigo. » -> invite (celui qui commence la phrase)
-  [équipe · casting voix] ✔ 2 phrase(s) coupée(s) entre deux personnages recousue(s) sur un seul
-  son d'origine repris pour 26 répliques (mêmes instants)
-Refaire (compte_rendu) : « LE MCDO EN CACHETTE », mêmes répliques
-Sketch : « LE MCDO EN CACHETTE », 26 répliques
-  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] comfortable well furnished cozy living room, sofa, po
-montage : 1 plans (0.2:large>pre/coupe)
+  vidéo refaite : 1 réplique(s) remise(s) sur la bonne voix (hauteur et empreinte vocale)
+  plans de l'original : pas de champ / contrechamp (un seul personnage rattaché à l'image)
+    phrase recousue : « Pourquoi tu veux » / « t 'habiller, tu vas où? » -> invite (celui qui commence la phrase)
+    phrase recousue : « Bah, essaye de » / « réfléchir un peu quand même. » -> invite (celui qui commence la phrase)
+    phrase recousue : « Ok, bah » / « écoute, » -> presentateur (celui qui commence la phrase)
+    phrase recousue : « écoute, » / « c 'est exactement là où on va  » -> presentateur (celui qui commence la phrase)
+  [équipe · casting voix] ✔ 4 phrase(s) coupée(s) entre deux personnages recousue(s) sur un seul
+  son d'origine repris pour 23 répliques (mêmes instants)
+Refaire (compte_rendu) : « OUBLI ANNIVERSAIRE DE COUPLE », mêmes répliques
+Sketch : « OUBLI ANNIVERSAIRE DE COUPLE », 23 répliques
+Lieux séparés : chaque personnage a son propre décor (appel, visio, l'un ailleurs)
+  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] quiet city street at dusk, parked car at the curb, si
+  décor semi-réaliste 1 (lieu ressemblant de la banque) : [semi] cozy living room, sofa, posters on the wall, coffee t
+  lieux séparés : 3 réplique(s) remise(s) dans le décor de leur personnage
+montage : 9 plans (0.1:large>pre/coupe 3.8:large>inv/coupe 5.8:large>pre/coupe 19.1:large>inv/coupe 21.0:large>pre/coupe 25.7:large>inv/coupe 28.0:large>pre/coupe 31.0:large>inv/coupe 34.0:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=pull, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 26 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-montage : 1 plans (0.2:large>pre/coupe)
+studio : soir, lieux ['plage', 'rue'], tenues presentateur=tshirt, invite=pull, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 56.8 s, 23 répliques, 2 scène(s), personnages ['presentateur', 'invite']
+  lieux séparés : 3 réplique(s) remise(s) dans le décor de leur personnage
+montage : 9 plans (0.1:large>pre/coupe 3.8:large>inv/coupe 5.8:large>pre/coupe 19.1:large>inv/coupe 21.0:large>pre/coupe 25.7:large>inv/coupe 28.0:large>pre/coupe 31.0:large>inv/coupe 34.0:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['salon'], tenues presentateur=chemise, invite=pull, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 60.3 s, 26 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~904 images)
-  morceau 905–1810 reçu d'une machine d'aide
-  morceau 1810–2714 reçu d'une machine d'aide
-  morceau 2714–3619 reçu d'une machine d'aide
-  dessin partagé terminé en 4.1 min
+studio : soir, lieux ['plage', 'rue'], tenues presentateur=tshirt, invite=pull, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 56.8 s, 23 répliques, 2 scène(s), personnages ['presentateur', 'invite']
+  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~1135 images)
+  morceau 1136–2271 reçu d'une machine d'aide
+  morceau 2271–3407 reçu d'une machine d'aide
+  dessin partagé terminé en 6.3 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.8/10 — Humoriste 8.8/10 : 39 s Ajouter une grimace plus marquée de l'invité qui vient de refuser le McDo. | Réalisateur 8.8/10 :  | Directeur artistique 9.0/10 : 1 s Le style croquis et aquarelle est bien respecté, salon chaleureux et personnages conformes. | Ingénieur du son 9.6/10 :  | Spectateur TikTok 8.0/10 : 1 s Sous-titres un peu rapides par moments mais l'histoire se suit très bien visuellement.
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 9.3/10 — Humoriste 6.8/10 : 21 s Le personnage manque de surprise sur cette relance. | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : 
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
   réseau : erreur 429 passagère, nouvel essai dans 2 s
   transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
-  transcription gratuite (Whisper sur la machine) : 242 mots
-  karaoké contrôlé à l'oreille : 110 mots, écart médian 0.05 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 67 %)
+[0;93m2026-12-19 13:29:16.451239520 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  transcription gratuite (Whisper sur la machine) : 171 mots
+  karaoké contrôlé à l'oreille : 149 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 88 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 3 écart(s)
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  3 remarque(s) légère(s) gardée(s) au journal seulement : 35.8 s sous-titre « Bah t'as commandé finalement? » mais  ; 39.8 s on entend « Bah non, du coup. » sans sous-titre ; 49.3 s sous-titre « On est d'accord? » mais on entend « o
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 39.0 s sous-titre « Bah non du coup. » mais on entend « Tu m'as pri
-Compte rendu (tour 1, confiance 88/100) : corrections demandées au robot :
-- à 39.0 s : sous-titre « Bah non du coup. » mais on entend « Tu m'as pris un petit ric ? »
-- à 39.0 s : Ajouter une grimace plus marquée de l'invité qui vient de refuser le McDo.
-- à 1.0 s : Le style croquis et aquarelle est bien respecté, salon chaleureux et personnages conformes.
-- à 1.0 s : Sous-titres un peu rapides par moments mais l'histoire se suit très bien visuellement.
-  IA groq indisponible (groq 429 : {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m674dng2ejgrq8t5dr) : on passe à la suivante
-Remarque comprise : L'auteur note que la réplique 18 a un mauvais sous-titre, demande une grimace plus marquée à l'invité, et souligne que le style visuel et le rythme sont bons malgré quelques sous-titres rapides.
-Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 0 correction(s) : 
+Contrôle de la vidéo finie : 3 point(s) à vérifier — 0.0 s Le lieu indiqué dans la fiche (plage tropicale) ne correspon ; 0.0 s Le moment indiqué (soir) contredit le visuel qui montre clai ; 0.0 s Les détails mentionnés (couche blanche, transat, parasol, sm
+Compte rendu (tour 1, confiance 64/100) : corrections demandées au robot :
+- à 0.0 s : Le lieu indiqué dans la fiche (plage tropicale) ne correspond pas du tout au dessin animé (rue de ville animée).
+- à 0.0 s : Le moment indiqué (soir) contredit le visuel qui montre clairement un coucher de soleil ou une fin d'après-midi avec de la lumière chaude.
+- à 0.0 s : Les détails mentionnés (couche blanche, transat, parasol, smartphone) ne sont pas du tout présents dans la scène.
+- à 21.0 s : Le personnage manque de surprise sur cette relance.
+Remarque comprise : L'utilisateur indique des corrections sur le lieu, le moment, l'absence de certains accessoires et le manque de surprise d'un personnage.
+Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 2 correction(s) : lieu, jeu
+Compte rendu : décor de la scène 1 : plage ; jeu plus marqué à la réplique 8
+  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] quiet city street at dusk, parked car at the curb, si
+montage : 9 plans (0.1:large>pre/coupe 3.8:large>inv/coupe 5.8:large>pre/coupe 19.1:large>inv/coupe 21.0:large>pre/coupe 25.7:large>inv/coupe 28.0:large>pre/coupe 31.0:large>inv/coupe 34.0:large>pre/coupe)
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : soir, lieux ['plage', 'rue'], tenues presentateur=tshirt, invite=pull, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 56.8 s, 23 répliques, 2 scène(s), personnages ['presentateur', 'invite']
+  image 300/3407 (4 processeurs)
+  image 600/3407
+  image 900/3407
+  image 1200/3407
+  image 1500/3407
+  image 1800/3407
+  image 2100/3407
+  image 2400/3407
+  image 2700/3407
+  image 3000/3407
+  image 3300/3407
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3-turbo` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Req)
+  transcription gratuite (Whisper sur la machine) : 171 mots
+  karaoké contrôlé à l'oreille : 149 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 88 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 2 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+Contrôle de la vidéo finie : 2 point(s) à vérifier — 0.0 s Le lieu indiqué dans la fiche (plage tropicale) ne correspon ; 0.0 s La météo chaude de la fiche ne correspond pas à l'ambiance c
+Jury : 2 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 7.7/10 — Humoriste 7.6/10 :  | Réalisateur 7.0/10 : 0 s Le style fixe et unique par scène est respecté, mais on aimerait un peu plus de dynamisme dans les micro-expressions des personnages qui écoutent. | Directeur artistique 8.8/10 :  | Ingénieur du son 8.6/10 :  | Spectateur TikTok 6.8/10 : 
+Compte rendu corrigé : confiance 64 → 76/100, jury 7.7/10
+Compte rendu (tour 2, confiance 76/100) : corrections demandées au robot :
+- à 0.0 s : Le lieu indiqué dans la fiche (plage tropicale) ne correspond pas du tout au visuel qui montre un décor urbain/rue.
+- à 0.0 s : La météo chaude de la fiche ne correspond pas à l'ambiance crépusculaire/nuit du dessin.
+- à 0.0 s : Le style fixe et unique par scène est respecté, mais on aimerait un peu plus de dynamisme dans les micro-expressions des personnages qui écoutent.
+Remarque comprise : L'auteur relève une incohérence de lieu et de météo au début de la vidéo, et demande plus de dynamisme dans les micro-expressions.
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 0 correction(s) : 
 Compte rendu : rien que le robot sache corriger lui-même
+  LanguageTool : 1 faute(s) d'orthographe corrigée(s) (accents, accords muets)
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = groq ×1, gemini ×5, appels = {'groq': 1, 'gemini': 5}, epuisees = ['github', 'groq', 'openrouter'], quota = {'groq': {'reste_jour': 46, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 16967, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.0}
-⏱️ Temps par étape : Installation de la machine 3.3 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.3 min, Décors 0.0 min, Dessin des images 5.3 min, Contrôle qualité par le jury 2.6 min, Contrôle de la vidéo finie 1.3 min, Corrections du compte rendu 0.4 min
-Vidéo refaite : 2026-12-19_14h35_emission.mp4 remplace 2026-12-19_13h18_emission.mp4 dans la liste (confiance 52 → 88) ; sa place « À publier » est gardée
-Quota de l'API GitHub : 4676 appels restants
-OK : sortie/2026-12-19_14h35_emission.mp4 (61 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×9, appels = {'gemini': 9}, epuisees = ['github', 'groq', 'openrouter'], quota = {'groq': {'reste_jour': 47, 'limite_jour': 100}}, voix = tiktok, decors = ia, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 29314, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.09}
+⏱️ Temps par étape : Installation de la machine 3.2 min, Démarrage du robot 0.4 min, Écoute du son TikTok 0.5 min, Décors 0.0 min, Dessin des images 7.4 min, Contrôle qualité par le jury 2.8 min, Contrôle de la vidéo finie 1.3 min, Corrections du compte rendu 17.2 min
+Vidéo refaite : 2026-12-19_14h18_emission.mp4 remplace 2026-12-19_12h04_emission.mp4 dans la liste (confiance 76 → 76) ; sa place « À publier » est gardée
+Quota de l'API GitHub : 4633 appels restants
+OK : sortie/2026-12-19_14h18_emission.mp4 (57 s)
