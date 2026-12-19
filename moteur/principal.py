@@ -536,8 +536,13 @@ def main():
     else: audios, credits_voix, mots, moteur = voix_et_minutage()
     maintenant = datetime.datetime.now(ZoneInfo("Europe/Paris"))            # date ET heure de Paris (avant : date de Londres + heure de Paris,
     jour, heure = maintenant.date().isoformat(), maintenant.strftime("%Hh%M")     # une vidéo de 1 h 29 portait la date de la veille)
-    pris = {h.get("fichier") for h in historique}; n = 1; base = f"sortie/{jour}_{heure}_emission"
-    while os.path.basename(base) + ".mp4" in pris: n += 1; base = f"sortie/{jour}_{heure}_emission{n}"   # plusieurs émissions le même jour
+    pris = {h.get("fichier") for h in historique}                          # plusieurs émissions le même jour, et deux fabrications EN
+    if S: base = "sortie/_"                                                # PARALLÈLE qui finissent la même minute (19 décembre : l'une
+    else:                                                                  # écrasait l'autre) : nom réservé auprès de GitHub
+        import nom_video
+        base = "sortie/" + nom_video.choisir(jour, heure, pris)
+        try: nom_video.nettoyer()
+        except Exception as _e: __import__("pannes").avale(_e)
     if S: base, jour = S["base"], S["jour"]                                # reprise : même vidéo, même nom
     os.makedirs("sortie", exist_ok=True)
     gag = None; duree = None; decors = {}; video_ok, rapport_video = True, ""
