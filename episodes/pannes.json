@@ -11,7 +11,7 @@
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:\"Rate limit exceeded: free-models-per-day. Add N credits to unlock N free model requests per day: <lie": {
-  "n": 14,
+  "n": 15,
   "premiere": "2026-11-26",
   "derniere": "2026-12-19",
   "exemple": "openrouter : openrouter 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai",
@@ -21,7 +21,7 @@
    "2026-12-07": 1,
    "2026-12-08": 2,
    "2026-12-14": 6,
-   "2026-12-19": 2
+   "2026-12-19": 3
   }
  },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
@@ -97,7 +97,7 @@
   }
  },
  "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)": {
-  "n": 21,
+  "n": 22,
   "premiere": "2026-12-01",
   "derniere": "2026-12-19",
   "exemple": "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)",
@@ -110,7 +110,7 @@
    "2026-12-08": 1,
    "2026-12-14": 3,
    "2026-12-18": 2,
-   "2026-12-19": 5
+   "2026-12-19": 6
   }
  },
  "erreur avalée dans cartoon.pose : ValueError «…»": {
@@ -170,7 +170,7 @@
   }
  },
  "Gemini n'a pas pu écouter ()": {
-  "n": 11,
+  "n": 12,
   "premiere": "2026-12-14",
   "derniere": "2026-12-19",
   "exemple": "Gemini n'a pas pu écouter ()",
@@ -178,7 +178,7 @@
   "jours": {
    "2026-12-14": 6,
    "2026-12-18": 1,
-   "2026-12-19": 4
+   "2026-12-19": 5
   }
  },
  "bloc N–N non sauvegardé (<urlopen error EOF occurred in violation of protocol (_ssl.c:N)>)": {

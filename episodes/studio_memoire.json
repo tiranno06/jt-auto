@@ -2,40 +2,6 @@
  {
   "moment": "jour",
   "lieux": [
-   "rue"
-  ],
-  "source": "auteur+image",
-  "duree": 6.9,
-  "plans": {
-   "moyen": 1
-  },
-  "mouvements": {
-   "fixe": 1
-  },
-  "costumes": {
-   "presentateur": "costume"
-  },
-  "figurants": 2,
-  "ambiances": [
-   "neon"
-  ],
-  "controle": "Humoriste 4.0/10 : 0.4 s Absence de gag ou de dialogue comique, simple texte technique lu.; 6.3 s Pas de punchline visuelle ni de zoom choc sur la chute. | Réalisateur 4.5/10 : 0.4 s Plan unique stati",
-  "fichier": "2026-10-24_18h32_emission.mp4",
-  "cine": {
-   "focus": true,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": false,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "normal"
- },
- {
-  "moment": "jour",
-  "lieux": [
    "salon"
   ],
   "source": "auteur+image",
@@ -7169,21 +7135,23 @@
    "salon"
   ],
   "source": "auteur+image",
-  "duree": 69.8,
+  "duree": 74.6,
   "plans": {
-   "large": 37
+   "large": 32
   },
   "mouvements": {
-   "fixe": 37
+   "fixe": 32
   },
   "costumes": {
-   "presentateur": "debardeur",
-   "invite": "tshirt"
+   "presentateur": "capuche",
+   "invite": "pull"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 6.0/10 : 4 s Manque de réaction exagérée de l'invité sur le mensonge parental. | Réalisateur 7.8/10 :  | Directeur artistique 5.0/10 : 0 s Le lieu et les personnages ne correspondent pas à l",
-  "fichier": "2026-12-19_01h42_emission.mp4",
+  "ambiances": [
+   "pluie"
+  ],
+  "controle": "Humoriste 7.6/10 :  | Réalisateur 7.0/10 : 1 s Le plan est fixe comme voulu, mais l'interaction visuelle entre les deux personnages est un peu rigide. | Directeur artistique 5.0/10 : 1 s Dans l'origin",
+  "fichier": "2026-12-19_01h23_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7194,36 +7162,70 @@
    "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  },
  {
-  "moment": "soir",
+  "moment": "nuit",
   "lieux": [
-   "rue",
-   "salon"
+   "cuisine"
   ],
   "source": "auteur+image",
-  "duree": 56.8,
+  "duree": 75.1,
   "plans": {
-   "large": 22
+   "large": 14
   },
   "mouvements": {
-   "fixe": 22
+   "fixe": 14
   },
   "costumes": {
-   "presentateur": "debardeur",
+   "presentateur": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "poussiere",
+   "vapeur"
+  ],
+  "controle": "Humoriste 5.8/10 :  | Réalisateur 6.0/10 :  | Directeur artistique 3.0/10 : 0.4 s Le personnage est un humain en cuisine alors que l'original met en scène un steak haché dans un micro-ondes.; 0.4 s Pr",
+  "fichier": "2026-12-19_02h02_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "normal"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "cuisine"
+  ],
+  "source": "auteur+image",
+  "duree": 64.4,
+  "plans": {
+   "large": 20
+  },
+  "mouvements": {
+   "fixe": 20
+  },
+  "costumes": {
+   "presentateur": "tshirt",
    "invite": "tshirt"
   },
   "figurants": 0,
   "ambiances": [
-   "poussiere"
+   "vapeur"
   ],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 1.2 s Le personnage manque d'une expression de panique plus marquée au début. | Directeur artistique 6.0/10 : 0.4 s Le décor de rue ne correspond pas à l'amb",
-  "fichier": "2026-12-19_02h31_emission.mp4",
+  "controle": "Humoriste 4.8/10 : ; 1.8 s Le gag du steak n'est pas incarné par un steak dans un micro-ondes comme dans l'original. | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/",
+  "fichier": "2026-12-19_02h42_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
-   "tiers": false,
+   "vertige": true,
+   "tiers": true,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
