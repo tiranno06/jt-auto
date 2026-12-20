@@ -1,43 +1,50 @@
 {
- "moyenne": 462,
- "videos": 70,
+ "moyenne": 456,
+ "videos": 71,
  "plus": [
   {
    "critere": "Sous-titres",
    "valeur": "français + anglais",
    "vues": 873,
    "n": 4,
-   "fois": 1.89
+   "fois": 1.92
   },
   {
    "critere": "Lieu",
    "valeur": "voiture",
    "vues": 867,
    "n": 5,
-   "fois": 1.88
+   "fois": 1.9
   },
   {
    "critere": "Heure de publication",
    "valeur": "après-midi",
    "vues": 635,
    "n": 3,
-   "fois": 1.38
+   "fois": 1.39
   },
   {
    "critere": "Profil du son",
    "valeur": "@yan_animation0",
    "vues": 628,
    "n": 9,
-   "fois": 1.36
+   "fois": 1.38
+  },
+  {
+   "critere": "Durée",
+   "valeur": "plus de 70 s",
+   "vues": 546,
+   "n": 30,
+   "fois": 1.2
   }
  ],
  "moins": [
   {
    "critere": "Profil du son",
    "valeur": "@aguerin30",
-   "vues": 243,
+   "vues": 244,
    "n": 3,
-   "fois": 0.53
+   "fois": 0.54
   },
   {
    "critere": "Lieu",
@@ -51,14 +58,14 @@
    "valeur": "bureau",
    "vues": 265,
    "n": 3,
-   "fois": 0.57
+   "fois": 0.58
   },
   {
-   "critere": "Carton de fin",
-   "valeur": "avec « Abonne-toi »",
-   "vues": 288,
-   "n": 11,
-   "fois": 0.62
+   "critere": "Couverture",
+   "valeur": "le début",
+   "vues": 271,
+   "n": 12,
+   "fois": 0.59
   }
  ],
  "par": {
@@ -67,49 +74,49 @@
     "@yan_animation0",
     628,
     9,
-    1.36
-   ],
-   [
-    "@jawedyoussef",
-    463,
-    11,
-    1.0
+    1.38
    ],
    [
     "@vignianimation",
     449,
     14,
-    0.97
+    0.99
+   ],
+   [
+    "@jawedyoussef",
+    428,
+    12,
+    0.94
    ],
    [
     "@same_same53",
     420,
     11,
-    0.91
+    0.92
    ],
    [
     "@motiontoonz",
     402,
     4,
-    0.87
+    0.88
    ],
    [
     "@eliotlehanneur",
-    399,
+    400,
     5,
-    0.87
+    0.88
    ],
    [
     "@charly.bse",
     340,
     4,
-    0.74
+    0.75
    ],
    [
     "@aguerin30",
-    243,
+    244,
     3,
-    0.53
+    0.54
    ]
   ],
   "duree": [
@@ -117,19 +124,19 @@
     "plus de 70 s",
     546,
     30,
-    1.18
+    1.2
    ],
    [
     "20 à 40 s",
     427,
     7,
-    0.93
+    0.94
    ],
    [
     "40 à 70 s",
-    381,
-    32,
-    0.83
+    371,
+    33,
+    0.81
    ]
   ],
   "heure": [
@@ -137,19 +144,19 @@
     "après-midi",
     635,
     3,
-    1.38
+    1.39
    ],
    [
     "matin",
-    476,
-    39,
-    1.03
+    465,
+    40,
+    1.02
    ],
    [
     "soir",
     311,
     14,
-    0.67
+    0.68
    ]
   ],
   "lieu": [
@@ -157,25 +164,25 @@
     "voiture",
     867,
     5,
-    1.88
+    1.9
    ],
    [
     "rue",
     477,
     13,
-    1.03
+    1.05
    ],
    [
     "salon",
-    339,
-    11,
-    0.74
+    314,
+    12,
+    0.69
    ],
    [
     "bureau",
     265,
     3,
-    0.57
+    0.58
    ],
    [
     "classe",
@@ -187,17 +194,17 @@
   "animal": [
    [
     "non",
-    417,
-    47,
+    409,
+    48,
     0.9
    ]
   ],
   "persos": [
    [
     "2 personnages",
-    450,
-    36,
-    0.98
+    439,
+    37,
+    0.96
    ],
    [
     "3 personnages",
@@ -211,41 +218,41 @@
     "la chute",
     456,
     22,
-    0.99
+    1.0
    ],
    [
     "la réaction",
     452,
     14,
-    0.98
+    0.99
    ],
    [
     "le début",
-    292,
-    11,
-    0.63
+    271,
+    12,
+    0.59
    ]
   ],
   "partie": [
    [
     "non",
-    421,
-    46,
+    413,
+    47,
     0.91
    ]
   ],
   "creneau": [
    [
     "habituel",
-    516,
-    25,
-    1.12
+    498,
+    26,
+    1.09
    ],
    [
     "🌍 francophonie (21 h et plus)",
     326,
     9,
-    0.71
+    0.72
    ]
   ],
   "anglais": [
@@ -253,27 +260,27 @@
     "français + anglais",
     873,
     4,
-    1.89
+    1.92
    ],
    [
     "français seul",
-    292,
-    18,
-    0.63
+    279,
+    19,
+    0.61
    ]
   ],
   "fin": [
    [
     "sans carton (boucle directe)",
-    508,
-    11,
-    1.1
+    469,
+    12,
+    1.03
    ],
    [
     "avec « Abonne-toi »",
     288,
     11,
-    0.62
+    0.63
    ]
   ]
  },
@@ -281,8 +288,8 @@
   "Créneau": [
    [
     "habituel",
-    516,
-    25
+    498,
+    26
    ],
    [
     "🌍 francophonie (21 h et plus)",
@@ -298,15 +305,15 @@
    ],
    [
     "français seul",
-    292,
-    18
+    279,
+    19
    ]
   ],
   "Carton de fin": [
    [
     "sans carton (boucle directe)",
-    508,
-    11
+    469,
+    12
    ],
    [
     "avec « Abonne-toi »",
@@ -333,6 +340,15 @@
   "communs": []
  },
  "essais_controles": {
+  "Question à l'écran à la fin": {
+   "variantes": {
+    "oui": [
+     1,
+     36
+    ]
+   },
+   "verdict": "pas encore assez de vidéos (il en faut 15 de chaque côté)"
+  },
   "Carton « Abonne-toi » à la fin": {
    "variantes": {
     "True": [
@@ -340,79 +356,78 @@
      227
     ],
     "False": [
-     11,
+     12,
      298
     ]
    },
    "verdict": "pas encore assez de vidéos (il en faut 15 de chaque côté)"
   }
  },
- "maj": "2026-12-20T01:12+00:00",
+ "maj": "2026-12-20T06:38+00:00",
  "mots": {
-  "audio": 0.82,
-  "toujours": 1.87,
-  "tiktokfrance": 0.85,
-  "lehanneur": 0.87,
-  "eliot": 0.83,
-  "manager": 0.78,
-  "rire": 0.83,
-  "toxique": 0.72,
-  "comment": 0.74
+  "audio": 0.84,
+  "toujours": 1.9,
+  "tiktokfrance": 0.87,
+  "lehanneur": 0.89,
+  "eliot": 0.85,
+  "manager": 0.79,
+  "rire": 0.84,
+  "toxique": 0.73,
+  "comment": 0.76
  },
  "hashtags": {
-  "dessinanime": 0.76,
-  "cartoon": 0.7,
-  "animation": 0.86,
-  "humour": 0.85,
-  "travail": 0.8,
   "comedie": 0.67,
-  "sketch": 0.74,
-  "drole": 0.76,
-  "bureau": 0.82,
-  "viedebureau": 0.9,
+  "viedebureau": 0.91,
+  "drole": 0.75,
+  "dessinanime": 0.77,
   "entretien": 0.61,
-  "nourriture": 0.76,
-  "relation": 0.8,
-  "amour": 1.02,
-  "food": 0.76,
-  "couple": 1.0,
-  "medecin": 0.93,
-  "sante": 0.93,
-  "argent": 0.76,
-  "skit": 0.83,
-  "doublage": 0.75,
-  "pourtoi": 0.8,
-  "fyp": 0.89,
-  "tiktokfrance": 1.04,
-  "pov": 1.79,
-  "freresoeur": 1.09,
-  "famille": 1.04,
-  "parentsvsenfants": 1.04,
-  "parents": 1.04,
-  "humournoir": 0.57,
+  "travail": 0.81,
+  "cartoon": 0.71,
+  "bureau": 0.83,
+  "sketch": 0.75,
+  "animation": 0.86,
+  "food": 0.77,
+  "nourriture": 0.77,
+  "amour": 0.99,
+  "relation": 0.77,
+  "couple": 0.98,
+  "sante": 0.94,
+  "medecin": 0.94,
+  "pourtoi": 0.81,
+  "argent": 0.77,
+  "tiktokfrance": 1.05,
+  "skit": 0.85,
+  "fyp": 0.91,
+  "doublage": 0.76,
+  "pov": 1.81,
+  "freresoeur": 1.11,
+  "famille": 1.06,
+  "parents": 1.05,
+  "humournoir": 0.58,
+  "parentsvsenfants": 1.05,
   "absurde": 0.63,
-  "voiture": 0.67,
-  "permis": 0.67,
-  "ecole": 1.39,
-  "lycee": 1.45,
-  "prof": 1.45,
-  "eleves": 1.45,
-  "colere": 1.07,
-  "amitie": 0.54,
-  "potes": 0.54,
-  "bff": 0.54,
-  "telephone": 0.75,
-  "gene": 0.72,
-  "malaise": 1.25,
-  "reseauxsociaux": 1.12,
-  "delire": 0.71,
-  "embrouille": 0.58,
-  "fourire": 0.94,
-  "mdr": 0.94,
-  "fete": 0.56,
+  "permis": 0.68,
+  "voiture": 0.68,
+  "ecole": 1.41,
+  "eleves": 1.47,
+  "colere": 1.08,
+  "lycee": 1.47,
+  "prof": 1.47,
+  "bff": 0.55,
+  "potes": 0.55,
+  "amitie": 0.55,
+  "delire": 0.72,
+  "telephone": 0.66,
+  "malaise": 1.27,
+  "gene": 0.73,
+  "reseauxsociaux": 1.03,
+  "embrouille": 0.59,
+  "mdr": 0.95,
+  "fourire": 0.95,
   "vacances": 0.56,
-  "humourfrancais": 0.85,
-  "francophone": 0.86,
-  "humourfrancophone": 0.86
+  "fete": 0.56,
+  "humourfrancais": 0.83,
+  "humourfrancophone": 0.84,
+  "francophone": 0.84
  }
 }
