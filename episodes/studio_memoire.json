@@ -7070,65 +7070,28 @@
   "cadence": "rapide"
  },
  {
-  "moment": "nuit",
+  "moment": "jour",
   "lieux": [
-   "cuisine"
+   "rue",
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 62.5,
+  "duree": 51.2,
   "plans": {
-   "large": 36
+   "large": 27
   },
   "mouvements": {
-   "fixe": 36
+   "fixe": 27
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "chemise"
+   "invite": "chemise",
+   "envoyee": "blouse"
   },
   "figurants": 0,
-  "ambiances": [
-   "neon",
-   "pluie",
-   "vapeur"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.4/10 :  | Directeur artistique 8.0/10 : 0.4 s Les personnages secondaires (comme les loups) devraient être intégrés plus tôt dans l'histoire pour renforcer la cohér",
-  "fichier": "2026-12-21_16h13_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "banque"
-  ],
-  "source": "auteur+image",
-  "duree": 67.6,
-  "plans": {
-   "large": 32
-  },
-  "mouvements": {
-   "fixe": 32
-  },
-  "costumes": {
-   "presentateur": "chemise",
-   "envoyee": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neon"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 6.8/10 : 13.3 s Le personnage qui écoute manque parfois de réactions naturelles, ce qui brise l'immersion.; 54.7 s Les expressions faciales des personnages pourraient",
-  "fichier": "2026-12-21_17h49_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 15.6 s Le personnage qui parle n'est pas toujours bien centré dans le cadre, ce qui peut distraire. | Directeur artistique 8.0/10 : 0 s Les personnages manqu",
+  "fichier": "2026-12-21_16h55_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7136,32 +7099,35 @@
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": null
  },
  {
-  "moment": "jour",
+  "moment": "soir",
   "lieux": [
-   "voiture"
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 57.5,
+  "duree": 58.2,
   "plans": {
-   "large": 17
+   "large": 25
   },
   "mouvements": {
-   "fixe": 17
+   "fixe": 25
   },
   "costumes": {
-   "presentateur": "debardeur",
-   "invite": "blouson"
+   "presentateur": "tshirt",
+   "envoyee": "tshirt"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 7.0/10 : 7.4 s Manque de réaction faciale marquée de l'invité face à la révélation absurde. | Réalisateur 8.0/10 : 16.6 s L'intensité de la colère du personnage masculin pourrait être plus p",
-  "fichier": "2026-12-21_19h50_emission.mp4",
+  "ambiances": [
+   "poussiere",
+   "vapeur"
+  ],
+  "controle": "Humoriste 7.8/10 : 11.7 s Réaction un peu neutre sur la question posée | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
+  "fichier": "2026-12-21_18h19_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7172,6 +7138,39 @@
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "hall"
+  ],
+  "source": "auteur+image",
+  "duree": 50.0,
+  "plans": {
+   "large": 24
+  },
+  "mouvements": {
+   "fixe": 24
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "invite": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [],
+  "controle": "Humoriste 7.0/10 : 28.6 s Le chat arrive brusquement sans apport comique marqué; 28.6 s Manque de réaction exagérée de la femme face à la proposition choquante | Réalisateur 8.0/10 :  | Directeur arti",
+  "fichier": "2026-12-21_19h53_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": null
  }
 ]
