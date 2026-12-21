@@ -1180,6 +1180,16 @@
   partir d'objets (« casting de ordinateur / télévision / gâteau » : `remarque.appliquer` ignore un rôle inconnu) ; `locuteurs.ETAT
   ["hauteurs"]` remis à zéro à chaque son (le journal de la réserve affichait les hauteurs du son précédent). Écoute de la réserve
   refaite toute seule (fichiers changés). Tests : tests/test_decembre21.py.
+- **« QUI PARLE » : UNE SEULE MÉTHODE, `moteur/fil_unique.py` (22 décembre 2026, l'auteur : « Fais tout »)** : passe EN DERNIER (fin de
+  `doublage.preparer` et `depuis_sketch(controle=True)`) et pèse ENSEMBLE, phrase par phrase : le plan de caméra montré, la voix (empreinte
+  WeSpeaker, poids mesuré sur la vidéo : faible si un doubleur fait tout), l'avis des contrôles précédents. Le nombre de personnages en
+  sort. Un seul plan de caméra, plus de 4 personnes ou une correction de l'auteur : elle se tait. FIL_UNIQUE=0 pour couper.
+  **Banc** : `python moteur/banc_fil.py` (15 vraies vidéos, vérité mot par mot, tests/banc_fil, 1 s) : 84,5 % -> 95 % de la parole au bon
+  personnage (« Pire date » 56 -> 98, « Amis et tensions » 72 -> 99, père et fils 71 -> 99 ; « Vengeance » recule, 87 -> 77). TOUTE modification
+  de « qui parle » passe d'abord par ce banc ; ne plus empiler de contrôle qui décide seul. Leçon : une étiquette de vérité tirée de
+  l'image seule est fausse quand la caméra montre celui qui ÉCOUTE (« Mais papa c'est ton père » dite par la mère sur l'image du bébé).
+  **Confiance honnête** : plus de 12 % de parole incertaine = point à vérifier (30 % : grave) ; méthode muette et image illisible = note
+  plafonnée. **Bug réparé** : une réplique coupée par les plans (19 décembre) décalait d'un cran le son, donc les bouches, des suivantes.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

@@ -1,0 +1,268 @@
+"""Qui parle : UNE seule méthode, passée en dernier (22 décembre 2026, demande de l'auteur : « l'attribution des voix n'est quasiment
+jamais sur le bon personnage »).
+
+Pourquoi : depuis octobre, une quinzaine de contrôles se corrigeaient les uns les autres (hauteur de la voix, empreinte, bulles, plans…),
+chacun décidant seul, réplique par réplique. Ici, tous les indices sont pesés ENSEMBLE, phrase par phrase :
+  1. le PLAN montré : l'original est coupé en plans de caméra, les plans qui se ressemblent sont le même « cadre » (seuls les endroits de
+     l'image qui changent comptent : fond blanc uni ; seuil tiré du tremblement propre à la vidéo : caméra à la main) ;
+  2. la VOIX : empreinte WeSpeaker de chaque phrase comparée à la voix moyenne de chaque personnage ; son poids est MESURÉ sur la vidéo
+     (elle pèse peu quand un même doubleur fait toutes les voix, beaucoup quand les voix sont vraiment différentes) ;
+  3. l'avis des contrôles précédents (le rôle déjà donné), simple indice parmi les autres.
+Le nombre de personnages sort de là : deux cadres à la même voix = la même personne filmée autrement ; un cadre où l'on ne parle
+presque pas n'est pas un personnage.
+Mesuré sur 15 vidéos à la vérité connue (moteur/banc_fil.py) : 84 % -> 95 % du temps de parole au bon personnage.
+Un seul plan de caméra (deux personnes toujours à l'image ensemble) : la méthode se tait, les contrôles précédents gardent la main.
+Jamais contre l'auteur (« Corriger qui parle »). FIL_UNIQUE=0 pour couper.
+"""
+import os
+import re
+from collections import Counter, defaultdict
+
+import numpy as np
+
+PAS = 0.1            # une image toutes les 0,1 s
+POIDS_ROBOT, POIDS_VOIX, PLAN_SUR = 1.0, 0.8, 0.84   # (81 combinaisons essayées : 93,7 à 95,1 %, réglage sans importance)
+PENTES = (0, 1, 2, 4, 6, 8, 11, 14)
+MAX_PERSONNES = 4
+DOUTE = 0.75         # certitude sous laquelle une phrase est « incertaine »
+
+
+def actif(): return os.environ.get("FIL_UNIQUE", "1") != "0"
+
+
+def _nrm(x): return x / (np.linalg.norm(x, axis=-1, keepdims=True) + 1e-9)
+
+
+# ------------------------------------------------------------------ 1. plans de caméra
+def lire(video, pas=PAS):
+    """(instants, images 36x64 en Lab)"""
+    import cv2
+    c = cv2.VideoCapture(video); fps = c.get(cv2.CAP_PROP_FPS) or 25.0; n = 0; T, X = [], []; s = max(1, round(fps * pas))
+    while c.grab():
+        if n % s == 0:
+            ok, im = c.retrieve()
+            if ok: X.append(cv2.cvtColor(cv2.resize(im, (36, 64), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2LAB)); T.append(n / fps)
+        n += 1
+    c.release()
+    return np.array(T), np.array(X, np.uint8)
+
+
+def plans(X):
+    """(pixels qui changent au cours de la vidéo, [(début, fin)] de chaque plan en numéros d'image)"""
+    F = X.astype(np.float32) / 255; vif = F.std(0).max(-1) > 0.03
+    if len(X) < 3 or vif.sum() < 8: return vif, [(0, len(X))]
+    A = F[:, vif]; d = np.abs(A[1:] - A[:-1]).mean((1, 2))
+    loc = np.array([np.median(d[max(0, i - 8):i + 9]) for i in range(len(d))])
+    b = [0] + [i + 1 for i in range(len(d)) if d[i] > 0.03 and d[i] > 4 * loc[i]] + [len(X)]
+    b = [b[0]] + [y for x, y in zip(b, b[1:]) if y - x >= 2 or y == len(X)]
+    return vif, list(zip(b, b[1:]))
+
+
+def _hist(px):
+    import cv2
+    h = cv2.calcHist([px.reshape(-1, 1, 3)], [0, 1, 2], None, [8, 12, 12], [0, 256, 64, 192, 64, 192]).ravel()
+    return np.sqrt(h / max(1.0, h.sum()))
+
+
+def _ecarts(X, P, vif):
+    import cv2
+    H = _nrm(np.stack([np.mean([_hist(X[i][vif]) for i in range(a, b, max(1, (b - a) // 6))], 0) for a, b in P]))
+    G = np.stack([cv2.GaussianBlur(np.median(X[a:b], 0).astype(np.float32), (0, 0), 3)[vif].ravel() / 255 for a, b in P])
+    n = len(P); D = np.zeros((n, n))
+    for i in range(n):
+        for j in range(i):
+            D[i, j] = D[j, i] = np.sqrt(max(0.0, 1 - float(H[i] @ H[j]))) + float(np.abs(G[i] - G[j]).mean()) / 0.3
+    return D
+
+
+def cadres(X):
+    """(numéro de cadre de chaque image, nombre de plans)"""
+    vif, P = plans(X); lab = np.zeros(len(X), int)
+    if len(P) < 2: return lab, len(P)
+    from scipy.cluster.hierarchy import fcluster, linkage
+    from scipy.spatial.distance import squareform
+    moities = [m for a, b in P if b - a >= 8 for m in ((a, (a + b) // 2), ((a + b) // 2, b))]
+    seuil = 0.4
+    if moities:                                                            # ce qui bouge DANS un plan : caméra fixe ou à la main
+        D2 = _ecarts(X, moities, vif); seuil = float(np.clip(0.2 + 1.5 * np.median([D2[i, i + 1] for i in range(0, len(moities), 2)]), 0.24, 0.55))
+    g = fcluster(linkage(squareform(_ecarts(X, P, vif), checks=False), "average"), seuil, "distance") - 1
+    for (a, b), k in zip(P, g): lab[a:b] = k
+    return lab, len(P)
+
+
+# ------------------------------------------------------------------ 2. phrases et voix
+def phrases(M):
+    """Mots [(début, fin, mot, rôle)] regroupés : ponctuation, blanc de 0,35 s, majuscule après un petit blanc, ou endroit où
+    les contrôles précédents changeaient de personnage (coupure POSSIBLE : les deux morceaux peuvent rester à la même personne)."""
+    U = []
+    for i, m in enumerate(M):
+        neuf = i == 0 or re.search(r"[.!?…]$", M[i - 1][2]) or m[0] - M[i - 1][1] > 0.35 or (m[2][:1].isupper() and m[0] - M[i - 1][1] > 0.08) or m[3] != M[i - 1][3]
+        U.append([i]) if neuf else U[-1].append(i)
+    return U
+
+
+def _voix(s16, a, b):
+    import wespeaker
+    a = max(0.0, a - 0.05); b += 0.05
+    if b - a < 0.8: m = (a + b) / 2; a, b = max(0.0, m - 0.4), m + 0.4
+    x = s16[int(a * 16000):int(b * 16000)]
+    return wespeaker.empreinte(x) if len(x) > 8000 else None
+
+
+# ------------------------------------------------------------------ 3. le fil : tout ensemble
+def fil(M, T, lab, U, E, nb_plans):
+    """(personne de chaque mot, infos) ou (None, raison). M : [(début, fin, mot, rôle donné)], E : empreinte de chaque phrase."""
+    if nb_plans < 4: return None, "un seul plan de caméra"
+    n = len(U)
+    if n < 4: return None, "trop peu de phrases"
+    du = np.array([max(0.05, M[u[-1]][1] - M[u[0]][0]) for u in U]); ok = np.array([e is not None for e in E], float)
+    dim = next((len(e) for e in E if e is not None), 1); EE = np.stack([e if e is not None else np.zeros(dim) for e in E])
+    R = [Counter(M[i][3] for i in u).most_common(1)[0][0] for u in U]
+    S = np.zeros((n, lab.max() + 1))                                       # part de chaque phrase dans chaque cadre
+    for i, u in enumerate(U):
+        for j in u:
+            k = lab[(T >= M[j][0] - 0.05) & (T <= min(M[j][1], M[j][0] + 0.4) + 0.05)]
+            for x in k: S[i, x] += min(0.6, max(0.05, M[j][1] - M[j][0])) / len(k)
+        S[i] /= S[i].sum() + 1e-9
+    poids = np.minimum(3, du) * ok; part = (S * du[:, None]).sum(0)
+    G = [[int(k)] for k in np.argsort(-part) if part[k] >= max(0.8, 0.02 * du.sum())]
+    if len(G) < 2: return None, "un seul cadre où l'on parle"
+
+    def peser(G):
+        K = len(G); Pl = np.stack([S[:, q].sum(1) for q in G], 1)
+        Lp = np.log((Pl + (1 - Pl.sum(1))[:, None] / K).clip(0) * PLAN_SUR + (1 - PLAN_SUR) / K)
+        Q = (Pl + 1e-3) / (Pl + 1e-3).sum(1, keepdims=True)
+        ii = np.where((ok > 0) & (Pl.max(1) > 0.8) & (du > 0.35))[0]
+        for _ in range(4):
+            A = Q ** 2 * poids[:, None]; tot = A.T @ EE; C = np.zeros((n, K))
+            for p in range(K): C[:, p] = (EE * _nrm(tot[p] - A[:, p, None] * EE)).sum(1)   # (voix moyenne sans la phrase elle-même)
+            def vrais(b):                                                  # la voix confirme-t-elle ce que montrent les plans ?
+                z = b * C[ii]; pr = np.exp(z - z.max(1, keepdims=True)); pr = pr / pr.sum(1, keepdims=True) * 0.86 + 0.14 / K
+                return float((np.minimum(2, du[ii]) * np.log(pr[np.arange(len(ii)), Pl[ii].argmax(1)])).sum())
+            pente = max(PENTES, key=vrais) if len(ii) else 0
+            N = defaultdict(lambda: np.full(K, 0.5))
+            for i in range(n): N[R[i]] = N[R[i]] + Q[i] * du[i]
+            Lr = np.array([np.log(N[r] / N[r].sum() * 0.8 + 0.2 / K) for r in R])
+            L = Lp + POIDS_VOIX * pente * C * np.minimum(1, du / 0.6)[:, None] * ok[:, None] + POIDS_ROBOT * Lr
+            Q = np.exp(L - L.max(1, keepdims=True)); Q /= Q.sum(1, keepdims=True)
+        return Q, C, pente
+    Q, C, pente = peser(G)
+    while len(G) > 2:                                                      # même personne sous un autre angle, ou cadre sans personnage
+        K = len(G); dp = (Q * du[:, None]).sum(0); nb = (Q > 0.5).sum(0); cen = _nrm((Q ** 2 * poids[:, None]).T @ EE)
+        gros = [p for p in range(K) if dp[p] >= 0.1 * du.sum()]; sims = [float(cen[p] @ cen[q]) for p in gros for q in gros if q < p]
+        qui = [max(set(R), key=lambda r: sum(Q[i, x] * du[i] for i in range(n) if R[i] == r)) for x in range(K)]
+        cand = []
+        for p in range(K):
+            for q in range(p):
+                a, z = (p, q) if dp[p] <= dp[q] else (q, p); sim = float(cen[a] @ cen[z]); wa = Q[:, a] * du * ok
+                propre = float((wa * (C[:, a] - C[:, z])).sum() / (wa.sum() + 1e-9)); petit = dp[a] < 0.05 * du.sum() or nb[a] < 2
+                rien = dp[a] < 0.035 * du.sum() or nb[a] < 2               # trop peu de parole pour être un personnage
+                meme = qui[a] == qui[z]
+                if not (petit or meme or (sims and min(sims) <= sim - 0.3)): continue   # deux grands rôles au même doubleur : jamais mêlés
+                cand.append((sim + (0.12 if meme else -0.12) + (0.3 if petit else 0) + (1 if rien else 0) - max(0.0, propre), a, z, petit and sim < 0.35))
+        if not cand or max(cand)[0] < 0.45: break
+        _, a, z, vide = max(cand)
+        if not vide: G[z] = G[z] + G[a]
+        del G[a]; Q, C, pente = peser(G)
+    for i in range(1, n):                                                  # suite d'une phrase commencée (« un virement de / 6000 euros ») :
+        a, b = M[U[i - 1][-1]][2], M[U[i][0]][2]                           # sans indice net, elle reste à celui qui l'a commencée
+        if Q[i].max() < 0.8 and not re.search(r"[.!?…]$", a) and not b[:1].isupper(): Q[i] = np.maximum(Q[i], 0) * 0.2 + Q[i - 1] * 0.8
+    out, sur = [None] * len(M), [0.0] * len(M)
+    for u, q in zip(U, Q):
+        for i in u: out[i] = int(q.argmax()); sur[i] = float(q.max())
+    doute = float(du[Q.max(1) < DOUTE].sum() / du.sum())
+    return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur}
+
+
+# ------------------------------------------------------------------ 4. application aux répliques
+def _jetons(t):
+    """Mots du sous-titre, la ponctuation isolée (« pourquoi ? ») collée au mot d'avant."""
+    out = []
+    for w in str(t or "").split():
+        if out and not re.search(r"\w", w): out[-1] += " " + w
+        else: out.append(w)
+    return out
+
+
+def _compte(r): return bool(r.get("_mots")) and r.get("_deb") is not None and (r.get("p") not in (None, "narrateur") or bool(r.get("_hors_champ")))
+
+
+def appliquer(sk, video, sig, sr, journal=print):
+    """Remet chaque phrase sur son personnage. Renvoie le nombre de répliques changées ou coupées ; sk["doublage"]["fil"] = compte rendu."""
+    reps = sk.get("repliques") or []; D = sk.setdefault("doublage", {})
+    if not actif() or not reps: return 0
+    if any(r.get("_auteur") for r in reps): return 0                       # l'auteur a corrigé lui-même : on n'y touche plus
+    def rien(raison):
+        D["fil"] = {"muet": raison}; journal(f"  qui parle (plans + voix ensemble) : {raison}, les autres contrôles gardent la main"); return 0
+    if not video or not os.path.exists(video): return rien("vidéo d'origine absente")
+    M, ou = [], []
+    for k, r in enumerate(reps):
+        if not _compte(r): continue
+        for j, (w, a, b) in enumerate(r["_mots"]): M.append((float(r["_deb"]) + float(a), float(r["_deb"]) + float(b), str(w), r["p"])); ou.append((k, j))
+    if len(M) < 8: return rien("trop peu de mots")
+    T, X = lire(video)
+    if len(X) < 10: return rien("vidéo d'origine illisible")
+    lab, nb = cadres(X)
+    from math import gcd
+    from scipy.signal import resample_poly
+    g = gcd(16000, int(sr)); s16 = np.asarray(resample_poly(np.asarray(sig, np.float32), 16000 // g, int(sr) // g), np.float32) if sr != 16000 else np.asarray(sig, np.float32)
+    U = phrases(M); E = [_voix(s16, M[u[0]][0], M[u[-1]][1]) for u in U] if nb >= 4 else [None] * len(U)
+    out, info = fil(M, T, lab, U, E, nb)
+    if out is None: return rien(info)
+    if info["personnes"] > MAX_PERSONNES: return rien(f"{info['personnes']} personnes à l'image")
+    # personnes -> rôles déjà connus (le plus de parole en commun), sinon un nouveau rôle
+    import attribution
+    com = Counter()
+    for m, p in zip(M, out): com[p, m[3]] += m[1] - m[0]
+    nom = {}
+    for (p, r), _ in com.most_common():
+        if p not in nom and r not in nom.values() and r != "narrateur": nom[p] = r
+    for p in sorted(set(out)):
+        if p not in nom: nom[p] = next(r for r in attribution.NOMS_EN_PLUS if r not in nom.values())
+    avant = {r: sum(m[1] - m[0] for m in M if m[3] == r) for r in set(nom.values())}; garde = Counter()
+    qui = {}
+    for m, p, c, x in zip(M, out, info["sur"], ou):
+        qui[x] = (nom[p], c)
+        if nom[p] == m[3]: garde[m[3]] += m[1] - m[0]
+    nouv, carte, n = [], {}, 0
+    for k, r in enumerate(reps):
+        if not _compte(r): carte[k] = [len(nouv)]; nouv.append(r); continue
+        mots = r["_mots"]; mor = []
+        for j in range(len(mots)):
+            p, c = qui[k, j]
+            if mor and mor[-1][0] == p: mor[-1][1].append(j); mor[-1][2].append(c)
+            else: mor.append([p, [j], [c]])
+        base = {x: y for x, y in r.items() if x not in ("_hors_champ", "_role_entendu", "_image_ok", "_hauteur_ok")}
+        if len(mor) == 1:
+            n += mor[0][0] != r["p"]; carte[k] = [len(nouv)]
+            nouv.append(dict(base, p=mor[0][0], _plan_ok=True, _certitude=round(100 * min(mor[0][2])))); continue
+        n += 1; jet = _jetons(r.get("t")); a0 = float(r["_deb"]); carte[k] = []
+        for h, (p, js, cs) in enumerate(mor):
+            i0, i1 = (js[0], js[-1] + 1) if len(jet) == len(mots) else (round(len(jet) * js[0] / len(mots)), round(len(jet) * (js[-1] + 1) / len(mots)))
+            deb = a0 + float(mots[js[0]][1])
+            nr = {x: y for x, y in base.items() if x not in ("d", "chute")}
+            nr.update(p=p, t=" ".join(jet[i0:i1]).strip() or " ".join(str(mots[j][0]) for j in js), _deb=round(deb, 3),
+                      _fin=round(max(a0 + float(mots[js[-1]][2]), deb + 0.2), 3), _plan_ok=True, _certitude=round(100 * min(cs)),
+                      _mots=[[mots[j][0], round(a0 + float(mots[j][1]) - deb, 3), round(a0 + float(mots[j][2]) - deb, 3)] for j in js])
+            if r.get("chute") and h == len(mor) - 1: nr["chute"] = True
+            carte[k].append(len(nouv)); nouv.append(nr)
+    if len(nouv) != len(reps):
+        sk["repliques"] = nouv; __import__("doublage").renumeroter(sk, carte)
+    else: sk["repliques"] = nouv
+    P_ = (sk.get("studio") or {}).get("personnages") if isinstance(sk.get("studio"), dict) else None
+    for r in list(P_ or {}):                                               # description d'un rôle qui a beaucoup changé : plus valable
+        if isinstance(P_[r], dict) and r in avant and garde[r] < 0.6 * avant[r]: P_[r].pop("genre_vu", None)
+    sk.pop("_hauteurs_roles", None)
+    D["fil"] = {k_: v for k_, v in info.items() if k_ != "sur"}; D["fil"]["changees"] = n
+    journal(f"  [équipe · casting voix] ✔ qui parle (plans de caméra + voix, ensemble) : {info['personnes']} personnages, {n} réplique(s) "
+            f"corrigée(s) ou coupée(s), {info['doute']:.0%} de la parole incertaine")
+    return n
+
+
+def points(sk):
+    """Contrôle final : (points à vérifier [(texte, grave)], contrôle fait ?) d'après le compte rendu du fil."""
+    f = ((sk or {}).get("doublage") or {}).get("fil")
+    if not isinstance(f, dict): return [], None
+    if "muet" in f: return [], False
+    d = float(f.get("doute") or 0)
+    return ([(f"qui parle reste incertain pendant {d:.0%} de la parole", d >= 0.3)] if d >= 0.12 else []), True

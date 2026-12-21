@@ -923,6 +923,12 @@ def preparer(url):
     except Exception as e: journal(f"  plans de l'original non lus ({str(e)[:120]})")
     try: __import__("attribution").recoudre(sk, journal=journal)          # phrase partagée entre deux personnages (19 décembre)
     except Exception as e: journal(f"  phrases coupées non vérifiées ({str(e)[:120]})")
+    try: __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", sig, SR, journal=journal)   # tous les indices ensemble (22 déc.)
+    except Exception as e: journal(f"  qui parle (plans + voix) impossible ({str(e)[:120]})")
+    audios, mots = [], []                                                  # (22 décembre : refaits APRÈS la dernière coupe ; une réplique coupée
+    for r in sk["repliques"]:                                              # par les plans décalait le son, donc les bouches, de toutes les suivantes)
+        a0 = int(float(r["_deb"]) * SR); a1 = max(int(float(r["_fin"]) * SR) + int(0.05 * SR), a0 + int(0.2 * SR))
+        audios.append(np.asarray(sig[a0:a1], np.float32)); mots.append([(str(w), float(a), float(b)) for w, a, b in r.get("_mots") or []])
     try:                                                                   # jeu copié sur l'original : expressions, tête, doigts (idées 1, 3)
         j_ = __import__("jeu_original").extraire(info.get("_fichier") or "", sk["repliques"])
         if j_: sk["_jeu_original"] = j_
@@ -1073,6 +1079,7 @@ def depuis_sketch(sk, controle=False):
             __import__("verif_finale").attribuer_par_etiquettes(sk, journal=journal)
             __import__("plans_parole").appliquer(sk, info.get("_fichier") or "", journal=journal)   # champ / contrechamp (19 décembre)
             __import__("attribution").recoudre(sk, journal=journal)
+            __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", mono, SR, journal=journal)   # tous les indices ensemble (22 déc.)
         except Exception as e: journal(f"  contrôle des voix de la vidéo refaite impossible ({str(e)[:120]})")
     audios, mots = [], []
     for r in sk["repliques"]:
