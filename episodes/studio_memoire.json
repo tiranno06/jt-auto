@@ -2,48 +2,6 @@
  {
   "moment": "jour",
   "lieux": [
-   "rue"
-  ],
-  "source": "auteur+image",
-  "duree": 84.4,
-  "plans": {
-   "moyen": 3,
-   "serre": 14,
-   "tres_serre": 2,
-   "epaule": 5,
-   "contre_plongee": 5
-  },
-  "mouvements": {
-   "fixe": 9,
-   "travelling": 3,
-   "zoom_choc": 3,
-   "avance": 8,
-   "epaule": 4,
-   "recul": 2
-  },
-  "costumes": {
-   "invite": "survetement",
-   "presentateur": "tshirt"
-  },
-  "figurants": 2,
-  "ambiances": [],
-  "controle": "Humoriste 5.4/10 : 4.7 s Manque d'impact comique lors de l'arrivée du ballon.; 76.4 s Chute finale sans punch visuel. | Réalisateur 5.0/10 : 48.9 s Haut de la tête et cheveux coupés par le cadre.; 23.",
-  "fichier": "2026-10-25_08h09_emission.mp4",
-  "cine": {
-   "focus": true,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
    "salon"
   ],
   "source": "auteur+image",
@@ -7112,28 +7070,65 @@
   "cadence": "rapide"
  },
  {
-  "moment": "jour",
+  "moment": "nuit",
   "lieux": [
-   "rue",
-   "salon"
+   "cuisine"
   ],
   "source": "auteur+image",
-  "duree": 51.2,
+  "duree": 62.5,
   "plans": {
-   "large": 27
+   "large": 36
   },
   "mouvements": {
-   "fixe": 27
+   "fixe": 36
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "chemise",
-   "envoyee": "blouse"
+   "invite": "chemise"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 15.6 s Le personnage qui parle n'est pas toujours bien centré dans le cadre, ce qui peut distraire. | Directeur artistique 8.0/10 : 0 s Les personnages manqu",
-  "fichier": "2026-12-21_16h55_emission.mp4",
+  "ambiances": [
+   "neon",
+   "pluie",
+   "vapeur"
+  ],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.4/10 :  | Directeur artistique 8.0/10 : 0.4 s Les personnages secondaires (comme les loups) devraient être intégrés plus tôt dans l'histoire pour renforcer la cohér",
+  "fichier": "2026-12-21_16h13_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "banque"
+  ],
+  "source": "auteur+image",
+  "duree": 67.6,
+  "plans": {
+   "large": 32
+  },
+  "mouvements": {
+   "fixe": 32
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "envoyee": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon"
+  ],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 6.8/10 : 13.3 s Le personnage qui écoute manque parfois de réactions naturelles, ce qui brise l'immersion.; 54.7 s Les expressions faciales des personnages pourraient",
+  "fichier": "2026-12-21_17h49_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7141,35 +7136,32 @@
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": true,
+   "reflets": false,
    "son": true
   },
-  "cadence": null
+  "cadence": "rapide"
  },
  {
-  "moment": "soir",
+  "moment": "jour",
   "lieux": [
-   "salon"
+   "voiture"
   ],
   "source": "auteur+image",
-  "duree": 58.2,
+  "duree": 57.5,
   "plans": {
-   "large": 25
+   "large": 17
   },
   "mouvements": {
-   "fixe": 25
+   "fixe": 17
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "envoyee": "tshirt"
+   "presentateur": "debardeur",
+   "invite": "blouson"
   },
   "figurants": 0,
-  "ambiances": [
-   "poussiere",
-   "vapeur"
-  ],
-  "controle": "Humoriste 7.8/10 : 11.7 s Réaction un peu neutre sur la question posée | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : ",
-  "fichier": "2026-12-21_18h19_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 7.0/10 : 7.4 s Manque de réaction faciale marquée de l'invité face à la révélation absurde. | Réalisateur 8.0/10 : 16.6 s L'intensité de la colère du personnage masculin pourrait être plus p",
+  "fichier": "2026-12-21_19h50_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7180,6 +7172,6 @@
    "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "normal"
  }
 ]
