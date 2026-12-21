@@ -7151,40 +7151,38 @@
   "cadence": "rapide"
  },
  {
-  "moment": "nuit",
+  "moment": "jour",
   "lieux": [
-   "cuisine"
+   "rue",
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 62.5,
+  "duree": 51.2,
   "plans": {
-   "large": 36
+   "large": 27
   },
   "mouvements": {
-   "fixe": 36
+   "fixe": 27
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "chemise"
+   "invite": "chemise",
+   "envoyee": "blouse"
   },
   "figurants": 0,
-  "ambiances": [
-   "neon",
-   "pluie",
-   "vapeur"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.4/10 :  | Directeur artistique 8.0/10 : 0.4 s Les personnages secondaires (comme les loups) devraient être intégrés plus tôt dans l'histoire pour renforcer la cohér",
-  "fichier": "2026-12-21_16h13_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 15.6 s Le personnage qui parle n'est pas toujours bien centré dans le cadre, ce qui peut distraire. | Directeur artistique 8.0/10 : 0 s Les personnages manqu",
+  "fichier": "2026-12-21_16h55_emission.mp4",
   "cine": {
    "focus": false,
-   "vertige": false,
-   "tiers": true,
+   "vertige": true,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": false,
+   "reflets": true,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": null
  }
 ]
