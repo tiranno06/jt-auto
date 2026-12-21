@@ -1,176 +1,70 @@
-Modal : 28.85 $ dépensés ce mois-ci (plafond 30 $)
-⚠️ Modal coupé pour cette fabrication : 28.85 $ sur 30 $ (décors dessinés, voix et écoute gratuites)
+Modal : 28.97 $ dépensés ce mois-ci (plafond 30 $)
+⚠️ Modal coupé pour cette fabrication : 28.97 $ sur 30 $ (décors dessinés, voix et écoute gratuites)
 Type de vidéo : sketch long (+1 min)
   github : github : service fermé pour ce compte (réponse « OK »)
   openrouter : openrouter 404 : {"error":{"message":"Provider returned error","code":404,"metadata":{"raw":"{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '9
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal absent, ElevenLabs epuise — IA utilisée : mistral
-Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@same_same53/video/7714012691743935777) : on passe directement à la suite
-Chaîne : vidéo 10/10 lancée
-  fiche de tournage : lieu salle_sport -> classe (écrit sur la vidéo d'origine)
-  fiche de tournage écrite (Gemini a regardé et écouté l original) : classe (austere underground boxing gym with ring ropes and), jour, temps normal, ambiance dispute, niveau modeste
-  [équipe · fiche de tournage] ✔ contrôle 1 : règles (cohérence avec ce qui est dit) : réplique 35 signe : nuage -> — (pas cohérent avec l'émotion « neutre ») (corrigé)
-    correction : réplique 35 signe : nuage -> — (pas cohérent avec l'émotion « neutre »)
-  [équipe · fiche de tournage] ✔ contrôle 2 : 2e IA (autre fournisseur)
-  [équipe · fiche de tournage] ✔ contrôle 3 : image de l'original, puis règles
-  images : Gemini surchargé, nouvel essai dans 20 s (tour 2/2)
-  jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)
-Essai : sans carton de fin « Abonne-toi »
-Accroche (original) : « Quand ton père apprend que tu harcèles des petits au collège »
-Sketch : « ALORS COMME ÇA MON FILS », 38 répliques
-Son TikTok : une seule scène, un seul décor (pas de changement inutile)
-Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-/home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
-  super().__init__(**kwargs)
-Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-Personnages distingués : envoyee : coiffure court
-Personnages distingués : envoyee : cheveux d'une autre couleur
-Personnages distingués : envoyee : coiffure raie
+Remarque comprise : J'ai compris qu'il faut corriger la tenue (pas torse nu + short) du présentateur et de l'employé, et enrichir le décor de la banque (détails réalistes, logo, élément visuel final type écran/guichet).
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : lieu, costume, costume, lieu
+Remarque de l'auteur appliquée : tenue de presentateur, tenue de invite
+  son téléchargé (yt-dlp --impersonate chrome)
+  [équipe · casting voix] ✔ dernier contrôle des voix (chaque réplique comparée à la voix moyenne de chaque personnage) : 1 réplique(s) remise(s) sur la bonne voix (corrigé) : réplique 25 (Je ressemble à Escobar ou à Tony) -> presentateur (écart 0.15)
+    voix corrigée : réplique 25 (Je ressemble à Escobar ou à Tony) -> presentateur (écart 0.15)
+  qui dit chaque réplique : Gemini surchargé, nouvel essai dans 20 s (tour 2/2)
+  [équipe · casting voix] certitude basse (< 50) sur 10 réplique(s) : 1, 4, 5, 7, 12, 15, 18, 21, 27, 32
+  [équipe · casting voix] ✔ certitude de chaque réplique : 10 réplique(s) incertaine(s) (à vérifier avec « Corriger qui parle »)
+  vidéo refaite : 1 réplique(s) remise(s) sur la bonne voix (hauteur et empreinte vocale)
+  texte écrit à l'écran pris pour des sous-titres (il est prononcé), pas pour des noms : 4.000 par jour
+  [équipe · casting voix] ✔ noms écrits à l'écran (BANQUE) : 2 réplique(s) rendue(s) au personnage nommé (corrigé)
+  plans de l'original : montage pas assez lié à la parole (couverture 82%, accord 0%) : rien de changé
+  son d'origine repris pour 32 répliques (mêmes instants)
+Refaire (compte_rendu) : « VIREMENT BLOQUÉ À LA BANQUE », mêmes répliques
+Sketch : « VIREMENT BLOQUÉ À LA BANQUE », 32 répliques
 montage : 1 plans (0.1:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['classe'], tenues presentateur=tshirt, invite=tshirt, envoyee=chemise, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 68.9 s, 38 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 34 défaut(s) — 1.25 s tete_coupee (envoyee), 1.75 s tete_coupee (envoyee), 3.75 s tete_coupee (presentateur), 14.75 s tete_coupee (envoyee), 15.25 s tete_coupee (envoyee), 15.75 s tete_coupee (envoyee), 17.75 s tete_coupee (envoyee), 18.25 s tete_coupee (envoyee)
-  objets : 4 objet(s) retiré(s) (ni dits ni du gag), 2 gardé(s)
-Personnages distingués : envoyee : coiffure court
-Personnages distingués : envoyee : cheveux d'une autre couleur
-Personnages distingués : envoyee : coiffure raie
+studio : jour, lieux ['banque'], tenues presentateur=chemise, envoyee=tshirt, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 67.6 s, 32 répliques, 1 scène(s), personnages ['presentateur', 'envoyee']
 montage : 1 plans (0.1:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['classe'], tenues presentateur=tshirt, invite=tshirt, envoyee=chemise, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 68.9 s, 38 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 34 défaut(s) — 1.25 s tete_coupee (envoyee), 1.75 s tete_coupee (envoyee), 3.75 s tete_coupee (presentateur), 14.75 s tete_coupee (envoyee), 15.25 s tete_coupee (envoyee), 15.75 s tete_coupee (envoyee), 17.75 s tete_coupee (envoyee), 18.25 s tete_coupee (envoyee)
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1033 images)
-  morceau 3099–4132 reçu d'une machine d'aide
-  morceau 1033–2066 reçu d'une machine d'aide
-  morceau 2066–3099 reçu d'une machine d'aide
-  dessin partagé terminé en 4.4 min
+studio : jour, lieux ['banque'], tenues presentateur=chemise, envoyee=tshirt, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 67.6 s, 32 répliques, 1 scène(s), personnages ['presentateur', 'envoyee']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1013 images)
+  morceau 1013–2026 reçu d'une machine d'aide
+  morceau 2026–3040 reçu d'une machine d'aide
+  morceau 3040–4053 reçu d'une machine d'aide
+  dessin partagé terminé en 4.2 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 3 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 5.9/10 — Humoriste 5.8/10 : 25 s Il y a trois personnages au lieu de deux dans l'original, ce qui dilue l'échange comique père/fils. | Réalisateur 6.0/10 : 0 s La tête du présentateur est coupée par le bord supérieur de l'image.; 0 s La tête de l'envoyée est coupée par le bord supérieur de l'image.; 1.2 s tête de envoyee coupée par le bord de l'image (large); 3.8 s tête de presentateur coupée par le bord de l'image (large); 14.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 4.0/10 : 0 s Présence de trois personnages au lieu de deux dans la vidéo originale.; 0 s Le décor de classe ne correspond pas au style épuré et minimaliste de l'original. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 5.8/10 : 
-Manque par rapport à la vidéo d'origine : Il y a un personnage en trop dans notre version, l'original ne comporte que deux personnages (le père et le fils). ; Le décor de la vidéo d'origine est un fond blanc neutre et non une salle de classe.
+Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 10.0/10 — Humoriste 10.0/10 :  | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : 
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
-  transcription Groq (Whisper, gratuit) : 361 mots
-  Gemini très demandé (5 refus) : appels secondaires sautés, quota gardé pour les contrôles importants
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 279 mots
+  Gemini très demandé (8 refus) : appels secondaires sautés, quota gardé pour les contrôles importants
   Gemini n'a pas pu écouter (appel secondaire sauté pour garder le quota)
-  karaoké contrôlé à l'oreille : 287 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 80 %)
+  karaoké contrôlé à l'oreille : 231 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 83 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
   [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
-  [vidéo finie · voix et dessin] ✘ chaque réplique sur la bonne voix, homme / femme d'après la voix : 1 écart(s)
-  [vidéo finie · cohérence des personnages] ✔ homme / femme et âge d'après le dialogue
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  6 remarque(s) légère(s) gardée(s) au journal seulement : 1.2 s tete coupee (envoyee) ; 1.8 s tete coupee (envoyee) ; 3.8 s tete coupee (presentateur) ; 14.8 s tete coupee (envoyee) ; 15.2 s tete coupee (envoyee) ; 15.8 s tete coupee (envoyee)
-Contrôle de la vidéo finie : 3 point(s) à vérifier — 0.0 s Le lieu indiqué dans la fiche est une classe au lieu d'un cl ; 51.6 s sous-titre « Est-ce que tu comprends. » mais on entend « c'e ; 66.1 s réplique 38 « D'accord, j'y vais » : c'est la voix du présen
-Compte rendu (tour 1, confiance 64/100) : corrections demandées au robot :
-- à 0.0 s : Le lieu indiqué dans la fiche est une classe au lieu d'un club de boxe (Boxing Club).
-- à 51.6 s : sous-titre « Est-ce que tu comprends. » mais on entend « c'est bien ce que je pensais »
-- à 25.0 s : Il y a trois personnages au lieu de deux dans l'original, ce qui dilue l'échange comique père/fils.
-- à 0.0 s : La tête du présentateur est coupée par le bord supérieur de l'image.
-- à 0.0 s : La tête de l'envoyée est coupée par le bord supérieur de l'image.
-- à 1.2 s : tête de envoyee coupée par le bord de l'image (large)
-- à 3.8 s : tête de presentateur coupée par le bord de l'image (large)
-- à 14.8 s : tête de envoyee coupée par le bord de l'image (large)
-- à 0.0 s : Présence de trois personnages au lieu de deux dans la vidéo originale.
-- à 0.0 s : Le décor de classe ne correspond pas au style épuré et minimaliste de l'original.
-Remarque comprise : Le décor doit être un club de boxe (salle_sport) épuré et minimaliste au lieu d'une classe, et le trio doit être ramené à deux personnages (père/fils) en supprimant le troisième (la coach envoyée) qui
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : lieu, casting, casting, casting
-Compte rendu : réplique 38 -> presentateur (voix)
-Personnages distingués : envoyee : coiffure court
-Personnages distingués : envoyee : cheveux d'une autre couleur
-Personnages distingués : envoyee : coiffure raie
-montage : 1 plans (0.1:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['classe'], tenues presentateur=tshirt, invite=tshirt, envoyee=chemise, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 68.9 s, 38 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 34 défaut(s) — 1.25 s tete_coupee (envoyee), 1.75 s tete_coupee (envoyee), 3.75 s tete_coupee (presentateur), 14.75 s tete_coupee (envoyee), 15.25 s tete_coupee (envoyee), 15.75 s tete_coupee (envoyee), 17.75 s tete_coupee (envoyee), 18.25 s tete_coupee (envoyee)
-  redessin partiel : 313/4132 images à redessiner (1 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
-  transcription Groq (Whisper, gratuit) : 361 mots
-  Gemini n'a pas pu écouter (appel secondaire sauté pour garder le quota)
-  karaoké contrôlé à l'oreille : 287 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 80 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
-  [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · cohérence des personnages] ✔ homme / femme et âge d'après le dialogue
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  6 remarque(s) légère(s) gardée(s) au journal seulement : 1.2 s tete coupee (envoyee) ; 1.8 s tete coupee (envoyee) ; 3.8 s tete coupee (presentateur) ; 14.8 s tete coupee (envoyee) ; 15.2 s tete coupee (envoyee) ; 15.8 s tete coupee (envoyee)
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 51.6 s sous-titre « Est-ce que tu comprends. » mais on entend « c'e
-  IA gemini indisponible (gemini 429 : [{
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please check your plan an) : on passe à la suivante
-  jury : réponse illisible (réponse inexploitable : «  »), nouvel essai avec l'IA suivante
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 9 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.6/10 — Humoriste 8.4/10 :  | Réalisateur 7.6/10 : 0.4 s Les personnages sont parfois coupés par les bords de l'image, notamment les têtes de l'envoyée et du présentateur.; 1.2 s tête de envoyee coupée par le bord de l'image (large); 3.8 s tête de presentateur coupée par le bord de l'image (large); 14.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 8.8/10 : 0 s Le décor du 'Boxing Club' est cohérent, mais les personnages pourraient avoir des tenues plus variées pour les distinguer visuellement (ex : couleurs différentes pour les vêtements).; 58.6 s Manque de diversité dans les expressions des personnages pour les moments clés comme la prise de conscience. | Ingénieur du son 9.4/10 :  | Spectateur TikTok 8.8/10 : 19.7 s Les moments de tension pourraient être accentués par des réactions plus marquées des personnages.; 68.3 s La fin est bien rythmée, mais un appel à
-Manque par rapport à la vidéo d'origine : Les personnages de l'original ont des expressions et des gestes plus variés et exagérés (ex : les mains qui tremblent, les yeux écarquillés). ; Les décors originaux incluent des objets symboliques comme des gants de boxe ou un tapis de boxe, qui manquent ici.
-Compte rendu corrigé : confiance 64 → 88/100, jury 8.6/10
-Compte rendu (tour 2, confiance 88/100) : corrections demandées au robot :
-- à 51.6 s : sous-titre « Est-ce que tu comprends. » mais on entend « c'est bien ce que je pensais »
-- à 0.4 s : Les personnages sont parfois coupés par les bords de l'image, notamment les têtes de l'envoyée et du présentateur.
-- à 1.2 s : tête de envoyee coupée par le bord de l'image (large)
-- à 3.8 s : tête de presentateur coupée par le bord de l'image (large)
-- à 14.8 s : tête de envoyee coupée par le bord de l'image (large)
-- à 58.6 s : Manque de diversité dans les expressions des personnages pour les moments clés comme la prise de conscience.
-Remarque comprise : L'auteur signale un problème de sous-titre qui ne correspond pas à l'audio, plusieurs coupes d'images qui tronquent les têtes des personnages à différents instants, et un manque de diversité d'express
-Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 6 correction(s) : bruitage, reaction, reaction, reaction, reaction, jeu
-Compte rendu : jeu plus marqué à la réplique 35
-Personnages distingués : envoyee : coiffure court
-Personnages distingués : envoyee : cheveux d'une autre couleur
-Personnages distingués : envoyee : coiffure raie
-montage : 1 plans (0.1:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['classe'], tenues presentateur=tshirt, invite=tshirt, envoyee=chemise, 0 figurant(s), ambiances ['vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 68.9 s, 38 répliques, 1 scène(s), personnages ['presentateur', 'invite', 'envoyee']
-Contrôle image : 34 défaut(s) — 1.25 s tete_coupee (envoyee), 1.75 s tete_coupee (envoyee), 3.75 s tete_coupee (presentateur), 14.75 s tete_coupee (envoyee), 15.25 s tete_coupee (envoyee), 15.75 s tete_coupee (envoyee), 17.75 s tete_coupee (envoyee), 18.25 s tete_coupee (envoyee)
-  image 300/4132 (4 processeurs)
-  image 600/4132
-  image 900/4132
-  image 1200/4132
-  image 1500/4132
-  image 1800/4132
-  image 2100/4132
-  image 2400/4132
-  image 2700/4132
-  image 3000/4132
-  image 3300/4132
-  image 3600/4132
-  image 3900/4132
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] ✔ bouches du bon personnage
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (6 remarque(s))
-  transcription Groq (Whisper, gratuit) : 361 mots
-  karaoké contrôlé à l'oreille : 287 mots, écart médian 0.04 s
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 80 %)
-  [vidéo finie · contrôle IA] 6 remarque(s)
-  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
-  [vidéo finie · cohérence des personnages] ✔ homme / femme et âge d'après le dialogue
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu) (note de confiance plafonnée)
-  12 remarque(s) légère(s) gardée(s) au journal seulement : 1.2 s tete coupee (envoyee) ; 1.8 s tete coupee (envoyee) ; 3.8 s tete coupee (presentateur) ; 14.8 s tete coupee (envoyee) ; 15.2 s tete coupee (envoyee) ; 15.8 s tete coupee (envoyee)
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 51.6 s sous-titre « Est-ce que tu comprends. » mais on entend « c'e
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 9 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.9/10 — Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 0.4 s Les têtes des personnages sont parfois coupées par les bords de l'image, ce qui nuit à la lisibilité.; 1.2 s tête de envoyee coupée par le bord de l'image (large); 3.8 s tête de presentateur coupée par le bord de l'image (large); 14.8 s tête de envoyee coupée par le bord de l'image (large) | Directeur artistique 8.0/10 : 0 s Les personnages manquent de cohérence dans leur style vestimentaire et leur apparence physique par rapport à l'original.; 5.7 s Le décor du 'boxing club' est cohérent, mais les personnages secondaires (comme l'envoyée) pourraient être mieux intégrés visuellement.; 32.4 s Il manque des détails dans les expressions faciales pour renforcer l'émotion des personnages. | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.6/10 : 68.3 s La fin est satisfaisante, mais un dernier plan avec un clin d'œil ou une expression amusée p
-Manque par rapport à la vidéo d'origine : Les personnages de l'original ont des expressions plus marquées et des gestes spécifiques (comme le presentateur qui pointe du doigt) qui manquent dans la versi ; Les décors originaux incluent des détails spécifiques comme des objets ou des accessoires (ex : une paire de gants de boxe visible dès le début).
-Compte rendu : la version corrigée n'est pas meilleure (88 → 82) : on garde la première
+  contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)
+Contrôle de la vidéo finie : 2 point(s) à vérifier — None s Les personnages n'ont pas de pantalon (en slip) ; 56.1 s sous-titre « C'est la pointe dure. » mais on entend « moi la
+Compte rendu (tour 1, confiance 70/100) : corrections demandées au robot :
+- Les personnages n'ont pas de pantalon (en slip)
+- à 56.1 s : sous-titre « C'est la pointe dure. » mais on entend « moi la procédure bon faites le »
+  IA groq indisponible (groq 429 : {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m674dng2ejgrq8t5dr) : on passe à la suivante
+  réponse coupée (limite de 4000 jetons atteinte) pour corrections
+Remarque comprise : J'ai pris en compte les remarques de l'auteur TikTok pour corriger la réplique 27 avec le texte entendu 'moi la procédure bon faites le'.
+Remarque de l'auteur : 1 réplique(s) à rendre à un autre personnage, 0 correction(s) : 
+Compte rendu : rien que le robot sache corriger lui-même
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = gemini ×7, groq ×3, mistral ×6, appels = {'gemini': 7, 'groq': 3, 'mistral': 6}, epuisees = ['gemini', 'github'], quota = {'groq': {'reste_jour': 0, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 88144, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0}
-⏱️ Étapes plus lentes que d'habitude : Contrôle qualité par le jury 4 min (d'habitude 1 min), Corrections du compte rendu 33 min (d'habitude 13 min)
-⏱️ Temps par étape : Installation de la machine 2.1 min, Démarrage du robot 0.3 min, Écoute du son TikTok 2.9 min, Dessin des images 7.2 min, Contrôle qualité par le jury 4.9 min, Contrôle de la vidéo finie 1.4 min, Corrections du compte rendu 33.1 min
-Quota de l'API GitHub : 4888 appels restants
-OK : sortie/2026-12-21_20h15_emission.mp4 (70 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = groq ×1, gemini ×5, appels = {'groq': 1, 'gemini': 5}, epuisees = ['github', 'groq'], quota = {'groq': {'reste_jour': 4, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 28271, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0}
+⏱️ Étapes plus lentes que d'habitude : Contrôle qualité par le jury 3 min (d'habitude 1 min)
+⏱️ Temps par étape : Installation de la machine 4.3 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.8 min, Dessin des images 5.5 min, Contrôle qualité par le jury 3.6 min, Contrôle de la vidéo finie 1.0 min, Corrections du compte rendu 0.9 min
+Vidéo refaite : 2026-12-21_21h08_emission.mp4 remplace 2026-12-21_17h49_emission.mp4 dans la liste (confiance 70 → 70) ; sa place « À publier » est gardée
+Quota de l'API GitHub : 4750 appels restants
+OK : sortie/2026-12-21_21h08_emission.mp4 (68 s)
