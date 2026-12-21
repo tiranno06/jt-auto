@@ -7112,65 +7112,28 @@
   "cadence": "rapide"
  },
  {
-  "moment": "nuit",
+  "moment": "jour",
   "lieux": [
-   "cuisine"
+   "rue",
+   "salon"
   ],
   "source": "auteur+image",
-  "duree": 62.5,
+  "duree": 51.2,
   "plans": {
-   "large": 36
+   "large": 27
   },
   "mouvements": {
-   "fixe": 36
+   "fixe": 27
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "chemise"
+   "invite": "chemise",
+   "envoyee": "blouse"
   },
   "figurants": 0,
-  "ambiances": [
-   "neon",
-   "pluie",
-   "vapeur"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.4/10 :  | Directeur artistique 8.0/10 : 0.4 s Les personnages secondaires (comme les loups) devraient être intégrés plus tôt dans l'histoire pour renforcer la cohér",
-  "fichier": "2026-12-21_16h13_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
-   "banque"
-  ],
-  "source": "auteur+image",
-  "duree": 67.6,
-  "plans": {
-   "large": 32
-  },
-  "mouvements": {
-   "fixe": 32
-  },
-  "costumes": {
-   "presentateur": "chemise",
-   "envoyee": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neon"
-  ],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 6.8/10 : 13.3 s Le personnage qui écoute manque parfois de réactions naturelles, ce qui brise l'immersion.; 54.7 s Les expressions faciales des personnages pourraient",
-  "fichier": "2026-12-21_17h49_emission.mp4",
+  "ambiances": [],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 15.6 s Le personnage qui parle n'est pas toujours bien centré dans le cadre, ce qui peut distraire. | Directeur artistique 8.0/10 : 0 s Les personnages manqu",
+  "fichier": "2026-12-21_16h55_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7178,9 +7141,46 @@
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": null
+ },
+ {
+  "moment": "soir",
+  "lieux": [
+   "concert"
+  ],
+  "source": "auteur+image",
+  "duree": 17.6,
+  "plans": {
+   "large": 7
+  },
+  "mouvements": {
+   "fixe": 7
+  },
+  "costumes": {
+   "presentateur": "costume",
+   "envoyee": "blouse",
+   "invite": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon",
+   "poussiere"
+  ],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.4/10 :  | Directeur artistique 8.0/10 : 0 s Les personnages ne respectent pas toujours les âges et les rôles définis dans l'original (ex. : présentateur, envoyé, in",
+  "fichier": "2026-12-21_18h18_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": false,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": false,
    "reflets": false,
    "son": true
   },
-  "cadence": "rapide"
+  "cadence": "pose"
  }
 ]
