@@ -11,7 +11,7 @@
   }
  },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
-  "n": 9,
+  "n": 10,
   "premiere": "2026-11-26",
   "derniere": "2026-12-21",
   "exemple": "contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)",
@@ -20,7 +20,7 @@
    "2026-11-26": 3,
    "2026-12-08": 3,
    "2026-12-14": 2,
-   "2026-12-21": 1
+   "2026-12-21": 2
   }
  },
  "ElevenLabs indisponible (crédit ou accès) : passage aux voix gratuites": {
@@ -105,7 +105,7 @@
   }
  },
  "erreur avalée dans cartoon.pose : ValueError «…»": {
-  "n": 4,
+  "n": 5,
   "premiere": "2026-12-02",
   "derniere": "2026-12-21",
   "exemple": "erreur avalée dans cartoon.pose : ValueError « The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() »",
@@ -114,7 +114,7 @@
    "2026-12-02": 1,
    "2026-12-08": 1,
    "2026-12-14": 1,
-   "2026-12-21": 1
+   "2026-12-21": 2
   }
  },
  "fiche de tournage impossible («…») : mise en scène habituelle": {
@@ -192,41 +192,51 @@
   }
  },
  "Silero VAD indisponible (module «…» has no attribute 'load')": {
-  "n": 4,
+  "n": 5,
   "premiere": "2026-12-19",
   "derniere": "2026-12-21",
   "exemple": "Silero VAD indisponible (module 'torch.jit' has no attribute 'load')",
   "etape": "",
   "jours": {
    "2026-12-19": 1,
-   "2026-12-21": 3
+   "2026-12-21": 4
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:«…»,«…»:N,«…»:{«…»:«…»status\\«…»title\\«…»Bad Request\\«…»detail\\«…»Function id": {
-  "n": 7,
+  "n": 8,
   "premiere": "2026-12-21",
   "derniere": "2026-12-21",
   "exemple": "openrouter : openrouter 400 : {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"status\\\":400,\\\"title\\\":\\\"Bad Request\\\",\\\"detail\\\":\\\"Function id",
   "etape": "",
   "jours": {
-   "2026-12-21": 7
+   "2026-12-21": 8
   }
  },
  "Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal ok, ElevenLabs epuise —": {
-  "n": 7,
+  "n": 8,
   "premiere": "2026-12-21",
   "derniere": "2026-12-21",
   "exemple": "Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral",
   "etape": "",
   "jours": {
-   "2026-12-21": 7
+   "2026-12-21": 8
   }
  },
  "IA openrouter indisponible (openrouter N : {«…»:{«…»:«…»,«…»:N,«…»:{«…»:«…»status\\«…»title\\\":\\) : on passe à la suivante": {
-  "n": 1,
+  "n": 2,
   "premiere": "2026-12-21",
   "derniere": "2026-12-21",
   "exemple": "IA openrouter indisponible (openrouter 400 : {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"status\\\":400,\\\"title\\\":\\) : on passe à la suivante",
+  "etape": "casting voix",
+  "jours": {
+   "2026-12-21": 2
+  }
+ },
+ "noms des personnages écrits sur l«…»EST NECESSAIRE POUR, CHAQUE ANNEE, INTENSIFETLE, L«…»UNEPOLICE, LEVERITABLEPROBLEME, MASSACRE DEN.N, PLA": {
+  "n": 1,
+  "premiere": "2026-12-21",
+  "derniere": "2026-12-21",
+  "exemple": "noms des personnages écrits sur l'original : C'EST NECESSAIRE POUR, CHAQUE ANNEE, INTENSIFETLE, L'EXISTENCE D'UNEPOLICE, LEVERITABLEPROBLEME, MASSACRE DE1.000.000, PLANTERVOTRE QUINOA, POURPROTESTER CONTRE, QUI PROTEGELELEVAGE, SERPENTSLESV",
   "etape": "casting voix",
   "jours": {
    "2026-12-21": 1

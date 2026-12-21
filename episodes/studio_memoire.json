@@ -2,45 +2,6 @@
  {
   "moment": "jour",
   "lieux": [
-   "chambre"
-  ],
-  "source": "auteur+image",
-  "duree": 10.0,
-  "plans": {
-   "large": 3,
-   "moyen": 2,
-   "serre": 1
-  },
-  "mouvements": {
-   "fixe": 4,
-   "avance": 1,
-   "zoom_choc": 1
-  },
-  "costumes": {
-   "envoyee": "tshirt",
-   "invite": "tshirt"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "poussiere"
-  ],
-  "controle": "Humoriste 10.0/10 :  | Réalisateur 6.8/10 : 10.2 s tête de invite coupée par le bord de l'image (moyen); caméra peu vivante : presque toujours le même mouvement | Directeur artistique 10.0/10 :  | Ing",
-  "fichier": "2026-10-25_06h40_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": true,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": true,
-   "son": true
-  },
-  "cadence": "rapide"
- },
- {
-  "moment": "jour",
-  "lieux": [
    "rue"
   ],
   "source": "auteur+image",
@@ -7151,28 +7112,65 @@
   "cadence": "rapide"
  },
  {
-  "moment": "jour",
+  "moment": "nuit",
   "lieux": [
-   "rue",
-   "salon"
+   "cuisine"
   ],
   "source": "auteur+image",
-  "duree": 51.2,
+  "duree": 62.5,
   "plans": {
-   "large": 27
+   "large": 36
   },
   "mouvements": {
-   "fixe": 27
+   "fixe": 36
   },
   "costumes": {
    "presentateur": "tshirt",
-   "invite": "chemise",
-   "envoyee": "blouse"
+   "invite": "chemise"
   },
   "figurants": 0,
-  "ambiances": [],
-  "controle": "Humoriste 9.4/10 :  | Réalisateur 7.6/10 : 15.6 s Le personnage qui parle n'est pas toujours bien centré dans le cadre, ce qui peut distraire. | Directeur artistique 8.0/10 : 0 s Les personnages manqu",
-  "fichier": "2026-12-21_16h55_emission.mp4",
+  "ambiances": [
+   "neon",
+   "pluie",
+   "vapeur"
+  ],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 8.4/10 :  | Directeur artistique 8.0/10 : 0.4 s Les personnages secondaires (comme les loups) devraient être intégrés plus tôt dans l'histoire pour renforcer la cohér",
+  "fichier": "2026-12-21_16h13_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": false,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": false,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
+  "moment": "jour",
+  "lieux": [
+   "banque"
+  ],
+  "source": "auteur+image",
+  "duree": 67.6,
+  "plans": {
+   "large": 32
+  },
+  "mouvements": {
+   "fixe": 32
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "envoyee": "tshirt"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "neon"
+  ],
+  "controle": "Humoriste 9.4/10 :  | Réalisateur 6.8/10 : 13.3 s Le personnage qui écoute manque parfois de réactions naturelles, ce qui brise l'immersion.; 54.7 s Les expressions faciales des personnages pourraient",
+  "fichier": "2026-12-21_17h49_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
@@ -7180,9 +7178,9 @@
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
-   "reflets": true,
+   "reflets": false,
    "son": true
   },
-  "cadence": null
+  "cadence": "rapide"
  }
 ]
