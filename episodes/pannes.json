@@ -87,7 +87,7 @@
   }
  },
  "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)": {
-  "n": 30,
+  "n": 31,
   "premiere": "2026-12-01",
   "derniere": "2026-12-21",
   "exemple": "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)",
@@ -101,7 +101,7 @@
    "2026-12-14": 3,
    "2026-12-18": 2,
    "2026-12-19": 8,
-   "2026-12-21": 6
+   "2026-12-21": 7
   }
  },
  "erreur avalée dans cartoon.pose : ValueError «…»": {
@@ -192,14 +192,14 @@
   }
  },
  "Silero VAD indisponible (module «…» has no attribute 'load')": {
-  "n": 7,
+  "n": 8,
   "premiere": "2026-12-19",
   "derniere": "2026-12-21",
   "exemple": "Silero VAD indisponible (module 'torch.jit' has no attribute 'load')",
   "etape": "",
   "jours": {
    "2026-12-19": 1,
-   "2026-12-21": 6
+   "2026-12-21": 7
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:«…»,«…»:N,«…»:{«…»:«…»status\\«…»title\\«…»Bad Request\\«…»detail\\«…»Function id": {
@@ -243,23 +243,43 @@
   }
  },
  "Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal absent, ElevenLabs epui": {
-  "n": 7,
+  "n": 8,
   "premiere": "2026-12-21",
   "derniere": "2026-12-21",
   "exemple": "Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal absent, ElevenLabs epuise — IA utilisée : mistral",
   "etape": "",
   "jours": {
-   "2026-12-21": 7
+   "2026-12-21": 8
   }
  },
  "openrouter : openrouter N : {«…»:{«…»:«…»,«…»:N,«…»:{«…»:«…»status\\«…»title\\«…»Not Found\\«…»detail\\«…»Function id 'N": {
-  "n": 5,
+  "n": 6,
   "premiere": "2026-12-21",
   "derniere": "2026-12-21",
   "exemple": "openrouter : openrouter 404 : {\"error\":{\"message\":\"Provider returned error\",\"code\":404,\"metadata\":{\"raw\":\"{\\\"status\\\":404,\\\"title\\\":\\\"Not Found\\\",\\\"detail\\\":\\\"Function id '9",
   "etape": "",
   "jours": {
-   "2026-12-21": 5
+   "2026-12-21": 6
+  }
+ },
+ "erreur avalée dans voix_banque._distant : UnboundLocalError «…»": {
+  "n": 1,
+  "premiere": "2026-12-21",
+  "derniere": "2026-12-21",
+  "exemple": "erreur avalée dans voix_banque._distant : UnboundLocalError « cannot access local variable 'f' where it is not associated with a value »",
+  "etape": "casting voix",
+  "jours": {
+   "2026-12-21": 1
+  }
+ },
+ "Whisper indisponible (Whisper : AuthError Token missing. Could not authenticate client. If you have token credentials, see modal.com<chemin>": {
+  "n": 1,
+  "premiere": "2026-12-21",
+  "derniere": "2026-12-21",
+  "exemple": "Whisper indisponible (Whisper : AuthError Token missing. Could not authenticate client. If you have token credentials, see modal.com/docs/sdk/) : contrôle simplifié",
+  "etape": "casting voix",
+  "jours": {
+   "2026-12-21": 1
   }
  }
 }

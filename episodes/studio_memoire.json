@@ -1,5 +1,41 @@
 [
  {
+  "moment": "jour",
+  "lieux": [
+   "salon"
+  ],
+  "source": "auteur+image",
+  "duree": 83.7,
+  "plans": {
+   "large": 36
+  },
+  "mouvements": {
+   "fixe": 36
+  },
+  "costumes": {
+   "presentateur": "chemise",
+   "invite": "pull"
+  },
+  "figurants": 0,
+  "ambiances": [
+   "pluie",
+   "poussiere"
+  ],
+  "controle": "Humoriste 8.6/10 : 79.4 s la chute finale mérite un zoom choc sur celui qui la dit | Réalisateur 6.6/10 : montage trop lent : 0.1 plans toutes les 10 s (il en faudrait ~3.3); 25.3 s pas assez de plans",
+  "fichier": "2026-10-25_13h14_emission.mp4",
+  "cine": {
+   "focus": false,
+   "vertige": true,
+   "tiers": true,
+   "etalonnage": true,
+   "profondeur": false,
+   "grain": true,
+   "reflets": true,
+   "son": true
+  },
+  "cadence": "rapide"
+ },
+ {
   "moment": "soir",
   "lieux": [
    "salon"
@@ -7093,76 +7129,38 @@
   "cadence": null
  },
  {
-  "moment": "jour",
+  "moment": "nuit",
   "lieux": [
-   "classe"
+   "jardin"
   ],
   "source": "auteur+image",
-  "duree": 68.9,
+  "duree": 118.8,
   "plans": {
-   "large": 38
+   "large": 50
   },
   "mouvements": {
-   "fixe": 38
+   "fixe": 50
   },
   "costumes": {
-   "presentateur": "tshirt",
-   "invite": "tshirt",
-   "envoyee": "chemise"
+   "presentateur": "costume",
+   "invite": "capuche"
   },
   "figurants": 0,
   "ambiances": [
-   "vapeur"
+   "pluie"
   ],
-  "controle": "Humoriste 5.8/10 : 25 s Il y a trois personnages au lieu de deux dans l'original, ce qui dilue l'échange comique père/fils. | Réalisateur 6.0/10 : 0 s La tête du présentateur est coupée par le bord su",
-  "fichier": "2026-12-21_20h15_emission.mp4",
+  "controle": "Humoriste 6.0/10 : 65 s Manque d'un temps de pause ou d'un effet comique sur la prise de conscience de la mort. | Réalisateur 6.0/10 :  | Directeur artistique 3.0/10 : 1 s Dans l'original, le personna",
+  "fichier": "2026-12-21_21h43_emission.mp4",
   "cine": {
    "focus": false,
    "vertige": true,
-   "tiers": true,
+   "tiers": false,
    "etalonnage": true,
    "profondeur": false,
    "grain": true,
    "reflets": false,
    "son": true
   },
-  "cadence": "normal"
- },
- {
-  "moment": "nuit",
-  "lieux": [
-   "cuisine"
-  ],
-  "source": "auteur+image",
-  "duree": 62.5,
-  "plans": {
-   "large": 36
-  },
-  "mouvements": {
-   "fixe": 36
-  },
-  "costumes": {
-   "presentateur": "tshirt",
-   "invite": "tablier"
-  },
-  "figurants": 0,
-  "ambiances": [
-   "neon",
-   "pluie",
-   "vapeur"
-  ],
-  "controle": "Humoriste 8.6/10 :  | Réalisateur 8.8/10 : 0.4 s Intensifier l'expression du personnage à l'écoute. | Directeur artistique 8.0/10 : 0.4 s Le design général des deux frères dans la cuisine fonctionne b",
-  "fichier": "2026-12-21_21h24_emission.mp4",
-  "cine": {
-   "focus": false,
-   "vertige": false,
-   "tiers": true,
-   "etalonnage": true,
-   "profondeur": false,
-   "grain": true,
-   "reflets": false,
-   "son": true
-  },
-  "cadence": "rapide"
+  "cadence": null
  }
 ]
