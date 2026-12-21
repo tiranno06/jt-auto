@@ -2,37 +2,78 @@ Modal : 26.67 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
 Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
-  openrouter : openrouter 400 : {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id 
-Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
+Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@charly.bse/video/7638967808029674785) : on passe directement à la suite
-  images : Gemini surchargé, nouvel essai dans 20 s (tour 2/2)
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@beberengalere/video/7705733090588527905) : on passe directement à la suite
+Chaîne : vidéo 5/10 lancée
   jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)
-Accroche (ia) : « POV: ta meuf te raconte sa vie »
-Sketch : « VISIO DE COUPLE NOCTURNE », 34 répliques
-Lieux séparés : chaque personnage a son propre décor (appel, visio, l'un ailleurs)
-  décor semi-réaliste 0 (lieu ressemblant de la banque) : [semi] cozy living room, sofa, posters on the wall, coffee t
-  décor semi-réaliste 1 (lieu ressemblant de la banque) : [semi] quiet city street at dusk, parked car at the curb, si
+Accroche (ia) : « POV : Soirée sans fin »
+Sketch : « GALÈRE DE LOGEMENT APRÈS », 13 répliques
+Son TikTok : une seule scène, un seul décor (pas de changement inutile)
+  décor semi-réaliste 0 : budget Modal du mois atteint, décor dessiné
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797858181.909311    3763 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797857658.309297    3908 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1797858190.403306    3763 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797857664.394574    3908 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m1015808/3244808[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 16 plans (0.3:large>env/coupe 22.3:large>inv/coupe 24.6:large>env/coupe 38.6:large>inv/coupe 41.6:large>env/coupe 47.4:large>inv/coupe 48.7:large>env/coupe 61.8:large>inv/coupe 62.3:large>env/coupe 63.9:large>inv/coupe 65.3:large>env/coupe 66.3:large>inv/coupe 68.4:large>env/coupe 72.6:large>inv/coupe 73.4:large>env/coupe 74.2:large>inv/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m 589824/6040200[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+montage : 1 plans (0.0:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon', 'rue'], tenues envoyee=pull, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
-cartoon : durée 82.9 s, 34 répliques, 2 scène(s), personnages ['envoyee', 'invite']
-  objets : 22 objet(s) retiré(s) (ni dits ni du gag), 2 gardé(s)
-montage : 16 plans (0.3:large>env/coupe 22.3:large>inv/coupe 24.6:large>env/coupe 38.6:large>inv/coupe 41.6:large>env/coupe 47.4:large>inv/coupe 48.7:large>env/coupe 61.8:large>inv/coupe 62.3:large>env/coupe 63.9:large>inv/coupe 65.3:large>env/coupe 66.3:large>inv/coupe 68.4:large>env/coupe 72.6:large>inv/coupe 73.4:large>env/coupe 74.2:large>inv/coupe)
+studio : matin, lieux ['rue'], tenues presentateur=tshirt, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 68.1 s, 13 répliques, 1 scène(s), personnages ['presentateur']
+  objets : 2 objet(s) retiré(s) (ni dits ni du gag), 3 gardé(s)
+montage : 1 plans (0.0:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon', 'rue'], tenues envoyee=pull, invite=tshirt, 0 figurant(s), ambiances ['poussiere'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
-cartoon : durée 82.9 s, 34 répliques, 2 scène(s), personnages ['envoyee', 'invite']
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1243 images)
-  morceau 3731–4975 reçu d'une machine d'aide
+studio : matin, lieux ['rue'], tenues presentateur=tshirt, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 68.1 s, 13 répliques, 1 scène(s), personnages ['presentateur']
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1022 images)
+  morceau 3066–4088 reçu d'une machine d'aide
+  morceau 1022–2044 reçu d'une machine d'aide
+  morceau 2044–3066 reçu d'une machine d'aide
+  dessin partagé terminé en 4.3 min
+Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
+  IA gemini indisponible (gemini 429 : [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan an) : on passe à la suivante
+Jury : 2 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 9 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.3/10 — Humoriste 9.4/10 :  | Réalisateur 6.8/10 : 28.6 s Le passage sur le sommeil dans l'escalier manque d'un détail visuel pour renforcer l'idée de précarité (ex. : un sac de couchage ou une couverture).; 54.2 s Le sandwich dans les mains du personnage n'est pas assez visible pour ancrer le gag dans la réalité. | Directeur artistique 9.6/10 : 13 s Les décors urbains sont trop génériques et ne reflètent pas l'ambiance nocturne ou les détails de la rue (ex. : enseignes de bars, affiches). | Ingénieur du son 7.4/10 :  | Spectateur TikTok 8.6/10 : 68 s La fin invite à s'abonner, mais manque d'un clin d'œil ou d'un gag visuel pour marquer les esprits.
+Manque par rapport à la vidéo d'origine : Les réactions naturelles des passants dans la rue (visages, gestes) sont absentes. ; Les détails des objets comme le sandwich ou le téléphone ne sont pas assez stylisés pour coller à l'ambiance. ; L'absence de bruitages urbains (voitures, rires lointains) réduit l'immersion dans l'environnement réel.
+fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
+  [vidéo finie · synchro] ✔ bouches du bon personnage
+  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
+  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
+  transcription Groq (Whisper, gratuit) : 201 mots
+  karaoké contrôlé à l'oreille : 151 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 79 %)
+  [vidéo finie · contrôle IA] 0 remarque(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
+  [vidéo finie · cohérence des personnages] ✔ homme / femme et âge d'après le dialogue
+  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
+  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu) (note de confiance plafonnée)
+  1 remarque(s) légère(s) gardée(s) au journal seulement : 13.9 s on entend « C'est la vache, » sans sous-titre
+Contrôle de la vidéo finie : 0 point(s) à vérifier
+Compte rendu (tour 1, confiance 90/100) : corrections demandées au robot :
+- à 28.6 s : Le passage sur le sommeil dans l'escalier manque d'un détail visuel pour renforcer l'idée de précarité (ex. : un sac de couchage ou une couverture).
+- à 54.2 s : Le sandwich dans les mains du personnage n'est pas assez visible pour ancrer le gag dans la réalité.
+- à 13.0 s : Les décors urbains sont trop génériques et ne reflètent pas l'ambiance nocturne ou les détails de la rue (ex. : enseignes de bars, affiches).
+- à 68.0 s : La fin invite à s'abonner, mais manque d'un clin d'œil ou d'un gag visuel pour marquer les esprits.
+Remarque comprise : L'auteur demande d'ajouter un sac de couchage ou une couverture dans l'escalier à 28.6 s, de rendre le sandwich plus visible à 54.2 s, d'enrichir le décor urbain à 13.0 s avec des enseignes de bars et
+Remarque de l'auteur : 0 réplique(s) à rendre à un autre personnage, 4 correction(s) : lieu, jeu, lieu, reaction
+Compte rendu : jeu plus marqué à la réplique 11
+  décor semi-réaliste 0 : budget Modal du mois atteint, décor dessiné
+montage : 1 plans (0.0:large>pre/coupe)
+style croquis : décors passés à l'encre et à l'aquarelle
+studio : matin, lieux ['rue'], tenues presentateur=tshirt, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 68.1 s, 13 répliques, 1 scène(s), personnages ['presentateur']
+  image 300/4088 (4 processeurs)
+  image 600/4088
+  image 900/4088
+  image 1200/4088
+  image 1500/4088
+  image 1800/4088
