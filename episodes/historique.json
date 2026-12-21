@@ -33591,10 +33591,8 @@
    "manques": []
   },
   "web": true,
-  "confiance": 90,
-  "controles_sautes": [
-   "fidélité à l'audio (Gemini n'a pas répondu)"
-  ],
+  "confiance": 88,
+  "controles_sautes": null,
   "equipe": "21/21 contrôles bons",
   "filiere": "tiktok",
   "source_audio": "https://www.tiktok.com/@yan_animation0/video/7685664768270650656",
@@ -33649,7 +33647,29 @@
   "incertaines": [
    34
   ],
-  "fin_carte": true
+  "fin_carte": true,
+  "sautes_refaits": "2026-12-21",
+  "a_verifier": [
+   {
+    "t": null,
+    "poste": "contrôleur du soir · fidélité à l'audio",
+    "quoi": "Il y a une table en bois entre les personnages alors que la fiche ne mentionne aucun objet",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "repliques.0.objet",
+      "valeur": "table",
+      "raison": "Il y a une table en bois entre les personnages alors que la fiche ne mentionne aucun objet"
+     }
+    ]
+   }
+  ],
+  "controle_soir": {
+   "date": "2026-12-21",
+   "problemes": 1,
+   "version": 6,
+   "refaite": true
+  }
  },
  {
   "date": "2026-12-21",
@@ -34068,11 +34088,23 @@
     "poste": "sous-titres",
     "quoi": "sous-titre « C'est la pointe dure. » mais on entend « moi la procédure bon faites le »",
     "grave": true
+   },
+   {
+    "t": null,
+    "poste": "contrôleur du soir · fidélité à l'audio",
+    "quoi": "Le présentateur et l'employé sont torse nu avec un short, ce qui ne correspond pas à la tenue normale de la fiche",
+    "grave": true,
+    "correction": [
+     {
+      "champ": "personnages.presentateur.tenue",
+      "valeur": "torse nu et short",
+      "raison": "Le présentateur et l'employé sont torse nu avec un short, ce qui ne correspond pas à la tenue normal"
+     }
+    ]
    }
   ],
-  "confiance": 76,
+  "confiance": 70,
   "controles_sautes": [
-   "fidélité à l'audio (Gemini n'a pas répondu)",
    "qui parle d'après l'image de l'original (image illisible)"
   ],
   "equipe": "21/21 contrôles bons",
@@ -34139,7 +34171,14 @@
    30,
    32
   ],
-  "fin_carte": true
+  "fin_carte": true,
+  "sautes_refaits": "2026-12-21",
+  "controle_soir": {
+   "date": "2026-12-21",
+   "problemes": 1,
+   "version": 6,
+   "refaite": true
+  }
  },
  {
   "date": "2026-12-21",
@@ -34289,7 +34328,12 @@
    "retention": 7.0
   },
   "incertaines": [],
-  "fin_carte": true
+  "fin_carte": true,
+  "controle_soir": {
+   "date": "2026-12-21",
+   "problemes": 0,
+   "version": 6
+  }
  },
  {
   "date": "2026-12-21",
@@ -34497,7 +34541,12 @@
    21,
    24
   ],
-  "fin_carte": true
+  "fin_carte": true,
+  "controle_soir": {
+   "date": "2026-12-21",
+   "problemes": 0,
+   "version": 6
+  }
  },
  {
   "date": "2026-12-21",
