@@ -155,6 +155,9 @@ def appliquer(sk, texte, memoriser=True):
     import qualite
     qui, corr = interpreter(sk, texte)
     faits = []
+    roles_ = {r.get("p") for r in sk.get("repliques") or []} | set(((sk.get("studio") or {}).get("personnages") or {}).keys())
+    corr = [c for c in corr if not (c.get("type") in ("casting", "costume") and c.get("role") and c["role"] not in roles_)]   # (21 déc. :
+    # le compte rendu avait créé des « personnages » ordinateur, télévision, gâteau… à partir d'objets cités dans un rapport)
     if not memoriser:                                                      # compte rendu automatique (pas l'auteur) : l'IA qui lit
         for c in corr:                                                     # le rapport ne change jamais homme / femme (audit du 23 nov. :
             if c.get("type") == "casting": c.pop("genre", None)            # elle faisait basculer le genre d'un tour à l'autre)

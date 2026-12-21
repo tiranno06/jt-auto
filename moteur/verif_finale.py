@@ -432,7 +432,7 @@ def voix_dessin(video, sk):
     t_, f_ = _LO.f0_trames(son, sr) if len(H0) == 2 else (None, None)
     for i, (a, b) in enumerate(zip(reps0, sk2["repliques"])):
         if a.get("p") != b.get("p"):
-            if a.get("_plan_ok") or a.get("_recousue") or a.get("_auteur"): continue   # 19 déc. : l'image du plan / la phrase recousue décident
+            if a.get("_plan_ok") or a.get("_recousue") or a.get("_auteur") or a.get("_image_ok"): continue   # 19 déc. : l'image du plan / la phrase recousue décident
             if t_ is not None and len(t_) and a.get("_deb") is not None:  # 2e mesure (choix de l'auteur du 5 décembre, idée 10 : « Contrôle de
                 k_ = (t_ >= float(a["_deb"])) & (t_ <= float(a["_fin"])) & _LO.parle(f_)   # police » recalé à tort) : la MAJORITÉ des trames
                 if k_.sum() >= 10 and b["p"] in H0 and a["p"] in H0:      # de voix doit être plus près de la voix entendue que de l'autre
@@ -487,6 +487,16 @@ def vue_fiable(sk):
     return sw_v >= 2 and sw_v >= 0.33 * max(1, sw_r) and mini >= (0.15 if n_ == 2 else 0.05)
 
 
+def image_forte(sk):
+    """Le témoin image lit-il de VRAIS visages (MediaPipe ou Light-ASD : lèvres et son) et alterne-t-il vraiment ? (Audit du 21 décembre
+    2026, « Oubli d'anniversaire » de @jawedyoussef : la femme parle entre 172 et 345 Hz, l'homme entre 139 et 196 Hz ; les contrôles par
+    la hauteur de la voix avaient pris « ton calme / ton énervé » pour « l'homme / la femme » et déplacé de bonnes répliques, alors que
+    l'image des visages disait juste.) Alors l'image passe avant la hauteur de la voix. IMAGE_FORTE=0 pour couper."""
+    if os.environ.get("IMAGE_FORTE", "1") == "0": return False
+    src = " ".join(((sk or {}).get("doublage") or {}).get("vue_sources") or [])
+    return ("visages" in src or "Light-ASD" in src) and vue_fiable(sk)
+
+
 def attribuer_par_image(sk, appliquer=True, journal=print):
     """Quand UN acteur joue tous les rôles (voix trop proches : la hauteur et l'empreinte vocale ne tranchent plus) et que l'image de
     l'original alterne vraiment (vue_fiable), c'est l'image qui dit qui parle : chaque réplique va au personnage que l'image montre
@@ -495,7 +505,8 @@ def attribuer_par_image(sk, appliquer=True, journal=print):
     l'image avait raison sur 44 % des phrases et personne ne s'en servait). Renvoie {n° de réplique: rôle}. IMAGE_DECIDE=0 pour couper."""
     if os.environ.get("IMAGE_DECIDE", "1") == "0" or not vue_fiable(sk): return {}
     import studio as _ST
-    if not _ST.un_acteur(sk): return {}
+    forte = image_forte(sk)
+    if not (_ST.un_acteur(sk) or forte): return {}
     from collections import Counter
     reps = sk.get("repliques") or []; vue = sk["doublage"]["vue"]
     roles = [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common(2)]
@@ -511,19 +522,22 @@ def attribuer_par_image(sk, appliquer=True, journal=print):
     if len(votes) < 4: return {}
     direct = sum(1 for i, (v0, v1) in votes.items() if (v0 > v1) == (reps[i]["p"] == roles[0]))
     sens = roles if direct >= len(votes) - direct else roles[::-1]       # personne 0 de l'image = quel rôle
-    out = {}
+    out, confirme = {}, []
     for i, (v0, v1) in votes.items():
         r = reps[i]
-        if r.get("_auteur") or r.get("_hauteur_ok") or r.get("_plan_ok"): continue
+        if r.get("_auteur") or r.get("_plan_ok") or r.get("_recousue") or (r.get("_hauteur_ok") and not forte): continue   # (visages : avant la hauteur)
         haut, bas = (0, 1) if v0 >= v1 else (1, 0)
         fort, faible = max(v0, v1), min(v0, v1)
         dur = max(0.2, float(r["_fin"]) - float(r["_deb"]))
         if fort < 0.5 * min(dur, 1.0) or fort < 2 * faible: continue
         if sens[haut] != r["p"]: out[i] = sens[haut]
+        elif forte: confirme.append(i)                                     # l'image des visages confirme : plus personne n'y touche
     if len(out) > len(reps) / 2: return {}
+    if appliquer and forte:
+        for i in confirme: reps[i]["_image_ok"] = True
     if appliquer and out:
         for i, role in out.items(): reps[i]["p"] = role; reps[i]["_image_ok"] = True
-        journal(f"  [équipe · casting voix] ✔ un acteur joue tous les rôles : {len(out)} réplique(s) rendue(s) au personnage que l'image "
+        journal(f"  [équipe · casting voix] ✔ {'les visages de l’original' if forte else 'un acteur joue tous les rôles'} : {len(out)} réplique(s) rendue(s) au personnage que l'image "
                 f"montre parler (corrigé) : " + ", ".join(str(i + 1) for i in sorted(out)[:10]))
     return out
 
@@ -766,7 +780,7 @@ def appliquer_voix(sk, points):
             if 0 <= k_ < len(reps) and not reps[k_].get("_auteur") and reps[k_].get("p") != r_:
                 reps[k_]["p"] = r_; reps[k_]["_image_ok"] = True; faits.append(f"réplique {k_ + 1} -> {r_} (image de l'original)")
         q = d.get("qui")
-        if isinstance(q, dict) and 0 <= int(q.get("replique", -1)) < len(reps) and not reps[int(q["replique"])].get("_auteur"):
+        if isinstance(q, dict) and 0 <= int(q.get("replique", -1)) < len(reps) and not any(reps[int(q["replique"])].get(k_) for k_ in ("_auteur", "_image_ok", "_plan_ok", "_recousue")):
             reps[int(q["replique"])]["p"] = q["role"]; reps[int(q["replique"])]["_voix_corrigee"] = True
             faits.append(f"réplique {int(q['replique']) + 1} -> {q['role']} (voix)")
         a_ = d.get("age_role")                                             # cohérence des personnages : âge d'après le dialogue

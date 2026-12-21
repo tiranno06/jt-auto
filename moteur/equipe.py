@@ -64,7 +64,7 @@ def casting_voix(mots, video, B, relire, scinder, nb_ecran=None):
     import locuteurs, regard
     ph = locuteurs.phrases(mots)
     voix = Counter(m["voix"] for m in mots); r_ = locuteurs.ETAT.get("ressemblance")
-    vue = None; sources = []; n_vus = 0; locuteurs.ETAT["vue_phrases"] = None
+    vue = None; sources = []; n_vus = 0; locuteurs.ETAT["vue_phrases"] = None; locuteurs.ETAT["vue_sources"] = None
     if len(ph) >= 3:
         try:                                                               # 1) Gemini regarde la vidéo entière (image + son)
             import video_ia
@@ -97,6 +97,7 @@ def casting_voix(mots, video, B, relire, scinder, nb_ecran=None):
         except StopIteration: pass
         except Exception as e: journal(f"  témoin image impossible ({str(e)[:100]})")
     if sources:
+        locuteurs.ETAT["vue_sources"] = [n for n, _, _ in sources]          # (21 décembre : l'image lit-elle de VRAIS visages ?)
         vue = combiner(sources, len(ph))
         B.note("casting voix", "témoin image (qui parle dans l'original)", True,
                f"{sum(1 for c, _ in vue if c is not None)}/{len(ph)} phrases lisibles ({', '.join(n for n, _, _ in sources)})")
@@ -520,7 +521,7 @@ def _voix_finales_base(sk, sig, sr, B=None, embed=None):
             cm, ca = centre(moi, i), centre(autre, i)
             if cm is None or ca is None: continue
             d = float(np.dot(E[i], ca) - np.dot(E[i], cm))
-            if d >= marge and i not in confirmees and not reps[i].get("_auteur"): cand.append((d, i, autre))   # (jamais contre la hauteur ni l'auteur)
+            if d >= marge and i not in confirmees and not (reps[i].get("_auteur") or reps[i].get("_image_ok") or reps[i].get("_plan_ok")): cand.append((d, i, autre))   # (jamais contre la hauteur ni l'auteur)
         if not cand: break
         for d, i, autre in sorted(cand, reverse=True)[:max(0, limite - len(faits))]:
             faits.append(f"réplique {i} ({str(reps[i].get('t') or '')[:40]}) -> {autre} (écart {d:.2f})")
@@ -559,7 +560,7 @@ def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True, empreintes=Non
     if not len(t): return set(), 0
     Z = {}
     for i, r in enumerate(reps):
-        if r.get("p") not in roles or r.get("_hors_champ") or r.get("_auteur"): continue   # (jamais contre l'auteur)
+        if r.get("p") not in roles or r.get("_hors_champ") or r.get("_auteur") or r.get("_image_ok") or r.get("_plan_ok"): continue   # (jamais contre l'auteur ni l'image)
         a, b = float(r.get("_deb") or 0), float(r.get("_fin") or 0)
         k = (t >= a) & (t <= b) & locuteurs.parle(f0)
         if k.sum() >= max(15, 0.3 * (b - a) / 0.01): Z[i] = (float(np.median(np.log(f0[k]))), int(k.sum()))

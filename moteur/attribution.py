@@ -33,7 +33,7 @@ def _dessines(reps):
     return [r for r, _ in Counter(r.get("p") for r in reps if r.get("p") not in (None, "narrateur") and not r.get("_hors_champ")).most_common()]
 
 
-def _intouchable(r): return bool(r.get("_auteur") or r.get("_plan_ok"))   # (19 décembre : l'image du plan a décidé)
+def _intouchable(r): return bool(r.get("_auteur") or r.get("_plan_ok") or r.get("_image_ok"))   # (21 déc. : l'image des visages a décidé)   # (19 décembre : l'image du plan a décidé)
 
 
 def _hauteurs(reps, sig, sr):

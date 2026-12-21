@@ -1160,6 +1160,26 @@
   corrigé sans IA ni décor neuf par le compte rendu via `appliquer_voix` -> `_casting_auteur` genre / âge (nouvel âge = nouvelle taille),
   et défaut BLOQUANT de la barrière de qualité s'il reste). Essai sur les 412 vidéos gardées : seule « Généalogie » est signalée (aucune
   fausse alerte) ; 14 vidéos ont des liens de famille lus dans le dialogue, toutes cohérentes avec leur dessin.
+- **Audit du 21 décembre 2026 (remarque de l'auteur : « depuis le prompt de ChatGPT, l'attribution des voix n'est quasiment jamais sur
+  le bon personnage ; ça démarre bien puis les voix sont au hasard »)** : salve du jour relue (journaux de la fabrication ET de la réserve
+  de sons, où l'écoute est faite) ; « Oubli d'anniversaire » (@jawedyoussef, vraies personnes) vérifié image par image. Mesure sur les
+  412 vidéos gardées (accord image de l'original / répliques finales) : pas de chute nette depuis le 18 décembre ; le problème est
+  plus ancien (déjà signalé le 5 décembre) mais touche plus de vidéos depuis que les créateurs d'origine (vraies personnes) sont suivis.
+  **Cause** : la femme parle entre 172 et 345 Hz, l'homme entre 139 et 196 Hz ; le témoin « hauteur » a pris le ton calme / le ton
+  énervé pour deux personnes (« 166 et 260 Hz bien séparées » : 10 phrases déplacées, 7 bulles coupées), puis le compte rendu
+  (`voix_dessin` + `appliquer_voix`, hauteur seule) a encore déplacé 3 bonnes répliques, alors que le témoin IMAGE (visages, Light-ASD)
+  disait juste ; la vidéo a fini recalée. Le banc d'essai des voix ne pouvait pas le voir : ses 3 cas sont des voix homme / femme bien
+  séparées. **Règle** : quand l'image lit de VRAIS visages (`verif_finale.image_forte` : sources « visages » ou « Light-ASD » gardées
+  dans sk["doublage"]["vue_sources"], et `vue_fiable`), l'image passe AVANT la hauteur de la voix : `attribuer_par_image` décide aussi
+  sans « un seul acteur », même contre une réplique confirmée par la hauteur, et marque `_image_ok` toutes les répliques qu'elle confirme
+  ou corrige ; plus aucune étape « hauteur » n'y touche ensuite (`attribution._intouchable`, `equipe.voix_finales` / `hauteur_finale`,
+  `doublage.scinder_melangees`, `verif_finale.voix_dessin`, `appliquer_voix`) ; IMAGE_FORTE=0 pour couper. Essai sur la vidéo : 9 répliques
+  rendues (7 vérifiées justes à l'image, 2 en limite de plan), 31 sur 42 protégées. Dessins animés (pas de visages lus) : inchangé (le
+  témoin « plans » du 19 décembre s'en charge). Aussi : **barrière de qualité** : il faut 3 répliques « synchro » pour recaler (une vidéo
+  juste avait été recalée pour UNE fausse alerte ; `deuxieme_chance.SYNCHRO_MIN`) ; **compte rendu** : plus de « personnages » créés à
+  partir d'objets (« casting de ordinateur / télévision / gâteau » : `remarque.appliquer` ignore un rôle inconnu) ; `locuteurs.ETAT
+  ["hauteurs"]` remis à zéro à chaque son (le journal de la réserve affichait les hauteurs du son précédent). Écoute de la réserve
+  refaite toute seule (fichiers changés). Tests : tests/test_decembre21.py.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.
