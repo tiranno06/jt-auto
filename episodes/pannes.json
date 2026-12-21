@@ -10,20 +10,6 @@
    "2026-11-28": 1
   }
  },
- "openrouter : openrouter N : {«…»:{«…»:\"Rate limit exceeded: free-models-per-day. Add N credits to unlock N free model requests per day: <lie": {
-  "n": 28,
-  "premiere": "2026-11-26",
-  "derniere": "2026-12-19",
-  "exemple": "openrouter : openrouter 429 : {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai",
-  "etape": "",
-  "jours": {
-   "2026-11-26": 3,
-   "2026-12-07": 1,
-   "2026-12-08": 2,
-   "2026-12-14": 6,
-   "2026-12-19": 16
-  }
- },
  "contrôles qui n«…»audio (Gemini n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
   "n": 8,
   "premiere": "2026-11-26",
@@ -82,9 +68,9 @@
   }
  },
  "contrôles qui n«…»après l«…»original (image illisible) (note de confiance plafonnée)": {
-  "n": 24,
+  "n": 25,
   "premiere": "2026-12-01",
-  "derniere": "2026-12-19",
+  "derniere": "2026-12-21",
   "exemple": "contrôles qui n'ont pas pu se faire : qui parle d'après l'image de l'original (image illisible) (note de confiance plafonnée)",
   "etape": "fiche de tournage",
   "jours": {
@@ -94,7 +80,8 @@
    "2026-12-08": 1,
    "2026-12-14": 5,
    "2026-12-18": 2,
-   "2026-12-19": 1
+   "2026-12-19": 1,
+   "2026-12-21": 1
   }
  },
  "jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)": {
@@ -124,39 +111,6 @@
    "2026-12-02": 1,
    "2026-12-08": 1,
    "2026-12-14": 1
-  }
- },
- "IA groq indisponible (groq N : {«…»:{«…»:\"Rate limit reached for model `openai/gpt-oss-Nb` in organization `org_NmNdngNejgrqN) : on passe à ": {
-  "n": 5,
-  "premiere": "2026-12-02",
-  "derniere": "2026-12-14",
-  "exemple": "IA groq indisponible (groq 429 : {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m674dng2ejgrq8) : on passe à la suivante",
-  "etape": "fiche de tournage",
-  "jours": {
-   "2026-12-02": 1,
-   "2026-12-05": 1,
-   "2026-12-14": 3
-  }
- },
- "IA groq indisponible (groq N : {«…»:{«…»:\"Request too large for model `qwen/qwenN-Nb` in organization `org_NmNdngNejgrqNtNdr) : on passe à l": {
-  "n": 11,
-  "premiere": "2026-12-08",
-  "derniere": "2026-12-19",
-  "exemple": "IA groq indisponible (groq 429 : {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m674dng2ejgrq8t5dr) : on passe à la suivante",
-  "etape": "fiche de tournage",
-  "jours": {
-   "2026-12-08": 3,
-   "2026-12-19": 8
-  }
- },
- "IA groq indisponible (groq N : {«…»:{«…»:\"Rate limit reached for model `qwen/qwenN-Nb` in organization `org_NmNdngNejgrqNtNd) : on passe à l": {
-  "n": 1,
-  "premiere": "2026-12-08",
-  "derniere": "2026-12-08",
-  "exemple": "IA groq indisponible (groq 429 : {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m674dng2ejgrq8t5d) : on passe à la suivante",
-  "etape": "fiche de tournage",
-  "jours": {
-   "2026-12-08": 1
   }
  },
  "fiche de tournage impossible («…») : mise en scène habituelle": {
@@ -240,6 +194,26 @@
   "etape": "",
   "jours": {
    "2026-12-19": 1
+  }
+ },
+ "openrouter : openrouter N : {«…»:{«…»:«…»,«…»:N,«…»:{«…»:«…»status\\«…»title\\«…»Bad Request\\«…»detail\\«…»Function id": {
+  "n": 1,
+  "premiere": "2026-12-21",
+  "derniere": "2026-12-21",
+  "exemple": "openrouter : openrouter 400 : {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"status\\\":400,\\\"title\\\":\\\"Bad Request\\\",\\\"detail\\\":\\\"Function id",
+  "etape": "",
+  "jours": {
+   "2026-12-21": 1
+  }
+ },
+ "Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal ok, ElevenLabs epuise —": {
+  "n": 1,
+  "premiere": "2026-12-21",
+  "derniere": "2026-12-21",
+  "exemple": "Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter erreur, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral",
+  "etape": "",
+  "jours": {
+   "2026-12-21": 1
   }
  }
 }
