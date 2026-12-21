@@ -881,7 +881,7 @@ def preparer(url):
         if n_v: sk["doublage"]["nb_vus"] = int(n_v)
     except Exception as _e: __import__("pannes").avale(_e)
     import locuteurs as _L
-    if _L.ETAT.get("vue_phrases"): sk["doublage"]["vue"] = _L.ETAT["vue_phrases"]   # qui parle d'après l'image (contrôle « attribution »)
+    if _L.ETAT.get("vue_phrases"): sk["doublage"]["vue"] = _L.ETAT["vue_phrases"]; sk["doublage"]["vue_sources"] = _L.ETAT.get("vue_sources")   # qui parle d'après l'image (contrôle « attribution »)
     if audio:                                                              # émotions de jeu données par Claude
         from collections import Counter
         audio["emotions"] = dict(Counter(m.lower() for x in d for m in re.findall(r"\[([^\]]{2,25})\]", x)).most_common(8))
@@ -985,7 +985,7 @@ def scinder_melangees(sk, sig, sr=SR, couper_seulement=False):
     if len(roles) != 2 or len(tous_) > 2: return 0                         # (3 personnages : deux groupes de hauteur ne suffisent pas, 5 déc.)
     mots = []
     for k, r in enumerate(reps):
-        if r.get("p") not in roles or r.get("_auteur") or not r.get("_mots"): continue
+        if r.get("p") not in roles or r.get("_auteur") or r.get("_image_ok") or r.get("_plan_ok") or not r.get("_mots"): continue
         for j, (w, a, b) in enumerate(r["_mots"]):
             mots.append({"w": str(w), "s": float(r["_deb"]) + float(a), "e": float(r["_deb"]) + float(b), "voix": r["p"], "_k": k, "_j": j})
     if len(mots) < 12: return 0

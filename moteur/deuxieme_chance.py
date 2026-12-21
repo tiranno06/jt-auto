@@ -91,11 +91,18 @@ def remplacantes_max():
     except ValueError: return 2
 
 
+SYNCHRO_MIN = int(os.environ.get("SYNCHRO_MIN", "3"))
+
+
 def barriere(entree):
     """Raisons de recaler la vidéo (liste de textes) ; [] = elle passe."""
     if os.environ.get("BARRIERE", "1") == "0" or not entree or entree.get("essai") or entree.get("manuel"): return []
-    return [str(p.get("quoi") or "")[:140] for p in entree.get("a_verifier") or []
-            if isinstance(p, dict) and p.get("grave", True) and str(p.get("poste") or "").split(" · ")[-1] in BLOQUANTS]
+    pts = [p for p in entree.get("a_verifier") or []
+           if isinstance(p, dict) and p.get("grave", True) and str(p.get("poste") or "").split(" · ")[-1] in BLOQUANTS]
+    poste = lambda p: str(p.get("poste") or "").split(" · ")[-1]
+    if sum(1 for p in pts if poste(p) == "synchro") < SYNCHRO_MIN:         # (21 décembre : une vidéo juste recalée pour UNE réplique
+        pts = [p for p in pts if poste(p) != "synchro"]                    # « synchro » ; le contrôle des bouches se trompe parfois sur une
+    return [str(p.get("quoi") or "")[:140] for p in pts]                   # réplique isolée : il faut 3 répliques pour recaler)
 
 
 def recaler(entree, source, profondeur):

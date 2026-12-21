@@ -658,6 +658,7 @@ def temoin_hauteur(mots, sig, sr=SR, journal=print, genres_vus=None, malgre_empr
     les deux voix principales ; si l'image a montré deux hommes (ou deux femmes), l'écart vient des cris : rien ; si elle a montré un
     homme ET une femme (genres_vus = ce que Gemini a vu), la hauteur fait foi même quand le robot s'était trompé sur beaucoup de
     phrases. HAUTEUR=0 pour couper. Renvoie le nombre de phrases changées ; ETAT["hauteurs"] = {voix: Hz}."""
+    ETAT.pop("hauteurs", None)                                              # (21 déc. : restait celle du son d'AVANT dans la réserve)
     import os
     from collections import Counter
     if os.environ.get("HAUTEUR", "1") == "0" or not mots or sig is None: return 0
