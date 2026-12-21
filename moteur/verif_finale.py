@@ -397,7 +397,12 @@ def verifier(video, sk, R):
         d11 = dialogue_logique(sk); points += d11
         if d11: journal(f"  [vidéo finie · dialogue] ✘ {d11[0]['quoi']}")
     except Exception as e: journal(f"  contrôle du dialogue impossible ({str(e)[:120]})")
-    if sk.get("doublage") and not (sk["doublage"] or {}).get("vue") and os.environ.get("ATTRIBUTION", "1") != "0":
+    fait_ = None
+    try:                                                                   # qui parle, tous les indices ensemble (22 décembre) : sa part de doute
+        pts_, fait_ = __import__("fil_unique").points(sk)
+        points += [_defaut(None, "qui parle", q_, grave=g_) for q_, g_ in pts_]
+    except Exception as e: journal(f"  contrôle « qui parle » impossible ({str(e)[:120]})")
+    if not fait_ and sk.get("doublage") and not (sk["doublage"] or {}).get("vue") and os.environ.get("ATTRIBUTION", "1") != "0":
         sautes.append("qui parle d'après l'image de l'original (image illisible)")
     if sautes: journal(f"  contrôles qui n'ont pas pu se faire : {', '.join(sautes)} (note de confiance plafonnée)")
     for l in sk.get("equipe") or []:                                       # défauts de l'équipe que personne n'a pu corriger
