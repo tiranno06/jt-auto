@@ -30,6 +30,46 @@ class TestGitHubModels(unittest.TestCase):
         self.assertIn("byday", reseau.EPUISE)
 
 
+class TestDeepSeekOVH(unittest.TestCase):
+    """DeepSeek chez OVH (22 décembre 2026) : secours gratuit, donc jamais de clé, après les autres IA gratuites et avant Modal."""
+    ENV = {"OVH_IA": "", "CLAUDE_INDISPONIBLE": "1", "MISTRAL_API_KEY": "x", "GROQ_API_KEY": "", "GEMINI_API_KEY": "", "GITHUB_MODELS_TOKEN": "",
+           "OPENROUTER_API_KEY": "x", "IA_MODAL_PRETE": "1", "IA_MODAL": "1", "OVH_API_KEY": "secret", "DEEPSEEK_API_KEY": "secret"}
+
+    def setUp(self):
+        for d in (reseau.HORS_SERVICE, reseau.EN_PAUSE, reseau._DERNIER): d.clear(); self.addCleanup(d.clear)
+        for p in (mock.patch.dict(os.environ, self.ENV), mock.patch.object(reseau, "_attendre", lambda f: None)): p.start(); self.addCleanup(p.stop)
+
+    def _rep(self, message):
+        class R:
+            status = 200; headers = {}
+            def read(self): return json.dumps({"choices": [{"message": message}]}).encode()
+        return R()
+
+    def _demander(self, exclure=("mistral", "openrouter")):
+        return reseau.claude(exclure=exclure).messages.create(max_tokens=50, messages=[{"role": "user", "content": "ok"}])
+
+    def test_ordre_et_interrupteur(self):
+        self.assertEqual(reseau.ordre_ia(), ["mistral", "openrouter", "ovh", "modal"])
+        self.assertNotIn("ovh", reseau.ordre_ia(images=True))
+        os.environ["OVH_IA"] = "0"; self.assertNotIn("ovh", reseau.ordre_ia())
+
+    def test_jamais_de_cle(self):
+        with mock.patch.object(reseau.urllib.request, "urlopen", return_value=self._rep({"content": "bonjour"})) as u: r = self._demander()
+        req = u.call_args[0][0]
+        self.assertNotIn("authorization", [k.lower() for k in req.headers]); self.assertNotIn("secret", str(req.headers) + req.data.decode())
+        self.assertEqual((r.content[0].text, r.model), ("bonjour", "ovh:DeepSeek-V4.1-Flash-1017"))
+        self.assertEqual(reseau._entetes("mistral")["Authorization"], "Bearer x")     # les autres gardent leur clé
+
+    def test_sature_ou_vide_passe_a_modal(self):
+        import io, urllib.error, ia_modal
+        plein = urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(b'{"message":"API rate limit exceeded"}'))
+        for rep in ({"side_effect": plein}, {"return_value": self._rep({"content": ""})}):
+            with mock.patch.object(reseau.urllib.request, "urlopen", **rep) as u, mock.patch.object(ia_modal, "appeler", return_value="modal"):
+                self.assertEqual(self._demander(), "modal")
+            self.assertEqual(u.call_count, 1); self.assertNotIn("ovh", reseau.HORS_SERVICE)
+            if "side_effect" in rep: self.assertNotIn("ovh", reseau.ordre_ia()); reseau.EN_PAUSE.clear()
+
+
 class TestVideosRetirees(unittest.TestCase):
     V = [{"id": str(i), "date": 1000 + i, "url": f"u{i}", "description": f"v{i}", "vues": i} for i in range(10)]
 

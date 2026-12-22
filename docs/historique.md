@@ -1226,6 +1226,12 @@ Copie intégrale de l'ancien CLAUDE.md (22 décembre 2026), rangée ici pour que
   (episodes/credits.json, bouton « Vérifier maintenant » = workflow credits.yml, et à chaque vidéo).
 - Branchés depuis : Groq, OpenRouter `:free`, IA de secours sur Modal, GitHub Models (sans clé, 4 décembre 2026). Pistes : Cerebras,
   Cloudflare Workers AI, Z AI (clés gratuites à créer) ; Cohere interdit l'usage commercial.
+- **DeepSeek chez OVHcloud** (22 décembre 2026, l'auteur : « ajoute-le comme secours gratuit », « je ne veux rien payer ») :
+  `reseau.FOURNISSEURS["ovh"]`, modèle DeepSeek-V4.1-Flash-1017, appelé SANS CLÉ = gratuit, 2 demandes par minute (31 s entre deux
+  appels). Avec une clé OVH chaque mot serait facturé, et l'API officielle de DeepSeek est payante : `reseau._entetes` n'envoie jamais de clé.
+  Texte seulement, passe après toutes les IA gratuites et avant Modal. Saturé (429) : 5 minutes sans lui, l'IA suivante prend le relais
+  tout de suite. Pas testé par « Vérifier maintenant » (garde ses 2 demandes) et ne compte pas comme une IA qui répond. Appels du jour :
+  « IA gratuites aujourd'hui » du site. Interrupteur `OVH_IA=0`. Tests : `test_outils_decembre.TestDeepSeekOVH`.
 
 ## Langue
 - L'auteur parle français : répondre et documenter en français simple.

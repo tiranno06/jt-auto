@@ -48,6 +48,11 @@ FOURNISSEURS["github"] = dict(
 FOURNISSEURS["openrouter"] = dict(                                         # 4e IA gratuite (clé gratuite OPENROUTER_API_KEY) : modèles « :free »
     cle="OPENROUTER_API_KEY", url="https://openrouter.ai/api/v1/chat/completions",
     texte=(), images=())                                                    # liste lue en direct (les modèles gratuits changent souvent)
+# DeepSeek hébergé par OVHcloud (demande de l'auteur du 22 décembre 2026 : « secours gratuit », ne rien payer) : appelé SANS CLÉ, c'est
+# gratuit (2 demandes par minute). AVEC une clé OVH, chaque mot est FACTURÉ : le robot n'en envoie donc JAMAIS. Texte seulement.
+FOURNISSEURS["ovh"] = dict(
+    cle=None, url="https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+    texte=("DeepSeek-V4.1-Flash-1017",), images=())
 PREF_OPENROUTER = ("gemma-4-31b", "nemotron-3-ultra", "nemotron-3.5-super", "inkling:free", "gemma-4-26b", "inkling-small",
                    "dots-3", "xing", "flint", "nemotron-3.5-lightning", "omni")
 _OR = {}
@@ -210,11 +215,25 @@ def _messages_openai(kw, fourn):
     return out, images
 
 
+def utilisable(fourn):
+    """Clé présente ; OVH (DeepSeek) n'en a pas besoin : toujours prêt, OVH_IA=0 le coupe."""
+    if fourn == "ovh": return os.environ.get("OVH_IA", "1") != "0"
+    return bool(os.environ.get(FOURNISSEURS[fourn]["cle"]))
+
+
+def _entetes(fourn):
+    """En-têtes d'un appel. JAMAIS de clé pour OVH (gratuit sans clé, facturé avec)."""
+    h = {"Content-Type": "application/json", "User-Agent": "petitsdramas-robot/1.0", "X-Title": "petitsdramas-robot"}   # Groq refuse les appels sans nom (403)
+    if FOURNISSEURS[fourn]["cle"]: h["Authorization"] = f"Bearer {os.environ.get(FOURNISSEURS[fourn]['cle'], '')}"
+    return h
+
+
 def _appel_openai(fourn, kw):
-    F = FOURNISSEURS[fourn]; cle = os.environ.get(F["cle"], "")
+    F = FOURNISSEURS[fourn]
     msgs, images = _messages_openai(kw, fourn)
     outils = [t for t in (kw.get("tools") or []) if isinstance(t, dict) and "input_schema" in t]   # la recherche web côté serveur est propre à Claude
     corps = {"messages": msgs, "max_tokens": min(int(kw.get("max_tokens") or 4000), 8000), "temperature": 0.8}
+    if fourn == "ovh": corps["max_tokens"] = 8000                          # DeepSeek réfléchit avant d'écrire : il lui faut de la place
     if outils:
         corps["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t.get("description", "")[:1000],
                                                            "parameters": _libre(t["input_schema"]) if fourn == "gemini" else t["input_schema"]}} for t in outils]
@@ -228,9 +247,7 @@ def _appel_openai(fourn, kw):
         corps["model"] = modele; d = None
         for essai in range(4):
             _attendre(fourn)
-            req = urllib.request.Request(F["url"], data=json.dumps(corps).encode(), method="POST",
-                                         headers={"Authorization": f"Bearer {cle}", "Content-Type": "application/json",
-                                                  "User-Agent": "petitsdramas-robot/1.0", "X-Title": "petitsdramas-robot"})   # Groq refuse les appels sans nom (403)
+            req = urllib.request.Request(F["url"], data=json.dumps(corps).encode(), method="POST", headers=_entetes(fourn))
             try:
                 rep_ = urllib.request.urlopen(req, timeout=240); brut_ = rep_.read()
                 try: d = json.loads(brut_)
@@ -255,6 +272,9 @@ def _appel_openai(fourn, kw):
                     if fourn == "gemini" and e.code == 404: gemini_mort(modele, "404")
                     d = "suivant"; break
                 if e.code == 400 and outils and "tool" in bas and "tool_choice" in corps: corps.pop("tool_choice", None); continue
+                if e.code == 429 and fourn == "ovh":                        # OVH gratuit saturé : on n'attend pas, l'IA suivante prend le relais
+                    EN_PAUSE[fourn] = time.time() + 300
+                    raise RuntimeError(f"{fourn} limite 429 : {corps_err}")
                 if e.code == 429 and str(getattr(e, "headers", None) and e.headers.get("x-ratelimit-limit-req-minute")) == "0":
                     d = "suivant"; break                                                # modèle fermé à l'offre gratuite (0 / minute) : le suivant
                 if e.code == 403 and "tier" in bas: d = "suivant"; break                  # modèle réservé aux offres payantes : le suivant
@@ -278,7 +298,7 @@ def _appel_openai(fourn, kw):
                 raise RuntimeError(f"{fourn} {e.code} : {corps_err}")
             except (TimeoutError, OSError) as e:                       # réponse trop lente (« The read operation timed out », gros envoi
                 derniere = e                                            # d'images) : un 2e essai, puis le modèle suivant (plus léger)
-                if essai < 1: continue
+                if essai < 1 and fourn != "ovh": continue
                 d = "suivant"; break
         if d == "suivant" or d is None: continue
         msg = (d.get("choices") or [{}])[0].get("message") or {}
@@ -292,6 +312,7 @@ def _appel_openai(fourn, kw):
             except ValueError: args = {}
             sch = next((t["input_schema"] for t in outils if t["name"] == nom), {})
             blocs.append(_NS(type="tool_use", name=nom, input=_relire(args, sch), id=tc_.get("id", "")))
+        if fourn == "ovh" and not blocs: derniere = "réponse vide"; continue   # tout le texte est parti dans la réflexion : IA suivante
         u = d.get("usage") or {}
         UTILISES[fourn] = UTILISES.get(fourn, 0) + 1
         return _NS(content=blocs, stop_reason="max_tokens" if (d.get("choices") or [{}])[0].get("finish_reason") == "length" else "end_turn",
@@ -302,7 +323,7 @@ def _appel_openai(fourn, kw):
 
 _DERNIER = {}
 EN_PAUSE = {}                                                               # fournisseur limité à la minute : sauté jusqu'à cette heure
-PAUSE_MIN = {"mistral": 2.1, "gemini": 0.5, "groq": 2.1, "openrouter": 3.1, "github": 4.1}   # GitHub Models gratuit : 10-15 / min   # OpenRouter gratuit : 20 / min                   # Mistral gratuit : ministral-14b = 30 demandes / minute ; Groq 30 / min
+PAUSE_MIN = {"mistral": 2.1, "gemini": 0.5, "groq": 2.1, "openrouter": 3.1, "github": 4.1, "ovh": 31.0}   # GitHub Models gratuit : 10-15 / min   # OpenRouter gratuit : 20 / min                   # Mistral gratuit : ministral-14b = 30 demandes / minute ; Groq 30 / min
 
 
 def _attendre(fourn):
@@ -318,7 +339,8 @@ def ordre_ia(images=False, raisonner=False):
     o = [] if os.environ.get("CLAUDE_INDISPONIBLE") == "1" else ["claude"]
     autres = ["gemini", "mistral", "groq"] if images else (["groq", "gemini", "mistral"] if raisonner else ["mistral", "groq", "gemini"])
     autres += ["github", "openrouter"]                                     # GitHub Models (sans clé) puis OpenRouter, quand les trois autres sont à court
-    o += [f for f in autres if os.environ.get(FOURNISSEURS[f]["cle"]) and f not in HORS_SERVICE]
+    if not images: autres.append("ovh")                                    # DeepSeek chez OVH (gratuit, sans clé) : dernier avant Modal (payant)
+    o += [f for f in autres if utilisable(f) and f not in HORS_SERVICE]
     if os.environ.get("IA_MODAL_PRETE") == "1" and os.environ.get("IA_MODAL", "1") != "0": o.append("modal")   # notre IA sur Modal : tout dernier recours
     return [f for f in o if f not in HORS_SERVICE and EN_PAUSE.get(f, 0) <= time.time()] or [f for f in o if f not in HORS_SERVICE]
 
@@ -398,7 +420,8 @@ def verifier_credits():
             etat["claude"] = "secours" if secours.claude_indisponible(e) else "ok"   # erreur passagère : on tentera quand même
     if etat["claude"] != "ok": os.environ["CLAUDE_INDISPONIBLE"] = "1"
     for f, F in FOURNISSEURS.items():                                      # remplaçants gratuits : un appel minuscule chacun
-        if not os.environ.get(F["cle"]): etat[f] = "absent"; continue
+        if f == "ovh": continue                                            # DeepSeek chez OVH : 2 demandes par minute, gardées pour la fabrication
+        if not utilisable(f): etat[f] = "absent"; continue
         try:
             _appel_openai(f, {"messages": [{"role": "user", "content": "Réponds juste : ok"}], "max_tokens": 5}); etat[f] = "ok"
         except Exception as e:
@@ -413,7 +436,7 @@ def verifier_credits():
             modal.Cls.from_name("jt-ia", "IA").hydrate(); os.environ["IA_MODAL_PRETE"] = "1"; etat["modal_ia"] = "ok"
         except Exception as e: etat["modal_ia"] = "absent"; print(f"  IA de secours sur Modal non déployée ({str(e)[:100]})", flush=True)
     UTILISES.clear()
-    etat["ia"] = "ok" if ia_disponible() else "aucune"
+    etat["ia"] = "ok" if [f for f in ordre_ia() if f != "ovh"] else "aucune"   # (petit secours : ne cache pas une panne de toutes les autres)
     if QUOTA: etat["quota"] = {k: dict(v) for k, v in QUOTA.items()}
     cle = os.environ.get("ELEVENLABS_API_KEY")
     if not cle: etat["elevenlabs"] = "absent"
