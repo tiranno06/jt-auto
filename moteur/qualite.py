@@ -302,7 +302,7 @@ def jury_claude(video, R, sk, gratuit):
         mesures = f"durée {total:.0f} s, {len(R.get('plans') or [])} plans, bruitages {[(n, round(t, 1)) for n, t, _ in (R.get('bruitages') or [])][:20]}, " \
                   f"personnages {{{persos_}}}, lieux {R.get('lieux')}"
         gr = "; ".join(f"{NOMS[c]} : {x['probleme']}" for c in CRITIQUES for x in gratuit[c]["remarques"])[:1500] or "aucune"
-        contenu.append({"type": "text", "text": PROMPT.format(origine=origine, texte=texte, mesures=mesures, gratuit=gr, consigne_origine=consigne_o, auteur="",
+        contenu.append({"type": "text", "text": __import__("spectacle").consigne() + PROMPT.format(origine=origine, texte=texte, mesures=mesures, gratuit=gr, consigne_origine=consigne_o, auteur="",
                                                               plans=", ".join(studio.PLANS), mouvements=", ".join(studio.MOUVEMENTS), reactions=", ".join(studio.REACTIONS),
                                                               sons=", ".join(bruitages.CATALOGUE), lieux=", ".join(DD.LIEUX)) + (CONSIGNE_LARGE if plan_large() else "") + (CONSIGNE_SON_IMPOSE if son_impose(R) else "") + regles_apprises()})
         import ecrire, reseau

@@ -537,6 +537,9 @@ def _voix_finales_base(sk, sig, sr, B=None, embed=None):
 VETO_EMPREINTE = 0.05   # écart d'empreinte (vers son personnage actuel) qui interdit à la hauteur de déplacer une réplique
 
 
+GRAVE_HZ, GRAVE_PART = 150.0, 0.65                                       # voix nettement grave : ≤ 150 Hz et ≤ 65 % de la voix aiguë
+
+
 def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True, empreintes=None):
     """Contrôle par la HAUTEUR, réplique par réplique (audit du 21 novembre 2026, « Pire date amoureux ») : quand les deux personnages
     ont des hauteurs de voix bien séparées (`locuteurs.hauteurs_nettes` : une voix ≤ 175 Hz, l'autre ≥ 200 Hz, rapport ≥ 1,4),
@@ -581,6 +584,10 @@ def hauteur_finale(sk, reps, roles, sig, sr, B=None, bavard=True, empreintes=Non
             or not (0.15 <= part <= 0.85 or (tres_nette and peu >= 2 and 0.04 <= part <= 0.96)): return set(), 0
     milieu, marge = (c[0] + c[1]) / 2, __import__("locuteurs").MARGE_HAUTEUR * ecart
     nets = {i: (zi > milieu) for i, (zi, _) in Z.items() if abs(zi - milieu) >= marge}   # True = côté aigu
+    for r in reps: r.pop("_grave", None)
+    if os.environ.get("VOIX_GRAVE", "1") != "0":                           # 22 décembre (« C'est du passé », 124 Hz, donné à la femme de
+        for i, aigu in nets.items():                                       # 230 Hz par le témoin image) : un homme peut crier dans les
+            if not aigu and Z[i][0] <= np.log(GRAVE_HZ) and Z[i][0] <= c[1] + np.log(GRAVE_PART): reps[i]["_grave"] = True   # aigus, l'inverse non
     def cout(bas_, haut_): return sum(1 for i, aigu in nets.items() if reps[i]["p"] != (haut_ if aigu else bas_))
     bas, haut = (roles[0], roles[1]) if cout(roles[0], roles[1]) <= cout(roles[1], roles[0]) else (roles[1], roles[0])
     sk["_hauteurs_roles"] = {bas: round(float(np.exp(c[0]))), haut: round(float(np.exp(c[1])))}

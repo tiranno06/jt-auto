@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-160 interrupteurs.
+164 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -110,6 +110,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `PARALLAXE` | cartoon.py |
 | `PARTIES` | parties.py |
 | `PERSONNES_VUES` | personnes_vues.py |
+| `PISTE_CALEE` | doublage.py |
 | `PLANS_COUPE` | plans_parole.py |
 | `PLANS_PAROLE` | plans_parole.py |
 | `POINT_SAUVEGARDE` | reprise.py |
@@ -144,6 +145,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `SONS_PRIS` | profils_tiktok.py |
 | `SONS_TENDANCE` | profils_tiktok.py |
 | `SON_QUI_MONTE` | publication_auto.py |
+| `SPECTACLE_IA` | spectacle_voix.py |
 | `SSAA` | cartoon.py |
 | `STOCK_ALERTE` | stock.py |
 | `SUITES` | suites.py |
@@ -151,6 +153,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `TABLE` | studio.py |
 | `TEMOINS_LEGERS` | equipe.py |
 | `TENDANCES` | ecrire.py |
+| `TITRE_ENTIER` | ecrire.py |
 | `TRAITS` | perso_croquis.py |
 | `TRANSNET` | plans_video.py |
 | `UNE_SCENE` | studio.py |
@@ -164,6 +167,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `VISAGES` | visages.py |
 | `VOIX_DESSIN` | verif_finale.py |
 | `VOIX_FINALES` | equipe.py |
+| `VOIX_GRAVE` | equipe.py |
 | `VOIX_OFF` | principal.py |
 | `VOLUME_STATIQUE` | jt.py |
 | `WESPEAKER` | wespeaker.py |

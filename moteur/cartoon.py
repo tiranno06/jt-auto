@@ -397,7 +397,7 @@ def keystone(img, plan):
 
 
 DEHORS_LIEUX = {"rue", "jardin", "balcon", "parc", "plage", "camping", "montagne", "stade", "parking", "arret_bus", "ferme", "cour_recre"}
-VOIX_MESUREES = ("_voix_hz", "_voix_genre", "_voix_timbre", "_voix_timbre_genre", "_voix_ina", "_voix_vtl", "_voix_vtl_genre", "_voix_mesuree")
+VOIX_MESUREES = ("_voix_hz", "_voix_genre", "_voix_timbre", "_voix_timbre_genre", "_voix_ina", "_voix_vtl", "_voix_vtl_genre", "_voix_mesuree", "_spectacle", "_spectacle_ia", "_spectacle_lieux")
 
 
 def figer_pour_aides(args0, sk):
@@ -413,12 +413,36 @@ def figer_pour_aides(args0, sk):
     except Exception as _e: __import__("pannes").avale(_e)
 
 
+RENDU_SPECT = [False]                                                      # la dernière vidéo est-elle sortie en style « spectacle » ?
+
+
+def _r_piste_spectacle(FICHES, HU, TETES_R, TETES_X, TETES_Y, TETES_YR, actif, cadre_large, ph, pose, position, places, APPEL, role, sc, fi):
+    """Style « spectacle » : ce que le moteur a prévu pour ce personnage à cette image (mêmes calculs que `vue`), en points de l'écran."""
+    import perso_croquis as PC
+    tm = fi / FPS; q = actif(tm)
+    if q["scene"] != sc:
+        zs = [z2 for z2 in ph if z2["scene"] == sc]; q = next((z2 for z2 in reversed(zs) if z2["deb"] <= tm), zs[0]) if zs else q
+    z, cx, cy = cadre_large(sc) if not APPEL else (1.0, W / 2, H / 2); cx = min(max(cx, W / (2 * z)), W - W / (2 * z)) if z >= 1 else cx; cy = min(max(cy, H / (2 * z)), H - H / (2 * z)) if z >= 1 else cy
+    p = pose(role, tm, q, sc); p["assis"] = False; F = dict(p.get("_fiche") or FICHES[role], silhouette="petit")
+    p["x"], p["y"], p["s"] = W / 2 + (p["x"] - cx) * z, H / 2 + (p["y"] - cy) * z, p["s"] * z
+    g = PC._geom(F, p); k = __import__("spectacle").echelle(F, g["R"], [position(sc, r2)[0] for r2 in places[sc]], z)   # personnages plus présents, pieds au même endroit
+    pt = lambda v: (g["x"] + (v[0] - g["x"]) * k, p["y"] + (v[1] - p["y"]) * k); g = dict(g, R=g["R"] * k, tc=pt(g["tc"]), cou=p["y"] + (g["cou"] - p["y"]) * k, bras=[tuple(pt(v) for v in b_) for b_ in g["bras"]])
+    brut = dict(p, _ech=k)                                                   # pose complète : les personnages croquis de la chaîne sont redessinés avec
+    ef = set(p.get("effets") or ()); r = p.get("regard") or (0.0, 0.0)
+    if p.get("yeux") == "roule": r = (0.0, -0.85)
+    if f"{sc}|{role}" not in TETES_YR: TETES_YR[f"{sc}|{role}"] = float(g["tc"][1])
+    TETES_Y[sc], TETES_R[sc], TETES_X[sc] = float(g["tc"][1]), float(g["R"]), float(g["tc"][0])
+    return dict(pose=brut, vu=-400 < p["x"] < W + 400, tc=g["tc"], R=g["R"], x=g["x"], cou=g["cou"], y=p["y"], bras=g["bras"], tilt=p.get("tilt") or 0.0, bouche=float(p.get("bouche") or 0.0), viseme=p.get("viseme"),
+                regard=tuple(r), cl=1.0 if p.get("yeux") == "fermes" else float(p.get("paupiere") or 0.0), src=float(p.get("sourcils_h") or 0.0), rg=float(p.get("rougeur") or 0.0), tq=float(p.get("tq") or 0.0),
+                e="amour" if p.get("emo") == "amour" else PC.expression(p), sueur="sueur" in ef, larme=bool(ef & {"larme", "larmes"}), mains=(p.get("main_forme_g"), p.get("main_forme_d")))
+
+
 def _bande_son(APPEL, B, CINE, DEBUT_SCENE, DECOUPE, DOUB, FIN_CARTE, GEL, REMB, SANS_ENTREE, SILENCES, TITRES, audios, mini, ph, places, sk, tmp, total, transitions):
     """Bande son de la vidéo (sortie de cartoon.rendre, audit du 17 novembre 2026, idée 22) : voix ou piste d'origine, voix au
     téléphone, bruitages, ambiance et musique qui s'effacent quand on parle, volume réglé une fois. Renvoie le chemin du WAV final."""
     n = int(SRM * (total + 1)); mix = np.zeros((n, 2))
     if DOUB:                                                               # la bande son d'origine telle quelle (voix + musique)
-        with wave.open(DOUB["piste"]) as w_:
+        with wave.open(__import__("doublage").piste_calee(DOUB)) as w_:
             assert w_.getframerate() == SRM and w_.getnchannels() == 2, "piste de doublage : 2 canaux au bon échantillonnage attendus"
             b = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).reshape(-1, 2).astype(np.float64) / 32768
         b = b[:int(SRM * (GEL + 1.1))]; f_ = int(0.6 * SRM)                 # fondu sur la fin (arrêt sur image puis signature)
@@ -1767,7 +1791,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             u = (tm - FIN_CARTE) / 0.25; z = 1 + 0.2 * (1 - _ease(u)) if u < 1 else 1 + 0.01 * (tm - FIN_CARTE)
             M_ = np.float32([[z, 0, W / 2 - z * W / 2], [0, z, H / 2 - z * H / 2]])
             return cv2.warpAffine(CARTES["fin"], M_, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        if tm >= GEL:                                                      # arrêt sur image : la réaction finale figée, zoom lent, couleurs passées
+        if tm >= GEL and SPECT[0] is None:                                                      # arrêt sur image : la réaction finale figée, zoom lent, couleurs passées
             if "img" not in GELEE: GELEE["img"] = vue(GEL - 0.01).astype(np.float32)
             u = tm - GEL; z = 1.0 + 0.05 * _ease(u / 0.25) + 0.02 * u
             M_ = np.float32([[z, 0, W / 2 - z * W / 2], [0, z, H * 0.45 - z * H * 0.45]])
@@ -1866,6 +1890,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     PASSAGE = {"glisse": 0.38, "zoom": 0.2, "file": 0.24, "coupe": 0.0}
     AMB = {}
     SONDE = {"on": False, "res": []}
+    SPECT = [None]                                                         # dessinateur « spectacle » (None : style actuel)
 
     LUM_SC = {}
     TOILE = {}
@@ -1895,6 +1920,9 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             zs = [z2 for z2 in ph if z2["scene"] == force_sc]
             q = next((z2 for z2 in reversed(zs) if z2["deb"] <= tm), zs[0]) if zs else q
         sc = q["scene"]; SC_COURANT[0] = sc
+        if SPECT[0] is not None and not SONDE["on"]:                       # style « spectacle » (moteur/spectacle.py) : mêmes poses, mêmes textes
+            img = SPECT[0].sure(tm, sc)
+            if img is not None: return habiller(img, tm, q_reel, q_reel["scene"]) if textes else img
         fond = decors.get(sc)
         if fond is None: fond = decors[sc] = decor_uni(sc)
         k_sh, sh = plan_a(tm) if DECOUPE else (None, None)
@@ -2155,6 +2183,15 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                 cv2.imwrite(f"{sortie}/{q['i']:02d}{'abcd'[j]}.png", cv2.cvtColor((image(int(tm * FPS)) if os.environ.get("APERCU_PLEIN") == "1" else cv2.resize(image(int(tm * FPS)), (360, 640))), cv2.COLOR_RGB2BGR))
         return total
 
+    voulu_ = __import__("spectacle").actif() or (os.environ.get("AIDE_DESSIN") == "1" and bool(sk.get("_spectacle")))   # machine d'aide : comme la principale
+    if voulu_ and not plans_seuls and not apercu:   # « Le décor réagit » (22 décembre 2026) ; souci = style actuel
+        try:
+            piste_ = functools.partial(_r_piste_spectacle, FICHES, HU, TETES_R, TETES_X, TETES_Y, TETES_YR, actif, cadre_large, ph, pose, position, places, APPEL)
+            SPECT[0] = __import__("spectacle").preparer(sk, W, H, FPS, nf, ph, roles, places, FICHES, B, decors, piste_, journal=lambda m: print(m, flush=True))
+        except Exception as e: __import__("pannes").avale(e); print(f"  style spectacle impossible ({str(e)[:150]}) : style actuel", flush=True); SPECT[0] = None
+    RENDU_SPECT[0] = SPECT[0] is not None
+    if not plans_seuls: sk["_spectacle"] = RENDU_SPECT[0]
+
     global _IMAGE
     _IMAGE = image                                                         # les processus de rendu héritent de tout (fork)
     n_proc = min(4, os.cpu_count() or 1) if os.environ.get("RENDU_PARALLELE", "1") != "0" and not plans_seuls else 1
@@ -2206,6 +2243,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                                       "decors": sorted(str(k) for k in (decors or {})), "fin": FIN_CARTE, "gel": GEL, "w": W, "h": H, "mini": mini,
                                       "transitions": transitions, "studio": {k: v for k, v in (B or {}).items() if k not in ("decoupe", "plans", "bruitages", "source")}}))
     except Exception as e: print(f"empreintes impossibles ({str(e)[:100]}) : pas de redessin partiel", flush=True); RENDU["sig_global"] = None
+    if RENDU_SPECT[0] and not plans_seuls: RENDU["sig_global"] = None      # spectacle : les effets dépendent de toute la vidéo, pas de redessin partiel
     if plans_seuls: return total                                           # pré-jury : le montage est prêt, aucune image dessinée
     morceaux = None                                                        # 2e version du jury : seulement les passages qui changent
     if reprise and os.path.exists(reprise.get("video") or "") and os.environ.get("REDESSIN_PARTIEL", "1") != "0":

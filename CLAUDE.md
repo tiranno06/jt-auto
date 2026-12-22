@@ -43,6 +43,8 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
    personnages). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
    Voix hors champ ou écho = sous-titre sans personnage. Jamais plus de personnes que dans l'original.
+   Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`). La bande
+   son montée doit durer ce que l'écoute a mesuré, sinon recalée ou refusée (`doublage.piste_calee`) : tout essai fait à la main passe par elle.
 4. **Mettre en scène** : `fiche_tournage.py` (Gemini écoute et regarde l'original, 3 contrôles ; ce qui est DIT gagne) ; `coherence.py` (« je suis
    ta mère » passe avant la voix, l'image et l'IA) ; `studio.genre_voix` (vote homme / femme) ; `portraits.py` (cheveux, barbe, haut… vus sur
    l'original) ; `studio.distinguer` (deux personnages jamais identiques) ; `gag_visuel.py`, `objets_tri.py` (objet gardé seulement s'il est
@@ -65,9 +67,16 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
   pas de saison ni de panneau inventé.
 - **Le maximum de détails** (tenues, coiffures, expressions, décors), construits autour de l'audio ET de l'original : âge, genre, allure,
   émotions, gestes, réactions au bon mot. Barbe mal rasée au plus, jamais sur un enfant.
-- Titre d'ouverture = accroche de l'original (30 caractères, 6 mots au plus) ; 1re parole dans la 1re demi-seconde ; longs silences raccourcis ;
+- Titre d'ouverture = accroche de l'original (30 caractères, 6 mots visés ; jamais coupée au milieu de la phrase, 60 au plus) ; 1re parole dans la 1re demi-seconde ; longs silences raccourcis ;
   sous-titres karaoké à y = 1380 (zone visible de TikTok) ; @petitsdramas et « Abonne-toi pour la suite » en haut ; question à l'écran à la fin.
 - Le jury ne reproche jamais ce qui est voulu : plan fixe, vannes, rythme et durée du son d'origine, style croquis.
+
+## Style « spectacle » (`SPECTACLE=1`, ÉTEINT tant que l'auteur ne l'a pas validé ; choix « Le décor réagit » du 22 décembre 2026)
+- **Personnages croquis de la chaîne, jamais de personnages peints** (refusés par l'auteur le 22 décembre ; visages humains peints écartés : `C.HUMAINS`), plus vivants :
+  gestes souples, ressort, sursaut, lumière du décor, main jamais devant la bouche de celui qui parle. Mêmes voix, textes et crédits. **Tout est construit autour des voix** au mot près
+  (`spectacle_voix.py`) : décor calme / tendu / final, visions (le décor devient le lieu dont on parle), apparitions géantes, objets, effets, métamorphoses.
+- Plan toujours fixe et un seul lieu par son, mais ce lieu a le droit de se transformer. Rien devant les visages. Souci = style habituel.
+- Couvrir une situation de plus = une ligne dans `spectacle_catalogue.py`, puis « Peindre la panoplie » (gratuit), regarder, `spectacle_pieces.py`.
 
 ## Site et appli (`moteur/site.py`)
 - L'onglet 🎵 TikTok est la page d'accueil, en menus déroulants, dans cet ordre : « 📌 Ce qu'il faut savoir aujourd'hui », vidéos à publier,

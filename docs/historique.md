@@ -1235,3 +1235,40 @@ Copie intégrale de l'ancien CLAUDE.md (22 décembre 2026), rangée ici pour que
 
 ## Langue
 - L'auteur parle français : répondre et documenter en français simple.
+
+
+# Style « spectacle » : « Le décor réagit » (22 décembre 2026)
+
+Demande de l'auteur, après plusieurs maquettes refusées (univers dessinés, scènes sans personnages, faux cinéma) : garder les personnages de la chaîne, mais
+peints et spectaculaires, avec un décor qui réagit ; puis « aller bien plus loin » : une panoplie complète, tout construit autour des voix.
+- `spectacle_catalogue.py` : la panoplie (têtes, costumes, mains, chapeaux, objets, apparitions, lieux en 3 états, effets, personnages extraordinaires) et les MOTS qui déclenchent.
+- `spectacle_voix.py` : la partition. Règles gratuites (mots calés, émotions, force de la voix) + une seule demande à l'IA (SPECTACLE_IA=0 pour couper) limitée aux
+  noms du catalogue. Une seule apparition à la fois ; un passage sans rien de neuf est relancé sur un mot. « Je suis un loup » = le personnage se transforme.
+- `spectacle.py` : le dessinateur. Les poses viennent du moteur habituel (`cartoon._r_piste_spectacle`), lissées (fini les saccades) ; manches peintes recourbées le long du geste ;
+  visage continu (regard, paupières, bouche) ; lumière du décor sur les personnages. Répétition de 5 images avant le rendu : un souci = style habituel.
+  Animal ou objet qui parle = style habituel. Pas de redessin partiel dans ce style (les effets dépendent de toute la vidéo).
+- `spectacle_pieces.py` : découpe des peintures sur fond vert. `peindre_spectacle.py` + `panoplie.yml` : peinture gratuite sur les machines GitHub (FLUX.2 klein 4B, poids officiels).
+- Les machines d'aide reçoivent `_spectacle` et `_spectacle_ia` : même style et mêmes choix que la machine principale.
+- Un lieu présent dans la panoplie n'est plus demandé (payant) à Modal quand ce style est allumé.
+
+**Les personnages de la chaîne reviennent** (22 décembre 2026, soir). L'auteur a refusé les personnages peints (« je n'aime pas du tout le style de personnage »), puis
+validé l'extrait avec ses personnages croquis (« Continue avec ce style »). Ce qui change :
+- `spectacle.PersoCroquis` : même code de dessin que d'habitude (`perso_croquis.dessiner`, vérifié au pixel près par un test), dessiné sur blanc et sur noir pour en tirer la
+  transparence, puis éclairé par le décor. Gestes lissés, corps qui rebondit sur la voix, clignement et ressort avant un changement d'émotion, sursaut quand le décor gronde,
+  main écartée quand elle cache la bouche de celui qui parle. « Je suis un loup » : c'est LUI qui change (oreilles, crocs, fourrure, queue). `SPECTACLE_PERSOS=peints` : essai refusé.
+- `peindre_spectacle.py` ne peint plus que lieux, apparitions et objets (`PANOPLIE_PERSOS=0`). Environ 1 min 15 par image sur une machine GitHub.
+- Lieu « voiture » = `habitacle` : vu du pare-brise, comme les originaux ; `C.AVANT` = ce qui passe devant les personnages (tableau de bord, volant), effacé pendant une vision.
+- La scène reste vivante jusqu'au bout (plus d'arrêt sur image dans ce style). L'apparition de la chute est servie en premier. Objets d'une même phrase : l'un chasse l'autre.
+- Accroche coupée au milieu (« POV : Quand ta meuf », toutes vidéos) : `ecrire.titre_entier` garde la phrase entière jusqu'à 60 caractères (TITRE_ENTIER=0).
+
+## 22 décembre 2026 (soir) : voix décalées et voix inversées sur la vidéo d'essai « POV : Quand ta meuf a planté son ex »
+Remarque de l'auteur : « les voix sont mal calées par rapport aux images, il y a aussi inversion des voix ». Deux causes différentes, mesurées :
+1. **Décalage (gros)** : la vidéo d'essai avait été montée à la main sur le son d'origine ENTIER, alors que répliques, bouches et sous-titres
+   sont calés sur le son aux silences raccourcis (11,3 s de moins) : juste jusqu'à 7 s, 9,6 s de retard à la fin. Les vidéos du robot ne sont pas
+   touchées : 7 vraies vidéos du 21 décembre comparées à leur bande son, écart de 0 à 0,01 s partout. Barrière : `doublage.piste_calee`, appelée par
+   `cartoon._bande_son` : durée différente de celle de l'écoute (> 0,3 s) = silences retirés si c'est l'explication, sinon vidéo refusée. `PISTE_CALEE=0`.
+2. **Une réplique inversée (dans le robot)** : à 48,1 s l'homme répète « C'est du passé » (124 Hz, sa bouche bouge). La hauteur l'avait bien confirmé,
+   puis `verif_finale.attribuer_par_image` (visages : passent avant la hauteur depuis le 21 décembre) l'a donné à la femme (230 Hz). Règle à sens
+   unique : un homme peut crier dans les aigus, une femme à 230 Hz ne descend pas à 124. `equipe.hauteur_finale` marque `_grave` (≤ 150 Hz et ≤ 65 % de
+   la voix aiguë) et l'image ne peut plus la déplacer ; elle rattrape toujours les cris (répliques 4 et 8 de la même vidéo). « Oubli d'anniversaire »
+   (femme calme à 172 Hz) n'est pas concerné. `VOIX_GRAVE=0`.

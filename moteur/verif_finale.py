@@ -318,7 +318,7 @@ def liste_ia(video, sk, R):
     try:
         contenu = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(p).decode()}}
                    for p in controle.planches(video, instants)]
-        contenu.append({"type": "text", "text": QUESTIONS.format(contexte="\n".join(ctx), nb=len(roles))})
+        contenu.append({"type": "text", "text": __import__("spectacle").consigne() + QUESTIONS.format(contexte="\n".join(ctx), nb=len(roles))})
         cl = reseau.claude()
         try: r = ecrire._appel(cl, None, [{"role": "user", "content": contenu}], OUTIL, max_tokens=2500)
         except Exception as e1:                                            # réponse vide ou illisible (registre des pannes du 19 novembre) :
@@ -539,7 +539,9 @@ def attribuer_par_image(sk, appliquer=True, journal=print):
         fort, faible = max(v0, v1), min(v0, v1)
         dur = max(0.2, float(r["_fin"]) - float(r["_deb"]))
         if fort < 0.5 * min(dur, 1.0) or fort < 2 * faible: continue
-        if sens[haut] != r["p"]: out[i] = sens[haut]
+        if sens[haut] != r["p"]:
+            if r.get("_grave") and r.get("_hauteur_ok"): continue           # voix nettement grave : jamais donnée à la voix aiguë (22 déc.)
+            out[i] = sens[haut]
         elif forte: confirme.append(i)                                     # l'image des visages confirme : plus personne n'y touche
     if len(out) > len(reps) / 2: return {}
     if appliquer and forte:

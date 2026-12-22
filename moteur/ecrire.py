@@ -345,6 +345,13 @@ def titre_net(s, n=30):
     while len(m) > 1 and re.sub(r"[^\w'’]", "", m[-1].lower()).replace("’", "'") in FAIBLES: m.pop()
     return " ".join(m).rstrip(" ,;:-'’") or t[:n]
 
+def titre_entier(s, n=32, large=60):
+    """Accroche d'ouverture : courte si possible, mais JAMAIS coupée au milieu de la phrase (« POV : Quand ta meuf », « POV : Votre
+    partenaire vous », relevés le 22 décembre 2026) : jusqu'à `large` caractères la phrase reste entière. TITRE_ENTIER=0 : ancienne coupe."""
+    t = re.sub(r"\s+", " ", str(s or "")).strip()
+    if os.environ.get("TITRE_ENTIER", "1") == "0" or len(t) <= n: return titre_net(t, n)
+    return titre_net(t, large)
+
 def _role(p, sk):
     """Rôle normalisé : accepte « Présentateur », « envoyée spéciale », le nom fictif de l'invité…"""
     x = unicodedata.normalize("NFKD", str(p or "").lower()).encode("ascii", "ignore").decode()
