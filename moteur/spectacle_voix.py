@@ -121,11 +121,12 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
     cand_g = [x for x in cand_g if x[2] not in ici]
     vus = {}; geants, visions = [], []
     rare = lambda k: 0 if k in ("tele", "point", "oeil", "horloge", "maman", "papa") else 1   # le plus parlant d'abord
-    for t, f, k in sorted(cand_g, key=lambda x: (-rare(x[2]), x[0])):
+    for t, f, k in sorted(cand_g, key=lambda x: (x[0] < t_final - 0.5, -rare(x[2]), x[0])):          # l'apparition de la chute est servie en premier
         f = min(max(f + 0.5, t + 2.4), t + 5.0, duree)
         if vus.get(k, 0) >= 2 or not _libre(geants, t, f, 1.2): continue
         geants.append((max(0, t - 0.12), f, k)); vus[k] = vus.get(k, 0) + 1
-    if geants and geants[-1:] and max(g[1] for g in geants) > t_final - 1.5:                    # l'apparition de la chute reste jusqu'à la fin
+    geants.sort()
+    if geants and max(g[1] for g in geants) > t_final - 1.5:                    # l'apparition de la chute reste jusqu'à la fin
         j = max(range(len(geants)), key=lambda x: geants[x][1]); geants[j] = (geants[j][0], duree + 9, geants[j][2])
     vus = {}
     for t, f, k in sorted(cand_v, key=lambda x: x[0]):
@@ -134,11 +135,11 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
         visions.append((max(0, t - 0.1), f, k)); vus[k] = vus.get(k, 0) + 1
     vus = {}
     for q in ph:
-        for k, (_, m) in C.OBJETS.items():
-            for t, _w in instants(q, m)[:1]:
-                f = min(max(q["fin"], t + 1.6), t + 3.4)
-                if vus.get(k, 0) < 3 and _libre([o for o in objets if o[3] == q["p"]], t, f, 0.15) and _libre([o for o in objets if o[2] == k], t, f, 3.0):
-                    objets.append((max(0, t - 0.08), f, k, q["p"])); vus[k] = vus.get(k, 0) + 1
+        dits = sorted((t, k) for k, (_, m) in C.OBJETS.items() for t, _w in instants(q, m)[:1])      # dans l'ordre des mots : l'un chasse l'autre
+        for j, (t, k) in enumerate(dits):
+            suite = next((x for x, _k in dits[j + 1:] if x - t >= 1.1), None); f = min(max(q["fin"], t + 1.6), t + 3.4, *([suite - 0.2] if suite else []))
+            if vus.get(k, 0) < 3 and _libre([o for o in objets if o[3] == q["p"]], t, f, 0.15) and _libre([o for o in objets if o[2] == k], t, f, 3.0):
+                objets.append((max(0, t - 0.08), f, k, q["p"])); vus[k] = vus.get(k, 0) + 1
         for k, m in C.EVENEMENTS.items():
             for t, _w in instants(q, m)[:1]:
                 if _libre([x for x in faits if x[2] == k], t, t + 1, 4.0): faits.append((t, min(t + 3.6, duree), k, 1.0))

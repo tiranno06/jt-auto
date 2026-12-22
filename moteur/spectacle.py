@@ -23,7 +23,7 @@ def variante(lieu, graine):
 def a_ce_lieu(lieu): return actif() and existe(f"d_{V.lieu_peint(lieu)}_1")
 def consigne():
     """Pour le jury et le contrôle final : ce qui est voulu dans ce style (rien si la vidéo est en style habituel)."""
-    return ("\nSTYLE VOULU PAR L'AUTEUR, à ne jamais reprocher : personnages peints à grosse tête, décor qui réagit aux voix (il passe du calme à la tempête, devient le lieu "
+    return ("\nSTYLE VOULU PAR L'AUTEUR, à ne jamais reprocher : personnages croquis de la chaîne à grosse tête, décor qui réagit aux voix (il passe du calme à la tempête, devient le lieu "
             "dont on parle, puis une image finale), apparitions géantes derrière eux, objets et particules au moment où on en parle.\n") if __import__("cartoon").RENDU_SPECT[0] else ""
 def existe(n): return bool(n) and os.path.exists(f"{DOSSIER}/{n}.webp")
 def borne(x, a=0., b=1.): return min(b, max(a, x))

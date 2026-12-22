@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-161 interrupteurs.
+162 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -152,6 +152,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `TABLE` | studio.py |
 | `TEMOINS_LEGERS` | equipe.py |
 | `TENDANCES` | ecrire.py |
+| `TITRE_ENTIER` | ecrire.py |
 | `TRAITS` | perso_croquis.py |
 | `TRANSNET` | plans_video.py |
 | `UNE_SCENE` | studio.py |

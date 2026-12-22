@@ -3,9 +3,6 @@ name: Peindre la panoplie (style spectacle)
 # Les peintures sont rendues en « artifacts » ; elles sont regardées avant d'être ajoutées au dossier panoplie/.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/contenu-tiktok-automatise-k1o5uj"]
-    paths: ["moteur/peindre_spectacle.py"]
 permissions:
   contents: read
 concurrency: panoplie

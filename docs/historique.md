@@ -1250,3 +1250,13 @@ peints et spectaculaires, avec un décor qui réagit ; puis « aller bien plus l
 - `spectacle_pieces.py` : découpe des peintures sur fond vert. `peindre_spectacle.py` + `panoplie.yml` : peinture gratuite sur les machines GitHub (FLUX.2 klein 4B, poids officiels).
 - Les machines d'aide reçoivent `_spectacle` et `_spectacle_ia` : même style et mêmes choix que la machine principale.
 - Un lieu présent dans la panoplie n'est plus demandé (payant) à Modal quand ce style est allumé.
+
+**Les personnages de la chaîne reviennent** (22 décembre 2026, soir). L'auteur a refusé les personnages peints (« je n'aime pas du tout le style de personnage »), puis
+validé l'extrait avec ses personnages croquis (« Continue avec ce style »). Ce qui change :
+- `spectacle.PersoCroquis` : même code de dessin que d'habitude (`perso_croquis.dessiner`, vérifié au pixel près par un test), dessiné sur blanc et sur noir pour en tirer la
+  transparence, puis éclairé par le décor. Gestes lissés, corps qui rebondit sur la voix, clignement et ressort avant un changement d'émotion, sursaut quand le décor gronde,
+  main écartée quand elle cache la bouche de celui qui parle. « Je suis un loup » : c'est LUI qui change (oreilles, crocs, fourrure, queue). `SPECTACLE_PERSOS=peints` : essai refusé.
+- `peindre_spectacle.py` ne peint plus que lieux, apparitions et objets (`PANOPLIE_PERSOS=0`). Environ 1 min 15 par image sur une machine GitHub.
+- Lieu « voiture » = `habitacle` : vu du pare-brise, comme les originaux ; `C.AVANT` = ce qui passe devant les personnages (tableau de bord, volant), effacé pendant une vision.
+- La scène reste vivante jusqu'au bout (plus d'arrêt sur image dans ce style). L'apparition de la chute est servie en premier. Objets d'une même phrase : l'un chasse l'autre.
+- Accroche coupée au milieu (« POV : Quand ta meuf », toutes vidéos) : `ecrire.titre_entier` garde la phrase entière jusqu'à 60 caractères (TITRE_ENTIER=0).
