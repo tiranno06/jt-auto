@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       fichier:
-        description: "Nom de la vidéo à supprimer (ex. 2026-10-10_11h59_emission.mp4)"
+        description: "Nom de la vidéo à supprimer (ex. 2026-10-10_11h59_emission.mp4 ; plusieurs = séparées par des virgules)"
         required: true
 
 permissions:
@@ -34,5 +34,5 @@ jobs:
           git config user.name "robot-jt"
           git config user.email "robot-jt@users.noreply.github.com"
           git add episodes
-          git commit -m "Suppression : $FICHIER" || echo "rien à enregistrer"
+          git commit -m "Suppression : ${FICHIER:0:120}" || echo "rien à enregistrer"
           REJOUER="python moteur/supprimer.py" MESSAGE="Historique mis à jour" python moteur/fusion.py
