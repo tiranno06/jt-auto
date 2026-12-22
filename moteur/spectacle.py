@@ -568,6 +568,13 @@ class PersoCroquis:
         for c in P.get("coups") or ():
             u = t - c; f = .5 + .5 * (1 - np.clip(parle * 4, 0, 1)); k = np.where(u >= 0, np.exp(-np.maximum(u, 0) * 4.2) * np.sin(np.minimum(np.maximum(u, 0) * 15, 40)), 0) * f; res += .16 * k; src = src + 1.3 * np.where((u > 0) & (u < 1.), np.sin(np.clip(u, 0, 1) * math.pi), 0) * f; s_ = np.sign(xx - 540 + .01); xx = xx + s_ * 16 * np.where(u > 0, np.exp(-np.maximum(u, 0) * 3), 0) * np.clip(np.maximum(u, 0) * 12, 0, 1) * f
         ten = np.asarray(P["tension"], float)[:s.n] if "tension" in P and len(P["tension"]) >= s.n else np.zeros(s.n); vers = -np.sign(xx - 540 + .01); ac = np.clip(parle * 3, 0, 1); s.xx = xx + vers * 10 * ac * (.4 + ten); til = til + vers * 3.2 * ac * (.5 + ten) + 1.1 * np.sin(t * 1.7 + len(role)); sq = np.clip(G1(res, 1.5, mode="nearest") + .16 * reb + .012 * np.sin(t * 2.3 + len(role)), -.20, .24)
+        cache = np.zeros((s.n, 2))                                                # une main devant la bouche pendant qu'il parle : elle s'écarte (on doit VOIR qui parle)
+        for i, p in enumerate(q):
+            if p.get("emo") == "chuchote": continue
+            g_ = PC._geom(s.F, dict(p, bras_g=tuple(bg[i]), bras_d=tuple(bd[i]))); b_ = np.array((g_["tc"][0], g_["tc"][1] + .45 * g_["R"]))
+            for j in (0, 1):
+                a_, m_ = np.array(g_["bras"][j][1]), np.array(g_["bras"][j][2]); k = np.clip(((b_ - a_) @ (m_ - a_)) / max(1., (m_ - a_) @ (m_ - a_)), 0, 1); cache[i, j] = float(np.hypot(*(a_ + k * (m_ - a_) - b_)) < .55 * g_["R"]) * float(ouv[max(0, i - 6):i + 7].max() > .08)
+        cache = np.clip(lis(cache, 4.) * 1.7, 0, 1); bg = bg * (1 - cache[:, :1]) + np.array((-52., -62.)) * cache[:, :1]; bd = bd * (1 - cache[:, 1:]) + np.array((52., 62.)) * cache[:, 1:]
         ge = 1 + .22 * ac                                                         # gestes plus larges quand il parle
         for i, p in enumerate(q):
             p.update(x=float(s.xx[i]), y=float(s.y[i]), s=float(s.ss[i]), bras_g=(float(bg[i][0] * ge[i]), float(bg[i][1])), bras_d=(float(bd[i][0] * ge[i]), float(bd[i][1])), tilt=float(til[i]), penche=float(pen[i] + vers[i] * .5 * ac[i] * ten[i]), tq=float(tq[i]), bouche=float(ouv[i]), regard=(float(reg[i][0]), float(reg[i][1])),
@@ -624,6 +631,7 @@ def preparer(sk, W, H, FPS, nf, ph, roles, places, fiches, B, decors, piste, jou
     duree = nf / FPS; lieux = list((B or {}).get("lieux") or []); premier = min(places) if places else 0; lieu = lieux[premier] if premier < len(lieux) else (lieux[0] if lieux else "salon"); q_ = [dict(q, texte=q.get("texte") or "") for q in ph]
     if "_spectacle_ia" not in sk: sk["_spectacle_ia"] = V._ia([dict(q, texte=q["texte"]) for q in q_], duree)     # une seule demande, partagée avec les machines d'aide
     P = V.partition(q_, duree, lieu, FPS, ia=False, idees=sk["_spectacle_ia"], journal=journal); moment = str((B or {}).get("moment") or "jour"); persos, pris = {}, []
+    if CROQUIS: P["geants"] = [g for g in P["geants"] if g[2] not in C.HUMAINS]     # pas de personnage peint à côté des personnages de la chaîne
     fi = (sk.get("fiche") or {}) if isinstance(sk.get("fiche"), dict) else {}
     for r in roles:
         sc = next((k for k, v in places.items() if r in v), None)

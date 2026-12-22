@@ -9,7 +9,9 @@ import spectacle_catalogue as C
 def a_faire(sortie, part=0, parts=1):
     """Pièces absentes de panoplie/ et de sortie ; un lieu et ses trois états restent sur la même machine."""
     faits = {f.rsplit(".", 1)[0] for d in (os.path.join(ICI, "..", "panoplie"), sortie) if os.path.isdir(d) for f in os.listdir(d)}
-    J = C.travaux(); manque = {j["n"] for j in J} - faits; besoin = {r for j in J if j["n"] in manque for r in j.get("r", []) if not os.path.exists(f"{sortie}/{r}.png")}
+    J = C.travaux()
+    if os.environ.get("PANOPLIE_PERSOS", "0") != "1": J = [j for j in J if j["n"][:2] in ("d_", "g_", "o_") and j["n"][2:] not in C.HUMAINS]   # lieux, apparitions, objets : les personnages restent les croquis de la chaîne
+    manque = {j["n"] for j in J} - faits; besoin = {r for j in J if j["n"] in manque for r in j.get("r", []) if not os.path.exists(f"{sortie}/{r}.png")}
     groupes = sorted({j["n"][:-2] if j["n"].startswith("d_") else j["n"] for j in J if j["n"] in manque}, key=lambda g: (not g.startswith("d_"), zlib.crc32(g.encode())))
     a_moi = set(groupes[part::parts]); return [j for j in J if (j["n"] in manque or j["n"] in besoin) and (j["n"][:-2] if j["n"].startswith("d_") else j["n"]) in a_moi]
 
