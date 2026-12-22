@@ -59,6 +59,15 @@ class FauxAmis(unittest.TestCase):
         ph, d = dialogue(("a", "Maman, tu m'entends", "neutre"), ("b", "bla bla bla", "neutre"), ("a", "Je t'aime maman.", "neutre")); self.assertNotIn("maman", [x[2] for x in V.partition(ph, d, ia=False)["geants"]])
 
 
+class Variantes(unittest.TestCase):
+    def test_choix(self):
+        """Lieu fréquent : plusieurs peintures, choix stable pour une même vidéo ; lieu inconnu : aucun choix (décor habituel gardé)."""
+        vrai = S.existe; S.existe = lambda n: n in ("d_salon_1", "d_salon_v2_1", "d_salon_v3_1")
+        try:
+            v = {S.variante("salon", str(i)) for i in range(40)}; self.assertEqual(v, {"salon", "salon_v2", "salon_v3"}); self.assertEqual(S.variante("salon", "a"), S.variante("salon", "a")); self.assertIsNone(S.variante("vaisseau_zzz", "a"))
+        finally: S.existe = vrai
+
+
 class Panoplie(unittest.TestCase):
     def test_catalogue_complet(self):
         for d, i in ((C.OBJETS, 1), (C.APPARITIONS, 1), (C.LIEUX, 1), (C.SPECIAUX, 0)):

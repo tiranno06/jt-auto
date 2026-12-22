@@ -77,7 +77,7 @@ def _ia(ph, duree):
 
 def lieu_peint(lieu):
     l = str(lieu or "").lower()
-    return l if l in C.LIEUX else C.LIEU_PROCHE.get(l) or next((k for k, v in C.LIEUX.items() if _rx(v[1]).search(l.replace("_", " "))), "salon")
+    return l if l in C.LIEUX else C.LIEU_PROCHE.get(l) or next((k for k, v in C.LIEUX.items() if _rx(v[1]).search(l.replace("_", " "))), "") or next((k for k in C.LIEUX if len(k) > 3 and k in l), "")          # "" : lieu inconnu de la panoplie, son décor habituel est gardé
 
 
 def special(textes):

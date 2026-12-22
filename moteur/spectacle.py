@@ -14,6 +14,12 @@ _IM, _REP = {}, {}
 
 
 def actif(): return (os.environ.get("SPECTACLE") or "0") == "1"
+def variante(lieu, graine):
+    """« salon » -> « salon », « salon_v2 »… selon la vidéo : les lieux fréquents ont plusieurs peintures."""
+    n = V.lieu_peint(lieu); l = [x for x in [n] + [f"{n}_v{j}" for j in range(2, 9)] if n and existe(f"d_{x}_1")]
+    return l[zlib.crc32(f"{graine}|{lieu}".encode()) % len(l)] if l else None
+
+
 def a_ce_lieu(lieu): return actif() and existe(f"d_{V.lieu_peint(lieu)}_1")
 def consigne():
     """Pour le jury et le contrôle final : ce qui est voulu dans ce style (rien si la vidéo est en style habituel)."""
@@ -550,9 +556,9 @@ def preparer(sk, W, H, FPS, nf, ph, roles, places, fiches, B, decors, piste, jou
         sc = next((x for x, v in places.items() if r in v), None)
         if a > 0 and r in persos and existe(C.SPECIAUX[k][1]):
             p = Perso(r, dict(fiches[r]), ((B or {}).get("costumes") or {}).get(r) or {}, [piste(r, sc, i) for i in range(nf)], k); p._c = premul(p.corps); mues.append((a, r, p))
-    D = {}
+    D = {}; gr = " ".join(q["texte"] for q in q_)[:300]; choisis = sk.setdefault("_spectacle_lieux", {})                 # partie 2 : le même lieu que la partie 1 (suites.py)
     for sc in places:
-        l = lieux[sc] if sc < len(lieux) else lieu; n = V.lieu_peint(l); im = decors.get(sc); D[sc] = Decor(n if existe(f"d_{n}_1") else None, W // 2, H // 2, im, moment)
+        l = lieux[sc] if sc < len(lieux) else lieu; im = decors.get(sc); n = choisis.get(str(sc)) or variante(l, gr) or (None if im is not None else "salon"); choisis[str(sc)] = n if n and existe(f"d_{n}_1") else None; D[sc] = Decor(choisis[str(sc)], W // 2, H // 2, im, moment)
     vis = {k: Decor(k, W // 2, H // 2, None, moment if moment == "nuit" else "jour") for _a, _b, k in P["visions"] if existe(f"d_{k}_1")}; F = Film(W, H, FPS, persos, D, P, vis, places); F.mues = mues
     for t in np.linspace(.2, max(.3, duree - .3), 5): F.image(float(t), next(iter(places)))                         # répétition générale : un défaut se voit ICI, pas au milieu de la vidéo
     F._calque = None; journal("spectacle : " + ", ".join(f"{r} = {p.n_tete[2:]} + {p.n_corps[2:]}" for r, p in persos.items())); return F

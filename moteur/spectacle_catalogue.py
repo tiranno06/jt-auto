@@ -130,7 +130,9 @@ FINAL = "The exact same place, same composition, same framing, same objects, but
 
 # lieux du robot -> peinture la plus proche
 LIEU_PROCHE = {"cabinet_medical": "cabinet", "administration": "mairie", "hall": "escalier", "caverne": "grotte", "palais": "chateau", "pharmacie": "magasin", "urgences": "hopital", "kebab": "fast_food", "cantine": "restaurant", "amphi": "classe", "bureau_proviseur": "bureau",
-               "poste": "banque", "camping": "foret", "ferme": "campagne", "garage_maison": "garage", "arret_bus": "rue", "concert": "boite_nuit", "mariage": "eglise", "salle_jeux": "salon", "studio_radio": "podcast", "cockpit": "avion", "theater": "theatre", "bank_counter": "banque", "patisserie": "boulangerie", "salle_attente": "cabinet"}
+               "poste": "banque", "camping": "foret", "ferme": "campagne", "garage_maison": "garage", "arret_bus": "rue", "concert": "boite_nuit", "mariage": "eglise", "salle_jeux": "salon", "studio_radio": "podcast", "cockpit": "avion", "theater": "theatre", "bank_counter": "banque", "patisserie": "boulangerie", "salle_attente": "cabinet", "ferme_abandonnee": "campagne", "champ_laboure": "campagne", "champ_labouré": "campagne", "champ_de_coton": "campagne", "champ": "campagne", "cabane_en_bois": "montagne", "chalet": "montagne", "atelier": "garage",
+               "vestiaire": "salle_sport", "café": "bar", "cafe": "bar", "cafe_kitchen": "bar", "kitchen": "cuisine", "bedroom": "chambre", "living room": "salon", "living_room": "salon", "hallway": "escalier", "couloir": "escalier", "ascenseur": "escalier", "immeuble": "escalier", "cemetery": "cimetiere", "office": "bureau", "salle_reunion": "bureau",
+               "salle de crise": "bureau", "bank_office_with_laptop": "banque", "studio_maquillage": "coiffeur", "street": "rue", "car": "voiture", "taxi": "voiture", "school": "classe", "classroom": "classe", "hospital": "hopital", "garden": "jardin", "forest": "foret", "beach": "plage", "bathroom": "salle_de_bain", "toilettes": "salle_de_bain", "studio": "podcast"}
 
 # ---------------------------------------------------------------- événements dessinés par le code : nom -> mots
 EVENEMENTS = {
@@ -157,6 +159,21 @@ METIER_DE = {"pompier": "pompier", "medecin": "blouse", "docteur": "blouse", "in
 PRINCIPAUX = "cuisine salon chambre foret grotte rue bureau restaurant voiture magasin classe hopital commissariat tribunal parc jardin bar escalier".split()
 
 
+# Lieux les plus fréquents : plusieurs peintures (d_salon_v2_1…), pour que deux vidéos dans un salon ne se ressemblent pas
+VARIANTES = {
+    "salon": ["A small student apartment living room, old green sofa against the wall, posters, fairy lights, messy shelves, window on the city", "A luxurious white living room, huge windows, marble floor, designer couch, chandelier, modern paintings",
+              "A grandparents living room, flowered armchairs, old wooden television, lace curtains, family photo frames, patterned carpet", "A modern loft living room, red brick wall, leather sofa, neon lamp, big metal windows, concrete floor", "A popular family living room, colorful sofa, toys, television cabinet, orange wallpaper, warm lamps"],
+    "rue": ["A french suburban street with apartment buildings, parked cars, trees, bus stop, sunny asphalt", "A lively shopping street with colorful storefronts, awnings, pavement, bicycles", "A quiet village street with stone houses, flowers at the windows, church in the distance"],
+    "chambre": ["A teenager bedroom, desk with computer screens, led lights, messy bed, sneakers, music posters", "A child bedroom, colorful bunk bed, toys, stars on the wall, carpet", "An elegant grey and white bedroom, large headboard, big mirror, soft carpet, balcony window"],
+    "cuisine": ["A modern white open kitchen, central island in the back, hanging lamps, marble backsplash, light floor", "A small old popular kitchen, yellow tiles, oilcloth table in the back, vintage fridge covered with magnets"],
+    "bureau": ["A big glass office in a skyscraper, city skyline behind, executive desk in the back, leather chair", "A messy small office with piles of files, old computer, coffee mugs, corkboard, blinds"],
+    "voiture": ["A city avenue in the evening, a big red car parked behind, street lamps, buildings, wet asphalt", "A country road in the forest, a small old blue car stopped behind, trees, road signs"],
+    "classe": ["A science classroom with test tubes, blackboard full of formulas, high tables, skeleton model", "An old french classroom, wooden desks, green blackboard, world map, big windows"],
+    "restaurant": ["A chic restaurant with candles, white tablecloths, red velvet, wine shelves", "A popular bistro with checkered tablecloths, wooden chairs, slate menu, old posters"],
+    "escalier": ["An apartment building landing with colored doors, mailboxes, elevator, neon light"], "jardin": ["A backyard with barbecue, plastic chairs, swimming pool, hedge, blue sky"], "bar": ["A small neighborhood bar with a zinc counter, football scarf, dartboard, neon beer sign"],
+    "magasin": ["A supermarket checkout area with conveyor belts, shopping carts, promotion signs, neon lights"], "plage": ["A mediterranean beach promenade at sunset, parasols, ice cream stand, calm sea"]}
+
+
 def travaux():
     """Tout ce qu'il faut peindre : [{n: nom, p: description, s: taille, r: images de départ}], le plus utile d'abord."""
     t = [dict(n=k, p=v + STYLE, s=[448, 448]) for k, v in TETES.items()] + [dict(n="v_" + k, p=_C + v[0] + "." + STYLE, s=[576, 576]) for k, v in CORPS.items()]
@@ -165,6 +182,8 @@ def travaux():
     t += [dict(n="o_" + k, p="One single " + v[0] + "." + STYLE, s=[352, 352]) for k, v in OBJETS.items()] + [dict(n=k, p=v + STYLE, s=[352, 352]) for k, v in CHAPEAUX.items()]
     for k in sorted(LIEUX, key=lambda k: (k not in PRINCIPAUX, k)):
         t += [dict(n=f"d_{k}_2", p=TENSION + DECOR, s=[480, 848], r=[f"d_{k}_1"]), dict(n=f"d_{k}_3", p=FINAL + DECOR, s=[480, 848], r=[f"d_{k}_1"])]
+    vs = [(f"d_{k}_v{j + 2}", p) for j in range(5) for k, l in VARIANTES.items() for p in l[j:j + 1]]; t += [dict(n=n + "_1", p=p + "." + DECOR, s=[480, 848]) for n, p in vs]
+    for n, _p in vs: t += [dict(n=n + "_2", p=TENSION + DECOR, s=[480, 848], r=[n + "_1"]), dict(n=n + "_3", p=FINAL + DECOR, s=[480, 848], r=[n + "_1"])]
     return t
 
 

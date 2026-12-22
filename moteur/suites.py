@@ -61,6 +61,7 @@ def preparer(sk, historique, journal=print):
         sk["_suite"] = ancien["_casting_final"]
         journal(f"  partie {n - 1} déjà faite ({fich}) : mêmes personnages repris")
     if isinstance(ancien.get("_decors_cles"), dict) and ancien["_decors_cles"] and os.environ.get("SUITE_DECORS", "1") != "0":
+        if isinstance(ancien.get("_spectacle_lieux"), dict): sk["_spectacle_lieux"] = dict(ancien["_spectacle_lieux"])
         sk["_suite_decors"] = ancien["_decors_cles"]                       # même décor que la partie précédente (20 novembre, idée 12)
         journal(f"  partie {n - 1} : même décor repris")
 

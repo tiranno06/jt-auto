@@ -397,7 +397,7 @@ def keystone(img, plan):
 
 
 DEHORS_LIEUX = {"rue", "jardin", "balcon", "parc", "plage", "camping", "montagne", "stade", "parking", "arret_bus", "ferme", "cour_recre"}
-VOIX_MESUREES = ("_voix_hz", "_voix_genre", "_voix_timbre", "_voix_timbre_genre", "_voix_ina", "_voix_vtl", "_voix_vtl_genre", "_voix_mesuree", "_spectacle", "_spectacle_ia")
+VOIX_MESUREES = ("_voix_hz", "_voix_genre", "_voix_timbre", "_voix_timbre_genre", "_voix_ina", "_voix_vtl", "_voix_vtl_genre", "_voix_mesuree", "_spectacle", "_spectacle_ia", "_spectacle_lieux")
 
 
 def figer_pour_aides(args0, sk):
