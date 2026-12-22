@@ -25,6 +25,7 @@ jobs:
       HAUTEUR: ${{ vars.HAUTEUR }}
       VOIX_DESSIN: ${{ vars.VOIX_DESSIN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}                     # contrôles sautés refaits le soir (11 décembre)
+      OVH_IA: ${{ vars.OVH_IA }}                    # DeepSeek chez OVH, secours gratuit sans clé (0 = coupé)
       SAUTES_SOIR: ${{ vars.SAUTES_SOIR }}
     steps:
       - uses: actions/checkout@v7

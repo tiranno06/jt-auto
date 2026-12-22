@@ -1276,7 +1276,7 @@ function rendreQuotaIA(){
   if(der&&der.outils.quota) q=der.outils.quota;
   if(CRED&&CRED.quota&&CRED.date&&(!der||new Date(CRED.date)>=new Date(quand(der).replace(" ","T")))) q=CRED.quota;
   const credAuj=k=>CRED&&CRED.date&&new Date(CRED.date).toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})===auj&&(CRED[k]==="epuise"||CRED[k]==="cle");
-  const nb=Math.max(1,du.length), lig=[["gemini","Gemini","regarde les images","repart vers 9 h"],["mistral","Mistral","écrit et relit","repart chaque minute"],["groq","Groq","relit le dialogue","repart dans la journée"],["github","GitHub Models","secours, sans clé","repart dans la journée"]].map(([k,nom,role,rep])=>{
+  const nb=Math.max(1,du.length), lig=[["gemini","Gemini","regarde les images","repart vers 9 h"],["mistral","Mistral","écrit et relit","repart chaque minute"],["groq","Groq","relit le dialogue","repart dans la journée"],["github","GitHub Models","secours, sans clé","repart dans la journée"],["ovh","DeepSeek chez OVH","dernier secours, gratuit et sans clé","repart dans quelques minutes"]].map(([k,nom,role,rep])=>{
     if(CRED&&CRED[k]==="absent") return `<div><span class="point gris"></span><b>${nom}</b> : pas de clé</div>`;
     if(CRED&&CRED[k]==="ferme") return `<div><span class="point gris"></span><b>${nom}</b> : pas ouvert pour ce compte (sauté)</div>`;
     const vide=ep.has(k)||credAuj(k), Q=q[k]||{}, n=appels[k]||0;

@@ -26,6 +26,7 @@ jobs:
       CONCURRENCE: ${{ vars.CONCURRENCE }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GITHUB_MODELS_TOKEN: ${{ github.token }}        # GitHub Models : IA de secours sans clé (permission models: read)
+      OVH_IA: ${{ vars.OVH_IA }}                    # DeepSeek chez OVH, secours gratuit sans clé (0 = coupé)
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

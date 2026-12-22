@@ -87,8 +87,9 @@ garde (15 min : relances, créneaux, publication), pré-écoute, éclaireur, con
 des robots), crédits. Une seule demande perdue = un bug : la file (`file_attente.py`) garde tout. Registre des pannes : `pannes.py`.
 
 ## IA et quotas
-- Tous les appels passent par `reseau.claude()` : Claude (s'il a du crédit) puis gratuites (Mistral, Groq, Gemini, OpenRouter, GitHub Models, notre IA
-  sur Modal). Images : Gemini d'abord.
+- Tous les appels passent par `reseau.claude()` : Claude (s'il a du crédit) puis gratuites (Mistral, Groq, Gemini, OpenRouter, GitHub Models,
+  DeepSeek chez OVH, notre IA sur Modal). Images : Gemini d'abord.
+- **DeepSeek chez OVH** (`OVH_IA`) : gratuit SANS clé seulement ; **ne jamais ajouter de clé OVH ni DeepSeek** (payant). Texte, 2 demandes / minute.
 - **Gemini** : quota du JOUR (coupe) ≠ limite à la MINUTE (pause de 60 s) ; ses appels vont d'abord à la vidéo d'origine, à la fiche et au
   contrôle final ; modèle mort retenu 7 jours.
 - Modal : `budget_modal.py` coupe à BUDGET_MODAL − 2 $, réserve de sons comprise. ElevenLabs épuisé = plus appelé de la fabrication.
