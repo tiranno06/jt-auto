@@ -70,9 +70,7 @@ def _ia(ph, duree):
         ok = lambda k, dic: [(float(x["t"]), str(x["nom"])) for x in d.get(k) or [] if isinstance(x, dict) and str(x.get("nom")) in dic and 0 <= float(x.get("t", -1)) < duree][:4]
         return dict(geants=ok("geants", C.APPARITIONS), lieux=ok("lieux", C.LIEUX), faits=ok("faits", C.EVENEMENTS), fin=d.get("fin") if d.get("fin") in ("or", "rose", "bleu", "rouge") else None)
     except Exception as e:
-        try: __import__("pannes").avale(e)
-        except Exception: pass
-        return {}
+        __import__("pannes").avale(e); return {}
 
 
 def lieu_peint(lieu):
