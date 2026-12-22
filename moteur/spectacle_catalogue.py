@@ -1,7 +1,7 @@
 """Le grand catalogue du style « spectacle » (22 décembre 2026, choix de l'auteur : « Le décor réagit », en allant bien plus loin).
 
 Tout ce que les VOIX peuvent évoquer, et ce que cela déclenche à l'image : têtes, costumes, mains, objets, lieux en trois états,
-apparitions géantes, événements. Le même fichier sert à PEINDRE la panoplie (outils/peindre_spectacle.py) et à CHOISIR pendant une vidéo
+apparitions géantes, événements. Le même fichier sert à PEINDRE la panoplie (moteur/peindre_spectacle.py) et à CHOISIR pendant une vidéo
 (spectacle_voix.py) : une ligne ajoutée ici = une situation de plus couverte. Une peinture absente ne casse rien : on prend la plus proche."""
 
 STYLE = (" High-end animated feature film painting, extremely detailed realistic materials and textures, bold dark ink outline around the shape, "

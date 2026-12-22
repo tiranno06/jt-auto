@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/contenu-tiktok-automatise-k1o5uj"]
-    paths: ["outils/peindre_spectacle.py"]
+    paths: ["moteur/peindre_spectacle.py"]
 permissions:
   contents: read
 concurrency: panoplie
@@ -34,7 +34,7 @@ jobs:
       - name: Peindre
         env:
           KLEIN: /tmp/klein
-        run: python outils/peindre_spectacle.py peintures ${{ matrix.part }} 8
+        run: python moteur/peindre_spectacle.py peintures ${{ matrix.part }} 8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
