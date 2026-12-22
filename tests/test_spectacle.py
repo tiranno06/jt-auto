@@ -109,8 +109,8 @@ class Dessinateur(unittest.TestCase):
         try: self.assertFalse(S.actif()); self.assertFalse(S.a_ce_lieu("cuisine"))
         finally:
             if a is not None: os.environ["SPECTACLE"] = a
-        w = open(os.path.join(ICI, "..", ".github", "workflows", "emission.yml"), encoding="utf-8").read(); self.assertIn("SPECTACLE: ${{ vars.SPECTACLE }}", w)
-        self.assertIn('data-var="SPECTACLE" data-def="0"', open(os.path.join(ICI, "..", "moteur", "site.py"), encoding="utf-8").read())
+        w = open(os.path.join(ICI, "..", ".github", "workflows", "emission.yml"), encoding="utf-8").read(); self.assertIn("SPECTACLE: ${{ vars.SPECTACLE || '1' }}", w)
+        self.assertIn('data-var="SPECTACLE" data-def="1"', open(os.path.join(ICI, "..", "moteur", "site.py"), encoding="utf-8").read())
 
     def film(self, n=60, **k):
         ph, d = dialogue(("presentateur", "Je t'ai vu avec un loup", "neutre"), ("invite", "Jamais de la vie", "cri"))

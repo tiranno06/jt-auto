@@ -1272,3 +1272,10 @@ Remarque de l'auteur : « les voix sont mal calées par rapport aux images, il y
    unique : un homme peut crier dans les aigus, une femme à 230 Hz ne descend pas à 124. `equipe.hauteur_finale` marque `_grave` (≤ 150 Hz et ≤ 65 % de
    la voix aiguë) et l'image ne peut plus la déplacer ; elle rattrape toujours les cris (répliques 4 et 8 de la même vidéo). « Oubli d'anniversaire »
    (femme calme à 172 Hz) n'est pas concerné. `VOIX_GRAVE=0`.
+
+### Style « spectacle » allumé pour les vidéos automatiques (22 décembre 2026, soir)
+Vidéo complète validée par l'auteur, qui a demandé de l'activer. `emission.yml` : `vars.SPECTACLE || '1'` (sans réglage = allumé ; le bouton du site met
+0 pour l'éteindre). En dehors de ce robot (essais, tests, images de référence), le style reste éteint si `SPECTACLE` n'est pas donné.
+Vérifié en même temps, aucun conflit avec buzz-insolite (« Curieuse Terre ») : dépôts, sites et réglages séparés ; Buffer commun mais chacun nomme son
+compte TikTok (petitsdramas / curieuseterre) et refuse les autres ; elle n'utilise pas Modal. Partagés : les quotas des IA gratuites (le style ne
+demande qu'un petit appel de plus par vidéo) et les 20 machines GitHub du compte (« Peindre la panoplie » limitée à 4 machines).

@@ -71,7 +71,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
   sous-titres karaoké à y = 1380 (zone visible de TikTok) ; @petitsdramas et « Abonne-toi pour la suite » en haut ; question à l'écran à la fin.
 - Le jury ne reproche jamais ce qui est voulu : plan fixe, vannes, rythme et durée du son d'origine, style croquis.
 
-## Style « spectacle » (`SPECTACLE=1`, ÉTEINT tant que l'auteur ne l'a pas validé ; choix « Le décor réagit » du 22 décembre 2026)
+## Style « spectacle » (ALLUMÉ à la demande de l'auteur le 22 décembre 2026, choix « Le décor réagit » ; `SPECTACLE=0` pour revenir au style habituel)
 - **Personnages croquis de la chaîne, jamais de personnages peints** (refusés par l'auteur le 22 décembre ; visages humains peints écartés : `C.HUMAINS`), plus vivants :
   gestes souples, ressort, sursaut, lumière du décor, main jamais devant la bouche de celui qui parle. Mêmes voix, textes et crédits. **Tout est construit autour des voix** au mot près
   (`spectacle_voix.py`) : décor calme / tendu / final, visions (le décor devient le lieu dont on parle), apparitions géantes, objets, effets, métamorphoses.

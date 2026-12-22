@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 4              # 20 machines GitHub au plus pour TOUT le compte : buzz-insolite garde les siennes
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
