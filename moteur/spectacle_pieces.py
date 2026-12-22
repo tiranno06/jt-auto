@@ -72,6 +72,7 @@ def corps(a):
         s = cv2.remap(np.dstack([a[..., :3] * a[..., 3:], a[..., 3]]), np.repeat(hx, 64, 0).astype(A), (hm + v * he).astype(A), cv2.INTER_LINEAR); s[..., :3] /= np.maximum(s[..., 3:], 0.02)
         return s, he[0] / he[0].max(), n
     s, prof, n = manche(-1)
+    cou = max(0, int(ya - 0.05 * H)); out[:cou, :, 3] = 0                                                  # tête vide parfois peinte au-dessus du col : enlevée
     c, x0, y0_ = cadre(out); return c, s, dict(cx=float((xl + xr) / 2 - x0), lt=float(lt), ep=float(yb - ya), profil=[round(float(z), 3) for z in prof[::16]], col=float(ya - y0_))
 
 
@@ -90,15 +91,17 @@ def tete(a, humain=True):
     c, _, _ = cadre(a); h, w = c.shape[:2]; m, ref = _peau(c)
     if m.sum() < 0.08 * h * w: raise ValueError("visage introuvable")
     y, x = np.where(m); bas = np.percentile(y, 99.5); hl = [np.ptp(np.where(m[k])[0]) + 1 for k in range(int(np.percentile(y, 45)), int(np.percentile(y, 80))) if m[k].sum() > 5]
-    lv = float(np.median(hl)); cx = float(np.median([np.where(m[k])[0][[0, -1]].mean() for k in range(int(np.percentile(y, 45)), int(np.percentile(y, 80))) if m[k].sum() > 5]))
+    lv = float(np.median(hl)); lv = 0.72 * w if lv > 0.77 * w else lv; cx = float(np.median([np.where(m[k])[0][[0, -1]].mean() for k in range(int(np.percentile(y, 45)), int(np.percentile(y, 80))) if m[k].sum() > 5]))
     # visage bien lisse : un nez ou une bouche peints par erreur disparaissent (le robot dessine les siens)
-    Y, X = np.mgrid[0:h, 0:w].astype(A); cy = bas - 0.42 * lv; e = np.sqrt(((X - cx) / (0.40 * lv)) ** 2 + ((Y - cy) / (0.40 * lv)) ** 2); k = np.clip((1.12 - e) / 0.22, 0, 1) * cv2.GaussianBlur(cv2.erode(m.astype(np.uint8), np.ones((5, 5))).astype(A), (0, 0), 2) if m.any() else 0
+    g = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))); nb, lab, st, _ = cv2.connectedComponentsWithStats(1 - g)
+    for j in range(1, nb):                                                   # trou au milieu de la peau : un nez, une bouche
+        if st[j, 4] < 0.06 * m.sum() and st[j, 0] > 0 and st[j, 1] > 0 and st[j, 0] + st[j, 2] < w and st[j, 1] + st[j, 3] < h: g[lab == j] = 1
+    Y, X = np.mgrid[0:h, 0:w].astype(A); cy = bas - 0.42 * lv; e = np.sqrt(((X - cx) / (0.40 * lv)) ** 2 + ((Y - cy) / (0.40 * lv)) ** 2); k = np.clip((1.12 - e) / 0.22, 0, 1) * cv2.GaussianBlur(cv2.erode(g, np.ones((5, 5))).astype(A), (0, 0), 2) if m.any() else 0
     # surface lisse du 2e degré ajustée sur la peau (hors traits)
     ok = m & (np.abs(c[..., :3].mean(2) - cv2.GaussianBlur(c[..., :3].mean(2), (0, 0), 0.06 * lv)) < 0.03); u, v = (X - cx) / lv, (Y - cy) / lv; B = np.stack([np.ones_like(u), u, v, u * u, v * v, u * v], -1)
     sol = np.linalg.lstsq(B[ok][::7], c[ok][::7, :3], rcond=None)[0]; lisse = np.clip(B @ sol, 0, 1).astype(A); grain = c[..., :3] - cv2.GaussianBlur(c[..., :3], (0, 0), 2)
     c = c.copy(); c[..., :3] = c[..., :3] * (1 - k[..., None]) + (lisse + 0.5 * np.clip(grain, -.03, .03)) * k[..., None]
-    trou = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15)))
-    return c, dict(cx=cx, cy=float(cy), lv=lv, bas=float(bas), peau=[round(float(z), 3) for z in ref]), trou
+    return c, dict(cx=cx, cy=float(cy), lv=lv, bas=float(bas), peau=[round(float(z), 3) for z in ref])
 
 
 def ecrire(nom, a, taille=None, q=88):
@@ -117,9 +120,10 @@ def tout(src, noms=None):
         try:
             if n.startswith("d_"): ecrire(n, cv2.cvtColor(im, cv2.COLOR_BGR2RGB), q=80); R[n] = {}
             elif n.startswith("v_"): c, s, r = corps(detoure(im)); ecrire(n, c); ecrire(n + "_manche", s, q=90); R[n] = r
-            elif n in C.TETES: c, r, _m = tete(detoure(im)); ecrire(n, c, q=90); R[n] = r
+            elif n in C.TETES: c, r = tete(detoure(im)); ecrire(n, c, q=90); R[n] = r
             else: c, _x, _y = cadre(detoure(im)); ecrire(n, c); R[n] = {}
         except Exception as e: rates.append(f"{n} : {e}")
+    R = {k: v for k, v in R.items() if os.path.exists(f"{DOSSIER}/{k}.webp")}
     json.dump(R, open(fr, "w"), separators=(",", ":")); print(len(R), "pièces ;", "ratées :", rates); return rates
 
 

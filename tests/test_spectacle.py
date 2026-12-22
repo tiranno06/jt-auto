@@ -116,7 +116,9 @@ class Dessinateur(unittest.TestCase):
         ph, d = dialogue(("presentateur", "Je t'ai vu avec un loup", "neutre"), ("invite", "Jamais de la vie", "cri"))
         def piste(role, sc, i):
             x = 250 if role == "presentateur" else 830; R = 180.; cou = 1500 - 2.2 * R; b = [((x - 60, cou + 20), (x - 80, cou + 120), (x - 90, cou + 220)), ((x + 60, cou + 20), (x + 80, cou + 120), (x + 90, cou + 220))]
-            return dict(vu=True, tc=(x, cou - .86 * R), R=R, x=x, cou=cou, y=1500., bras=b, tilt=2., bouche=.5 * (i % 7 < 4), viseme="A", regard=(.2, 0), cl=0., src=0., rg=0., tq=0., e="neutre", sueur=False, larme=False, mains=("ouverte", "poing"))
+            import marionnette as M
+            pose = dict(M.pose_neutre() if hasattr(M, "pose_neutre") else {}, x=x, y=1500., s=1.25, sq=0., tilt=2., bras_g=(-20, -10), bras_d=(20, 10), bouche=.5 * (i % 7 < 4), emo="neutre" if i < 30 else "cri", t=i / 30, _ech=1.)
+            return dict(pose=pose, vu=True, tc=(x, cou - .86 * R), R=R, x=x, cou=cou, y=1500., bras=b, tilt=2., bouche=.5 * (i % 7 < 4), viseme="A", regard=(.2, 0), cl=0., src=0., rg=0., tq=0., e="neutre", sueur=False, larme=False, mains=("ouverte", "poing"))
         F = {"presentateur": dict(genre="h", age=30, cheveux="court", barbe="trois_jours", peau=(234, 186, 146)), "invite": dict(genre="f", age=28, cheveux="long", peau=(246, 205, 172))}; F["invite"].update(k)
         return S.preparer({"_spectacle_ia": {}}, 1080, 1920, 30, n, ph, list(F), {0: list(F)}, F, dict(lieux=["cuisine"], costumes={"presentateur": dict(haut="tshirt"), "invite": dict(haut="chemise")}), {0: np.full((1920, 1080, 3), 120, np.uint8)}, piste, journal=lambda m: None)
 
@@ -124,6 +126,23 @@ class Dessinateur(unittest.TestCase):
         f = self.film(); a = f.sure(1.0, 0); self.assertEqual((a.shape, a.dtype), ((1920, 1080, 3), np.uint8)); self.assertGreater(a.std(), 15); np.testing.assert_array_equal(a, f.sure(1.0, 0))   # même image sur toutes les machines
         b = f.sure(1.0 + 1 / 30, 0); self.assertLess(np.abs(a.astype(int) - b).mean(), 12)                                                      # pas de saccade d'une image à l'autre
         f.places = None; self.assertIsNone(f.sure(1.0, 0))                                                                                      # panne : style actuel, jamais de plantage
+
+    def test_les_personnages_sont_ceux_de_la_chaine(self):
+        """22 décembre 2026 : l'auteur a refusé les personnages peints ; ce sont les croquis habituels, au même trait, qui jouent."""
+        import perso_croquis as PC
+        self.assertTrue(S.CROQUIS); f = self.film(); p = f.persos["invite"]; self.assertIsInstance(p, S.PersoCroquis); o = np.zeros((1920, 1080, 4), np.float32); p.dessine(o, 20, 20 / 30)
+        im = np.full((1920, 1080, 3), 255, np.uint8); PC.dessiner(im, p.F, dict(p.poses[20])); v = o[..., :3] + 1 - o[..., 3:]; self.assertLess(np.abs(v * 255 - im).max(), 12)   # même dessin, au pixel près
+        y = [q["y"] - q["s"] * 100 * (1 + q["sq"]) for q in p.poses]; self.assertLess(np.abs(np.diff(y)).max(), 14)                                  # le ressort reste souple
+
+    def test_je_suis_un_loup_c_est_lui_qui_change(self):
+        f = self.film(); a, b = f.persos["presentateur"], None; b = S.PersoCroquis("presentateur", a.F, [dict(pose=q, vu=True, R=a.R) for q in a.poses], f.P, 30, mue="loup"); z = []
+        for p in (a, b): o = np.zeros((1920, 1080, 4), np.float32); p.dessine(o, 20, .7); z.append(o)
+        self.assertGreater(z[1][..., 3].sum(), z[0][..., 3].sum() * 1.05); self.assertTrue(np.isfinite(z[1]).all())
+
+    def test_personnages_peints_encore_possibles(self):
+        S.CROQUIS = False
+        try: self.assertIsInstance(self.film().persos["invite"], S.Perso)
+        finally: S.CROQUIS = True
 
     def test_animal_qui_parle_style_actuel(self): self.assertIsNone(self.film(espece="chat"))
 

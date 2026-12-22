@@ -74,13 +74,15 @@ def mat(cx, cy, px, py, ang=0., ex=1., ey=1.):
 
 # ================================================================ les personnages
 REF_PEAU = np.array((1., .757, .565), A)
-def teinte_peau(rgb, cible, mesure=False):
+def teinte_peau(rgb, cible, mesure=False, tete=False):
     """Peau peinte (pêche) amenée au teint du personnage. mesure : la peau de cette pièce est d'abord mesurée (bras, jambes)."""
     if mesure:
         l = rgb.mean(-1); d = np.abs(rgb / np.maximum(l, .04)[..., None] - REF_PEAU / REF_PEAU.mean()).sum(-1); k = (d < .55) & (l > .42)
         if k.sum() < 60: return rgb
         m = np.median(rgb[k], axis=0); cible = cible * .96 / np.maximum(m, .1) * REF_PEAU
     l = rgb.mean(-1, keepdims=True); d = np.abs(rgb / np.maximum(l, .04) - REF_PEAU / REF_PEAU.mean()).sum(-1, keepdims=True); k = np.clip((.62 - d) / .25, 0, 1) * np.clip((l - .12) / .15, 0, 1)
+    if tete:                                                                   # une tête : cheveux gris, encre et peau seulement ; toute la peau change, même l'ombre orangée du bord
+        mx = rgb.max(-1, keepdims=True); sat = (mx - rgb.min(-1, keepdims=True)) / np.maximum(mx, .05); k = np.clip((sat - .16) / .12, 0, 1); rgb = np.where(k > 0, rgb * (1 - .6 * k) + .6 * k * REF_PEAU * (l / REF_PEAU.mean()), rgb)
     return rgb * (1 - k) + np.clip(rgb * (cible / REF_PEAU), 0, 1) * k
 
 
@@ -143,7 +145,7 @@ class Perso:
         # --- tête
         rt = reperes(s.n_tete); h = charge(s.n_tete).copy()
         if t: s.peau = np.array(rt["peau"], A)
-        else: h[..., :3] = teinte_gris(teinte_peau(h[..., :3], peau), s.chev); s.peau = np.array(rt["peau"], A) * peau / REF_PEAU
+        else: h[..., :3] = teinte_gris(teinte_peau(h[..., :3], peau, tete=True), s.chev, seuil=.10); s.peau = np.array(rt["peau"], A) * peau / REF_PEAU
         s.peau = s.peau.clip(.04, 1)
         if s.barbe: s._barbe(h, rt)
         s.demi = R * (.71 if not s.enfant else .78); k = 2 * s.demi / rt["lv"]; s.tete = premul(reduit(h, k)); s.tx, s.ty, s.tbas = rt["cx"] * k, (rt["bas"] - .5 * rt["lv"]) * k, rt["bas"] * k
@@ -168,6 +170,8 @@ class Perso:
         if not s.tr:
             try: s.tr = __import__("perso_croquis").traits(F)
             except Exception: s.tr = {}
+
+    nom = property(lambda s: f"{s.n_tete[2:]} + {s.n_corps[2:]}")
 
     def _suivre(s, P):
         lis = lambda v, q: G1(np.array(v, float), q, axis=0, mode="nearest"); s.n = len(P); s.vu = np.array([x["vu"] for x in P])
@@ -225,7 +229,7 @@ class Perso:
                 for hx, hy, hr, ha in ((-11, -13, 9.5, 1), (10, 12, 4.5, .8)): pose(sl, np.clip(hr * K - np.hypot(X - px - hx * K, Y - py - hy * K) + .5, 0, 1) * oe * ha * (1 - pa), (1, 1, 1))
             by = ey - b - (24 + 10 * s.src[i] + 16 * tri + 5 * joie) * K + (18 * col + 6 * s.cl[i]) * K; T = np.linspace(-1, 1, 26); inn = -g * T; e_ = 16 * K * float(s.tr.get("sourcils") or 1.) * (.62 if s.f else .7 if s.enfant else 1.)
             xs = ex + T * 60 * K; ys = by + (-10 * K * (1 - T * T)) * (1 - .7 * col) + inn * (25 * col - 20 * tri) * K; ep = 1 - np.abs(T) ** 2.2; ha = np.c_[xs, ys - e_ * (.3 + .7 * ep) * (1 + .25 * inn) / 1.6]; ba = np.c_[xs, ys + e_ * (.2 + .8 * ep) * (1 + .25 * inn) / 1.9]
-            w_, m_ = forme(np.r_[ha, ba[::-1]]); sc = np.minimum(s.chev * .62, .45); pose(w_, m_, sc)
+            w_, m_ = forme(np.r_[ha, ba[::-1]]); sc = s.chev * min(.62, .47 / max(.05, float(s.chev.max()))); sc = sc * np.array((1.04, .84, .72), A) if s.chev.max() > .55 else sc; pose(w_, m_, sc)
             for j in range(0, 25): w_, m_ = forme([ba[j], ha[min(25, j + 2)] + (g * 2, -1)], 1, False); pose(w_, m_ * .22, sc * (1.25 if j % 3 == 0 else .7))
         if s.lunettes:
             for g in (-1, 1):
@@ -281,13 +285,14 @@ class Perso:
     def dessine(s, o, i, t, dx=0, leve=None):
         """Dessine le personnage sur le calque o (couleurs multipliées). leve : (côté, force) quand il montre un objet. Renvoie la main levée."""
         if not s.vu[i]: return None
-        R, reb = s.R, s.reb[i]; tx, ty = s.tc[i]; nx, ny = s.cou[i]; pied = s.y[i]; q, rb = s.corps, s.rb; bh, bw = q.shape[:2]; hh = (pied - ny) * 1.05 + R * .16; e = hh / bh; lt = rb["lt"] * e; ax = 2 * R * (.56 if not s.enfant else .52) / lt; ax = borne(ax, .85, 1.75) * (1 + .012 * math.sin(t * 2.1 + nx))
+        R, reb = s.R, s.reb[i]; tx, ty = s.tc[i]; nx, ny = s.cou[i]; pied = s.y[i]; q, rb = s.corps, s.rb; bh, bw = q.shape[:2]; men = ty + s.demi * .98; hh = max(.62 * (pied - ny), pied - men + R * .17);                  # le col arrive sous le menton : le buste se voit en entier
+        e = hh / bh; lt = rb["lt"] * e; ax = 2 * R * (.56 if not s.enfant else .52) / lt; ax = borne(ax, .85, 1.75) * (1 + .012 * math.sin(t * 2.1 + nx))
         y0, y1 = int(max(0, pied - hh - 6)), int(min(o.shape[0], pied + 8)); lar = bw * e * ax; x0, x1 = int(max(0, nx - rb["cx"] * e * ax - R)), int(min(o.shape[1], nx + (bw - rb["cx"]) * e * ax + R)); main = None
         if y1 > y0 and x1 > x0:
-            Y, X = np.mgrid[y0:y1, x0:x1].astype(A); v = (Y - (pied + 4 - hh)) / hh; cx = nx + (tx - nx) * .45 * (1 - np.clip(v, 0, 1)) ** 2; k = cv2.remap(premul(q) if not hasattr(s, "_c") else s._c, ((X - cx) / (e * ax) + rb["cx"]).astype(A), (v * bh).astype(A), cv2.INTER_AREA if False else cv2.INTER_LINEAR); z = o[y0:y1, x0:x1]; z *= 1 - k[..., 3:]; z += k
+            Y, X = np.mgrid[y0:y1, x0:x1].astype(A); v = (Y - (pied + 4 - hh)) / hh; cx = nx + (tx - nx) * .45 * (1 - np.clip(v, 0, 1)) ** 2; k = cv2.remap(premul(q) if not hasattr(s, "_c") else s._c, ((X - cx) / (e * ax) + rb["cx"]).astype(A), ((np.where(v < .35, v * .71, .2485 + (v - .35) * 1.1562) if s.f else v) * bh).astype(A), cv2.INTER_AREA if False else cv2.INTER_LINEAR); z = o[y0:y1, x0:x1]; z *= 1 - k[..., 3:]; z += k
         ep = R * (.185 if not s.enfant else .16) * (.9 if s.f else 1.)
         for j in (0, 1):
-            a = s.bras[i][j].reshape(3, 2).copy(); sg = -1 if j == 0 else 1; a[0] = (nx + (tx - nx) * .4 + sg * (lt * ax * .5 - ep * .5), ny + R * .20 + ep * .3); al = reb * R * .10; a[2] += (sg * al * .5, -al); a[1] += (sg * al * .3, -al * .3); m = str((s.main[i] or ("ouverte", "ouverte"))[j]); m = GESTE_MAIN.get(m, "ouverte"); m = "tient" if m == "ouverte" and a[2][1] > ny + R * 1.0 else m     # bras le long du corps : main au repos
+            a = s.bras[i][j].reshape(3, 2).copy(); sg = -1 if j == 0 else 1; a[0] = (nx + (tx - nx) * .4 + sg * (lt * ax * .5 - ep * .5), pied + 4 - hh + rb.get('col', 0) * e + ep * .95); al = reb * R * .10; a[2] += (sg * al * .5, -al); a[1] += (sg * al * .3, -al * .3); m = str((s.main[i] or ("ouverte", "ouverte"))[j]); m = GESTE_MAIN.get(m, "ouverte"); m = "tient" if m == "ouverte" and a[2][1] > ny + R * 1.0 else m     # bras le long du corps : main au repos
             if leve and leve[0] == sg:                                        # il tend l'objet dont il parle
                 u = leve[1]; vise = np.array((nx + sg * R * 1.22, ny + R * .30)); cd = np.array((nx + sg * R * .95, ny + R * .95)); a[2] = a[2] * (1 - u) + vise * u; a[1] = a[1] * (1 - u) + cd * u; m = "ouverte" if u > .5 else m
             (mx, my), an = s._bras(o, a, sg, ep); h = s.mains[m]
@@ -473,7 +478,7 @@ class Film:
             r = np.random.default_rng(i); g = np.zeros((h, w), A); [cv2.line(g, (int(x), int(y)), (int(x - 8), int(y + 38)), .5, 1, cv2.LINE_AA) for x, y in r.random((90, 2)) * (w + 40, h)]; f = f * (1 - .2 * k) + (g * k)[..., None] * np.array((.55, .65, .8), A)
         k = F("flammes")[0]
         if k > .01:
-            y0 = h * .755; ha = h * (.10 + .10 * k + .05 * force) * (.45 + 1.1 * s._langue(t)); v = np.clip((y0 - Y) / ha[None], -.3, 1.3); n = np.roll(s.b2, -int(t * 330), 0)[:, 200:200 + w]     # langues de feu qui montent
+            y0 = h * .755; ha = h * (.10 + .10 * k + .05 * force) * (.45 + 1.1 * s._langue(t)); v = np.clip((y0 - Y) / ha[None], -.3, 1.3); nh = len(s.b2); iy = (np.arange(nh) + int(t * 330)) % (2 * nh - 2); n = s.b2[np.where(iy < nh, iy, 2 * nh - 2 - iy)][:, 200:200 + w]     # langues de feu qui montent
             m = np.clip((1.02 - v - .75 * n) * 3.2, 0, 1) * np.clip((y0 + 7 - Y) / 14, 0, 1) * k; c = np.clip((.62 - v - .55 * n) * 2.6, 0, 1); f = f * (1 - .55 * m[..., None]) + m[..., None] * (np.array((.95, .20, .03), A) + c[..., None] * np.array((.45, .52, .10), A)); lu = np.exp(-((Y - y0) / (h * .10)) ** 2) * k; f += lu[..., None] * np.array((.24, .08, .01), A); points(f, t, 60 * k, 21, (12, -150), (1.5, .6, .15), .7, 2.)
         k = F("fumee")[0]
         if k > .01: n = np.roll(s.b1, int(t * 34), 1)[:, :w] * np.clip((Y - h * .3) / (h * .4), 0, 1); n = np.clip(n * 1.5 - .15, 0, 1); f = f * (1 - .75 * k * n[..., None]) + (k * n)[..., None] * (amb * .7 + .32) * .75
@@ -514,7 +519,7 @@ class Film:
             f *= (1 - .6 * cv2.GaussianBlur(k0, (0, 0), 5))[..., None]
             # volume et lumière : ambiance du décor, lumière douce devant, liseré coloré venu de la source la plus vive
             d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 3); u = np.clip(d / 20, 0, 1); zz = cv2.GaussianBlur(20 * np.sqrt(1 - (1 - u) ** 2), (0, 0), 3); nx, ny = -cv2.Sobel(zz, cv2.CV_32F, 1, 0, ksize=3) / 8, -cv2.Sobel(zz, cv2.CV_32F, 0, 1, ksize=3) / 8; ln = 1 / np.sqrt(nx * nx + ny * ny + 1); nx *= ln; ny *= ln
-            cl = amb / max(.05, amb.mean()); cl = .45 * cl + .55; niv = borne(.62 + .75 * float(amb.mean()), .66, 1.12); T = (cl * niv * (.80 + .35 * np.clip(-.35 * nx - .5 * ny + .75 * ln, 0, 1.2))[..., None]).astype(A)
+            cl = amb / max(.05, amb.mean()); cl = .45 * cl + .55; niv = borne((.86 if CROQUIS else .62) + .75 * float(amb.mean()), .9 if CROQUIS else .66, 1.16); T = (cl * niv * (.80 + .35 * np.clip(-.35 * nx - .5 * ny + .75 * ln, 0, 1.2))[..., None]).astype(A)
             bx = borne(lx * 1.2, -1, 1); bo = np.clip(nx * bx * .75 - ny * .62 - .1, 0, 1) ** 1.25 * np.clip(1.2 - ln, 0, 1) ** 1.1; cb = cou / max(.15, cou.max()); cb = cb * (1.0 + .6 * fin + .4 * ten) + fl * np.array((.8, .9, 1.4), A)
             if gy > .01: T += gy * .35 * np.array((.1, .2, 1.) if math.cos(tg * 7) > 0 else (1., .1, .1), A)
             L = T * (1 + .55 * fl); L2 = cv2.resize(L, (W, y1 - y0), interpolation=cv2.INTER_LINEAR); B2 = cv2.resize((bo[..., None] * cb).astype(A), (W, y1 - y0), interpolation=cv2.INTER_LINEAR); c3 = c[..., :3]; c3c = c3 * L2 + B2 * (.32 * c[..., 3:] + .6 * c3)
@@ -537,6 +542,80 @@ class Film:
         return img
 
 
+CROQUIS = (os.environ.get("SPECTACLE_PERSOS") or "croquis") != "peints"         # choix de l'auteur (22 décembre 2026) : SES personnages, pas les peints
+
+
+class PersoCroquis:
+    """Le personnage habituel de la chaîne (perso_croquis.dessiner, même dessin exactement), posé dans la scène qui réagit et plus vivant :
+    gestes lissés, corps qui rebondit sur la voix, élan avant chaque changement d'émotion (clignement + petit ressort : plus de saut
+    d'une expression à l'autre), sursaut et recul quand le décor gronde, tête qui se penche vers celui qui parle."""
+    MUES = {"loup": "loup", "chien": "chien", "chat": "chat"}
+
+    def __init__(s, role, F, pistes, P, FPS, mue=None):
+        import perso_croquis as PC
+        s.role, s.mue, s.n = role, mue, len(pistes); s.nom = f"croquis {PC.silhouette(F)}" + (f" -> {mue}" if mue else ""); lis = lambda v, q: G1(np.array(v, float), q, axis=0, mode="nearest")
+        s.F = dict(F, silhouette="petit", traits=PC.traits(F)) if PC.silhouette(F) == "petit" else dict(F, traits=PC.traits(F)); q = s.poses = [dict(x["pose"]) for x in pistes]; s.vu = np.array([x["vu"] for x in pistes])
+        s.R = float(np.median([x["R"] for x in pistes])); ech = float(np.median([p["_ech"] for p in q])); ouv = lis([float(p.get("bouche") or 0) for p in q], .7); parle = lis(ouv, 5); t = np.arange(s.n) / FPS
+        reb = lis(ouv, 2.2) - lis(ouv, 9); s.y = lis([p["y"] for p in q], 1.2); xx = lis([p["x"] for p in q], 1.2); s.ss = lis([p["s"] * ech for p in q], 1.2)
+        bg, bd = lis([p["bras_g"] for p in q], 1.8), lis([p["bras_d"] for p in q], 1.8); til, pen, tq, src, pau, rou = [lis([float(p.get(k) or 0) for p in q], w) for k, w in (("tilt", 1.8), ("penche", 2), ("tq", 2.5), ("sourcils_h", 2), ("paupiere", .8), ("rougeur", 3))]
+        reg = lis([tuple(p.get("regard") or (0, 0)) for p in q], .9)
+        # élan au changement d'émotion : on s'écrase un peu, on cligne, puis on se détend dans la nouvelle expression
+        cle = [(p.get("emo"), p.get("yeux") == "fermes", p.get("forme")) for p in q]; res = np.zeros(s.n); cli = np.zeros(s.n); der = -99
+        for i in range(1, s.n):
+            if cle[i][0] != cle[i - 1][0] and i - der > .7 * FPS:
+                der = i; u = (np.arange(s.n) - i) / FPS; res += np.where(u < 0, -.10 * np.clip(1 + u / .14, 0, 1) ** 2, .13 * np.exp(-np.maximum(u, 0) * 7) * np.cos(np.maximum(u, 0) * 19) - .23 * np.exp(-np.maximum(u, 0) * 45)); cli = np.maximum(cli, np.exp(-(u / .055) ** 2))
+        # le décor gronde : sursaut (vers le haut), puis retour en ressort ; celui qui écoute recule davantage
+        for c in P.get("coups") or ():
+            u = t - c; f = .5 + .5 * (1 - np.clip(parle * 4, 0, 1)); k = np.where(u >= 0, np.exp(-np.maximum(u, 0) * 4.2) * np.sin(np.minimum(np.maximum(u, 0) * 15, 40)), 0) * f; res += .16 * k; src = src + 1.3 * np.where((u > 0) & (u < 1.), np.sin(np.clip(u, 0, 1) * math.pi), 0) * f; s_ = np.sign(xx - 540 + .01); xx = xx + s_ * 16 * np.where(u > 0, np.exp(-np.maximum(u, 0) * 3), 0) * np.clip(np.maximum(u, 0) * 12, 0, 1) * f
+        ten = np.asarray(P["tension"], float)[:s.n] if "tension" in P and len(P["tension"]) >= s.n else np.zeros(s.n); vers = -np.sign(xx - 540 + .01); ac = np.clip(parle * 3, 0, 1); s.xx = xx + vers * 10 * ac * (.4 + ten); til = til + vers * 3.2 * ac * (.5 + ten) + 1.1 * np.sin(t * 1.7 + len(role)); sq = np.clip(G1(res, 1.5, mode="nearest") + .16 * reb + .012 * np.sin(t * 2.3 + len(role)), -.20, .24)
+        ge = 1 + .22 * ac                                                         # gestes plus larges quand il parle
+        for i, p in enumerate(q):
+            p.update(x=float(s.xx[i]), y=float(s.y[i]), s=float(s.ss[i]), bras_g=(float(bg[i][0] * ge[i]), float(bg[i][1])), bras_d=(float(bd[i][0] * ge[i]), float(bd[i][1])), tilt=float(til[i]), penche=float(pen[i] + vers[i] * .5 * ac[i] * ten[i]), tq=float(tq[i]), bouche=float(ouv[i]), regard=(float(reg[i][0]), float(reg[i][1])),
+                     sourcils_h=float(src[i]), paupiere=float(max(pau[i], cli[i] * 1.6)), rougeur=float(rou[i]), sq=float(sq[i]), assis=False, meuble=None)
+        g = [PC._geom(s.F, p) for p in q]; s.tc = np.array([a["tc"] for a in g]); s.cou = np.array([(a["x"], a["cou"]) for a in g]); s.PC = PC
+
+    def dessine(s, o, i, t, dx=0, leve=None):
+        if not s.vu[i]: return None
+        p, main, PC = s.poses[i], None, s.PC
+        if leve and leve[1] > .01:                                               # il tend l'objet dont il parle
+            sg, u = leve; k = "bras_g" if sg < 0 else "bras_d"; a = p[k]; p = dict(p, **{k: (a[0] * (1 - u) + sg * 62 * u, a[1] * (1 - u) + sg * 88 * u)})
+        g = PC._geom(s.F, p); R = g["R"]
+        if leve: main = g["bras"][0 if leve[0] < 0 else 1][2]
+        F = s.F
+        if s.mue: p = dict(p, costume=dict(p.get("costume") or {}, teint=s.POIL[s.mue]), peau=s.POIL[s.mue]); s._bete(o, g, t, i, False)
+        x0, x1 = int(max(0, g["x"] - 5 * R)), int(min(o.shape[1], g["x"] + 5 * R)); y0, y1 = int(max(0, g["tc"][1] - 2.7 * R)), int(min(o.shape[0], p["y"] + .7 * R)); z = []
+        for fond in (255, 0):                                                    # même dessin sur blanc et sur noir : on en tire la transparence exacte
+            im = np.full((o.shape[0], o.shape[1], 3), fond, np.uint8) if False else np.full((y1, o.shape[1], 3), fond, np.uint8); PC.dessiner(im, F, dict(p)); z.append(im[y0:y1, x0:x1].astype(A) / 255)
+        al = np.clip(1 - (z[0] - z[1]).mean(-1), 0, 1); al = np.where(al < .012, 0, al); c = np.minimum(z[1], al[..., None]); sl = o[y0:y1, x0:x1]; sl[..., :3] = sl[..., :3] * (1 - al[..., None]) + c; sl[..., 3] = sl[..., 3] * (1 - al) + al
+        if s.mue: s._bete(o, g, t, i, True)
+        return main
+
+    POIL = {"loup": (150, 156, 172), "chien": (196, 152, 104), "chat": (226, 160, 92)}
+    def _bete(s, o, g, t, i, devant):
+        """« Je suis un loup » : c'est LUI qui se transforme (même tête, mêmes habits) : oreilles, joues de fourrure, truffe, crocs, queue, au trait de la chaîne."""
+        R = g["R"]; tx, ty = g["tc"]; c = np.array(s.POIL[s.mue], A) / 255; e = max(2., R * .045); x0, y0 = max(0, int(tx - 3.2 * R)), max(0, int(ty - 2.6 * R)); sl = o[y0:int(g["hanche"] + 2.2 * R), x0:int(tx + 3.2 * R)]
+        def f(pts, col, trait=1.):
+            q = np.round((np.array(pts, float) - (x0, y0)) * 16).astype(np.int32); m = np.zeros(sl.shape[:2], np.uint8); cv2.fillPoly(m, [q], 255, cv2.LINE_AA, 4); m = m.astype(A)[..., None] / 255; sl[:] = sl * (1 - m) + np.dstack([np.broadcast_to(np.array(col, A), sl.shape[:2] + (3,)) * m, m])
+            if trait: m = np.zeros(sl.shape[:2], np.uint8); cv2.polylines(m, [q], True, 255, max(1, int(round(e * trait))), cv2.LINE_AA, 4); m = m.astype(A)[..., None] / 255; sl[:] = sl * (1 - m) + np.dstack([np.broadcast_to(ENCRE, sl.shape[:2] + (3,)) * m, m])
+        if not devant:                                                          # queue touffue qui remue, joues de fourrure
+            b = math.sin(t * 5.5) * .22; h = np.array((g["x"], g["hanche"])); u = np.linspace(0, 1, 16); ax = np.c_[h[0] + R * (.2 + 1.25 * u), h[1] - R * (.1 + 1.15 * u ** 1.6) + R * b * u]; w = R * (.10 + .30 * np.sin(np.pi * np.clip(u * .92 + .04, 0, 1)) ** .8); f(np.r_[ax + np.c_[w * .5, w], (ax - np.c_[w * .5, w])[::-1]], c * .86)
+            for k in (-1, 1):
+                p = []
+                for j, a in enumerate(np.linspace(-.35, 1.05, 6)): l = 1.17 + .11 * (j % 2) + .06 * (j == 3); p += [(tx + k * R * .97 * math.cos(a), ty + R * .97 * math.sin(a)), (tx + k * R * (l * .5 + .54) * math.cos(a + .10), ty + R * (l * .5 + .54) * math.sin(a + .10)), (tx + k * R * l * math.cos(a + .24), ty + R * l * math.sin(a + .24))]
+                f(p + [(tx + k * R * .5, ty + R * .5)], c * .92, .8)
+            return
+        fr = .06 * math.sin(t * 9) * (math.sin(t * 1.3) > .6)
+        for k in (-1, 1):                                                       # oreilles dressées, devant les cheveux
+            q = lambda a, d: (tx + k * R * d * math.sin(a), ty - R * d * math.cos(a)); f([q(.26, .93), q(.36 + fr * .5, 1.24), q(.56 + fr, 1.62), q(.86 + fr * .5, 1.26), q(1.04, .95), q(.65, .84)], c * .92, .8); f([q(.45, 1.0), q(.48 + fr * .5, 1.20), q(.57 + fr, 1.44), q(.76 + fr * .5, 1.20), q(.84, 1.0)], (.33, .29, .36), 0)
+        nx, ny = tx + s.poses[i]["tq"] * R * .25, ty + R * .17; T = np.linspace(0, 2 * math.pi, 20, endpoint=False); f(np.c_[nx + R * .15 * np.cos(T), ny + R * .10 * np.sin(T) - R * .02 * np.cos(2 * T)], (.09, .08, .10)); f(np.c_[nx - R * .05 + R * .04 * np.cos(T), ny - R * .04 + R * .022 * np.sin(T)], (.85, .87, .95), 0)
+        if s.mue == "loup":
+            by = ty + R * .47
+            for k in (-1, 1): f([(nx + k * R * .22 - R * .065, by), (nx + k * R * .22 + R * .065, by), (nx + k * R * .22, by + R * .23)], (1., .99, .95), .45)
+        else:
+            for k in (-1, 1):
+                for d in (-.06, .05): f([(nx + k * R * .28, ny + R * (.14 + d * .6)), (nx + k * R * .72, ny + R * (.12 + d * 2)), (nx + k * R * .28, ny + R * (.155 + d * .6))], ENCRE, 0)
+
+
 def preparer(sk, W, H, FPS, nf, ph, roles, places, fiches, B, decors, piste, journal=print):
     """Tout ce qu'il faut avant le dessin : partition, personnages, décors. None si ce son ne s'y prête pas (style actuel gardé).
     piste(role, i) : ce que le moteur a prévu pour ce personnage à l'image i (position, gestes, regard, bouche)."""
@@ -550,11 +629,15 @@ def preparer(sk, W, H, FPS, nf, ph, roles, places, fiches, B, decors, piste, jou
         sc = next((k for k, v in places.items() if r in v), None)
         if sc is None: continue
         cost = ((B or {}).get("costumes") or {}).get(r) or {}; met = " ".join(str(x) for x in (sk.get("invite_role") if r == "invite" else "", cost.get("metier") or ""))
+        if CROQUIS: persos[r] = PersoCroquis(r, dict(fiches[r]), [piste(r, sc, i) for i in range(nf)], P, FPS); continue
         p = Perso(r, dict(fiches[r]), cost, [piste(r, sc, i) for i in range(nf)], next((k for a, q, k in P["mues"] if q == r and a <= 0), None), met, str(cost.get("tenue") or ""), pris); pris.append(p.n_corps); persos[r] = p; p._c = premul(p.corps)
     if not persos: return None
     mues = []
     for a, r, k in P["mues"]:                                                  # deuxième apparence, prête d'avance
         sc = next((x for x, v in places.items() if r in v), None)
+        if a > 0 and r in persos and CROQUIS:
+            if k in PersoCroquis.MUES: mues.append((a, r, PersoCroquis(r, dict(fiches[r]), [piste(r, sc, i) for i in range(nf)], P, FPS, mue=k)))
+            continue
         if a > 0 and r in persos and existe(C.SPECIAUX[k][1]):
             p = Perso(r, dict(fiches[r]), ((B or {}).get("costumes") or {}).get(r) or {}, [piste(r, sc, i) for i in range(nf)], k); p._c = premul(p.corps); mues.append((a, r, p))
     D = {}; gr = " ".join(q["texte"] for q in q_)[:300]; choisis = sk.setdefault("_spectacle_lieux", {})                 # partie 2 : le même lieu que la partie 1 (suites.py)
@@ -562,4 +645,4 @@ def preparer(sk, W, H, FPS, nf, ph, roles, places, fiches, B, decors, piste, jou
         l = lieux[sc] if sc < len(lieux) else lieu; im = decors.get(sc); n = choisis.get(str(sc)) or variante(l, gr) or (None if im is not None else "salon"); choisis[str(sc)] = n if n and existe(f"d_{n}_1") else None; D[sc] = Decor(choisis[str(sc)], W // 2, H // 2, im, moment)
     vis = {k: Decor(k, W // 2, H // 2, None, moment if moment == "nuit" else "jour") for _a, _b, k in P["visions"] if existe(f"d_{k}_1")}; F = Film(W, H, FPS, persos, D, P, vis, places); F.mues = mues
     for t in np.linspace(.2, max(.3, duree - .3), 5): F.image(float(t), next(iter(places)))                         # répétition générale : un défaut se voit ICI, pas au milieu de la vidéo
-    F._calque = None; journal("spectacle : " + ", ".join(f"{r} = {p.n_tete[2:]} + {p.n_corps[2:]}" for r, p in persos.items())); return F
+    F._calque = None; journal("spectacle : " + ", ".join(f"{r} = {p.nom}" for r, p in persos.items())); return F

@@ -427,11 +427,12 @@ def _r_piste_spectacle(FICHES, HU, TETES_R, TETES_X, TETES_Y, TETES_YR, actif, c
     p["x"], p["y"], p["s"] = W / 2 + (p["x"] - cx) * z, H / 2 + (p["y"] - cy) * z, p["s"] * z
     g = PC._geom(F, p); k = __import__("spectacle").echelle(F, g["R"], [position(sc, r2)[0] for r2 in places[sc]], z)   # personnages plus présents, pieds au même endroit
     pt = lambda v: (g["x"] + (v[0] - g["x"]) * k, p["y"] + (v[1] - p["y"]) * k); g = dict(g, R=g["R"] * k, tc=pt(g["tc"]), cou=p["y"] + (g["cou"] - p["y"]) * k, bras=[tuple(pt(v) for v in b_) for b_ in g["bras"]])
+    brut = dict(p, _ech=k)                                                   # pose complète : les personnages croquis de la chaîne sont redessinés avec
     ef = set(p.get("effets") or ()); r = p.get("regard") or (0.0, 0.0)
     if p.get("yeux") == "roule": r = (0.0, -0.85)
     if f"{sc}|{role}" not in TETES_YR: TETES_YR[f"{sc}|{role}"] = float(g["tc"][1])
     TETES_Y[sc], TETES_R[sc], TETES_X[sc] = float(g["tc"][1]), float(g["R"]), float(g["tc"][0])
-    return dict(vu=-400 < p["x"] < W + 400, tc=g["tc"], R=g["R"], x=g["x"], cou=g["cou"], y=p["y"], bras=g["bras"], tilt=p.get("tilt") or 0.0, bouche=float(p.get("bouche") or 0.0), viseme=p.get("viseme"),
+    return dict(pose=brut, vu=-400 < p["x"] < W + 400, tc=g["tc"], R=g["R"], x=g["x"], cou=g["cou"], y=p["y"], bras=g["bras"], tilt=p.get("tilt") or 0.0, bouche=float(p.get("bouche") or 0.0), viseme=p.get("viseme"),
                 regard=tuple(r), cl=1.0 if p.get("yeux") == "fermes" else float(p.get("paupiere") or 0.0), src=float(p.get("sourcils_h") or 0.0), rg=float(p.get("rougeur") or 0.0), tq=float(p.get("tq") or 0.0),
                 e="amour" if p.get("emo") == "amour" else PC.expression(p), sueur="sueur" in ef, larme=bool(ef & {"larme", "larmes"}), mains=(p.get("main_forme_g"), p.get("main_forme_d")))
 
