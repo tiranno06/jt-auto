@@ -1791,7 +1791,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             u = (tm - FIN_CARTE) / 0.25; z = 1 + 0.2 * (1 - _ease(u)) if u < 1 else 1 + 0.01 * (tm - FIN_CARTE)
             M_ = np.float32([[z, 0, W / 2 - z * W / 2], [0, z, H / 2 - z * H / 2]])
             return cv2.warpAffine(CARTES["fin"], M_, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        if tm >= GEL:                                                      # arrêt sur image : la réaction finale figée, zoom lent, couleurs passées
+        if tm >= GEL and SPECT[0] is None:                                                      # arrêt sur image : la réaction finale figée, zoom lent, couleurs passées
             if "img" not in GELEE: GELEE["img"] = vue(GEL - 0.01).astype(np.float32)
             u = tm - GEL; z = 1.0 + 0.05 * _ease(u / 0.25) + 0.02 * u
             M_ = np.float32([[z, 0, W / 2 - z * W / 2], [0, z, H * 0.45 - z * H * 0.45]])

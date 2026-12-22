@@ -850,7 +850,7 @@ def preparer(url):
     if all(r["p"] == "narrateur" for r in reps): reps[0]["p"] = "presentateur"   # au moins un personnage à l'image
     reps[-1]["chute"] = True
     brut = {"sujet": m.get("sujet") or segs[0]["t"], "repliques": [dict(r) for r in reps[:16]], "legende": m.get("legende") or segs[0]["t"][:120],
-            "hashtags": ecrire._liste(m.get("hashtags")) or ["humour", "doublage", "pov"], "titre_accroche": ecrire.titre_net(m.get("titre_accroche") or "", 32),
+            "hashtags": ecrire._liste(m.get("hashtags")) or ["humour", "doublage", "pov"], "titre_accroche": ecrire.titre_entier(m.get("titre_accroche") or "", 32),
             "question": m.get("question") or "", "sources": [lien], "decoupage": []}
     sk = ecrire.valider(brut, {lien}, libre=True, minimum=1)
     if isinstance(m.get("commentaire"), str): sk["commentaire"] = m["commentaire"].strip()[:150]

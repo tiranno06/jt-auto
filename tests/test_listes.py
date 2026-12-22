@@ -144,6 +144,10 @@ class TestListe31Soir(unittest.TestCase):
             os.environ.pop("MONTAGE", None)
             if anc is not None: os.environ["MONTAGE"] = anc
 
+    def test_accroche_jamais_coupee_au_milieu(self):
+        self.assertEqual(ecrire.titre_entier("POV : Quand ta meuf te dit qu'elle a planté son ex"), "POV : Quand ta meuf te dit qu'elle a planté son ex")
+        self.assertEqual(ecrire.titre_entier("POV : ton frère te ment"), "POV : ton frère te ment"); self.assertLessEqual(len(ecrire.titre_entier("Quand " + "ta mère découvre tout " * 6)), 60)
+
     def test_titre_net(self):
         self.assertEqual(ecrire.titre_net("Oh Maurice, mon chat t'es trop mignon, fais moi un bisou").upper(), "OH MAURICE")
         self.assertEqual(ecrire.titre_net("Le retrait bancaire de 2026 est vraiment fou"), "Le retrait bancaire de 2026")
@@ -1081,7 +1085,7 @@ class TestMonde21Novembre(unittest.TestCase):
         self.assertEqual(doublage.DEBUT_MAX, 0.5)
         self.assertAlmostEqual(doublage.attente_premier_mot([{"s": 0.9, "e": 1.2}]), 0.7)
         src = open(os.path.join(os.path.dirname(__file__), "..", "moteur", "doublage.py"), encoding="utf-8").read()
-        self.assertIn('ecrire.titre_net(m.get("titre_accroche") or "", 32)', src)
+        self.assertIn('ecrire.titre_entier(m.get("titre_accroche") or "", 32)', src)
 
 
 class TestPannes21Novembre(unittest.TestCase):

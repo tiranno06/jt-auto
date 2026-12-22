@@ -392,7 +392,8 @@ FINS = {"or": ((1.12, 1.02, .86), (1.5, 1.05, .5)), "rose": ((1.14, .94, 1.05), 
 class Decor:
     """Un lieu en trois états (calme, tension, final), à mi-taille ; états 2 et 3 fabriqués par la lumière s'ils ne sont pas peints."""
     def __init__(s, nom, W, H, secours=None, moment="jour"):
-        f = lambda n: cv2.resize(charge(n), (W, H), interpolation=cv2.INTER_AREA)
+        f = lambda n: cv2.resize(charge(n), (W, H), interpolation=cv2.INTER_AREA); s.avant = None
+        if nom in C.AVANT: m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(np.array(C.AVANT[nom]) * (W, H) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); s.avant = cv2.GaussianBlur(m, (0, 0), .8).astype(A)[..., None] / 255
         if nom and existe(f"d_{nom}_1"): s.a = f(f"d_{nom}_1")
         elif secours is not None: s.a = cv2.resize(secours, (W, H), interpolation=cv2.INTER_AREA).astype(A) / 255
         else: raise FileNotFoundError(f"décor {nom}")
@@ -435,12 +436,13 @@ class Film:
         return m, e
 
     def decor(s, sc, t, i):
-        D = s.decors[sc]; P = s.P; ten = float(P["tension"][min(i, len(P["tension"]) - 1)]); fin = float(P["final"][min(i, len(P["final"]) - 1)]); f = cv2.addWeighted(D.a, 1 - ten, D.b, ten, 0) if ten > .004 else D.a.copy(); vis = 0.
+        D = s.decors[sc]; P = s.P; ten = float(P["tension"][min(i, len(P["tension"]) - 1)]); fin = float(P["final"][min(i, len(P["final"]) - 1)]); f = cv2.addWeighted(D.a, 1 - ten, D.b, ten, 0) if ten > .004 else D.a.copy(); vis = 0.; voile = np.ones((s.h, s.w), A)
         for a, b, k in P["visions"]:                                          # le décor devient ce que la voix raconte
             if k in s.visions and a <= t < b + .7:
-                u = doux(a, a + .55, t) * (1 - doux(b, b + .7, t)); m = np.clip((u * 1.25 - s.fondu) / .25, 0, 1); V_ = s.visions[k]; g = cv2.addWeighted(V_.a, 1 - .6 * ten, V_.b, .6 * ten, 0); bord = np.exp(-((s.fondu - u * 1.25 + .1) / .05) ** 2) * (0 < u < .999); f = f * (1 - m[..., None]) + g * m[..., None] + bord[..., None] * np.array((1.1, .8, .45), A) * .7; vis = max(vis, u)
+                u = doux(a, a + .55, t) * (1 - doux(b, b + .7, t)); m = np.clip((u * 1.25 - s.fondu) / .25, 0, 1); voile = voile * (1 - m); V_ = s.visions[k]; g = cv2.addWeighted(V_.a, 1 - .6 * ten, V_.b, .6 * ten, 0); bord = np.exp(-((s.fondu - u * 1.25 + .1) / .05) ** 2) * (0 < u < .999); f = f * (1 - m[..., None]) + g * m[..., None] + bord[..., None] * np.array((1.1, .8, .45), A) * .7; vis = max(vis, u)
         if fin > .003:
             t1, _ = FINS[P["couleur"]]; m = np.clip((fin * 1.45 - s.rad) / .35, 0, 1)[..., None]; f = f * (1 - m) + D.c * np.array(t1, A) * m
+        s._av = D.avant * voile[..., None] if D.avant is not None and voile.max() > .01 else None      # tableau de bord… : il s'efface quand le décor devient un autre lieu
         return f, ten * (1 - fin), fin, vis
 
     def sure(s, t, sc):
@@ -513,20 +515,23 @@ class Film:
             y0, y1 = int(ys[0] * 8 // 2 * 2 - 8), int(ys[-1] * 8 + 16); y0, y1 = max(0, y0), min(H, y1) // 2 * 2; c = o[y0:y1]; pb = cv2.resize(c, (w, (y1 - y0) // 2), interpolation=cv2.INTER_AREA); m = np.clip(pb[..., 3], 0, 1); ya = y0 // 2; yb = ya + pb.shape[0]
             sol = [s.persos[r].y[min(i, s.persos[r].n - 1)] / 2 for r in roles if s.persos[r].vu[min(i, s.persos[r].n - 1)]]; ys_ = float(np.median(sol)) if sol else h * .75
             # ombre portée, contact, reflet léger
-            M = np.zeros((h, w), A); M[ya:yb] = m; sx = -.42 * lx if abs(lx) > .15 else .3; q = cv2.warpAffine(M, A([[1, sx, -sx * ys_], [0, -.24, ys_ * 1.24]]), (w, h)); q = cv2.GaussianBlur(q, (0, 0), 5); q[:max(0, int(ys_) - 4)] = 0; f *= (1 - .45 * q)[..., None]; k0 = np.zeros((h, w), A)
+            M = np.zeros((h, w), A); M[ya:yb] = m; sx = -.42 * lx if abs(lx) > .15 else .3; q = cv2.warpAffine(M, A([[1, sx, -sx * ys_], [0, -.24, ys_ * 1.24]]), (w, h)); q = cv2.GaussianBlur(q, (0, 0), 5); q[:max(0, int(ys_) - 4)] = 0; f *= (1 - (.45 if s._av is None else 0) * q)[..., None]; k0 = np.zeros((h, w), A)
             for r in roles:
                 p = s.persos[r]; j = min(i, p.n - 1); cv2.ellipse(k0, (int(p.cou[j][0] / 2), int(p.y[j] / 2) + 2), (int(p.R * .36), int(p.R * .07) + 2), 0, 0, 360, float(p.vu[j]), -1)
-            f *= (1 - .6 * cv2.GaussianBlur(k0, (0, 0), 5))[..., None]
+            f *= (1 - (.6 if s._av is None else 0) * cv2.GaussianBlur(k0, (0, 0), 5))[..., None]
             # volume et lumière : ambiance du décor, lumière douce devant, liseré coloré venu de la source la plus vive
             d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 3); u = np.clip(d / 20, 0, 1); zz = cv2.GaussianBlur(20 * np.sqrt(1 - (1 - u) ** 2), (0, 0), 3); nx, ny = -cv2.Sobel(zz, cv2.CV_32F, 1, 0, ksize=3) / 8, -cv2.Sobel(zz, cv2.CV_32F, 0, 1, ksize=3) / 8; ln = 1 / np.sqrt(nx * nx + ny * ny + 1); nx *= ln; ny *= ln
             cl = amb / max(.05, amb.mean()); cl = .45 * cl + .55; niv = borne((.86 if CROQUIS else .62) + .75 * float(amb.mean()), .9 if CROQUIS else .66, 1.16); T = (cl * niv * (.80 + .35 * np.clip(-.35 * nx - .5 * ny + .75 * ln, 0, 1.2))[..., None]).astype(A)
             bx = borne(lx * 1.2, -1, 1); bo = np.clip(nx * bx * .75 - ny * .62 - .1, 0, 1) ** 1.25 * np.clip(1.2 - ln, 0, 1) ** 1.1; cb = cou / max(.15, cou.max()); cb = cb * (1.0 + .6 * fin + .4 * ten) + fl * np.array((.8, .9, 1.4), A)
             if gy > .01: T += gy * .35 * np.array((.1, .2, 1.) if math.cos(tg * 7) > 0 else (1., .1, .1), A)
             L = T * (1 + .55 * fl); L2 = cv2.resize(L, (W, y1 - y0), interpolation=cv2.INTER_LINEAR); B2 = cv2.resize((bo[..., None] * cb).astype(A), (W, y1 - y0), interpolation=cv2.INTER_LINEAR); c3 = c[..., :3]; c3c = c3 * L2 + B2 * (.32 * c[..., 3:] + .6 * c3)
-            rf = cv2.warpAffine(np.dstack([pb[..., :3] * .8, m]), A([[1, 0, 0], [0, -1, 2 * ys_ - ya * 1.0 + 2]]), (w, h)); rf = cv2.GaussianBlur(rf, (7, 23), 0); fd = (np.clip(1 - (Y - ys_) / (h * .2), 0, 1) * (Y > ys_) * .13)[..., None]; f = f * (1 - rf[..., 3:] * fd) + rf[..., :3] * fd
+            if s._av is None: rf = cv2.warpAffine(np.dstack([pb[..., :3] * .8, m]), A([[1, 0, 0], [0, -1, 2 * ys_ - ya * 1.0 + 2]]), (w, h)); rf = cv2.GaussianBlur(rf, (7, 23), 0); fd = (np.clip(1 - (Y - ys_) / (h * .2), 0, 1) * (Y > ys_) * .13)[..., None]; f = f * (1 - rf[..., 3:] * fd) + rf[..., :3] * fd
         f *= s.vig; ton = lambda v: np.clip((1 - np.exp(-v * 1.02 * (1 + .42 * v)) - .5) * 1.1 + .53, 0, 1)
         g = cv2.resize(ton(np.clip(f, 0, 1.8)), (W, H), interpolation=cv2.INTER_CUBIC); g = cv2.addWeighted(g, 1.45, cv2.GaussianBlur(g, (0, 0), 1.6), -.45, 0)   # décor bien net
-        if len(ys): al = c[..., 3:]; g[y0:y1] = g[y0:y1] * (1 - al) + ton(c3c / np.maximum(al, .02)) * al
+        if len(ys):
+            al = c[..., 3:]; av = s._av
+            if av is not None: al = al * (1 - cv2.resize(av, (W, H), interpolation=cv2.INTER_LINEAR)[y0:y1, :, None])       # assis derrière le tableau de bord
+            g[y0:y1] = g[y0:y1] * (1 - al) + ton(c3c / np.maximum(al, .02)) * al
         # --- objets dont on parle, au-dessus de la main
         for (a, b, k), (mx, my), u, R in obj:
             q = s.objets[k]; v = t - a; e = u * (1 + .22 * math.exp(-max(0, v) * 5) * math.sin(max(0, v) * 16)); cy = my - R * .52 - q.shape[0] * .5 + 7 * math.sin(t * 3.1); cx = borne(mx, q.shape[1] * .5 + 14, W - q.shape[1] * .5 - 14); x0, y0_, x1, y1_ = [int(v_) for v_ in (max(0, cx - R * 1.3), max(0, cy - R * 1.3), min(W, cx + R * 1.3), min(H, cy + R * 1.3))]
