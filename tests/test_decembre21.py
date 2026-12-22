@@ -77,6 +77,19 @@ class TestVoixGraveEtBandeSon(unittest.TestCase):
             equipe.hauteur_finale({"repliques": reps, "doublage": {"ressemblance": 0.1}}, reps, ["a", "b"], None, 16000)
         self.assertEqual([k for k, r in enumerate(reps) if r.get("_grave")], [1, 3, 5, 9])      # 172 Hz : une femme calme peut le dire
 
+    def test_vraie_video_validee_par_l_auteur(self):
+        """Vraies mesures de la vidéo : hauteur puis image, dans l'ordre du robot ; chaque réplique reste à la bonne personne."""
+        import copy, equipe, json, locuteurs, numpy as np, verif_finale as V
+        D = json.load(open(os.path.join(os.path.dirname(__file__), "banc_image", "plante_son_ex.json"), encoding="utf-8"))
+        f0 = np.array(D["f0"], float); t = D["t0"] + D["pas"] * np.arange(len(f0)); vrai = [r["p"] for r in D["repliques"]]
+        def passe(regle):
+            sk = {"repliques": copy.deepcopy(D["repliques"]), "doublage": {k: D[k] for k in ("vue", "vue_sources", "ressemblance")}}
+            with unittest.mock.patch.object(locuteurs, "f0_trames", lambda *a, **k: (t, f0)), unittest.mock.patch.dict(os.environ, {"VOIX_GRAVE": regle}):
+                equipe.hauteur_finale(sk, sk["repliques"], ["invite", "presentateur"], None, 16000, bavard=False)
+            V.attribuer_par_image(sk, journal=lambda m: None); return [i for i, r in enumerate(sk["repliques"]) if r["p"] != vrai[i]]
+        self.assertEqual(passe("1"), [])                                   # tout est juste
+        self.assertEqual(passe("0"), [13])                                 # sans la règle : l'erreur vue par l'auteur revient
+
     def test_bande_son_recalee_ou_refusee(self):
         import tempfile, wave, doublage, numpy as np
         def piste(s):
