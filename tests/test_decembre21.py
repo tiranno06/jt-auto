@@ -56,6 +56,41 @@ class TestImageForte(unittest.TestCase):
         self.assertIn('sk["doublage"]["vue_sources"] = _L.ETAT.get("vue_sources")', src)
 
 
+class TestVoixGraveEtBandeSon(unittest.TestCase):
+    """22 décembre, vidéo « POV : Quand ta meuf a planté son ex » : un « C'est du passé » dit par l'homme (124 Hz) donné à la femme
+    (230 Hz) par le témoin image ; et une bande son sans ses silences raccourcis, donc 9,6 s de retard à la fin."""
+    def test_limage_ne_donne_jamais_une_voix_grave_a_la_femme(self):
+        import verif_finale as V
+        sk = _sk(VRAI, VRAI); avant = [r["p"] for r in sk["repliques"]]
+        faux = _sk(VRAI, VRAI); i = next(k for k, r in enumerate(faux["repliques"]) if r["p"] == avant[0] and k > 2)
+        autre = next(p for p in avant if p != avant[0]); faux["repliques"][i]["p"] = autre
+        self.assertIn(i, V.attribuer_par_image(faux, journal=lambda m: None))                  # l'image déplacerait cette réplique…
+        faux = _sk(VRAI, VRAI); faux["repliques"][i]["p"] = autre; faux["repliques"][i].update(_hauteur_ok=True, _grave=True)
+        self.assertNotIn(i, V.attribuer_par_image(faux, journal=lambda m: None))               # … mais jamais une voix nettement grave
+        self.assertEqual(faux["repliques"][i]["p"], autre)
+
+    def test_hauteur_marque_les_voix_graves(self):
+        import equipe, locuteurs, numpy as np
+        reps = [{"p": "a" if k % 2 else "b", "t": "x", "_deb": float(k), "_fin": k + 0.9} for k in range(10)]; hz = [230, 120] * 5; hz[7] = 172
+        t = np.arange(0, 10, 0.01); f0 = np.array([hz[min(9, int(x))] for x in t], float)
+        with unittest.mock.patch.object(locuteurs, "f0_trames", lambda *a, **k: (t, f0)):
+            equipe.hauteur_finale({"repliques": reps, "doublage": {"ressemblance": 0.1}}, reps, ["a", "b"], None, 16000)
+        self.assertEqual([k for k, r in enumerate(reps) if r.get("_grave")], [1, 3, 5, 9])      # 172 Hz : une femme calme peut le dire
+
+    def test_bande_son_recalee_ou_refusee(self):
+        import tempfile, wave, doublage, numpy as np
+        def piste(s):
+            f = os.path.join(tempfile.mkdtemp(), "piste.wav"); n = int(s * doublage.SRM)
+            with wave.open(f, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(doublage.SRM); w.writeframes(np.zeros((n, 2), np.int16).tobytes())
+            return f
+        dit = []; f = piste(10.0)
+        self.assertEqual(doublage.piste_calee({"piste": f, "duree": 10.0}, dit.append), f); self.assertEqual(dit, [])
+        g = doublage.piste_calee({"piste": piste(10.0), "duree": 7.0, "silences": [[2.0, 4.0], [6.0, 7.0]]}, dit.append)   # silences oubliés
+        with wave.open(g) as w: self.assertAlmostEqual(w.getnframes() / w.getframerate(), 7.0, delta=0.05)
+        self.assertEqual(len(dit), 1)
+        with self.assertRaises(ValueError): doublage.piste_calee({"piste": piste(10.0), "duree": 7.0}, dit.append)           # inexplicable : jamais montée
+
+
 class TestBarriereSynchro(unittest.TestCase):
     def test_une_seule_replique_synchro_ne_recale_pas(self):
         import deuxieme_chance as D

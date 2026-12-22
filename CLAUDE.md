@@ -43,6 +43,8 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
    personnages). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
    Voix hors champ ou écho = sous-titre sans personnage. Jamais plus de personnes que dans l'original.
+   Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`). La bande
+   son montée doit durer ce que l'écoute a mesuré, sinon recalée ou refusée (`doublage.piste_calee`) : tout essai fait à la main passe par elle.
 4. **Mettre en scène** : `fiche_tournage.py` (Gemini écoute et regarde l'original, 3 contrôles ; ce qui est DIT gagne) ; `coherence.py` (« je suis
    ta mère » passe avant la voix, l'image et l'IA) ; `studio.genre_voix` (vote homme / femme) ; `portraits.py` (cheveux, barbe, haut… vus sur
    l'original) ; `studio.distinguer` (deux personnages jamais identiques) ; `gag_visuel.py`, `objets_tri.py` (objet gardé seulement s'il est

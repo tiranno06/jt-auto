@@ -1260,3 +1260,15 @@ validé l'extrait avec ses personnages croquis (« Continue avec ce style »). C
 - Lieu « voiture » = `habitacle` : vu du pare-brise, comme les originaux ; `C.AVANT` = ce qui passe devant les personnages (tableau de bord, volant), effacé pendant une vision.
 - La scène reste vivante jusqu'au bout (plus d'arrêt sur image dans ce style). L'apparition de la chute est servie en premier. Objets d'une même phrase : l'un chasse l'autre.
 - Accroche coupée au milieu (« POV : Quand ta meuf », toutes vidéos) : `ecrire.titre_entier` garde la phrase entière jusqu'à 60 caractères (TITRE_ENTIER=0).
+
+## 22 décembre 2026 (soir) : voix décalées et voix inversées sur la vidéo d'essai « POV : Quand ta meuf a planté son ex »
+Remarque de l'auteur : « les voix sont mal calées par rapport aux images, il y a aussi inversion des voix ». Deux causes différentes, mesurées :
+1. **Décalage (gros)** : la vidéo d'essai avait été montée à la main sur le son d'origine ENTIER, alors que répliques, bouches et sous-titres
+   sont calés sur le son aux silences raccourcis (11,3 s de moins) : juste jusqu'à 7 s, 9,6 s de retard à la fin. Les vidéos du robot ne sont pas
+   touchées : 7 vraies vidéos du 21 décembre comparées à leur bande son, écart de 0 à 0,01 s partout. Barrière : `doublage.piste_calee`, appelée par
+   `cartoon._bande_son` : durée différente de celle de l'écoute (> 0,3 s) = silences retirés si c'est l'explication, sinon vidéo refusée. `PISTE_CALEE=0`.
+2. **Une réplique inversée (dans le robot)** : à 48,1 s l'homme répète « C'est du passé » (124 Hz, sa bouche bouge). La hauteur l'avait bien confirmé,
+   puis `verif_finale.attribuer_par_image` (visages : passent avant la hauteur depuis le 21 décembre) l'a donné à la femme (230 Hz). Règle à sens
+   unique : un homme peut crier dans les aigus, une femme à 230 Hz ne descend pas à 124. `equipe.hauteur_finale` marque `_grave` (≤ 150 Hz et ≤ 65 % de
+   la voix aiguë) et l'image ne peut plus la déplacer ; elle rattrape toujours les cris (répliques 4 et 8 de la même vidéo). « Oubli d'anniversaire »
+   (femme calme à 172 Hz) n'est pas concerné. `VOIX_GRAVE=0`.

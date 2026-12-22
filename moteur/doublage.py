@@ -154,6 +154,29 @@ def couper_silences(tmp, info, coupes, chemin_voix=None):
     return piste, mono, voix
 
 
+def piste_calee(d, journal=print):
+    """Chemin de la bande son à monter, VÉRIFIÉE (22 décembre : une vidéo montée sur le son entier alors que les répliques sont calées
+    sur le son aux silences raccourcis : 9,6 s de retard à la fin, donc chaque voix sur le mauvais personnage). Durée attendue = celle
+    de l'écoute. Trop longue parce que les silences n'ont pas été retirés : ils le sont ici. Sinon ValueError : jamais de vidéo décalée."""
+    f = d["piste"]
+    if os.environ.get("PISTE_CALEE", "1") == "0" or not d.get("duree"): return f
+    def dur(x):
+        with wave.open(x) as w: return w.getnframes() / w.getframerate()
+    a = dur(f); voulu = float(d["duree"])
+    if abs(a - voulu) <= PISTE_ECART: return f
+    coupes = [tuple(x) for x in d.get("silences") or []]; debut = float(d.get("debut") or 0)
+    if abs(a - debut - sum(y - x for x, y in coupes) - voulu) <= PISTE_ECART:
+        tmp = tempfile.mkdtemp(); g = f"{tmp}/piste.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{debut:.3f}", "-i", f, "-ac", "2", "-ar", str(SRM), g], check=True)
+        if coupes: couper_silences(tmp, {}, coupes)
+        if abs(dur(g) - voulu) <= PISTE_ECART:
+            journal(f"  bande son recalée : {a - voulu:.1f} s de silences n'avaient pas été raccourcis"); d["piste"] = g; return g
+    raise ValueError(f"bande son de {a:.1f} s au lieu de {voulu:.1f} s : les voix seraient décalées, vidéo non montée")
+
+
+PISTE_ECART = 0.3                                                         # s (écart mesuré sur 10 vraies vidéos : 0,03 s au plus)
+
+
 def image_lisible(src):
     """L'image de la vidéo s'ouvre-t-elle vraiment (début et milieu) ?"""
     import cv2

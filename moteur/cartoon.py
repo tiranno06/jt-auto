@@ -442,7 +442,7 @@ def _bande_son(APPEL, B, CINE, DEBUT_SCENE, DECOUPE, DOUB, FIN_CARTE, GEL, REMB,
     téléphone, bruitages, ambiance et musique qui s'effacent quand on parle, volume réglé une fois. Renvoie le chemin du WAV final."""
     n = int(SRM * (total + 1)); mix = np.zeros((n, 2))
     if DOUB:                                                               # la bande son d'origine telle quelle (voix + musique)
-        with wave.open(DOUB["piste"]) as w_:
+        with wave.open(__import__("doublage").piste_calee(DOUB)) as w_:
             assert w_.getframerate() == SRM and w_.getnchannels() == 2, "piste de doublage : 2 canaux au bon échantillonnage attendus"
             b = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).reshape(-1, 2).astype(np.float64) / 32768
         b = b[:int(SRM * (GEL + 1.1))]; f_ = int(0.6 * SRM)                 # fondu sur la fin (arrêt sur image puis signature)

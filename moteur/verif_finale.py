@@ -539,7 +539,9 @@ def attribuer_par_image(sk, appliquer=True, journal=print):
         fort, faible = max(v0, v1), min(v0, v1)
         dur = max(0.2, float(r["_fin"]) - float(r["_deb"]))
         if fort < 0.5 * min(dur, 1.0) or fort < 2 * faible: continue
-        if sens[haut] != r["p"]: out[i] = sens[haut]
+        if sens[haut] != r["p"]:
+            if r.get("_grave") and r.get("_hauteur_ok"): continue           # voix nettement grave : jamais donnée à la voix aiguë (22 déc.)
+            out[i] = sens[haut]
         elif forte: confirme.append(i)                                     # l'image des visages confirme : plus personne n'y touche
     if len(out) > len(reps) / 2: return {}
     if appliquer and forte:
