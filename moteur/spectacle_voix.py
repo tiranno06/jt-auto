@@ -96,7 +96,7 @@ def metamorphoses(ph, duree):
     return out
 
 
-def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=print):
+def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=print, peint=lambda n: True):
     """ph : répliques dans l'ordre [{deb, fin, texte, p, emo, intensite, kara, lv, chute}]. Renvoie la partition (voir plus haut)."""
     ph = [q for q in ph if q["fin"] > q["deb"]]; n = int(duree * fps) + 2; T = np.arange(n) / fps
     if not ph: return dict(tension=np.zeros(n), final=np.zeros(n), couleur="or", visions=[], geants=[], objets=[], faits=[], coups=[], t_final=duree)
@@ -118,7 +118,7 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
             if k != base: cand_v += [(t, q["fin"], k) for t, _w in instants(q, m)[:1]]
     cand_g += [(t, t + 2.5, k) for t, k in I.get("geants") or []]; cand_v += [(t, t + 2.5, k) for t, k in I.get("lieux") or [] if k != base]
     ici = {k for k, m in C.PARLE_A.items() if any(_rx(m).search(str(q["texte"]).strip().replace("’", "'")) for q in ph)}      # il ou elle est déjà à l'écran
-    cand_g = [x for x in cand_g if x[2] not in ici]
+    cand_g = [x for x in cand_g if x[2] not in ici and peint("g_" + x[2])]; cand_v = [x for x in cand_v if peint(f"d_{x[2]}_1")]       # une image pas encore peinte ne prend jamais la place d'une image prête
     vus = {}; geants, visions = [], []
     rare = lambda k: 0 if k in ("tele", "point", "oeil", "horloge", "maman", "papa") else 1   # le plus parlant d'abord
     for t, f, k in sorted(cand_g, key=lambda x: (x[0] < t_final - 0.5, -rare(x[2]), x[0])):          # l'apparition de la chute est servie en premier
@@ -135,7 +135,7 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
         visions.append((max(0, t - 0.1), f, k)); vus[k] = vus.get(k, 0) + 1
     vus = {}
     for q in ph:
-        dits = sorted((t, k) for k, (_, m) in C.OBJETS.items() for t, _w in instants(q, m)[:1])      # dans l'ordre des mots : l'un chasse l'autre
+        dits = sorted((t, k) for k, (_, m) in C.OBJETS.items() if peint("o_" + k) for t, _w in instants(q, m)[:1])      # dans l'ordre des mots : l'un chasse l'autre
         for j, (t, k) in enumerate(dits):
             suite = next((x for x, _k in dits[j + 1:] if x - t >= 1.1), None); f = min(max(q["fin"], t + 1.6), t + 3.4, *([suite - 0.2] if suite else []))
             if vus.get(k, 0) < 3 and _libre([o for o in objets if o[3] == q["p"]], t, f, 0.15) and _libre([o for o in objets if o[2] == k], t, f, 3.0):

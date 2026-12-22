@@ -635,7 +635,7 @@ def preparer(sk, W, H, FPS, nf, ph, roles, places, fiches, B, decors, piste, jou
     if any((fiches.get(r) or {}).get("espece") for r in roles): journal("spectacle : animal ou objet qui parle, style actuel"); return None
     duree = nf / FPS; lieux = list((B or {}).get("lieux") or []); premier = min(places) if places else 0; lieu = lieux[premier] if premier < len(lieux) else (lieux[0] if lieux else "salon"); q_ = [dict(q, texte=q.get("texte") or "") for q in ph]
     if "_spectacle_ia" not in sk: sk["_spectacle_ia"] = V._ia([dict(q, texte=q["texte"]) for q in q_], duree)     # une seule demande, partagée avec les machines d'aide
-    P = V.partition(q_, duree, lieu, FPS, ia=False, idees=sk["_spectacle_ia"], journal=journal); moment = str((B or {}).get("moment") or "jour"); persos, pris = {}, []
+    P = V.partition(q_, duree, lieu, FPS, ia=False, idees=sk["_spectacle_ia"], journal=journal, peint=lambda n: existe(n) and not (CROQUIS and n[:2] == "g_" and n[2:] in C.HUMAINS)); moment = str((B or {}).get("moment") or "jour"); persos, pris = {}, []
     if CROQUIS: P["geants"] = [g for g in P["geants"] if g[2] not in C.HUMAINS]     # pas de personnage peint à côté des personnages de la chaîne
     fi = (sk.get("fiche") or {}) if isinstance(sk.get("fiche"), dict) else {}
     for r in roles:
