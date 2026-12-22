@@ -24,6 +24,13 @@ def menage_essais(jours=3):
 def main():
     nom = os.environ.get("FICHIER", "").strip()
     if nom == "ESSAIS": return menage_essais()
+    if "," in nom:                                                         # plusieurs vidéos d'un coup (tri de la liste, 22 décembre)
+        noms = [n.strip() for n in nom.split(",") if n.strip()]
+        if not all(re.fullmatch(r"[\w.-]+\.mp4", n) for n in noms): print("Liste refusée : un nom de fichier est incorrect"); return 1
+        try:
+            for n in noms: os.environ["FICHIER"] = n; main()
+        finally: os.environ["FICHIER"] = nom
+        print(f"{len(noms)} vidéo(s) traitée(s)"); return 0
     if not re.fullmatch(r"[\w.-]+\.mp4", nom): print(f"Nom de fichier refusé : {nom!r}"); return 1
     hist = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else []
     e = next((h for h in hist if h.get("fichier") == nom), None)

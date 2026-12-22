@@ -197,3 +197,18 @@ class TestEconomies(unittest.TestCase):
             faux = os.path.join(d, "faux.mp4"); open(faux, "wb").write(b"rien")
             os.remove(r)
             with unittest.mock.patch.object(D.subprocess, "run"): self.assertEqual(D.secourir_image(faux, "x", d), faux)   # jamais de fabrication perdue
+
+
+class TestSuppressionEnLot(unittest.TestCase):
+    def test_liste(self):
+        import json, tempfile, supprimer as SP
+        with tempfile.TemporaryDirectory() as d:
+            h = os.path.join(d, "h.json"); lire = lambda: [x["fichier"] for x in json.load(open(h))]
+            json.dump([{"fichier": f"{k}.mp4"} for k in "abc"], open(h, "w"))
+            with unittest.mock.patch.object(SP, "HIST", h), unittest.mock.patch.object(SP.subprocess, "run") as r:
+                r.return_value.returncode = 0
+                with unittest.mock.patch.dict(os.environ, {"FICHIER": "a.mp4,../x"}): self.assertEqual(SP.main(), 1)
+                self.assertEqual(lire(), ["a.mp4", "b.mp4", "c.mp4"])      # un nom douteux : rien n'est supprimé
+                with unittest.mock.patch.dict(os.environ, {"FICHIER": "a.mp4,c.mp4"}):
+                    self.assertEqual(SP.main(), 0); self.assertEqual(os.environ["FICHIER"], "a.mp4,c.mp4")
+                self.assertEqual(lire(), ["b.mp4"])
