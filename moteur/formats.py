@@ -129,15 +129,3 @@ def variantes(fiche, costume, sk, sig_hz=None):
         out.append((f, c))
     return out
 
-
-def hauteurs_passants(sk, sig, sr):
-    """{passant: Hz médian} sur le son (pour homme / femme)."""
-    import numpy as np, locuteurs
-    if sig is None: return {}
-    t, f0 = locuteurs.f0_trames(sig, sr)
-    out = {}
-    for r in sk.get("repliques") or []:
-        if r.get("_passant") is None or r.get("_deb") is None: continue
-        k = (t >= float(r["_deb"])) & (t <= float(r["_fin"])) & locuteurs.parle(f0)
-        if k.sum() > 10: out.setdefault(r["_passant"], []).extend(f0[k].tolist())
-    return {p: float(np.median(v)) for p, v in out.items()}

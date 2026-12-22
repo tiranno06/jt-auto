@@ -803,33 +803,6 @@ def chaussure(img, sol, f, R, C, ep):
     if forme_ == "bottes": _trait(img, [Q(-0.45, 2.3), Q(0.5, 2.35)], ep * 0.8)
 
 
-def _pied(img, c, d, R, C, peau, ep, peau_o):
-    """Grand pied de trois-quarts (pointe vers d) : pied nu avec orteils, ou chaussure."""
-    forme_ = (C or {}).get("chaussures") or "baskets"; col = tuple((C or {}).get("c_chaussures") or (240, 240, 240))
-    L, h = 1.10 * R, 0.30 * R
-    if forme_ in ("pieds_nus", "aucune"):                                  # grand pied plat, cheville, 5 orteils en bosses (référence)
-        pts = [(c[0] - d * L * 0.12, c[1] - h * 2.2), (c[0] + d * L * 0.12, c[1] - h * 1.9), (c[0] + d * L * 0.25, c[1] - h * 1.4), (c[0] + d * L * 0.55, c[1] - h * 0.95),
-               (c[0] + d * L * 0.86, c[1] - h * 0.55), (c[0] + d * L * 0.98, c[1] + h * 0.05), (c[0] + d * L * 0.90, c[1] + h * 0.42),
-               (c[0] + d * L * 0.3, c[1] + h * 0.5), (c[0] - d * L * 0.26, c[1] + h * 0.42), (c[0] - d * L * 0.30, c[1] - h * 0.4)]
-        pts = lisse(pts); forme(img, pts, peau, ep)
-        degrade(img, pts, (c[0] + d * L * 0.3, c[1] - h * 1.2), L * 1.1, peau_o, 0.3, 0.55)
-        _poly(img, pts, TRAIT, True, ep)
-        for k in range(4):                                                 # séparations des orteils (petits arcs « ɔ »)
-            ox = c[0] + d * L * (0.90 - 0.11 * k); oy = c[1] + h * (0.30 - 0.02 * k)
-            _trait(img, [(ox - d * L * 0.04, oy + h * 0.18), (ox + d * L * 0.01, oy - h * 0.12), (ox - d * L * 0.05, oy - h * 0.42)], ep * 0.75)
-        return
-    pts = lisse([(c[0] - d * L * 0.40, c[1] - h * 1.25), (c[0] + d * L * 0.30, c[1] - h * 1.0), (c[0] + d * L * 0.95, c[1] - h * 0.25),
-                 (c[0] + d * L * 0.95, c[1] + h * 0.40), (c[0] - d * L * 0.45, c[1] + h * 0.40)])
-    forme(img, pts, col, ep)
-    semelle = (250, 250, 250) if sum(col) < 600 else (175, 175, 185)
-    if forme_ in ("baskets", "chaussons"):
-        _ligne(img, (c[0] - d * L * 0.42, c[1] + h * 0.18), (c[0] + d * L * 0.92, c[1] + h * 0.18), semelle, ep * 1.3)
-        for k in range(3): _ligne(img, (c[0] + d * L * (0.02 + 0.14 * k), c[1] - h * (1.0 - 0.2 * k)), (c[0] + d * L * (0.16 + 0.14 * k), c[1] - h * (0.72 - 0.2 * k)), TRAIT, ep * 0.6)
-    else:
-        _ligne(img, (c[0] - d * L * 0.42, c[1] + h * 0.30), (c[0] + d * L * 0.92, c[1] + h * 0.30), _fonce(col, 0.55), ep)
-        _ellipse(img, (c[0] + d * L * 0.5, c[1] - h * 0.5), (L * 0.16, h * 0.15), 0, _clair(col, 0.45))
-
-
 def buste(x, y_cou, y_ourlet, R):
     """Sweat ample : épaules tombantes arrondies, plus large à la poitrine, bas resserré qui « blouse » sur le bord-côte."""
     h = y_ourlet - y_cou; L = LARG_B * R

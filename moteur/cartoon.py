@@ -16,6 +16,7 @@ vivent au fond, regard caméra sur les silences gênants, vapeur, poussière dan
 rendre(sk, sortie, audios, mots=None, decors=None, mini=False) -> durée (s)
   decors : {indice de scène: image RGB 1080x1920} (générées par Stable Diffusion XL) ; sinon décors dessinés par le robot
   (decor_dessin.py ; fond uni pastel si le rendu détaillé est coupé)."""
+import functools
 import bisect, math, os, re, subprocess, sys, tempfile, wave
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -503,6 +504,477 @@ from semi_realiste import places as SR_PLACES
 CONTINUITE = os.environ.get("CONTINUITE", "1") != "0"                  # objets gardés en main d'une réplique à l'autre (5 décembre, idée 19)
 
 
+# ------------------------------------------------------------------ outils du rendu (sortis de `rendre` le 22 décembre 2026, sans changer une image) :
+# les premiers paramètres sont les réglages de la vidéo, donnés une fois par `functools.partial` dans `rendre`.
+def _r_emo_voix(B, EMO_V, TON, q, tm, base):
+    """Idée 15 : l'expression suit la voix PENDANT la phrase (voix qui monte = colère qui grandit, voix qui retombe, grave et
+    faible = abattement). Tenue au moins 0,4 s pour ne pas clignoter ; rien ne change si la voix reste égale."""
+    if not B or q["i"] not in TON or os.environ.get("EXPRESSION_VOIX", "1") == "0": return base
+    if q["i"] not in EMO_V:
+        lv_ = np.asarray(q["lv"], np.float32); zc_ = np.asarray(TON[q["i"]][0], np.float32)[:len(lv_)]
+        n_ = min(len(lv_), len(zc_)); segs_ = []
+        if n_ >= int(1.2 * FPS):
+            w_ = max(3, int(0.4 * FPS)); k_ = np.ones(w_) / w_
+            e_ = np.convolve(lv_[:n_], k_, "same"); z_ = np.convolve(zc_[:n_], k_, "same")
+            debut_ = float(np.mean(lv_[:max(3, n_ // 3)]))
+            fort = (e_ > 0.78) & (z_ > 0.9); faible = (e_ < 0.25) & (z_ < -0.7)
+            for masque, emo2, ok_ in ((fort, "cri" if q["emo"] in ("colere", "cri") else "colere", q["emo"] in ("neutre", "sceptique", "blase", "colere", "choc") and debut_ < 0.6),
+                                      (faible, "pleurs" if q["emo"] == "pleurs" else "soupir", q["emo"] in ("neutre", "gene", "soupir", "pleurs", "fatigue") and debut_ > 0.3)):
+                if not ok_: continue
+                i_ = 0
+                while i_ < n_:
+                    if masque[i_]:
+                        j_ = i_
+                        while j_ < n_ and masque[j_]: j_ += 1
+                        if j_ - i_ >= w_: segs_.append((q["deb"] + i_ / FPS, q["deb"] + j_ / FPS + 0.3, emo2))
+                        i_ = j_
+                    else: i_ += 1
+        EMO_V[q["i"]] = segs_
+    return next((e2 for a2, b2, e2 in EMO_V[q["i"]] if a2 <= tm <= b2), base)
+
+
+def _r_duo(FICHES, OBJ_DUO, _sq, places, position, p, role, tm, q, scene, parle):
+    """Gestes à deux : le personnage s'approche et sa main atteint vraiment l'autre (épaule, main levée, objet, poitrine)."""
+    if q["p"] == "narrateur" or len(places[scene]) < 2 or q["scene"] != scene: return
+    nom = q.get("duo", "?")
+    if nom == "?": nom = q["duo"] = "donne" if (q.get("action") == "donner" and q.get("objet")) else studio.geste_duo(q.get("texte", ""))
+    if not nom: return
+    autre = next((r2 for r2 in places[scene] if r2 != q["p"]), None) if parle else q["p"]
+    if not autre or (not parle and role != next((r2 for r2 in places[scene] if r2 != q["p"]), None)): return
+    u = _ressort((tm - q["deb"] - 0.15) / 0.5) * (1 - _ease((tm - q["fin"] - 0.25) / 0.35))
+    if u <= 0.01: return
+    x0, y0, s0 = position(scene, role); xo, yo, so = position(scene, autre); sens = 1 if xo > x0 else -1
+    t_ = FICHES[role]["taille"] if FICHES and role in FICHES else 1.0; seff = s0 * t_
+    portee = (400 if CROQUIS else 230) * seff; ecart = abs(xo - x0)     # croquis : grosses têtes, elles ne se chevauchent jamais
+    if nom == "calin": portee *= 0.8                                   # câlin : tout près, sans que les têtes se chevauchent
+    symetrique = nom in ("tope", "donne", "calin", "main")
+    if nom == "recule":                                                # « recule ! » : l'autre fait un pas en arrière, main levée devant lui
+        if not parle: p["x"] -= sens * 55 * s0 * u; p["tilt"] -= sens * 5 * u; return
+        p["tilt"] += sens * 4 * u
+    if (parle or symetrique) and nom != "recule":                      # il s'approche (à deux pour « tope », « donner », câlin, main)
+        app = max(0.0, ecart - portee) * (0.5 if symetrique else 1.0) * min(1.0, u)
+        p["x"] += sens * app
+    app_o = max(0.0, ecart - portee) * (0.5 if symetrique else (1.0 if not parle else 0.0)) * min(1.0, u)
+    xo_eff = xo - sens * app_o if (symetrique or not parle) else xo
+    K = M.squelette(dict(p, adulte=bool(FICHES), s=p["s"] * t_)); Ko = _sq(autre, xo_eff, yo, so)
+    i_b = 1 if sens > 0 else 0; nom_b = "bras_d" if sens > 0 else "bras_g"; L_ = 92 if FICHES else 64
+    epaule = K["bras"][i_b][0]
+    if nom == "epaule":
+        if not parle: return
+        cible = Ko["bras"][0 if sens > 0 else 1][0]; forme = "ouverte"
+    elif nom == "pousse":
+        if not parle:
+            p["x"] -= sens * 30 * s0 * u; p["tilt"] -= sens * 6 * u; return   # celui qui se fait pousser recule
+        cible = (Ko["x"] - sens * Ko["corps_w"] * 0.7, Ko["cy_corps"] - Ko["corps_h"] * 0.1); forme = "paume"
+    elif nom == "gifle":                                               # gifle (idée 13) : la main part au mot « gifle / claque… »
+        t_hit = next((a_ + 0.15 for w_, a_, b_ in q.get("mots_t") or [] if re.search(r"gifl|claqu|baff|tarte|paf|mettre", str(w_).lower())),
+                     q["deb"] + 0.6 * (q["fin"] - q["deb"]))
+        choc = _ease((tm - t_hit) / 0.08) * (1 - _ease((tm - t_hit - 0.45) / 0.35))
+        if not parle:                                                  # celui qui la reçoit : tête qui part, petit recul, étoiles
+            p["tilt"] -= sens * 16 * choc; p["x"] -= sens * 14 * s0 * choc
+            if choc > 0.3: p["effets"] = tuple(set(p.get("effets") or ()) | {"etoiles"}); p["yeux"] = "plisses"
+            return
+        Kt = Ko["tete"]; arme = 1 - _ease((tm - t_hit + 0.12) / 0.12)    # bras armé en arrière, puis il frappe la joue
+        cible = (Kt[0] - sens * Ko["rx"] * 0.95 - sens * 120 * seff * arme, Kt[1] + Ko["ry"] * 0.2 - 60 * seff * arme); forme = "paume"
+    elif nom == "calin":                                               # câlin : la main va sur l'épaule de l'autre (du côté opposé)
+        cible = Ko["bras"][1 if sens > 0 else 0][0]; forme = "ouverte"
+    elif nom == "main":                                                # poignée de main : les deux mains se rejoignent à hauteur de taille
+        Ka = M.squelette(dict(M.pose_neutre(), x=x0 + sens * (max(0.0, ecart - portee) * 0.5 * min(1.0, u)), y=y0, s=seff, adulte=bool(FICHES), t=0.0))
+        mid_x = (Ka["bras"][1 if sens > 0 else 0][0][0] + Ko["bras"][0 if sens > 0 else 1][0][0]) / 2
+        cible = (mid_x, Ka["cy_corps"] + Ka["corps_h"] * 0.1 + 8 * seff * math.sin(tm * 18) * min(1.0, u)); forme = "ouverte"
+    elif nom == "recule":
+        cible = (K["bras"][i_b][0][0] + sens * L_ * 1.6 * K["s"], K["cy_corps"] - K["corps_h"] * 0.35); forme = "paume"
+    else:                                                              # tope / donner : les deux mains se rejoignent entre eux
+        Ka = M.squelette(dict(M.pose_neutre(), x=x0 + sens * (max(0.0, ecart - portee) * 0.5 * min(1.0, u)), y=y0, s=seff, adulte=bool(FICHES), t=0.0))
+        mid_x = (Ka["bras"][1 if sens > 0 else 0][0][0] + Ko["bras"][0 if sens > 0 else 1][0][0]) / 2
+        cible = (mid_x, (Ka["tete"][1] - Ka["ry"] * 0.6) if nom == "tope" else (Ka["cy_corps"] - Ka["corps_h"] * 0.05)); forme = "paume" if nom == "tope" else "poing"
+    a_ = M.ik(epaule, cible, L_, K["s"], coude_bas=True)
+    cur = p[nom_b]; p[nom_b] = (cur[0] + (a_[0] - cur[0]) * min(1.0, u), cur[1] + (a_[1] - cur[1]) * min(1.0, u))
+    p["main_forme_" + ("d" if sens > 0 else "g")] = forme
+    if nom == "donne":                                                 # l'objet passe de main en main
+        nom_o = q.get("objet") if q.get("objet") in M.OBJETS else "cadeau"   # l'objet de l'histoire (fiche de tournage), sinon un cadeau
+        o = OBJ_DUO.get((round(s0, 2), nom_o))
+        if o is None: o = OBJ_DUO[(round(s0, 2), nom_o)] = M.objet(nom_o, s0 * (0.5 if FICHES else 1.0))
+        donne = (tm - q["deb"]) / max(0.3, q["fin"] - q["deb"]) < 0.65
+        if (parle and donne) or (not parle and not donne): p["main_" + ("d" if sens > 0 else "g")] = o
+
+
+def _r_partage(TETES_R, TETES_X, TETES_Y, haut, bas, u, sc_h=None, sc_b=None):
+    """Écran partagé : une bande de chaque plan, centrée sur la tête du personnage, l'une au-dessus de l'autre, séparées par
+    un trait blanc ; la moitié du bas glisse en place au début (u : 0 → 1)."""
+    h2 = H // 2
+    def bande(img, sc_, hh):
+        """Moitié d'écran recadrée sur la tête : MÊME taille de tête dans les deux moitiés (diamètre ≈ 30 % de la hauteur), tête
+        aux 4/10 et toujours entière (audit du 24 novembre : la moitié du bas montrait une tête énorme coupée par le trait)."""
+        ty = TETES_Y.get(sc_, H * 0.4); r_ = TETES_R.get(sc_, 0.0); tx = TETES_X.get(sc_, W / 2)
+        if not r_:                                                     # (tête inconnue : l'ancienne bande, sans zoom)
+            y0 = int(np.clip(ty - 0.38 * hh, 0, H - hh)); return img[y0:y0 + hh]
+        hb = float(np.clip(6.5 * r_, 0.55 * hh, H))                    # hauteur prise dans l'image, ramenée à hh
+        wb = hb * W / hh
+        if wb > W: wb = W; hb = wb * hh / W
+        y0 = float(np.clip(min(ty - 0.42 * hb, ty - 1.6 * r_), 0, H - hb)); x0 = float(np.clip(tx - wb / 2, 0, W - wb))
+        M_ = np.float32([[W / wb, 0, -x0 * W / wb], [0, hh / hb, -y0 * hh / hb]])
+        return cv2.warpAffine(img, M_, (W, hh), flags=cv2.INTER_AREA if hb > hh else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    fr = np.empty_like(haut); fr[:h2] = bande(haut, sc_h, h2); fr[h2:] = bande(bas, sc_b, H - h2)
+    if u < 1:
+        dx = int(W * (1 - _ease(max(0.0, u)))); fr[h2:] = np.roll(fr[h2:], dx, 1)
+        if dx: fr[h2:, :dx] = (30, 30, 36)
+    cv2.rectangle(fr, (0, h2 - 5), (W, h2 + 5), (250, 250, 250), -1)
+    return fr
+
+
+def _r_cadre_large(B, CL, DOUB, FICHES, ph, places, pose, sc):
+    """P11 (audit du 18 décembre 2026) : plan large FIXE mais plus proche (« plan américain ») : tout le monde reste à l'image,
+    les visages sont plus grands (jusqu’à ×CADRAGE_LARGE, 1,15 par défaut). Le même cadre pendant toute la scène : aucun
+    mouvement de caméra. CADRAGE_LARGE=1 pour l'ancien plan large."""
+    if sc in CL: return CL[sc]
+    CL[sc] = (1.0, W / 2, H / 2)
+    try: zmax = float(os.environ.get("CADRAGE_LARGE", "1.15") or 1.15)
+    except ValueError: zmax = 1.15
+    roles = [r2 for r2 in places.get(sc, []) if r2 != "narrateur"]
+    if not B or not DOUB or zmax <= 1.02 or not roles: return CL[sc]
+    q0 = next((z2 for z2 in ph if z2["scene"] == sc), None)
+    if q0 is None: return CL[sc]
+    gs, ds, hauts = [], [], []
+    for r2 in roles:                                                   # vraie tête DESSINÉE (la grosse tête du « petit » croquis
+        p_ = pose(r2, q0["deb"], q0, sc)                               # dépasse celle du squelette)
+        try:
+            if FICHES and r2 in FICHES: (hx, hy), (hrx, hry), _m = HU.reperes(FICHES[r2], p_)
+            else: K_ = M.squelette(p_); (hx, hy), hrx, hry = K_["tete"], K_["rx"], K_["ry"]
+        except Exception as e_:
+            __import__("pannes").avale(e_); return CL[sc]
+        gs.append(hx - hrx * 1.25); ds.append(hx + hrx * 1.25); hauts.append(hy - hry * 1.5)    # coiffure, chapeau, bras levés, sauts de joie
+    z = min(zmax, W / max(max(ds) - min(gs) + 120, 1.0))
+    z = min(z, 0.67 * H / max(H - min(hauts), 1.0))                     # le bas de l'image reste le sol : zoomer remonte les têtes,
+    if z <= 1.02: return CL[sc]                                        # jamais sous le titre (33 % du haut)
+    cx = (max(ds) + min(gs)) / 2
+    cy = min(hauts) - 0.33 * H / z + 0.5 * H / z                       # le haut des têtes sous le titre (33 % du haut de l’écran)
+    cx = min(max(cx, W / (2 * z)), W - W / (2 * z)); cy = min(max(cy, H / (2 * z)), H - H / (2 * z))
+    CL[sc] = (z, cx, cy)
+    print(f"cadrage : plan large plus proche ×{z:.2f} (scène {sc}, {len(roles)} personnage(s))", flush=True)
+    return CL[sc]
+
+
+def _r_table_devant(B, FICHES, places, pose, img, sc, tm, q, z, cx, cy):
+    """Table vue de face devant les personnages assis « à table » de la scène (rendez-vous, resto, repas), dessinée après eux."""
+    assis_ = [r for r in places.get(sc, []) if ((B.get("meubles") or {}).get(sc) or {}).get(r) == "table" and r in FICHES]
+    if len(assis_) < 2: return
+    import croquis as C_, perso_croquis as PC_
+    xs_, haut_, sol_, R_ = [], [], [], []
+    for r in assis_:
+        p = pose(r, tm, q, sc); p["x"], p["y"], p["s"] = W / 2 + (p["x"] - cx) * z, H / 2 + (p["y"] - cy) * z, p["s"] * z
+        (hx, hy), (hrx, hry), _m = HU.reperes(FICHES[r], p)            # la tête telle qu'elle est dessinée
+        grand = PC_.silhouette(FICHES[r]) == "grand"
+        xs_.append(p["x"]); haut_.append(hy + hry * (2.0 if grand else 1.4)); sol_.append(p["y"]); R_.append(hry * (0.55 if grand else 0.42))
+    R0 = float(np.mean(R_)); yp = float(min(haut_)); sol0 = float(max(sol_))   # plateau juste sous la poitrine
+    C_.table_face(img, min(xs_) - R0 * 1.3, max(xs_) + R0 * 1.3, yp, sol0, R0)
+    for x_ in xs_:                                                     # un verre et une assiette devant chacun
+        C_.assiette_table(img, x_ + (R0 * 0.5 if x_ < np.mean(xs_) else -R0 * 0.5), yp, R0)
+        C_.verre_table(img, x_ + (R0 * 1.1 if x_ < np.mean(xs_) else -R0 * 1.1), yp, R0)
+
+
+def _r_figurant(B, FICHES, objets, f, tm, img, zb, cxb, cyb):
+    """Figurant qui vit au fond de la scène (boit, tape au clavier, téléphone, marche…), à l'échelle du décor."""
+    p = M.pose_neutre(); x0 = f.get("_x", f["x"]); k = x0 * 0.013; act = f["activite"]
+    x = x0 + (math.sin(tm * 0.25 + k) * 60 if act == "marche" else 6 * math.sin(tm * 0.9 + k)); y = f.get("_y", 1265)
+    if act == "danse": x += 18 * math.sin(tm * 4.2 + k)
+    p.update(x=W / 2 + (x - cxb) * zb, y=H / 2 + (y - cyb) * zb, s=f.get("_s", 0.5) * zb, t=tm, costume=f["costume"], reflets=True, lumiere=B["lumiere"],
+             ombre=B["ombre"], mains=True, tilt=4 * math.sin(tm * 0.7 + k), regard=(math.sin(tm * 0.4 + k) * 0.8, 0.1),
+             balance=0.5 * math.sin(tm * 2 + k))
+    cyc = (tm * 0.35 + k) % 1
+    if act in ("boit", "mange"):
+        lev = _ease(min(1, cyc / 0.15)) * (1 - _ease(max(0, cyc - 0.35) / 0.15)) if cyc < 0.5 else 0.0
+        p["bras_d"] = _mel((60, 80), (150, 75), lev); p["main_d"] = objets.setdefault((act, round(p["s"], 2)), M.objet("verre" if act == "boit" else "croissant", p["s"] * ((0.8 if TOON else 0.6) if FICHES else 1.0)))
+        p["main_forme_d"] = "poing"; p["bouche"] = 0.3 * lev
+    elif act == "telephone":
+        p["bras_d"] = POSES["telephone"][1]; p["main_forme_d"] = "poing"; p["bouche"] = 0.4 * abs(math.sin(tm * 7 + k)) if (tm + k) % 4 < 2.5 else 0.0
+        p["viseme"] = "A" if p["bouche"] > 0.2 else None
+    elif act == "tape":
+        p["bras_g"], p["bras_d"] = (-40, 90 + 8 * math.sin(tm * 17)), (40, -90 + 8 * math.sin(tm * 19 + 1)); p["regard"] = (0.0, 0.6)
+    elif act == "souleve":
+        u = abs(math.sin(tm * 1.6 + k)); p["bras_g"], p["bras_d"] = (-60 - 100 * u, -40), (60 + 100 * u, 40)
+        p["main_g"] = p["main_d"] = objets.setdefault(("haltere", round(p["s"], 2)), M.objet("haltere", p["s"] * (0.45 if FICHES else 0.7))); p["sq"] = -0.05 * u
+    elif act == "coucou":                                              # elle fait coucou de la main
+        u = math.sin(tm * 9 + k); p["bras_d"] = (150 + 18 * u, -120 - 10 * u); p["main_forme_d"] = "paume"; p["forme"] = "sourire"
+    elif act == "signe":                                               # « viens ! » : bras tendu, l'index qui appelle
+        u = abs(math.sin(tm * 5 + k)); p["bras_d"] = (95 - 25 * u, -20); p["main_forme_d"] = "index"; p["forme"] = "coin"; p["tilt"] = 8
+    elif act == "danse":
+        u = math.sin(tm * 4.2 + k); p["bras_g"], p["bras_d"] = (-120 - 30 * u, -40), (120 - 30 * u, 40); p["balance"] = 1.2 * u; p["forme"] = "sourire"
+    elif act == "rit":
+        p["forme"] = "grand_sourire"; p["yeux"] = "plisses"; p["tilt"] = 6 * math.sin(tm * 12 + k)
+    elif act == "attend":
+        p["bras_g"], p["bras_d"] = POSES["croises"]; p["main_forme_g"] = p["main_forme_d"] = "poing"
+    elif act == "cherche":
+        p["regard"] = (math.sin(tm * 0.8 + k), -0.3); p["tilt"] = 10 * math.sin(tm * 0.8 + k); p["bras_d"] = (60, 40); p["main_forme_d"] = "index"
+    if any(0 <= ((tm + k * 3) % 3.7) < 0.12 for _ in (0,)): p["yeux"] = "fermes"
+    if f.get("compagnon"): p.update(costume=f["costume"], regard=(0.7 if x0 < 540 else -0.7, 0.0), bouche=0.0)
+    if FICHES and f.get("fiche"): p["s"] *= (1.0 if f.get("compagnon") else 1.15); HU.dessiner(img, f["fiche"], p)
+    else: M.dessiner(img, f["perso"], p)
+
+
+def _r_ambiances(B, INFOS, PARTICULES, ZONES_SC, img, tm, sc, zb, cxb, cyb):
+    info = INFOS.get(sc) or ZONES_SC.get(sc) or {}; amb = list(B["ambiances"]) + [a for a in (B.get("animations") or []) if a == "neige"]; P_ = PARTICULES
+    def ecr(x, y): return W / 2 + (x - cxb) * zb, H / 2 + (y - cyb) * zb
+    anim = B.get("animations") or ()
+    if "tele" in anim and info.get("tele") and os.environ.get("ANIMATIONS", "1") != "0":   # idée 23 : la télé allumée scintille
+        a, b = ecr(info["tele"][0], info["tele"][1]); c, d = ecr(info["tele"][2], info["tele"][3])
+        a, b, c, d = max(0, int(a)), max(0, int(b)), min(W, int(c)), min(H, int(d))
+        if c > a and d > b:
+            f_ = 0.85 + 0.2 * math.sin(tm * 7.3) * math.sin(tm * 2.1 + 1)
+            img[b:d, a:c] = np.clip(img[b:d, a:c].astype(np.float32) * f_ + np.array([0, 8, 30], np.float32) * (1.1 - f_) * 3, 0, 255).astype(np.uint8)
+    if "vapeur" in amb:
+        for (vx, vy) in info.get("vapeur", []):
+            for k in range(7):
+                ph_ = (tm * 0.3 + k / 7) % 1; x, y = ecr(vx + math.sin(tm * 1.3 + k) * 26 * ph_, vy - ph_ * 300)
+                tache(img, x, y, (18 + 34 * ph_) * zb, (250, 250, 250), 0.35 * (1 - ph_))
+    if "poussiere" in amb:                                             # poussière qui flotte dans la lumière
+        for k in range(22):
+            x = (P_[k, 0] * W + math.sin(tm * 0.3 + k) * 40) % W; y = (P_[k, 1] * H * 0.7 + tm * 10 * (0.5 + P_[k, 2])) % (H * 0.75)
+            tache(img, x, y, 4 + 3 * P_[k, 3], (255, 244, 210), 0.45 * (0.5 + 0.5 * math.sin(tm * 2 + k)))
+    lieu_sc = B["lieux"][min(sc, len(B["lieux"]) - 1)]                 # pluie sur toute l'image seulement DEHORS (audit du 20 novembre :
+    dehors_sc = lieu_sc in DEHORS_LIEUX                                   # il pleuvait dans un bureau) ; dedans, seulement dans la fenêtre
+    zone = (0, 0, W, H) if dehors_sc else None
+    if zone is None and info.get("fenetre"):
+        fx0, fy0, fx1, fy1 = info["fenetre"]; a, b = ecr(fx0, fy0); c, d = ecr(fx1, fy1); zone = (int(a), int(b), int(c), int(d))
+    if zone and ("pluie" in amb or "neige" in amb):
+        x0, y0, x1, y1 = [int(v) for v in zone]; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+        if x1 > x0 and y1 > y0:
+            sub = img[y0:y1, x0:x1]; w_, h_ = x1 - x0, y1 - y0
+            for k in range(60 if "pluie" in amb else 45):
+                if "pluie" in amb:
+                    x = (P_[k, 0] * w_ + tm * 140) % w_; y = (P_[k, 1] * h_ + tm * 1500 * (0.8 + 0.4 * P_[k, 2])) % h_
+                    cv2.line(sub, (int(x), int(y)), (int(x - 8), int(y + 34)), (205, 215, 235), 2, cv2.LINE_AA)
+                else:
+                    x = (P_[k, 0] * w_ + math.sin(tm + k) * 30) % w_; y = (P_[k, 1] * h_ + tm * 120 * (0.6 + 0.6 * P_[k, 2])) % h_
+                    cv2.circle(sub, (int(x), int(y)), int(3 + 4 * P_[k, 3]), (252, 252, 255), -1, cv2.LINE_AA)
+    if "neon" in amb and info.get("neons") and (tm % 5.3) < 0.22 and int(tm * 30) % 2:   # le néon grésille
+        for nx0, ny0, nx1, ny1 in info["neons"]:
+            a, b = ecr(nx0, ny0); c, d = ecr(nx1, ny1); a, b, c, d = max(0, int(a)), max(0, int(b)), min(W, int(c)), min(H, int(d))
+            if c > a and d > b: img[b:d, a:c] = (img[b:d, a:c] * 0.7).astype(np.uint8)
+
+
+def _r_reaction(ph, places, tm):
+    """Plan de réaction : juste après une vanne, la caméra coupe sur la tête de celui qui l'encaisse."""
+    for j, z in enumerate(ph):
+        if not z["chute"] or z["p"] == "narrateur" or z["teaser"]: continue
+        fin_r = z["fin"] + 0.9 if j == len(ph) - 1 else min(z["fin"] + 0.85, ph[j + 1]["deb"] - 0.15)
+        if z["fin"] + 0.05 <= tm < fin_r:
+            cible = next((r2 for r2 in places[z["scene"]] if r2 != z["p"]), None)
+            if cible: return z, cible
+    return None, None
+
+
+def _r_chute_au_sol(ph, places, position, role, tm, scene):
+    """Sur la chute finale, celui qui l'encaisse s'effondre, KO : il s'affaisse en penchant vers l'extérieur, étoiles autour
+    de la tête (renvoie (angle, avancement 0→1) ; il reste dans le cadre et ne cache jamais les autres)."""
+    z = ph[-1]
+    if not CHUTE_KO or scene != z["scene"] or role == z["p"] or tm < z["fin"] + 0.25: return 0.0, 0.0
+    victime = next((r2 for r2 in places[scene] if r2 != z["p"]), None)
+    if role != victime: return 0.0, 0.0
+    u = (tm - z["fin"] - 0.25) / 0.3; sens = -1 if position(scene, role)[0] < W / 2 else 1
+    v = u * u if u < 1 else 1 - 0.12 * math.exp(-(u - 1) * 6) * abs(math.sin((u - 1) * 14))   # petit rebond
+    return sens * 22 * min(1, v), min(1, v)
+
+
+def _r_cadre_plan(cadre, ph, places, position, x, tm):
+    """Cadre d'un plan du découpage à l'instant tm, avec son mouvement de caméra (dosé par l'énergie de la voix)."""
+    q_ = ph[x["j"]]; z, cx, cy = cadre(dict(q_, p=x["cible"], plan=x["plan"]))
+    u = min(1.3, max(-0.2, (tm - x["t0"]) / max(0.4, x["t1"] - x["t0"]))); f_ = x["force"]; mv = x["mouvement"]
+    if mv == "avance": z *= 1 + 0.09 * f_ * _ease(u)
+    elif mv == "recul": z *= 1 + 0.09 * f_ * (1 - _ease(u))
+    elif mv == "travelling": cx += 70 * f_ * (u - 0.5) / z
+    elif mv == "zoom_choc": z *= 1 + 0.14 * f_ * (1 - math.exp(-max(0.0, tm - x["t0"]) * 10))
+    elif mv == "epaule": cx += 6 * f_ * math.sin(tm * 1.7) + 4 * math.sin(tm * 3.3); cy += 5 * f_ * math.sin(tm * 2.1)
+    elif mv == "vertige": z *= 1 + 0.22 * _ease(u)                     # le personnage grandit pendant que le décor s'éloigne
+    else: z *= 1 + 0.005 * (tm - x["t0"])
+    if x.get("tiers"):                                                 # règle des tiers : de l'espace dans la direction du regard
+        autre = next((r2 for r2 in places[x["scene"]] if r2 != x["cible"]), None)
+        if autre: cx += (1 if position(x["scene"], autre)[0] > position(x["scene"], x["cible"])[0] else -1) * W * 0.13 / z
+    return z, cx, cy
+
+
+def _r_ombres_portees(B, INFOS, SC_COURANT, img, a_c, box, liste, sol_y):
+    """Ombre portée de chaque personnage (idée 6) : sa silhouette couchée sur le sol, à l'opposé de la lumière du lieu ; le soir,
+    une deuxième ombre plus pâle se projette aussi sur le mur derrière lui (lampes allumées). Ombre nette (style aplat)."""
+    x0, y0, x1, y1 = box; h2, w2 = H // 2, W // 2
+    Mf = np.zeros((h2, w2), np.float32)
+    zf = Mf[y0 // 2:y1 // 2, x0 // 2:x1 // 2]
+    if zf.size == 0: return
+    zf[:] = cv2.resize(a_c[..., 0], (zf.shape[1], zf.shape[0]), interpolation=cv2.INTER_AREA)
+    sens = 1 if float((B or {}).get("lumiere", -1)) > 0 else -1
+    sol_ = np.zeros_like(Mf); mur_ = np.zeros_like(Mf)
+    soir = (B or {}).get("moment") in ("soir", "nuit") and INFOS.get(SC_COURANT[0], {}).get("lieu") not in ("rue", None)   # dehors : pas de mur proche
+    for role, p in liste:
+        if p.get("assis") or p.get("dos"): continue
+        xf, yf, s_ = p["x"] / 2, p["y"] / 2, p["s"]
+        src = np.zeros_like(Mf); a_, b_ = int(max(0, xf - 230 * s_ / 2)), int(min(w2, xf + 230 * s_ / 2)); yb = int(min(h2, yf + 2))
+        if b_ <= a_ or yb <= 0: continue
+        src[:yb, a_:b_] = Mf[:yb, a_:b_]
+        k_ = -sens * 0.55                                              # x' = x + k (yf - y) ; y' = yf + 0.18 (yf - y)
+        Ms = np.float32([[1, -k_, k_ * yf], [0, -0.18, 1.18 * yf]])
+        sol_ = np.maximum(sol_, cv2.warpAffine(src, Ms, (w2, h2), flags=cv2.INTER_LINEAR))
+        if soir and sol_y is not None:
+            Mm = np.float32([[1, 0, -sens * 34 * s_], [0, 1, -14 * s_]])
+            mur_ = np.maximum(mur_, cv2.warpAffine(src, Mm, (w2, h2), flags=cv2.INTER_LINEAR))
+    if sol_y is not None:                                              # chaque ombre reste sur sa surface (sol / mur)
+        ys = int(np.clip(sol_y / 2, 0, h2)); mur_[ys:] = 0
+    f_ = np.maximum(0.17 * (sol_ > 0.5), 0.11 * (mur_ > 0.5)).astype(np.float32)
+    if not f_.any(): return
+    f_ = cv2.resize(f_, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+    if _RAPIDE.ASSOMBRIR is not None and f_.dtype == np.float32: _RAPIDE.ASSOMBRIR(img, f_); return   # (une passe compilée, mêmes pixels)
+    img[:] = (img.astype(np.float32) * (1 - f_)).astype(np.uint8)
+
+
+def _r_composer_ssaa(B, MARQ, SENT, TOILE, dessine, ombres_portees, img, liste, sol_y=None):
+    """Super-échantillonnage : les personnages sont dessinés sur une toile deux fois plus grande, puis réduits (moyenne des
+    pixels) : traits parfaitement lisses, détails fins (cheveux, barbe, coutures) nets, comme un rendu 4K ramené en 1080p."""
+    if "t" not in TOILE: TOILE["t"] = np.empty((2 * H, 2 * W, 3), np.uint8); TOILE["t"][:] = SENT; TOILE["sale"] = None
+    T = TOILE["t"]
+    if TOILE["sale"] is not None:                                      # vitesse : on ne remet à zéro que la zone dessinée la fois d'avant
+        a_, b_, c_, d_ = TOILE["sale"]; T[b_:d_, a_:c_] = SENT
+    TOILE["sale"] = (0, 0, 2 * W, 2 * H)                               # si un dessin plante en route : tout sera remis à zéro
+    for role, p in liste:
+        p2 = dict(p, x=p["x"] * 2, y=p["y"] * 2, s=p["s"] * 2, couleur_ombre=tuple(int(v) for v in MARQ))
+        dessine(T, role, p2)
+    vide = cv2.inRange(T, SENT, SENT)                                  # vitesse : comparaison des 3 couleurs d'un coup (OpenCV)
+    x, y, w, h = cv2.boundingRect(cv2.bitwise_not(vide))
+    TOILE["sale"] = (x, y, x + w, y + h) if w and h else None
+    if not (w and h): return
+    x0, y0 = (x // 2) * 2, (y // 2) * 2; x1, y1 = min(2 * W, x + w + 2) // 2 * 2, min(2 * H, y + h + 2) // 2 * 2
+    if x1 <= x0 or y1 <= y0: return
+    Tz, dz = T[y0:y1, x0:x1], vide[y0:y1, x0:x1] == 0
+    ombre = cv2.inRange(Tz, MARQ, MARQ) > 0; corps = dz & ~ombre
+    taille = ((x1 - x0) // 2, (y1 - y0) // 2)
+    a_c = cv2.resize(corps.astype(np.float32), taille, interpolation=cv2.INTER_AREA)[..., None]
+    a_o = cv2.resize(ombre.astype(np.float32), taille, interpolation=cv2.INTER_AREA)[..., None]
+    coul = cv2.resize(cv2.bitwise_and(Tz, Tz, mask=corps.view(np.uint8)).astype(np.float32), taille, interpolation=cv2.INTER_AREA)   # couleurs prémultipliées
+    if B and OMBRES:
+        try: ombres_portees(img, a_c, (x0 // 2, y0 // 2, x1 // 2, y1 // 2), liste, sol_y)
+        except Exception as e_: print(f"ombre portée impossible : {e_}", flush=True)
+    if _RAPIDE.COLLER is not None and a_o.dtype == a_c.dtype == coul.dtype == np.float32:   # une passe compilée, mêmes pixels
+        _RAPIDE.COLLER(img[y0 // 2:y1 // 2, x0 // 2:x1 // 2], a_o, a_c, coul); return
+    Z = img[y0 // 2:y1 // 2, x0 // 2:x1 // 2].astype(np.float32)
+    Z = Z * (1 - 0.2 * a_o)                                            # ombre au sol : le décor assombri de 20 %
+    img[y0 // 2:y1 // 2, x0 // 2:x1 // 2] = np.clip(Z * (1 - a_c) + coul, 0, 255).astype(np.uint8)
+
+
+def _r_fond_manga(FM, FOND_MANGA, emo, k):
+    """Fond qui explose en rayons de couleur derrière le personnage (choc, colère, panique…), comme dans les mangas."""
+    if (emo, k) not in FM:
+        c1, c2 = FOND_MANGA[emo]; yy, xx = np.mgrid[0:H // 2, 0:W // 2].astype(np.float32) * 2
+        ang = np.arctan2(yy - H * 0.36, xx - W / 2) + k * math.pi / 24
+        ray = (np.floor(ang / (math.pi / 12)) % 2)[..., None]
+        im_ = (ray * np.array(c1, np.float32) + (1 - ray) * np.array(c2, np.float32)).astype(np.uint8)
+        FM[(emo, k)] = cv2.resize(im_, (W, H), interpolation=cv2.INTER_NEAREST)
+    return FM[(emo, k)]
+
+
+def _r_lumieres(B, LUM_SC, img, tm, sc):
+    """Éclairage qui vit pendant la scène, selon le lieu et l'heure (lumière ajoutée, rien n'est flou)."""
+    lieu_ = B["lieux"][min(sc, len(B["lieux"]) - 1)] if B.get("lieux") else ""
+    nuit = B.get("moment") in ("soir", "nuit")
+    if sc not in LUM_SC:
+        yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4
+        tele = np.exp(-(((xx - W * 0.1) / 420) ** 2 + ((yy - H * 0.55) / 700) ** 2)) if lieu_ == "salon" else None
+        neon = np.exp(-(((yy - H * 0.12) / 380) ** 2)) if (lieu_ in ("bar", "restaurant") or "neon" in (B.get("ambiances") or [])) else None
+        up = lambda m, c, k: None if m is None else np.clip(cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * np.array(c, np.float32) * k, 0, 255).astype(np.uint8)
+        LUM_SC[sc] = (up(tele, (0.55, 0.7, 1.0), 30), up(neon, (1.0, 0.45, 0.8), 22))
+    tele, neon = LUM_SC[sc]
+    if lieu_ == "rue" and nuit:                                        # phares d'une voiture qui passe : bande de lumière qui balaie
+        per = 7.3; u = (tm + sc * 2.1) % per
+        if u < 1.4:
+            xc = -300 + (W + 600) * (u / 1.4); col_ = np.exp(-((np.arange(W, dtype=np.float32) - xc) / 260) ** 2) * 70 * math.sin(math.pi * u / 1.4)
+            bande = np.clip(col_[None, :, None] * np.array([1.0, 0.92, 0.7], np.float32), 0, 255).astype(np.uint8)
+            img[:] = cv2.add(img, np.broadcast_to(bande, img.shape).copy())
+    if tele is not None:                                               # télé allumée : lueur bleue qui change à chaque plan d'émission
+        pas = math.floor(tm * 3.2); v = 0.6 + 0.4 * ((math.sin(pas * 91.7) * 43758.5) % 1)
+        img[:] = cv2.add(img, cv2.convertScaleAbs(tele, alpha=v))
+    if neon is not None and (tm * 9.0 + sc) % 13.0 >= 0.35:            # néon : léger grésillement de temps en temps
+        img[:] = cv2.add(img, neon)
+
+
+def _r_profond(GRILLE, fond, P, z, cx, cy):
+    """Décor en profondeur (sans 3D) : le fond (loin) suit 80 % du mouvement de caméra, le premier plan (près) 97 %, comme les
+    couches d'un vrai dessin animé. Cartes de déplacement calculées au quart de la résolution puis agrandies : l'image reste nette."""
+    u, v = GRILLE
+    def cam(k):
+        zk = 1 + (z - 1) * k; cxk = W / 2 + (cx - W / 2) * k; cyk = H / 2 + (cy - H / 2) * k
+        cxk = np.clip(cxk, W / (2 * zk), W - W / (2 * zk)); cyk = np.clip(cyk, H / (2 * zk), H - H / (2 * zk))
+        return (u - W / 2) / zk + cxk, (v - H / 2) / zk + cyk
+    sx, sy = cam(0.86)
+    d = cv2.remap(P, (sx / 4).astype(np.float32), (sy / 4).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    mx, my = cam(0.72 + 0.26 * d)                                      # fond loin (72 %) … premier plan (98 %)
+    mx = cv2.resize(mx.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR); my = cv2.resize(my.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
+    return cv2.remap(fond, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+def _r_eclairer(AMB, B, SEMI_, img, avant, sc, fond, z=1.0):
+    """Les personnages prennent la lumière du lieu : teinte de l'ambiance du décor (orangée le soir dans la rue, bleutée devant
+    la télé) et liseré de lumière du côté de la source (ils sont DANS le décor, pas collés dessus). Image toujours nette."""
+    if sc not in AMB:
+        moy = fond.reshape(-1, 3).astype(np.float32).mean(0); amb = moy / max(1.0, float(moy.mean()))
+        f_amb = 0.32 if (sc in SEMI_ and os.environ.get("UNITE_LUMIERE", "1") != "0") else 0.20   # P13 : sur une peinture, les
+        AMB[sc] = (np.clip(1 + f_amb * (amb - 1), *((0.84, 1.14) if f_amb > 0.2 else (0.86, 1.12))).astype(np.float32),                  # personnages prennent plus sa lumière
+                   np.clip(np.array([255, 236, 200], np.float32) * (0.9 if (B or {}).get("moment") in ("soir", "nuit") else 0.6), 0, 255))
+    teinte, c_lis = AMB[sc]
+    d_ = cv2.absdiff(img, avant); m = (d_[..., 0] | d_[..., 1] | d_[..., 2]) > 0   # vitesse : sans np.any sur toute l'image
+    x0, y0, w_, h_ = cv2.boundingRect(m.astype(np.uint8))
+    if not (w_ and h_): return
+    y1, x1 = y0 + h_, x0 + w_
+    sub, mm = img[y0:y1, x0:x1], m[y0:y1, x0:x1]
+    mm = cv2.morphologyEx(mm.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))) > 0   # sans trous
+    sub[mm] = np.clip(sub[mm].astype(np.float32) * teinte, 0, 255).astype(np.uint8)
+    sens = 1 if float((B or {}).get("lumiere", -1)) > 0 else -1          # la lumière vient de ce côté (l'ombre au sol part à l'opposé)
+    d = 7
+    dec_ = np.zeros_like(mm); (dec_[:, :-d] if sens > 0 else dec_[:, d:])[:] = (mm[:, d:] if sens > 0 else mm[:, :-d])
+    bord = mm & ~dec_                                                  # bord du personnage tourné vers la lumière
+    clair = sub.astype(np.int16).sum(2) > 330                          # sur les parties claires (pas sur le trait noir ni l'ombre)
+    z_ = bord & clair
+    if z_.any(): sub[z_] = np.clip(sub[z_].astype(np.float32) * 0.55 + c_lis * 0.45, 0, 255).astype(np.uint8)
+    if STYLE_RENDU in ("volume", "3d"):                                 # style « effet 3D » (maquettes de l'auteur)
+        volume3d(sub, mm, sens, force=0.8 if STYLE_RENDU == "volume" else 1.0, brillance=0.25 if STYLE_RENDU == "volume" else 0.7,
+                 contour_lum=0.3 if STYLE_RENDU == "volume" else 0.6)
+    elif CEL:                                                          # ombrage en aplat (cel-shading) : bande d'ombre du côté opposé
+        d2 = int(min(60, max(8, 20 * z)))                              # à la lumière → les personnages prennent du volume
+        ombre = np.zeros_like(mm); (ombre[:, d2:] if sens > 0 else ombre[:, :-d2])[:] = (mm[:, :-d2] if sens > 0 else mm[:, d2:])
+        zone_o = mm & ~ombre & clair & ~bord
+        if zone_o.any(): sub[zone_o] = (sub[zone_o].astype(np.float32) * np.array([0.84, 0.84, 0.9], np.float32)).astype(np.uint8)
+        ep_ = int(min(7, max(2, 2.5 * z)))                             # contour extérieur épais et net autour de toute la silhouette
+        av_ = avant[y0:y1, x0:x1].astype(np.int16)                     # l'ombre au sol (décor assombri) n'a pas de contour
+        sol_ = np.all(np.abs(sub.astype(np.int16) - (av_ * 0.8).astype(np.int16)) <= 6, axis=2)
+        corps = (mm & ~sol_).astype(np.uint8)
+        corps = cv2.morphologyEx(corps, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))   # sans les petits points isolés (pluie, poussière)
+        cont = (cv2.dilate(corps, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ep_ + 1, 2 * ep_ + 1))) > 0) & ~mm
+        if cont.any(): sub[cont] = M.TRAIT
+
+
+def _r_encoder_plage(entree, image, pool, x264, a_, b_, chemin, progres=None):
+    """Dessine les images a_..b_-1 et les encode (vidéo seule, mêmes réglages : les morceaux se recollent sans réencoder)."""
+    ff_ = subprocess.Popen(entree + x264 + ["-an", chemin], stdin=subprocess.PIPE)
+    try:
+        imgs = pool.imap(_image_octets, range(a_, b_), chunksize=4) if pool else (image(fi).tobytes() for fi in range(a_, b_))
+        for octets in imgs:
+            ff_.stdin.write(octets)
+            if progres: progres()
+    except BaseException:
+        ff_.kill(); raise
+    ff_.stdin.close(); ff_.wait()
+    if ff_.returncode != 0: raise RuntimeError("encodage d'un morceau en échec")
+
+
+def _r_bloc(_time, encoder_plage, faits_avant, limite, pool, termines, tmp, a_, b_, progres=None):
+    """Un bloc d'images (déjà fait lors d'une fabrication précédente, ou dessiné maintenant). Pause si le temps manque."""
+    if (a_, b_) in faits_avant: return faits_avant[(a_, b_)]
+    if limite and _time.time() > limite:
+        if pool: pool.close(); pool.join()
+        raise TempsDepasse(f"limite de temps proche ({len(termines)} bloc(s) dessinés)", termines)
+    c_ = f"{tmp}/bloc_{a_}_{b_}.mp4"; encoder_plage(a_, b_, c_, progres); termines.append((a_, b_, c_))
+    if APRES_BLOC[0]:                                                  # point de sauvegarde : le bloc est mis à l'abri tout de suite
+        try: APRES_BLOC[0](a_, b_, c_)
+        except Exception as e_: print(f"  sauvegarde du bloc impossible ({e_})", flush=True)
+    return c_
+
+
 def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False, reprise=None, limite=None, plage=None, deja=None, plans_seuls=False):
     import dessin_partage as DP
     args0 = None                                                           # pour le dessin partagé : les arguments tels qu'au départ
@@ -930,31 +1402,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
 
     EMO_V = {}
 
-    def emo_voix(q, tm, base):
-        """Idée 15 : l'expression suit la voix PENDANT la phrase (voix qui monte = colère qui grandit, voix qui retombe, grave et
-        faible = abattement). Tenue au moins 0,4 s pour ne pas clignoter ; rien ne change si la voix reste égale."""
-        if not B or q["i"] not in TON or os.environ.get("EXPRESSION_VOIX", "1") == "0": return base
-        if q["i"] not in EMO_V:
-            lv_ = np.asarray(q["lv"], np.float32); zc_ = np.asarray(TON[q["i"]][0], np.float32)[:len(lv_)]
-            n_ = min(len(lv_), len(zc_)); segs_ = []
-            if n_ >= int(1.2 * FPS):
-                w_ = max(3, int(0.4 * FPS)); k_ = np.ones(w_) / w_
-                e_ = np.convolve(lv_[:n_], k_, "same"); z_ = np.convolve(zc_[:n_], k_, "same")
-                debut_ = float(np.mean(lv_[:max(3, n_ // 3)]))
-                fort = (e_ > 0.78) & (z_ > 0.9); faible = (e_ < 0.25) & (z_ < -0.7)
-                for masque, emo2, ok_ in ((fort, "cri" if q["emo"] in ("colere", "cri") else "colere", q["emo"] in ("neutre", "sceptique", "blase", "colere", "choc") and debut_ < 0.6),
-                                          (faible, "pleurs" if q["emo"] == "pleurs" else "soupir", q["emo"] in ("neutre", "gene", "soupir", "pleurs", "fatigue") and debut_ > 0.3)):
-                    if not ok_: continue
-                    i_ = 0
-                    while i_ < n_:
-                        if masque[i_]:
-                            j_ = i_
-                            while j_ < n_ and masque[j_]: j_ += 1
-                            if j_ - i_ >= w_: segs_.append((q["deb"] + i_ / FPS, q["deb"] + j_ / FPS + 0.3, emo2))
-                            i_ = j_
-                        else: i_ += 1
-            EMO_V[q["i"]] = segs_
-        return next((e2 for a2, b2, e2 in EMO_V[q["i"]] if a2 <= tm <= b2), base)
+    emo_voix = functools.partial(_r_emo_voix, B, EMO_V, TON)
 
     def t_reaction(q):
         """Instant où celui qui écoute réagit : 0,2 s après le mot le plus appuyé de la réplique (et pas au hasard)."""
@@ -991,70 +1439,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         t_ = FICHES[role]["taille"] if FICHES and role in FICHES else 1.0
         return M.squelette(dict(M.pose_neutre(), x=xo, y=yo, s=so * t_, adulte=bool(FICHES), t=0.0))
 
-    def duo(p, role, tm, q, scene, parle):
-        """Gestes à deux : le personnage s'approche et sa main atteint vraiment l'autre (épaule, main levée, objet, poitrine)."""
-        if q["p"] == "narrateur" or len(places[scene]) < 2 or q["scene"] != scene: return
-        nom = q.get("duo", "?")
-        if nom == "?": nom = q["duo"] = "donne" if (q.get("action") == "donner" and q.get("objet")) else studio.geste_duo(q.get("texte", ""))
-        if not nom: return
-        autre = next((r2 for r2 in places[scene] if r2 != q["p"]), None) if parle else q["p"]
-        if not autre or (not parle and role != next((r2 for r2 in places[scene] if r2 != q["p"]), None)): return
-        u = _ressort((tm - q["deb"] - 0.15) / 0.5) * (1 - _ease((tm - q["fin"] - 0.25) / 0.35))
-        if u <= 0.01: return
-        x0, y0, s0 = position(scene, role); xo, yo, so = position(scene, autre); sens = 1 if xo > x0 else -1
-        t_ = FICHES[role]["taille"] if FICHES and role in FICHES else 1.0; seff = s0 * t_
-        portee = (400 if CROQUIS else 230) * seff; ecart = abs(xo - x0)     # croquis : grosses têtes, elles ne se chevauchent jamais
-        if nom == "calin": portee *= 0.8                                   # câlin : tout près, sans que les têtes se chevauchent
-        symetrique = nom in ("tope", "donne", "calin", "main")
-        if nom == "recule":                                                # « recule ! » : l'autre fait un pas en arrière, main levée devant lui
-            if not parle: p["x"] -= sens * 55 * s0 * u; p["tilt"] -= sens * 5 * u; return
-            p["tilt"] += sens * 4 * u
-        if (parle or symetrique) and nom != "recule":                      # il s'approche (à deux pour « tope », « donner », câlin, main)
-            app = max(0.0, ecart - portee) * (0.5 if symetrique else 1.0) * min(1.0, u)
-            p["x"] += sens * app
-        app_o = max(0.0, ecart - portee) * (0.5 if symetrique else (1.0 if not parle else 0.0)) * min(1.0, u)
-        xo_eff = xo - sens * app_o if (symetrique or not parle) else xo
-        K = M.squelette(dict(p, adulte=bool(FICHES), s=p["s"] * t_)); Ko = _sq(autre, xo_eff, yo, so)
-        i_b = 1 if sens > 0 else 0; nom_b = "bras_d" if sens > 0 else "bras_g"; L_ = 92 if FICHES else 64
-        epaule = K["bras"][i_b][0]
-        if nom == "epaule":
-            if not parle: return
-            cible = Ko["bras"][0 if sens > 0 else 1][0]; forme = "ouverte"
-        elif nom == "pousse":
-            if not parle:
-                p["x"] -= sens * 30 * s0 * u; p["tilt"] -= sens * 6 * u; return   # celui qui se fait pousser recule
-            cible = (Ko["x"] - sens * Ko["corps_w"] * 0.7, Ko["cy_corps"] - Ko["corps_h"] * 0.1); forme = "paume"
-        elif nom == "gifle":                                               # gifle (idée 13) : la main part au mot « gifle / claque… »
-            t_hit = next((a_ + 0.15 for w_, a_, b_ in q.get("mots_t") or [] if re.search(r"gifl|claqu|baff|tarte|paf|mettre", str(w_).lower())),
-                         q["deb"] + 0.6 * (q["fin"] - q["deb"]))
-            choc = _ease((tm - t_hit) / 0.08) * (1 - _ease((tm - t_hit - 0.45) / 0.35))
-            if not parle:                                                  # celui qui la reçoit : tête qui part, petit recul, étoiles
-                p["tilt"] -= sens * 16 * choc; p["x"] -= sens * 14 * s0 * choc
-                if choc > 0.3: p["effets"] = tuple(set(p.get("effets") or ()) | {"etoiles"}); p["yeux"] = "plisses"
-                return
-            Kt = Ko["tete"]; arme = 1 - _ease((tm - t_hit + 0.12) / 0.12)    # bras armé en arrière, puis il frappe la joue
-            cible = (Kt[0] - sens * Ko["rx"] * 0.95 - sens * 120 * seff * arme, Kt[1] + Ko["ry"] * 0.2 - 60 * seff * arme); forme = "paume"
-        elif nom == "calin":                                               # câlin : la main va sur l'épaule de l'autre (du côté opposé)
-            cible = Ko["bras"][1 if sens > 0 else 0][0]; forme = "ouverte"
-        elif nom == "main":                                                # poignée de main : les deux mains se rejoignent à hauteur de taille
-            Ka = M.squelette(dict(M.pose_neutre(), x=x0 + sens * (max(0.0, ecart - portee) * 0.5 * min(1.0, u)), y=y0, s=seff, adulte=bool(FICHES), t=0.0))
-            mid_x = (Ka["bras"][1 if sens > 0 else 0][0][0] + Ko["bras"][0 if sens > 0 else 1][0][0]) / 2
-            cible = (mid_x, Ka["cy_corps"] + Ka["corps_h"] * 0.1 + 8 * seff * math.sin(tm * 18) * min(1.0, u)); forme = "ouverte"
-        elif nom == "recule":
-            cible = (K["bras"][i_b][0][0] + sens * L_ * 1.6 * K["s"], K["cy_corps"] - K["corps_h"] * 0.35); forme = "paume"
-        else:                                                              # tope / donner : les deux mains se rejoignent entre eux
-            Ka = M.squelette(dict(M.pose_neutre(), x=x0 + sens * (max(0.0, ecart - portee) * 0.5 * min(1.0, u)), y=y0, s=seff, adulte=bool(FICHES), t=0.0))
-            mid_x = (Ka["bras"][1 if sens > 0 else 0][0][0] + Ko["bras"][0 if sens > 0 else 1][0][0]) / 2
-            cible = (mid_x, (Ka["tete"][1] - Ka["ry"] * 0.6) if nom == "tope" else (Ka["cy_corps"] - Ka["corps_h"] * 0.05)); forme = "paume" if nom == "tope" else "poing"
-        a_ = M.ik(epaule, cible, L_, K["s"], coude_bas=True)
-        cur = p[nom_b]; p[nom_b] = (cur[0] + (a_[0] - cur[0]) * min(1.0, u), cur[1] + (a_[1] - cur[1]) * min(1.0, u))
-        p["main_forme_" + ("d" if sens > 0 else "g")] = forme
-        if nom == "donne":                                                 # l'objet passe de main en main
-            nom_o = q.get("objet") if q.get("objet") in M.OBJETS else "cadeau"   # l'objet de l'histoire (fiche de tournage), sinon un cadeau
-            o = OBJ_DUO.get((round(s0, 2), nom_o))
-            if o is None: o = OBJ_DUO[(round(s0, 2), nom_o)] = M.objet(nom_o, s0 * (0.5 if FICHES else 1.0))
-            donne = (tm - q["deb"]) / max(0.3, q["fin"] - q["deb"]) < 0.65
-            if (parle and donne) or (not parle and not donne): p["main_" + ("d" if sens > 0 else "g")] = o
+    duo = functools.partial(_r_duo, FICHES, OBJ_DUO, _sq, places, position)
 
     def pose(role, tm, q, scene):
         p = M.pose_neutre(); x, y, s = position(scene, role); p.update(x=x, y=y, s=s, t=tm)
@@ -1362,28 +1747,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     CARTES = {k: carte(tr[4]) for k, tr in enumerate(transitions) if tr[2] == "carton"}
     GELEE = {}
 
-    def partage(haut, bas, u, sc_h=None, sc_b=None):
-        """Écran partagé : une bande de chaque plan, centrée sur la tête du personnage, l'une au-dessus de l'autre, séparées par
-        un trait blanc ; la moitié du bas glisse en place au début (u : 0 → 1)."""
-        h2 = H // 2
-        def bande(img, sc_, hh):
-            """Moitié d'écran recadrée sur la tête : MÊME taille de tête dans les deux moitiés (diamètre ≈ 30 % de la hauteur), tête
-            aux 4/10 et toujours entière (audit du 24 novembre : la moitié du bas montrait une tête énorme coupée par le trait)."""
-            ty = TETES_Y.get(sc_, H * 0.4); r_ = TETES_R.get(sc_, 0.0); tx = TETES_X.get(sc_, W / 2)
-            if not r_:                                                     # (tête inconnue : l'ancienne bande, sans zoom)
-                y0 = int(np.clip(ty - 0.38 * hh, 0, H - hh)); return img[y0:y0 + hh]
-            hb = float(np.clip(6.5 * r_, 0.55 * hh, H))                    # hauteur prise dans l'image, ramenée à hh
-            wb = hb * W / hh
-            if wb > W: wb = W; hb = wb * hh / W
-            y0 = float(np.clip(min(ty - 0.42 * hb, ty - 1.6 * r_), 0, H - hb)); x0 = float(np.clip(tx - wb / 2, 0, W - wb))
-            M_ = np.float32([[W / wb, 0, -x0 * W / wb], [0, hh / hb, -y0 * hh / hb]])
-            return cv2.warpAffine(img, M_, (W, hh), flags=cv2.INTER_AREA if hb > hh else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        fr = np.empty_like(haut); fr[:h2] = bande(haut, sc_h, h2); fr[h2:] = bande(bas, sc_b, H - h2)
-        if u < 1:
-            dx = int(W * (1 - _ease(max(0.0, u)))); fr[h2:] = np.roll(fr[h2:], dx, 1)
-            if dx: fr[h2:, :dx] = (30, 30, 36)
-        cv2.rectangle(fr, (0, h2 - 5), (W, h2 + 5), (250, 250, 250), -1)
-        return fr
+    partage = functools.partial(_r_partage, TETES_R, TETES_X, TETES_Y)
 
 
     def image(fi):
@@ -1436,36 +1800,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
 
     CL = {}
 
-    def cadre_large(sc):
-        """P11 (audit du 18 décembre 2026) : plan large FIXE mais plus proche (« plan américain ») : tout le monde reste à l'image,
-        les visages sont plus grands (jusqu’à ×CADRAGE_LARGE, 1,15 par défaut). Le même cadre pendant toute la scène : aucun
-        mouvement de caméra. CADRAGE_LARGE=1 pour l'ancien plan large."""
-        if sc in CL: return CL[sc]
-        CL[sc] = (1.0, W / 2, H / 2)
-        try: zmax = float(os.environ.get("CADRAGE_LARGE", "1.15") or 1.15)
-        except ValueError: zmax = 1.15
-        roles = [r2 for r2 in places.get(sc, []) if r2 != "narrateur"]
-        if not B or not DOUB or zmax <= 1.02 or not roles: return CL[sc]
-        q0 = next((z2 for z2 in ph if z2["scene"] == sc), None)
-        if q0 is None: return CL[sc]
-        gs, ds, hauts = [], [], []
-        for r2 in roles:                                                   # vraie tête DESSINÉE (la grosse tête du « petit » croquis
-            p_ = pose(r2, q0["deb"], q0, sc)                               # dépasse celle du squelette)
-            try:
-                if FICHES and r2 in FICHES: (hx, hy), (hrx, hry), _m = HU.reperes(FICHES[r2], p_)
-                else: K_ = M.squelette(p_); (hx, hy), hrx, hry = K_["tete"], K_["rx"], K_["ry"]
-            except Exception as e_:
-                __import__("pannes").avale(e_); return CL[sc]
-            gs.append(hx - hrx * 1.25); ds.append(hx + hrx * 1.25); hauts.append(hy - hry * 1.5)    # coiffure, chapeau, bras levés, sauts de joie
-        z = min(zmax, W / max(max(ds) - min(gs) + 120, 1.0))
-        z = min(z, 0.67 * H / max(H - min(hauts), 1.0))                     # le bas de l'image reste le sol : zoomer remonte les têtes,
-        if z <= 1.02: return CL[sc]                                        # jamais sous le titre (33 % du haut)
-        cx = (max(ds) + min(gs)) / 2
-        cy = min(hauts) - 0.33 * H / z + 0.5 * H / z                       # le haut des têtes sous le titre (33 % du haut de l’écran)
-        cx = min(max(cx, W / (2 * z)), W - W / (2 * z)); cy = min(max(cy, H / (2 * z)), H - H / (2 * z))
-        CL[sc] = (z, cx, cy)
-        print(f"cadrage : plan large plus proche ×{z:.2f} (scène {sc}, {len(roles)} personnage(s))", flush=True)
-        return CL[sc]
+    cadre_large = functools.partial(_r_cadre_large, B, CL, DOUB, FICHES, ph, places, pose)
 
     def cadre(q):
         if B and q["p"] in places[q["scene"]]:                             # valeur de plan choisie par le storyboard
@@ -1497,22 +1832,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         if q["cam"] == "serre" and q["p"] in places[q["scene"]]: return 1.5, position(q["scene"], q["p"])[0], 1130.0
         return 1.0, W / 2, H / 2
 
-    def table_devant(img, sc, tm, q, z, cx, cy):
-        """Table vue de face devant les personnages assis « à table » de la scène (rendez-vous, resto, repas), dessinée après eux."""
-        assis_ = [r for r in places.get(sc, []) if ((B.get("meubles") or {}).get(sc) or {}).get(r) == "table" and r in FICHES]
-        if len(assis_) < 2: return
-        import croquis as C_, perso_croquis as PC_
-        xs_, haut_, sol_, R_ = [], [], [], []
-        for r in assis_:
-            p = pose(r, tm, q, sc); p["x"], p["y"], p["s"] = W / 2 + (p["x"] - cx) * z, H / 2 + (p["y"] - cy) * z, p["s"] * z
-            (hx, hy), (hrx, hry), _m = HU.reperes(FICHES[r], p)            # la tête telle qu'elle est dessinée
-            grand = PC_.silhouette(FICHES[r]) == "grand"
-            xs_.append(p["x"]); haut_.append(hy + hry * (2.0 if grand else 1.4)); sol_.append(p["y"]); R_.append(hry * (0.55 if grand else 0.42))
-        R0 = float(np.mean(R_)); yp = float(min(haut_)); sol0 = float(max(sol_))   # plateau juste sous la poitrine
-        C_.table_face(img, min(xs_) - R0 * 1.3, max(xs_) + R0 * 1.3, yp, sol0, R0)
-        for x_ in xs_:                                                     # un verre et une assiette devant chacun
-            C_.assiette_table(img, x_ + (R0 * 0.5 if x_ < np.mean(xs_) else -R0 * 0.5), yp, R0)
-            C_.verre_table(img, x_ + (R0 * 1.1 if x_ < np.mean(xs_) else -R0 * 1.1), yp, R0)
+    table_devant = functools.partial(_r_table_devant, B, FICHES, places, pose)
 
     def dessine(img, role, p):
         """Personnage du rôle : humain adulte (fiche du casting) ou marionnette."""
@@ -1525,106 +1845,15 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         if not autres or q["p"] not in places.get(q["scene"], []): return None
         x_ = position(q["scene"], q["p"])[0]; return min(autres, key=lambda r2: abs(position(q["scene"], r2)[0] - x_))
 
-    def figurant(f, tm, img, zb, cxb, cyb):
-        """Figurant qui vit au fond de la scène (boit, tape au clavier, téléphone, marche…), à l'échelle du décor."""
-        p = M.pose_neutre(); x0 = f.get("_x", f["x"]); k = x0 * 0.013; act = f["activite"]
-        x = x0 + (math.sin(tm * 0.25 + k) * 60 if act == "marche" else 6 * math.sin(tm * 0.9 + k)); y = f.get("_y", 1265)
-        if act == "danse": x += 18 * math.sin(tm * 4.2 + k)
-        p.update(x=W / 2 + (x - cxb) * zb, y=H / 2 + (y - cyb) * zb, s=f.get("_s", 0.5) * zb, t=tm, costume=f["costume"], reflets=True, lumiere=B["lumiere"],
-                 ombre=B["ombre"], mains=True, tilt=4 * math.sin(tm * 0.7 + k), regard=(math.sin(tm * 0.4 + k) * 0.8, 0.1),
-                 balance=0.5 * math.sin(tm * 2 + k))
-        cyc = (tm * 0.35 + k) % 1
-        if act in ("boit", "mange"):
-            lev = _ease(min(1, cyc / 0.15)) * (1 - _ease(max(0, cyc - 0.35) / 0.15)) if cyc < 0.5 else 0.0
-            p["bras_d"] = _mel((60, 80), (150, 75), lev); p["main_d"] = objets.setdefault((act, round(p["s"], 2)), M.objet("verre" if act == "boit" else "croissant", p["s"] * ((0.8 if TOON else 0.6) if FICHES else 1.0)))
-            p["main_forme_d"] = "poing"; p["bouche"] = 0.3 * lev
-        elif act == "telephone":
-            p["bras_d"] = POSES["telephone"][1]; p["main_forme_d"] = "poing"; p["bouche"] = 0.4 * abs(math.sin(tm * 7 + k)) if (tm + k) % 4 < 2.5 else 0.0
-            p["viseme"] = "A" if p["bouche"] > 0.2 else None
-        elif act == "tape":
-            p["bras_g"], p["bras_d"] = (-40, 90 + 8 * math.sin(tm * 17)), (40, -90 + 8 * math.sin(tm * 19 + 1)); p["regard"] = (0.0, 0.6)
-        elif act == "souleve":
-            u = abs(math.sin(tm * 1.6 + k)); p["bras_g"], p["bras_d"] = (-60 - 100 * u, -40), (60 + 100 * u, 40)
-            p["main_g"] = p["main_d"] = objets.setdefault(("haltere", round(p["s"], 2)), M.objet("haltere", p["s"] * (0.45 if FICHES else 0.7))); p["sq"] = -0.05 * u
-        elif act == "coucou":                                              # elle fait coucou de la main
-            u = math.sin(tm * 9 + k); p["bras_d"] = (150 + 18 * u, -120 - 10 * u); p["main_forme_d"] = "paume"; p["forme"] = "sourire"
-        elif act == "signe":                                               # « viens ! » : bras tendu, l'index qui appelle
-            u = abs(math.sin(tm * 5 + k)); p["bras_d"] = (95 - 25 * u, -20); p["main_forme_d"] = "index"; p["forme"] = "coin"; p["tilt"] = 8
-        elif act == "danse":
-            u = math.sin(tm * 4.2 + k); p["bras_g"], p["bras_d"] = (-120 - 30 * u, -40), (120 - 30 * u, 40); p["balance"] = 1.2 * u; p["forme"] = "sourire"
-        elif act == "rit":
-            p["forme"] = "grand_sourire"; p["yeux"] = "plisses"; p["tilt"] = 6 * math.sin(tm * 12 + k)
-        elif act == "attend":
-            p["bras_g"], p["bras_d"] = POSES["croises"]; p["main_forme_g"] = p["main_forme_d"] = "poing"
-        elif act == "cherche":
-            p["regard"] = (math.sin(tm * 0.8 + k), -0.3); p["tilt"] = 10 * math.sin(tm * 0.8 + k); p["bras_d"] = (60, 40); p["main_forme_d"] = "index"
-        if any(0 <= ((tm + k * 3) % 3.7) < 0.12 for _ in (0,)): p["yeux"] = "fermes"
-        if f.get("compagnon"): p.update(costume=f["costume"], regard=(0.7 if x0 < 540 else -0.7, 0.0), bouche=0.0)
-        if FICHES and f.get("fiche"): p["s"] *= (1.0 if f.get("compagnon") else 1.15); HU.dessiner(img, f["fiche"], p)
-        else: M.dessiner(img, f["perso"], p)
+    figurant = functools.partial(_r_figurant, B, FICHES, objets)
 
 
-    def ambiances(img, tm, sc, zb, cxb, cyb):
-        info = INFOS.get(sc) or ZONES_SC.get(sc) or {}; amb = list(B["ambiances"]) + [a for a in (B.get("animations") or []) if a == "neige"]; P_ = PARTICULES
-        def ecr(x, y): return W / 2 + (x - cxb) * zb, H / 2 + (y - cyb) * zb
-        anim = B.get("animations") or ()
-        if "tele" in anim and info.get("tele") and os.environ.get("ANIMATIONS", "1") != "0":   # idée 23 : la télé allumée scintille
-            a, b = ecr(info["tele"][0], info["tele"][1]); c, d = ecr(info["tele"][2], info["tele"][3])
-            a, b, c, d = max(0, int(a)), max(0, int(b)), min(W, int(c)), min(H, int(d))
-            if c > a and d > b:
-                f_ = 0.85 + 0.2 * math.sin(tm * 7.3) * math.sin(tm * 2.1 + 1)
-                img[b:d, a:c] = np.clip(img[b:d, a:c].astype(np.float32) * f_ + np.array([0, 8, 30], np.float32) * (1.1 - f_) * 3, 0, 255).astype(np.uint8)
-        if "vapeur" in amb:
-            for (vx, vy) in info.get("vapeur", []):
-                for k in range(7):
-                    ph_ = (tm * 0.3 + k / 7) % 1; x, y = ecr(vx + math.sin(tm * 1.3 + k) * 26 * ph_, vy - ph_ * 300)
-                    tache(img, x, y, (18 + 34 * ph_) * zb, (250, 250, 250), 0.35 * (1 - ph_))
-        if "poussiere" in amb:                                             # poussière qui flotte dans la lumière
-            for k in range(22):
-                x = (P_[k, 0] * W + math.sin(tm * 0.3 + k) * 40) % W; y = (P_[k, 1] * H * 0.7 + tm * 10 * (0.5 + P_[k, 2])) % (H * 0.75)
-                tache(img, x, y, 4 + 3 * P_[k, 3], (255, 244, 210), 0.45 * (0.5 + 0.5 * math.sin(tm * 2 + k)))
-        lieu_sc = B["lieux"][min(sc, len(B["lieux"]) - 1)]                 # pluie sur toute l'image seulement DEHORS (audit du 20 novembre :
-        dehors_sc = lieu_sc in DEHORS_LIEUX                                   # il pleuvait dans un bureau) ; dedans, seulement dans la fenêtre
-        zone = (0, 0, W, H) if dehors_sc else None
-        if zone is None and info.get("fenetre"):
-            fx0, fy0, fx1, fy1 = info["fenetre"]; a, b = ecr(fx0, fy0); c, d = ecr(fx1, fy1); zone = (int(a), int(b), int(c), int(d))
-        if zone and ("pluie" in amb or "neige" in amb):
-            x0, y0, x1, y1 = [int(v) for v in zone]; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
-            if x1 > x0 and y1 > y0:
-                sub = img[y0:y1, x0:x1]; w_, h_ = x1 - x0, y1 - y0
-                for k in range(60 if "pluie" in amb else 45):
-                    if "pluie" in amb:
-                        x = (P_[k, 0] * w_ + tm * 140) % w_; y = (P_[k, 1] * h_ + tm * 1500 * (0.8 + 0.4 * P_[k, 2])) % h_
-                        cv2.line(sub, (int(x), int(y)), (int(x - 8), int(y + 34)), (205, 215, 235), 2, cv2.LINE_AA)
-                    else:
-                        x = (P_[k, 0] * w_ + math.sin(tm + k) * 30) % w_; y = (P_[k, 1] * h_ + tm * 120 * (0.6 + 0.6 * P_[k, 2])) % h_
-                        cv2.circle(sub, (int(x), int(y)), int(3 + 4 * P_[k, 3]), (252, 252, 255), -1, cv2.LINE_AA)
-        if "neon" in amb and info.get("neons") and (tm % 5.3) < 0.22 and int(tm * 30) % 2:   # le néon grésille
-            for nx0, ny0, nx1, ny1 in info["neons"]:
-                a, b = ecr(nx0, ny0); c, d = ecr(nx1, ny1); a, b, c, d = max(0, int(a)), max(0, int(b)), min(W, int(c)), min(H, int(d))
-                if c > a and d > b: img[b:d, a:c] = (img[b:d, a:c] * 0.7).astype(np.uint8)
+    ambiances = functools.partial(_r_ambiances, B, INFOS, PARTICULES, ZONES_SC)
 
 
-    def reaction(tm):
-        """Plan de réaction : juste après une vanne, la caméra coupe sur la tête de celui qui l'encaisse."""
-        for j, z in enumerate(ph):
-            if not z["chute"] or z["p"] == "narrateur" or z["teaser"]: continue
-            fin_r = z["fin"] + 0.9 if j == len(ph) - 1 else min(z["fin"] + 0.85, ph[j + 1]["deb"] - 0.15)
-            if z["fin"] + 0.05 <= tm < fin_r:
-                cible = next((r2 for r2 in places[z["scene"]] if r2 != z["p"]), None)
-                if cible: return z, cible
-        return None, None
+    reaction = functools.partial(_r_reaction, ph, places)
 
-    def chute_au_sol(role, tm, scene):
-        """Sur la chute finale, celui qui l'encaisse s'effondre, KO : il s'affaisse en penchant vers l'extérieur, étoiles autour
-        de la tête (renvoie (angle, avancement 0→1) ; il reste dans le cadre et ne cache jamais les autres)."""
-        z = ph[-1]
-        if not CHUTE_KO or scene != z["scene"] or role == z["p"] or tm < z["fin"] + 0.25: return 0.0, 0.0
-        victime = next((r2 for r2 in places[scene] if r2 != z["p"]), None)
-        if role != victime: return 0.0, 0.0
-        u = (tm - z["fin"] - 0.25) / 0.3; sens = -1 if position(scene, role)[0] < W / 2 else 1
-        v = u * u if u < 1 else 1 - 0.12 * math.exp(-(u - 1) * 6) * abs(math.sin((u - 1) * 14))   # petit rebond
-        return sens * 22 * min(1, v), min(1, v)
+    chute_au_sol = functools.partial(_r_chute_au_sol, ph, places, position)
 
     T0_DECOUPE = [x["t0"] for x in DECOUPE]
 
@@ -1632,21 +1861,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         k = bisect.bisect_right(T0_DECOUPE, tm) - 1
         return (k, DECOUPE[k]) if 0 <= k < len(DECOUPE) and tm < DECOUPE[k]["t1"] + 0.5 else (None, None)
 
-    def cadre_plan(x, tm):
-        """Cadre d'un plan du découpage à l'instant tm, avec son mouvement de caméra (dosé par l'énergie de la voix)."""
-        q_ = ph[x["j"]]; z, cx, cy = cadre(dict(q_, p=x["cible"], plan=x["plan"]))
-        u = min(1.3, max(-0.2, (tm - x["t0"]) / max(0.4, x["t1"] - x["t0"]))); f_ = x["force"]; mv = x["mouvement"]
-        if mv == "avance": z *= 1 + 0.09 * f_ * _ease(u)
-        elif mv == "recul": z *= 1 + 0.09 * f_ * (1 - _ease(u))
-        elif mv == "travelling": cx += 70 * f_ * (u - 0.5) / z
-        elif mv == "zoom_choc": z *= 1 + 0.14 * f_ * (1 - math.exp(-max(0.0, tm - x["t0"]) * 10))
-        elif mv == "epaule": cx += 6 * f_ * math.sin(tm * 1.7) + 4 * math.sin(tm * 3.3); cy += 5 * f_ * math.sin(tm * 2.1)
-        elif mv == "vertige": z *= 1 + 0.22 * _ease(u)                     # le personnage grandit pendant que le décor s'éloigne
-        else: z *= 1 + 0.005 * (tm - x["t0"])
-        if x.get("tiers"):                                                 # règle des tiers : de l'espace dans la direction du regard
-            autre = next((r2 for r2 in places[x["scene"]] if r2 != x["cible"]), None)
-            if autre: cx += (1 if position(x["scene"], autre)[0] > position(x["scene"], x["cible"])[0] else -1) * W * 0.13 / z
-        return z, cx, cy
+    cadre_plan = functools.partial(_r_cadre_plan, cadre, ph, places, position)
 
     PASSAGE = {"glisse": 0.38, "zoom": 0.2, "file": 0.24, "coupe": 0.0}
     AMB = {}
@@ -1656,158 +1871,21 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     TOILE = {}
     SENT, MARQ = np.array((1, 2, 3), np.uint8), np.array((3, 1, 2), np.uint8)
 
-    def ombres_portees(img, a_c, box, liste, sol_y):
-        """Ombre portée de chaque personnage (idée 6) : sa silhouette couchée sur le sol, à l'opposé de la lumière du lieu ; le soir,
-        une deuxième ombre plus pâle se projette aussi sur le mur derrière lui (lampes allumées). Ombre nette (style aplat)."""
-        x0, y0, x1, y1 = box; h2, w2 = H // 2, W // 2
-        Mf = np.zeros((h2, w2), np.float32)
-        zf = Mf[y0 // 2:y1 // 2, x0 // 2:x1 // 2]
-        if zf.size == 0: return
-        zf[:] = cv2.resize(a_c[..., 0], (zf.shape[1], zf.shape[0]), interpolation=cv2.INTER_AREA)
-        sens = 1 if float((B or {}).get("lumiere", -1)) > 0 else -1
-        sol_ = np.zeros_like(Mf); mur_ = np.zeros_like(Mf)
-        soir = (B or {}).get("moment") in ("soir", "nuit") and INFOS.get(SC_COURANT[0], {}).get("lieu") not in ("rue", None)   # dehors : pas de mur proche
-        for role, p in liste:
-            if p.get("assis") or p.get("dos"): continue
-            xf, yf, s_ = p["x"] / 2, p["y"] / 2, p["s"]
-            src = np.zeros_like(Mf); a_, b_ = int(max(0, xf - 230 * s_ / 2)), int(min(w2, xf + 230 * s_ / 2)); yb = int(min(h2, yf + 2))
-            if b_ <= a_ or yb <= 0: continue
-            src[:yb, a_:b_] = Mf[:yb, a_:b_]
-            k_ = -sens * 0.55                                              # x' = x + k (yf - y) ; y' = yf + 0.18 (yf - y)
-            Ms = np.float32([[1, -k_, k_ * yf], [0, -0.18, 1.18 * yf]])
-            sol_ = np.maximum(sol_, cv2.warpAffine(src, Ms, (w2, h2), flags=cv2.INTER_LINEAR))
-            if soir and sol_y is not None:
-                Mm = np.float32([[1, 0, -sens * 34 * s_], [0, 1, -14 * s_]])
-                mur_ = np.maximum(mur_, cv2.warpAffine(src, Mm, (w2, h2), flags=cv2.INTER_LINEAR))
-        if sol_y is not None:                                              # chaque ombre reste sur sa surface (sol / mur)
-            ys = int(np.clip(sol_y / 2, 0, h2)); mur_[ys:] = 0
-        f_ = np.maximum(0.17 * (sol_ > 0.5), 0.11 * (mur_ > 0.5)).astype(np.float32)
-        if not f_.any(): return
-        f_ = cv2.resize(f_, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
-        if _RAPIDE.ASSOMBRIR is not None and f_.dtype == np.float32: _RAPIDE.ASSOMBRIR(img, f_); return   # (une passe compilée, mêmes pixels)
-        img[:] = (img.astype(np.float32) * (1 - f_)).astype(np.uint8)
+    ombres_portees = functools.partial(_r_ombres_portees, B, INFOS, SC_COURANT)
 
-    def composer_ssaa(img, liste, sol_y=None):
-        """Super-échantillonnage : les personnages sont dessinés sur une toile deux fois plus grande, puis réduits (moyenne des
-        pixels) : traits parfaitement lisses, détails fins (cheveux, barbe, coutures) nets, comme un rendu 4K ramené en 1080p."""
-        if "t" not in TOILE: TOILE["t"] = np.empty((2 * H, 2 * W, 3), np.uint8); TOILE["t"][:] = SENT; TOILE["sale"] = None
-        T = TOILE["t"]
-        if TOILE["sale"] is not None:                                      # vitesse : on ne remet à zéro que la zone dessinée la fois d'avant
-            a_, b_, c_, d_ = TOILE["sale"]; T[b_:d_, a_:c_] = SENT
-        TOILE["sale"] = (0, 0, 2 * W, 2 * H)                               # si un dessin plante en route : tout sera remis à zéro
-        for role, p in liste:
-            p2 = dict(p, x=p["x"] * 2, y=p["y"] * 2, s=p["s"] * 2, couleur_ombre=tuple(int(v) for v in MARQ))
-            dessine(T, role, p2)
-        vide = cv2.inRange(T, SENT, SENT)                                  # vitesse : comparaison des 3 couleurs d'un coup (OpenCV)
-        x, y, w, h = cv2.boundingRect(cv2.bitwise_not(vide))
-        TOILE["sale"] = (x, y, x + w, y + h) if w and h else None
-        if not (w and h): return
-        x0, y0 = (x // 2) * 2, (y // 2) * 2; x1, y1 = min(2 * W, x + w + 2) // 2 * 2, min(2 * H, y + h + 2) // 2 * 2
-        if x1 <= x0 or y1 <= y0: return
-        Tz, dz = T[y0:y1, x0:x1], vide[y0:y1, x0:x1] == 0
-        ombre = cv2.inRange(Tz, MARQ, MARQ) > 0; corps = dz & ~ombre
-        taille = ((x1 - x0) // 2, (y1 - y0) // 2)
-        a_c = cv2.resize(corps.astype(np.float32), taille, interpolation=cv2.INTER_AREA)[..., None]
-        a_o = cv2.resize(ombre.astype(np.float32), taille, interpolation=cv2.INTER_AREA)[..., None]
-        coul = cv2.resize(cv2.bitwise_and(Tz, Tz, mask=corps.view(np.uint8)).astype(np.float32), taille, interpolation=cv2.INTER_AREA)   # couleurs prémultipliées
-        if B and OMBRES:
-            try: ombres_portees(img, a_c, (x0 // 2, y0 // 2, x1 // 2, y1 // 2), liste, sol_y)
-            except Exception as e_: print(f"ombre portée impossible : {e_}", flush=True)
-        if _RAPIDE.COLLER is not None and a_o.dtype == a_c.dtype == coul.dtype == np.float32:   # une passe compilée, mêmes pixels
-            _RAPIDE.COLLER(img[y0 // 2:y1 // 2, x0 // 2:x1 // 2], a_o, a_c, coul); return
-        Z = img[y0 // 2:y1 // 2, x0 // 2:x1 // 2].astype(np.float32)
-        Z = Z * (1 - 0.2 * a_o)                                            # ombre au sol : le décor assombri de 20 %
-        img[y0 // 2:y1 // 2, x0 // 2:x1 // 2] = np.clip(Z * (1 - a_c) + coul, 0, 255).astype(np.uint8)
+    composer_ssaa = functools.partial(_r_composer_ssaa, B, MARQ, SENT, TOILE, dessine, ombres_portees)
     FM = {}
     FOND_MANGA = {"choc": ((255, 214, 40), (255, 150, 30)), "panique": ((150, 90, 220), (90, 50, 160)), "cri": ((240, 70, 60), (255, 160, 60)),
                   "colere": ((200, 30, 40), (120, 10, 20)), "joie": ((255, 225, 80), (255, 170, 200)), "amour": ((255, 150, 190), (255, 210, 225)),
                   "idee": ((255, 240, 120), (255, 255, 230))}
 
-    def fond_manga(emo, k):
-        """Fond qui explose en rayons de couleur derrière le personnage (choc, colère, panique…), comme dans les mangas."""
-        if (emo, k) not in FM:
-            c1, c2 = FOND_MANGA[emo]; yy, xx = np.mgrid[0:H // 2, 0:W // 2].astype(np.float32) * 2
-            ang = np.arctan2(yy - H * 0.36, xx - W / 2) + k * math.pi / 24
-            ray = (np.floor(ang / (math.pi / 12)) % 2)[..., None]
-            im_ = (ray * np.array(c1, np.float32) + (1 - ray) * np.array(c2, np.float32)).astype(np.uint8)
-            FM[(emo, k)] = cv2.resize(im_, (W, H), interpolation=cv2.INTER_NEAREST)
-        return FM[(emo, k)]
+    fond_manga = functools.partial(_r_fond_manga, FM, FOND_MANGA)
 
-    def lumieres(img, tm, sc):
-        """Éclairage qui vit pendant la scène, selon le lieu et l'heure (lumière ajoutée, rien n'est flou)."""
-        lieu_ = B["lieux"][min(sc, len(B["lieux"]) - 1)] if B.get("lieux") else ""
-        nuit = B.get("moment") in ("soir", "nuit")
-        if sc not in LUM_SC:
-            yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4
-            tele = np.exp(-(((xx - W * 0.1) / 420) ** 2 + ((yy - H * 0.55) / 700) ** 2)) if lieu_ == "salon" else None
-            neon = np.exp(-(((yy - H * 0.12) / 380) ** 2)) if (lieu_ in ("bar", "restaurant") or "neon" in (B.get("ambiances") or [])) else None
-            up = lambda m, c, k: None if m is None else np.clip(cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * np.array(c, np.float32) * k, 0, 255).astype(np.uint8)
-            LUM_SC[sc] = (up(tele, (0.55, 0.7, 1.0), 30), up(neon, (1.0, 0.45, 0.8), 22))
-        tele, neon = LUM_SC[sc]
-        if lieu_ == "rue" and nuit:                                        # phares d'une voiture qui passe : bande de lumière qui balaie
-            per = 7.3; u = (tm + sc * 2.1) % per
-            if u < 1.4:
-                xc = -300 + (W + 600) * (u / 1.4); col_ = np.exp(-((np.arange(W, dtype=np.float32) - xc) / 260) ** 2) * 70 * math.sin(math.pi * u / 1.4)
-                bande = np.clip(col_[None, :, None] * np.array([1.0, 0.92, 0.7], np.float32), 0, 255).astype(np.uint8)
-                img[:] = cv2.add(img, np.broadcast_to(bande, img.shape).copy())
-        if tele is not None:                                               # télé allumée : lueur bleue qui change à chaque plan d'émission
-            pas = math.floor(tm * 3.2); v = 0.6 + 0.4 * ((math.sin(pas * 91.7) * 43758.5) % 1)
-            img[:] = cv2.add(img, cv2.convertScaleAbs(tele, alpha=v))
-        if neon is not None and (tm * 9.0 + sc) % 13.0 >= 0.35:            # néon : léger grésillement de temps en temps
-            img[:] = cv2.add(img, neon)
+    lumieres = functools.partial(_r_lumieres, B, LUM_SC)
 
-    def profond(fond, P, z, cx, cy):
-        """Décor en profondeur (sans 3D) : le fond (loin) suit 80 % du mouvement de caméra, le premier plan (près) 97 %, comme les
-        couches d'un vrai dessin animé. Cartes de déplacement calculées au quart de la résolution puis agrandies : l'image reste nette."""
-        u, v = GRILLE
-        def cam(k):
-            zk = 1 + (z - 1) * k; cxk = W / 2 + (cx - W / 2) * k; cyk = H / 2 + (cy - H / 2) * k
-            cxk = np.clip(cxk, W / (2 * zk), W - W / (2 * zk)); cyk = np.clip(cyk, H / (2 * zk), H - H / (2 * zk))
-            return (u - W / 2) / zk + cxk, (v - H / 2) / zk + cyk
-        sx, sy = cam(0.86)
-        d = cv2.remap(P, (sx / 4).astype(np.float32), (sy / 4).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        mx, my = cam(0.72 + 0.26 * d)                                      # fond loin (72 %) … premier plan (98 %)
-        mx = cv2.resize(mx.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR); my = cv2.resize(my.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
-        return cv2.remap(fond, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    profond = functools.partial(_r_profond, GRILLE)
 
-    def eclairer(img, avant, sc, fond, z=1.0):
-        """Les personnages prennent la lumière du lieu : teinte de l'ambiance du décor (orangée le soir dans la rue, bleutée devant
-        la télé) et liseré de lumière du côté de la source (ils sont DANS le décor, pas collés dessus). Image toujours nette."""
-        if sc not in AMB:
-            moy = fond.reshape(-1, 3).astype(np.float32).mean(0); amb = moy / max(1.0, float(moy.mean()))
-            f_amb = 0.32 if (sc in SEMI_ and os.environ.get("UNITE_LUMIERE", "1") != "0") else 0.20   # P13 : sur une peinture, les
-            AMB[sc] = (np.clip(1 + f_amb * (amb - 1), *((0.84, 1.14) if f_amb > 0.2 else (0.86, 1.12))).astype(np.float32),                  # personnages prennent plus sa lumière
-                       np.clip(np.array([255, 236, 200], np.float32) * (0.9 if (B or {}).get("moment") in ("soir", "nuit") else 0.6), 0, 255))
-        teinte, c_lis = AMB[sc]
-        d_ = cv2.absdiff(img, avant); m = (d_[..., 0] | d_[..., 1] | d_[..., 2]) > 0   # vitesse : sans np.any sur toute l'image
-        x0, y0, w_, h_ = cv2.boundingRect(m.astype(np.uint8))
-        if not (w_ and h_): return
-        y1, x1 = y0 + h_, x0 + w_
-        sub, mm = img[y0:y1, x0:x1], m[y0:y1, x0:x1]
-        mm = cv2.morphologyEx(mm.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))) > 0   # sans trous
-        sub[mm] = np.clip(sub[mm].astype(np.float32) * teinte, 0, 255).astype(np.uint8)
-        sens = 1 if float((B or {}).get("lumiere", -1)) > 0 else -1          # la lumière vient de ce côté (l'ombre au sol part à l'opposé)
-        d = 7
-        dec_ = np.zeros_like(mm); (dec_[:, :-d] if sens > 0 else dec_[:, d:])[:] = (mm[:, d:] if sens > 0 else mm[:, :-d])
-        bord = mm & ~dec_                                                  # bord du personnage tourné vers la lumière
-        clair = sub.astype(np.int16).sum(2) > 330                          # sur les parties claires (pas sur le trait noir ni l'ombre)
-        z_ = bord & clair
-        if z_.any(): sub[z_] = np.clip(sub[z_].astype(np.float32) * 0.55 + c_lis * 0.45, 0, 255).astype(np.uint8)
-        if STYLE_RENDU in ("volume", "3d"):                                 # style « effet 3D » (maquettes de l'auteur)
-            volume3d(sub, mm, sens, force=0.8 if STYLE_RENDU == "volume" else 1.0, brillance=0.25 if STYLE_RENDU == "volume" else 0.7,
-                     contour_lum=0.3 if STYLE_RENDU == "volume" else 0.6)
-        elif CEL:                                                          # ombrage en aplat (cel-shading) : bande d'ombre du côté opposé
-            d2 = int(min(60, max(8, 20 * z)))                              # à la lumière → les personnages prennent du volume
-            ombre = np.zeros_like(mm); (ombre[:, d2:] if sens > 0 else ombre[:, :-d2])[:] = (mm[:, :-d2] if sens > 0 else mm[:, d2:])
-            zone_o = mm & ~ombre & clair & ~bord
-            if zone_o.any(): sub[zone_o] = (sub[zone_o].astype(np.float32) * np.array([0.84, 0.84, 0.9], np.float32)).astype(np.uint8)
-            ep_ = int(min(7, max(2, 2.5 * z)))                             # contour extérieur épais et net autour de toute la silhouette
-            av_ = avant[y0:y1, x0:x1].astype(np.int16)                     # l'ombre au sol (décor assombri) n'a pas de contour
-            sol_ = np.all(np.abs(sub.astype(np.int16) - (av_ * 0.8).astype(np.int16)) <= 6, axis=2)
-            corps = (mm & ~sol_).astype(np.uint8)
-            corps = cv2.morphologyEx(corps, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))   # sans les petits points isolés (pluie, poussière)
-            cont = (cv2.dilate(corps, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ep_ + 1, 2 * ep_ + 1))) > 0) & ~mm
-            if cont.any(): sub[cont] = M.TRAIT
+    eclairer = functools.partial(_r_eclairer, AMB, B, SEMI_)
 
     def vue(tm, force_sc=None, textes=True):
         """Image du plan à l'instant tm. force_sc : montrer une autre scène (appel : celui qui écoute, écran partagé) ;
@@ -2093,18 +2171,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     entree = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     import progression, time as _time
 
-    def encoder_plage(a_, b_, chemin, progres=None):
-        """Dessine les images a_..b_-1 et les encode (vidéo seule, mêmes réglages : les morceaux se recollent sans réencoder)."""
-        ff_ = subprocess.Popen(entree + x264 + ["-an", chemin], stdin=subprocess.PIPE)
-        try:
-            imgs = pool.imap(_image_octets, range(a_, b_), chunksize=4) if pool else (image(fi).tobytes() for fi in range(a_, b_))
-            for octets in imgs:
-                ff_.stdin.write(octets)
-                if progres: progres()
-        except BaseException:
-            ff_.kill(); raise
-        ff_.stdin.close(); ff_.wait()
-        if ff_.returncode != 0: raise RuntimeError("encodage d'un morceau en échec")
+    encoder_plage = functools.partial(_r_encoder_plage, entree, image, pool, x264)
 
     if plage is not None:                                                  # machine d'aide (dessin partagé) : seulement son morceau
         try: encoder_plage(plage[0], plage[1], sortie)
@@ -2155,17 +2222,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
     faits_avant = {(int(a_), int(b_)): c_ for a_, b_, c_ in (deja or []) if os.path.exists(c_)}
     if faits_avant: print(f"  reprise : {len(faits_avant)} bloc(s) déjà dessiné(s) repris", flush=True)
     termines = [(a_, b_, c_) for (a_, b_), c_ in faits_avant.items()]
-    def bloc(a_, b_, progres=None):
-        """Un bloc d'images (déjà fait lors d'une fabrication précédente, ou dessiné maintenant). Pause si le temps manque."""
-        if (a_, b_) in faits_avant: return faits_avant[(a_, b_)]
-        if limite and _time.time() > limite:
-            if pool: pool.close(); pool.join()
-            raise TempsDepasse(f"limite de temps proche ({len(termines)} bloc(s) dessinés)", termines)
-        c_ = f"{tmp}/bloc_{a_}_{b_}.mp4"; encoder_plage(a_, b_, c_, progres); termines.append((a_, b_, c_))
-        if APRES_BLOC[0]:                                                  # point de sauvegarde : le bloc est mis à l'abri tout de suite
-            try: APRES_BLOC[0](a_, b_, c_)
-            except Exception as e_: print(f"  sauvegarde du bloc impossible ({e_})", flush=True)
-        return c_
+    bloc = functools.partial(_r_bloc, _time, encoder_plage, faits_avant, limite, pool, termines, tmp)
     if morceaux is None and args0 is not None and DP.actif(nf):           # vidéo longue : dessin partagé entre plusieurs machines
         figer_pour_aides(args0, sk)                                        # mêmes personnages et mêmes décors sur toutes les machines
         compte = [0]
