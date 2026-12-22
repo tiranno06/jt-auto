@@ -189,6 +189,134 @@ def corriger_mots(mots, lignes, B=None, journal=print):
     return mots
 
 
+# ------------------------------------------------------------------ le texte ÉCRIT fait foi (22 décembre 2026)
+ECRIT_FAIT_FOI = 0.75        # part des lettres entendues retrouvées à l'écran : ce sont bien les sous-titres du créateur
+ETAT = {"accord": 0.0}
+
+
+def _lu(w):
+    """Lettres comparables : la lecture confond l, I, 1 et i, 0 et o."""
+    return _lettres(w).translate(str.maketrans("i10", "llo"))
+
+
+def _utiles(mots, lignes):
+    """Sans les textes posés sur l'image (logo « BANQUE », titre, enseigne, étiquette) : une ligne doit ressembler à ce qui se dit au même
+    moment, ou être une vraie phrase vue une seule fois."""
+    par = {}
+    for l in lignes: par.setdefault(_lu(l["t"]), []).append(l)
+    def la(l):                                                             # part de la ligne entendue autour de cet instant
+        x = _lu(l["t"]); autour = "".join(_lu(m["w"]) for m in mots if l["deb"] - 2 <= float(m["s"]) <= l["fin"] + 1.5)
+        return sum(b.size for b in difflib.SequenceMatcher(None, x, autour, autojunk=False).get_matching_blocks() if b.size >= min(3, len(x))) / max(1, len(x))
+    out = []
+    for x, ls in par.items():
+        if not x: continue
+        n = sum(l["n"] for l in ls); r = [la(l) for l in ls]
+        if len(ls) >= 3 or n >= 8:                                         # souvent là : seulement si on le dit à chaque fois
+            if min(r) >= 0.6: out += ls
+        else: out += [l for l, y in zip(ls, r) if y >= 0.5 or (len(ls) == 1 and len(x) >= 8 and " " in l["t"].strip())]
+    return out
+
+
+def passages(mots, lignes):
+    """(accord, [(1er mot, dernier mot, texte écrit)]) : passages entendus autrement que ce que le créateur a écrit."""
+    lw = [_lu(m["w"]) for m in mots]; A = "".join(lw); qui = [i for i, w in enumerate(lw) for _ in w]
+    ls = sorted(_utiles(mots, lignes), key=lambda l: l["deb"]); brut, B, pos, lig = "", "", [], []
+    for k, l in enumerate(ls):
+        for c in l["t"]:
+            for x in _lu(c): B += x; pos.append(len(brut)); lig.append(k)
+            brut += c
+        brut += " "
+    if not A or not B: return 0.0, []
+    sm = difflib.SequenceMatcher(None, A, B, autojunk=False); accord = sum(b.size for b in sm.get_matching_blocks()) / len(A)
+    vers = [0] * (len(A) + 1); faux = set()
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        for i in range(i1, i2): vers[i] = j1 + round((i - i1) * (j2 - j1) / (i2 - i1))
+        if op != "equal":
+            if i2 > i1: faux |= {qui[i] for i in range(i1, i2)}
+            elif 0 < i1 < len(A): faux |= {qui[i1 - 1], qui[i1]} if qui[i1 - 1] == qui[i1] or j2 - j1 > 2 else set()
+    vers[len(A)] = len(B); debut, n = [], 0
+    for w in lw: debut.append(n); n += len(w)
+    out, idx = [], sorted(faux)
+    while idx:
+        a = z = idx.pop(0)
+        while idx and idx[0] - z <= 2: z = idx.pop(0)
+        j0, j1 = vers[debut[a]], vers[debut[z] + len(lw[z])] if debut[z] + len(lw[z]) < len(A) else len(B)
+        if j1 <= j0: continue
+        while j0 > 0 and brut[pos[j0] - 1] not in " '’-": j0 -= 1          # mots écrits entiers
+        x1 = pos[j1 - 1] + 1
+        while x1 < len(brut) and brut[x1] != " ": x1 += 1
+        while j1 < len(B) and pos[j1] < x1: j1 += 1
+        while a > 0 and vers[debut[a - 1]] >= j0 and vers[debut[a]] > j0: a -= 1   # mots collés à l'écran : les mots entendus correspondants aussi
+        while z + 1 < len(lw) and vers[debut[z + 1]] < j1: z += 1
+        while idx and idx[0] <= z: idx.pop(0)
+        if out and a <= out[-1][1]: continue
+        txt = brut[pos[j0]:x1].strip(); l0, l1 = ls[lig[j0]], ls[lig[j1 - 1]]
+        entendu = "".join(lw[a:z + 1])
+        if l0["deb"] - 1.2 > float(mots[a]["e"]) + 0.6 or l1["fin"] + 1.2 < float(mots[z]["s"]): continue   # pas au même moment
+        if not 0.35 <= (len(_lu(txt)) + 1) / (len(entendu) + 1) <= 2.8 or len(_lu(txt)) > 90 or _lu(txt) == entendu: continue
+        if re.search(r"\d", txt) or re.search(r"\d", " ".join(m["w"] for m in mots[a:z + 1])): continue   # nombres : « 6.000€ », « 2 fois »
+        out.append((a, z, txt))
+    return accord, out
+
+
+def _remettre(passes, mots):
+    """Accents et espaces du texte lu (« bonfaiteslevirement » -> « bon faites le virement ») par l'IA gratuite, acceptés SEULEMENT si les
+    lettres sont exactement les mêmes : elle ne peut rien inventer. Renvoie {n°: texte}."""
+    import ecrire, reseau
+    if not passes or not reseau.ia_disponible(): return {}
+    lignes = [f"{k}. …{' '.join(m['w'] for m in mots[max(0, a - 6):a])} [{t}] {' '.join(m['w'] for m in mots[z + 1:z + 6])}…" for k, (a, z, t) in enumerate(passes[:60])]
+    outil = {"name": "textes", "description": "Chaque passage entre crochets, bien écrit.",
+             "input_schema": ecrire._schema({"textes": {"type": "array", "items": ecrire._schema({"n": {"type": "integer"}, "texte": {"type": "string"}}, ["n", "texte"])}}, ["textes"])}
+    txt = ("Sous-titres français lus par un logiciel sur une vidéo : il a perdu des accents et collé des mots. Pour chaque passage entre "
+           "[crochets], rends UNIQUEMENT ce passage avec les espaces, accents, apostrophes et ponctuation corrects. Ne change, n'ajoute et "
+           "n'enlève AUCUNE lettre (un I peut être un l) :\n\n" + "\n".join(lignes))
+    try: r = ecrire._appel(reseau.claude(), None, [{"role": "user", "content": txt}], outil, max_tokens=4000)
+    except Exception as e: print(f"  sous-titres écrits : mise au propre impossible ({str(e)[:100]})", flush=True); return {}
+    out = {}
+    for x in ecrire._liste((r or {}).get("textes")):
+        try: k, t = int(x.get("n")), str(x.get("texte") or "").strip(" []…")
+        except (AttributeError, TypeError, ValueError): continue
+        if 0 <= k < len(passes) and t and _lu(t) == _lu(passes[k][2]): out[k] = t
+    return out
+
+
+def _sans_ia(t, mots):
+    """Sans IA : accents repris des mots déjà entendus ; un passage aux mots collés est refusé."""
+    voc = {_lu(m["w"]): re.sub(r"^\W+|\W+$", "", m["w"]).lower() for m in mots}; bon = []
+    for w in re.sub(r"\bI(?=['’])", "l", t).split():
+        nu = re.sub(r"^\W+|\W+$", "", w); v = voc.get(_lu(nu), nu) if nu else ""
+        if len(_lettres(nu)) > 13: return None
+        if nu[:1].isupper(): v = v[:1].upper() + v[1:]
+        bon.append(w.replace(nu, v, 1) if nu else w)
+    return re.sub(r"\s+([.,])", r"\1", " ".join(bon))
+
+
+def ecrit_fait_foi(mots, lignes, B=None, journal=print):
+    """Le créateur a écrit ses sous-titres : son texte remplace ce qui a été mal entendu (« Fais-le changer tous les deux » -> « On va se
+    venger tous les deux »). Instants gardés, répartis sur les nouveaux mots. ECRIT=0 pour couper."""
+    ETAT["accord"] = 0.0
+    if os.environ.get("ECRIT", "1") == "0" or not mots or not lignes: return mots
+    accord, P = passages(mots, lignes)
+    if accord < ECRIT_FAIT_FOI: return mots
+    ETAT["accord"] = accord; propre = _remettre(P, mots); out, fin, n = [], 0, 0
+    for k, (a, z, t) in enumerate(P):
+        t = propre.get(k) or _sans_ia(t, mots)
+        if not t: continue
+        out += mots[fin:a]; fin = z + 1; n += 1
+        nv = t.split(); s0, e1 = float(mots[a]["s"]), float(mots[z]["e"]); L = [len(_lu(w)) + 1 for w in nv]; c = 0
+        p = re.search(r"[.!?…]+$", mots[z]["w"])
+        if p and not re.search(r"[.!?…]$", nv[-1]): nv[-1] += p.group()
+        if mots[a]["w"][:1].isupper(): nv[0] = nv[0][:1].upper() + nv[0][1:]
+        for w, x in zip(nv, L):
+            d, f = s0 + (e1 - s0) * c / sum(L), s0 + (e1 - s0) * (c + x) / sum(L); c += x
+            ref = min(mots[a:z + 1], key=lambda m: abs((float(m["s"]) + float(m["e"])) / 2 - (d + f) / 2))   # voix du mot d'origine à cet instant
+            out.append(dict(ref, w=w, s=round(d, 3), e=round(f, 3)))
+    out += mots[fin:]
+    journal(f"  sous-titres écrits par le créateur : {accord:.0%} des lettres entendues, {n} passage(s) mal entendu(s) remplacé(s) par le texte écrit")
+    if B is not None: B.note("ingé son", "texte écrit par le créateur", True, f"{accord:.0%} des lettres retrouvées à l'écran, {n} passage(s) mal entendu(s) corrigé(s)")
+    return out
+
+
 def couleurs_voix(mots, lignes, B=None, journal=print):
     """Une couleur de sous-titre par personnage : les phrases écrites de la couleur de A mais rangées sur la voix de B reviennent à A."""
     if not mots or not lignes: return mots

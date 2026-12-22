@@ -459,6 +459,10 @@ def bible(sk, roles):
                 figurants.append(dict(scene=k, perso=perso, activite=act, x=(150, 930)[(j + graine) % 2] if n == 1 else (150, 930)[j],
                                       costume=tenue(perso, "client", l, moment, graine + 101 + j + 7 * k)))
     fiches = casting(sk, roles, costumes, S, graine)
+    try:                                                                   # portrait de chacun pris dans l'original (22 décembre, idée 6)
+        vus_ = __import__("portraits").appliquer(sk, fiches, costumes, roles)
+        if vus_: print(f"Personnages d'après leur portrait dans l'original : {', '.join(vus_)}", flush=True)
+    except Exception as e: vus_ = []; print(f"Portraits non appliqués ({str(e)[:100]})", flush=True)
     try:                                                                   # menus « 🎭 Changer les personnages » du site (idée 11)
         if casting_auteur(sk, fiches, costumes, roles, graine): print("Personnages choisis par l'auteur appliqués", flush=True)
     except Exception as e: print(f"Choix des personnages de l'auteur non appliqués ({str(e)[:100]})", flush=True)
@@ -846,6 +850,7 @@ def casting(sk, roles, costumes, S, graine):
         age = None
         try: age = int(age_num(d["age"])) if d.get("age") else None
         except (TypeError, ValueError): age = None
+        age = __import__("portraits").age_vu(sk, role, age)                # vu sur le portrait de l'original (22 décembre)
         autres = " ".join(v for r, v in lignes.items() if r != role)          # comment les autres l'appellent
         # enfant / ado d'après le dialogue : on l'appelle « fiston », « mon fils »… ou il appelle l'autre « papa », « maman »
         voc = r"(^|[.!?…]\s+)(papa|maman)\s*,|,\s*(papa|maman)\s*([.!?…]|$)"   # « Papa, … » ou « …, papa. » : on parle À son parent
@@ -1282,6 +1287,9 @@ def compagnons(sk, dec, lieux, moment, graine):
     if liste and sk.get("doublage"):                                       # son TikTok : jamais plus de monde que dans l'original
         D = sk["doublage"]; V = D.get("visuel") if isinstance(D.get("visuel"), dict) else {}
         n_max = D.get("nb_vus") or V.get("nb_personnes")
+        f_ = D.get("fil") if isinstance(D.get("fil"), dict) else {}
+        if f_.get("personnes"):                                            # (22 décembre : on sait qui est à l'image, plan par plan ; « Bonjour
+            n_max = max(int(n_max or 0), len({x["p"] for x in sk.get("repliques") or [] if x.get("p") != "narrateur"}) + len(D.get("muets_vus") or []))   # Madame » ajoutait une 3e personne)
         parl = {x["p"] for x in sk.get("repliques") or [] if x.get("p") != "narrateur"}
         if isinstance(n_max, (int, float)) and n_max >= len(parl) and len(parl) + len(liste) > n_max and not sk.get("_separes"):   # (appel :
                                                                            # une personne par image ; moins de monde vu que de voix : compte peu sûr)

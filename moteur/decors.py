@@ -90,6 +90,35 @@ def voisin(d, seuil, exclure=()):
     if best is None or best[0] < seuil: return None
     return cv2.cvtColor(cv2.imread(os.path.join(BANQUE, best[1] + ".jpg")), cv2.COLOR_BGR2RGB), best[1]
 
+GENRES_LIEU = ("living room", "dining room", "kitchen", "bedroom", "classroom", "cemetery", "hallway", "restaurant", "bistro", "beach", "garden", "street", "office",
+               "bathroom", "supermarket", "gym", "hospital", "doctor", "courtroom", "train", "airport", "garage", "bakery", "theater", "park", "hair salon", "school",
+               "police", "church", "cinema", "bank", "shop", "bar", "car")
+
+def genre_lieu(d):
+    """Le genre de lieu d'une description (« kitchen »…) : le premier nommé dans le texte."""
+    pos = [(m.start(), -len(n), n) for n in GENRES_LIEU for m in [re.search(r"\b" + n + r"s?\b", d.lower())] if m]
+    return min(pos)[2] if pos else None
+
+def meme_lieu(d):
+    """Sans budget (22 décembre 2026 : toute une série en décor croquis alors que 126 peintures étaient déjà payées) : le tableau de la
+    banque du MÊME genre de lieu et du même moment, le moins montré ces derniers temps. None si aucun."""
+    g = genre_lieu(d)
+    if not g: return None
+    try: idx = [l.rstrip("\n").split("\t", 1) for l in open(os.path.join(BANQUE, "index.tsv"), encoding="utf-8")]
+    except (OSError, ValueError): return None
+    vus = [recents(j) for j in (7, 3, 1)]; m0 = _mots(d); best = None
+    for x in idx:
+        if len(x) != 2 or "[semi]" not in x[1] or genre_lieu(x[1]) != g or _lumiere(x[1]) != _lumiere(d) or not os.path.exists(os.path.join(BANQUE, x[0] + ".jpg")): continue
+        m1 = _mots(x[1]); s = len(m0 & m1) / max(1, len(m0 | m1)) - 0.15 * sum(x[0] in v for v in vus)
+        if best is None or s > best[0]: best = (s, x[0])
+    return (cv2.cvtColor(cv2.imread(os.path.join(BANQUE, best[1] + ".jpg")), cv2.COLOR_BGR2RGB), best[1]) if best else None
+
+def budget_du_jour(aujourd_hui=None):
+    """Décors neufs permis à cette date : le budget du mois (DECORS_MOIS) étalé, avec 8 d'avance (en décembre, tout était dépensé le 19)."""
+    import calendar, datetime
+    j = aujourd_hui or datetime.date.today(); m = int(os.environ.get("DECORS_MOIS") or 60)
+    return m if os.environ.get("BUDGET_ETALE", "1") == "0" else min(m, int(m * j.day / calendar.monthrange(j.year, j.month)[1]) + 8)
+
 def varier(im, d):
     """Petite variante d'un décor réutilisé (miroir et légère nuance de couleur selon le lieu) : jamais deux fois exactement pareil."""
     h = int(hashlib.sha1(d.encode()).hexdigest()[:6], 16)
@@ -334,7 +363,7 @@ def generer_semi(sk, graine=7, scenes=None, delai=1200):
         if cle: cles[str(k)] = cle
         if cle and cle in ZONES_BANQUE: ZONES[k] = ZONES_BANQUE[cle]
     refaire = os.environ.get("REFAIRE", "").endswith("|decors")
-    budget_ok = generes_ce_mois() < int(os.environ.get("DECORS_MOIS") or 60)
+    budget_ok = generes_ce_mois() < (int(os.environ.get("DECORS_MOIS") or 60) if refaire else budget_du_jour()) and bool(os.environ.get("MODAL_TOKEN_ID"))
     a_faire = []
     deja_vus = recents() if budget_ok else set()                          # décors montrés cette semaine (sans budget : on reprend quand même)
     suite = sk.get("_suite_decors") if isinstance(sk.get("_suite_decors"), dict) else {}
@@ -350,6 +379,7 @@ def generer_semi(sk, graine=7, scenes=None, delai=1200):
             noter_usage(_cle(d))
             poser(k, cv2.cvtColor(cv2.imread(f_), cv2.COLOR_BGR2RGB), prof, _cle(d)); print(f"  décor semi-réaliste {k} (lieu déjà connu) : {d[:70]}", flush=True); continue
         proche = None if refaire else voisin(d, 0.55 if budget_ok else 0.25, exclure=deja_vus)
+        if proche is None and not budget_ok: proche = meme_lieu(d)
         if proche is not None and F_ and budget_ok:                        # idée 11 : Gemini dit si ce décor de la banque colle à l'histoire
             try:
                 import fiche_tournage as FT
@@ -368,7 +398,7 @@ def generer_semi(sk, graine=7, scenes=None, delai=1200):
             poser(k, im, cv2.resize(cv2.imread(fp, 0), (W, H)) if os.path.exists(fp) else None, cle)
             print(f"  décor semi-réaliste {k} (lieu ressemblant de la banque) : {d[:60]}", flush=True); continue
         if budget_ok: a_faire.append((k, d, n))
-        else: print(f"  décor semi-réaliste {k} : budget Modal du mois atteint, décor dessiné", flush=True)
+        else: print(f"  décor semi-réaliste {k} : pas de budget Modal ni de peinture de ce lieu, décor dessiné", flush=True)
     if not a_faire: return out
     uniques = list(dict.fromkeys(d for _, d, _ in a_faire))
     try:

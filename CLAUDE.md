@@ -1190,6 +1190,19 @@
   l'image seule est fausse quand la caméra montre celui qui ÉCOUTE (« Mais papa c'est ton père » dite par la mère sur l'image du bébé).
   **Confiance honnête** : plus de 12 % de parole incertaine = point à vérifier (30 % : grave) ; méthode muette et image illisible = note
   plafonnée. **Bug réparé** : une réplique coupée par les plans (19 décembre) décalait d'un cran le son, donc les bouches, des suivantes.
+- **Suite du 22 décembre 2026 (choix de l'auteur 5 à 8, 10, 11)** : **le texte ÉCRIT par le créateur fait foi** (5,
+  `ocr.ecrit_fait_foi`, ECRIT=0) : si 75 % des lettres entendues sont écrites à l'écran, les passages mal entendus sont remplacés par ce
+  qui est écrit (instants gardés ; l'IA remet accents et espaces mais ses lettres doivent être exactement les mêmes ; logos et enseignes
+  ignorés ; nombres laissés) ; sk["doublage"]["ecrit"]. **Portraits** (6, `moteur/portraits.py`, PORTRAITS=0) : une image de chaque personnage
+  prise sur SON plan (fil_unique "portraits"), une IA gratuite remplit une fiche à choix fermés -> cheveux, barbe, lunettes, couvre-chef,
+  haut, couleurs, tranche d'âge ; l'auteur passe avant. Plus de personne inventée d'après les mots (« Bonjour Madame ») quand on sait qui est
+  à l'image. **Contrôle final** (7) : sous-titre écrit par le créateur jamais compté comme faute grave. **Choix des sons** (8,
+  `doublage.mal_compris`) : gardé si l'on sait qui parle, même avec un seul acteur ; écarté si plus de 15 % est incertain. **Écoute plus
+  rapide** (10) : musique jugée AVANT la longue écoute (`doublage.TIRAGE`) ; son écarté retenu 30 jours (« ecarte_… » dans la release
+  sons-prets : les mêmes étaient réécoutés à chaque réserve) ; 6 plans de caméra ou plus = témoins lents ou payants pas consultés
+  (Grounding DINO, SAM 2, NeMo, relectures d'IA ; `fil_unique.regarder`, FIL_SEUL=0). **Modal** (11) : la réserve respecte le plafond ;
+  décors neufs étalés sur le mois (`decors.budget_du_jour`, BUDGET_ETALE=0) ; sans budget, les peintures déjà payées du même genre de lieu
+  resservent (`decors.meme_lieu`) au lieu de tout passer en croquis.
 - **Barbes** : jamais de grosse barbe (barbe mal rasée au plus) ; adultes et 16-17 ans seulement, jamais d'enfant barbu.
 - **Jury qualité** (`moteur/qualite.py`) : 5 critiques (humoriste, réalisateur, DA, son, spectateur), gratuit ET Claude, corrections
   automatiques puis nouvelle version (on garde la meilleure), mémoire des erreurs qui reviennent ; à enrichir à chaque remarque de l'auteur.

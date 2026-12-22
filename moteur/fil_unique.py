@@ -30,6 +30,23 @@ DOUTE = 0.75         # certitude sous laquelle une phrase est « incertaine »
 def actif(): return os.environ.get("FIL_UNIQUE", "1") != "0"
 
 
+ETAT = {"suffit": False}   # la vidéo en cours a assez de plans : les témoins lents (Grounding DINO + SAM 2 : 4 à 9 min, NeMo payant sur
+                           # Modal, deux écoutes de Gemini) ne sont plus consultés (banc : 93 % sans AUCUN autre avis, 95 % avec)
+_VU = {}
+
+
+def regarder(video):
+    """Au début de l'écoute : cette vidéo a-t-elle assez de plans de caméra pour que la méthode décide seule ? FIL_SEUL=0 pour tout consulter."""
+    ETAT["suffit"] = False
+    if not actif() or os.environ.get("FIL_SEUL", "1") == "0" or not video or not os.path.exists(video): return False
+    _VU.clear(); T, X = lire(video)
+    if len(X) < 10: return False
+    lab, nb = cadres(X); _VU[video] = (T, lab, nb)
+    temps = np.bincount(lab) / len(lab)
+    ETAT["suffit"] = nb >= 6 and int((temps >= 0.1).sum()) >= 2            # au moins deux cadres qui reviennent vraiment
+    return ETAT["suffit"]
+
+
 def _nrm(x): return x / (np.linalg.norm(x, axis=-1, keepdims=True) + 1e-9)
 
 
@@ -171,7 +188,24 @@ def fil(M, T, lab, U, E, nb_plans):
     for u, q in zip(U, Q):
         for i in u: out[i] = int(q.argmax()); sur[i] = float(q.max())
     doute = float(du[Q.max(1) < DOUTE].sum() / du.sum())
-    return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur}
+    return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur, "cadres": G}
+
+
+def _instants(M, T, lab, out, sur, G):
+    """Un bel instant pour le portrait de chaque personne : au milieu du plus long passage où elle parle sur SON cadre."""
+    res = {}
+    for p in sorted(set(out)):
+        bon = np.zeros(len(T), bool)
+        for m, o, c in zip(M, out, sur):
+            if o == p and c > 0.85: bon |= (T >= m[0]) & (T <= m[1] + 0.15)
+        bon &= np.isin(lab, G[p]); best, i = (0, 0), 0
+        while i < len(T):
+            j = i
+            while j < len(T) and bon[j] and lab[j] == lab[i]: j += 1
+            if j - i > best[0]: best = (j - i, i)
+            i = max(j, i + 1)
+        if best[0] >= 4: res[p] = round(float(T[best[1] + best[0] // 2]), 2)
+    return res
 
 
 # ------------------------------------------------------------------ 4. application aux répliques
@@ -200,9 +234,11 @@ def appliquer(sk, video, sig, sr, journal=print):
         if not _compte(r): continue
         for j, (w, a, b) in enumerate(r["_mots"]): M.append((float(r["_deb"]) + float(a), float(r["_deb"]) + float(b), str(w), r["p"])); ou.append((k, j))
     if len(M) < 8: return rien("trop peu de mots")
-    T, X = lire(video)
-    if len(X) < 10: return rien("vidéo d'origine illisible")
-    lab, nb = cadres(X)
+    if video in _VU: T, lab, nb = _VU[video]
+    else:
+        T, X = lire(video)
+        if len(X) < 10: return rien("vidéo d'origine illisible")
+        lab, nb = cadres(X)
     from math import gcd
     from scipy.signal import resample_poly
     g = gcd(16000, int(sr)); s16 = np.asarray(resample_poly(np.asarray(sig, np.float32), 16000 // g, int(sr) // g), np.float32) if sr != 16000 else np.asarray(sig, np.float32)
@@ -253,7 +289,8 @@ def appliquer(sk, video, sig, sr, journal=print):
     for r in list(P_ or {}):                                               # description d'un rôle qui a beaucoup changé : plus valable
         if isinstance(P_[r], dict) and r in avant and garde[r] < 0.6 * avant[r]: P_[r].pop("genre_vu", None)
     sk.pop("_hauteurs_roles", None)
-    D["fil"] = {k_: v for k_, v in info.items() if k_ != "sur"}; D["fil"]["changees"] = n
+    D["fil"] = {k_: v for k_, v in info.items() if k_ not in ("sur", "cadres")}; D["fil"]["changees"] = n
+    D["fil"]["portraits"] = {nom[p]: t for p, t in _instants(M, T, lab, out, info["sur"], info["cadres"]).items()}
     journal(f"  [équipe · casting voix] ✔ qui parle (plans de caméra + voix, ensemble) : {info['personnes']} personnages, {n} réplique(s) "
             f"corrigée(s) ou coupée(s), {info['doute']:.0%} de la parole incertaine")
     return n

@@ -381,7 +381,8 @@ def reponses_doubleur(sk, B=None):
     deja = {b for b, _ in chang}
     try:                                                                   # deux modèles Gemini ÉCOUTENT et disent qui dit quoi : quand
         import video_ia                                                    # ils sont d'accord entre eux, contre le personnage actuel,
-        q = video_ia.qui_dit(D.get("piste"), reps, roles)                  # et que l'image ne dit pas le contraire, la réplique change
+        q = {} if __import__("fil_unique").ETAT["suffit"] else video_ia.qui_dit(D.get("piste"), reps, roles)   # (quota de Gemini gardé)
+                                                                           # et que l'image ne dit pas le contraire, la réplique change
         for k, ro in sorted(q.items()):
             r = reps[k]
             if k in deja or r["p"] == ro or _intouchable(r) or r.get("_hauteur_ok") or r.get("_image_ok"): continue

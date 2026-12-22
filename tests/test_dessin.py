@@ -516,6 +516,7 @@ class TestDecorsSemiRealistes(unittest.TestCase):
         sk = {"repliques": [{"p": "presentateur", "t": "Salut"}, {"p": "invite", "t": "Ça va ?"}],
               "decoupage": [{"repliques": [0, 1], "decor": ""}]}
         anc = sys.modules.get("modal"); sys.modules["modal"] = faux
+        cle_ = os.environ.get("MODAL_TOKEN_ID"); os.environ["MODAL_TOKEN_ID"] = "essai"   # (sans clé : seulement la banque, 22 décembre)
         try:
             self.assertEqual(decors.generes_ce_mois(), 0)
             out = decors.generer_semi(sk)
@@ -530,6 +531,8 @@ class TestDecorsSemiRealistes(unittest.TestCase):
             self.assertIn("another angle", appels[1][0][0])
             self.assertIsNone(decors.voisin("cozy living room, sofa, posters on the wall, coffee table, lamp, television", 0.1))   # jamais pour un décor croquis
         finally:
+            if cle_ is None: os.environ.pop("MODAL_TOKEN_ID", None)
+            else: os.environ["MODAL_TOKEN_ID"] = cle_
             decors.BANQUE, decors.COMPTEUR, decors.UTILISES = avant
             if anc is None: sys.modules.pop("modal", None)
             else: sys.modules["modal"] = anc

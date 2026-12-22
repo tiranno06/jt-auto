@@ -219,6 +219,17 @@ def trop_de_musique(m=None):
     return m >= seuil
 
 
+def mal_compris(sk, ressemblance=None, seuil=0.6):
+    """Son à écarter au tirage : le robot n'est pas sûr de qui parle. Renvoie la raison, ou "" (22 décembre, idée 8).
+    Plans de caméra + voix d'accord (moteur/fil_unique.py) : bon son, MÊME si un seul acteur fait toutes les voix (avant : écarté, et
+    une écoute entière perdue). Méthode muette (un seul plan) : il faut des voix bien différentes."""
+    f = ((sk or {}).get("doublage") or {}).get("fil") or {}
+    if f.get("personnes"):
+        d = float(f.get("doute") or 0)
+        return f"qui parle incertain pendant {d:.0%} de la parole" if d > 0.15 and seuil < 1 else ""
+    return f"voix trop proches, ressemblance {ressemblance:.2f}" if ressemblance is not None and ressemblance > seuil and seuil < 1 else ""
+
+
 def isoler(tmp):
     """Voix seules (sans musique ni bruits) : sert au mouvement des bouches et à la transcription. Repli : le son complet."""
     if not eleven_ok():
@@ -352,6 +363,7 @@ def relire_dialogue(mots, une_voix=False):
     PHRASE PAR PHRASE (phrases de locuteurs.phrases) et dit qui dit chaque phrase. Renvoie une liste 0/1 (0 = A), ou None."""
     import ecrire, locuteurs, reseau
     if os.environ.get("RELIRE_DIALOGUE", "1") == "0" or not reseau.ia_disponible(): return None
+    if __import__("fil_unique").ETAT["suffit"]: return None                # (22 décembre : plans + voix suffisent, quota des IA gardé)
     ph = locuteurs.phrases(mots)
     if len(ph) < 3: return None
     txt = [re.sub(r"\s+([,.!?…'’-])", r"\1", " ".join(mots[i]["w"] for i in p)) for p in ph]   # « j 'ai » -> « j'ai »
@@ -526,11 +538,12 @@ def corriger_textes(segs, textes):
     """Texte de chaque réplique corrigé par l'IA (mots mal entendus par la reconnaissance vocale), accepté seulement s'il reste très
     proche de ce qui a été entendu (pas de réécriture) ; quand le nombre de mots est le même, les mots minutés (bouches) suivent."""
     import difflib, ecrire
-    out = []
+    out = []; ecrit = __import__("ocr").ETAT["accord"] > 0
     for k, s in enumerate(segs):
         t = textes[k].strip() if k < len(textes) and isinstance(textes[k], str) else ""
         a, b = " ".join(ecrire._mots_bruts(s["t"])), " ".join(ecrire._mots_bruts(t))
-        if not t or not b or abs(len(a.split()) - len(b.split())) > 3 or difflib.SequenceMatcher(None, a, b).ratio() < 0.6: out.append(s["t"]); continue
+        proche = 0.9 if ecrit else 0.6                                     # (texte écrit par le créateur : l'IA n'y corrige que l'orthographe)
+        if not t or not b or abs(len(a.split()) - len(b.split())) > (1 if ecrit else 3) or difflib.SequenceMatcher(None, a, b).ratio() < proche: out.append(s["t"]); continue
         if t != s["t"]:
             mots_t = t.split()
             if len(mots_t) == len(s["mots"]):
@@ -610,6 +623,13 @@ def lieu_vu(cles, texte):
     return None
 
 
+TIRAGE = [False]         # tirage au hasard (réserve, série) : un son à musique de fond est écarté AVANT la longue écoute
+
+
+class SonEcarte(ValueError):
+    """Son écarté au tirage avant l'écoute complète (raison : « musique »)."""
+
+
 def preparer(url):
     import ecrire
     __import__("video_ia").DERNIER.clear()                                 # (aucune analyse d'une autre vidéo ne doit rester)
@@ -620,6 +640,10 @@ def preparer(url):
     lien = info.get("webpage_url") or url.strip()
     duree = len(mono) / SR
     journal(f"  son récupéré : {duree:.1f} s, compte d'origine @{auteur}")
+    if TIRAGE[0]:                                                          # (22 décembre : 21 écoutes sur 29 jetées à la fin, 8 min chacune)
+        ec_ = __import__("ecoute"); ec_.MUSIQUE_PART[0] = None; ec_.bruits(mono)
+        if ec_.MUSIQUE_PART[0] is not None and trop_de_musique(ec_.MUSIQUE_PART[0]):
+            raise SonEcarte(f"musique de fond {ec_.MUSIQUE_PART[0]:.0%} du temps (risque de son coupé par TikTok)")
     voix_sig, chemin_voix = isoler(tmp)
     import ecoute
     if voix_sig is None:                                                   # plus de crédit ElevenLabs : Demucs, gratuit sur la machine
@@ -686,7 +710,8 @@ def preparer(url):
     try:
         import ocr
         lignes_ocr = ocr.lire(info.get("_fichier") or "")
-        if lignes_ocr: mots = ocr.corriger_mots(mots, lignes_ocr, B)
+        ocr.ETAT["accord"] = 0.0
+        if lignes_ocr: mots = ocr.corriger_mots(ocr.ecrit_fait_foi(mots, lignes_ocr, B, journal), lignes_ocr, B)   # le texte écrit fait foi (22 déc.)
     except Exception as e: journal(f"  sous-titres de l'original illisibles ({str(e)[:120]})")
     ecoute.MUSIQUE_PART[0] = None
     b_ = ecoute.bruits(mono)                                               # rires, cris, sirène, aboiement… entendus dans l'original
@@ -694,8 +719,11 @@ def preparer(url):
     MUSIQUE[0] = ecoute.MUSIQUE_PART[0]
     try:                                                                   # pyannote (si la clé Hugging Face gratuite est réglée) :
         import locuteurs                                                   # meilleure séparation des voix que la transcription gratuite
+        __import__("fil_unique").ETAT["suffit"] = False
         if len({m["voix"] for m in mots}) == 1:                            # NeMo (Modal) d'abord, puis pyannote
-            p_ = ecoute.nemo(mots, sig) or locuteurs.pyannote(mots, sig)
+            seul_ = __import__("fil_unique").regarder(info.get("_fichier") or "")
+            if seul_: journal("  assez de plans de caméra : témoins lents et payants pas consultés (FIL_SEUL=0 pour les remettre)")
+            p_ = locuteurs.pyannote(mots, sig) if seul_ else (ecoute.nemo(mots, sig) or locuteurs.pyannote(mots, sig))   # (Modal économisé)
             if p_: mots = p_
     except Exception as e: journal(f"  pyannote impossible ({str(e)[:120]})")
     try:                                                                   # voix proches confondues : on les re-sépare par leur empreinte
@@ -923,8 +951,12 @@ def preparer(url):
     except Exception as e: journal(f"  plans de l'original non lus ({str(e)[:120]})")
     try: __import__("attribution").recoudre(sk, journal=journal)          # phrase partagée entre deux personnages (19 décembre)
     except Exception as e: journal(f"  phrases coupées non vérifiées ({str(e)[:120]})")
+    ec_ = __import__("ocr").ETAT["accord"]
+    if ec_: sk["doublage"]["ecrit"] = round(ec_, 2)                        # sous-titres du créateur suivis (contrôle final)
     try: __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", sig, SR, journal=journal)   # tous les indices ensemble (22 déc.)
     except Exception as e: journal(f"  qui parle (plans + voix) impossible ({str(e)[:120]})")
+    try: __import__("portraits").prendre(sk, info.get("_fichier") or "", journal)   # à quoi ressemble chacun (22 décembre, idée 6)
+    except Exception as e: journal(f"  portraits impossibles ({str(e)[:120]})")
     audios, mots = [], []                                                  # (22 décembre : refaits APRÈS la dernière coupe ; une réplique coupée
     for r in sk["repliques"]:                                              # par les plans décalait le son, donc les bouches, de toutes les suivantes)
         a0 = int(float(r["_deb"]) * SR); a1 = max(int(float(r["_fin"]) * SR) + int(0.05 * SR), a0 + int(0.2 * SR))
@@ -953,6 +985,7 @@ def preparer(url):
     except Exception as e: journal(f"  objets de l'original non cherchés ({str(e)[:120]})")
     sk["equipe"] = B.lignes
     journal(f"  bulletin de l'équipe : {B.resume()}")
+    __import__("fil_unique").ETAT["suffit"] = False                        # (le dessin garde ses propres outils)
     return sk, audios, mots
 
 
@@ -1080,6 +1113,7 @@ def depuis_sketch(sk, controle=False):
             __import__("plans_parole").appliquer(sk, info.get("_fichier") or "", journal=journal)   # champ / contrechamp (19 décembre)
             __import__("attribution").recoudre(sk, journal=journal)
             __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", mono, SR, journal=journal)   # tous les indices ensemble (22 déc.)
+            __import__("portraits").prendre(sk, info.get("_fichier") or "", journal)
         except Exception as e: journal(f"  contrôle des voix de la vidéo refaite impossible ({str(e)[:120]})")
     audios, mots = [], []
     for r in sk["repliques"]:
