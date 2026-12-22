@@ -87,6 +87,8 @@ class TestBranchement(unittest.TestCase):
 class TestTexteEcrit(unittest.TestCase):
     """Sous-titres écrits par le créateur : ils remplacent ce qui a été mal entendu (22 décembre)."""
     def setUp(self):
+        import ocr
+        p = unittest.mock.patch.dict(ocr.ETAT); p.start(); self.addCleanup(p.stop)     # (réglage remis comme avant pour les autres tests)
         def m(t, s, v): return [{"w": w, "s": s + .3 * k, "e": s + .3 * k + .25, "voix": v} for k, w in enumerate(t.split())]
         self.M = m("On peut faire confiance à personne vraiment.", 0, "A") + m("Fais-le changer tous les deux.", 3, "B") + m("Bah c'est la pointe dure monsieur.", 6, "A") + m("On va dans votre chambre maintenant.", 9, "B")
         L = lambda t, a, b, n=2: {"t": t, "deb": a, "fin": b, "n": n, "couleur": None}
