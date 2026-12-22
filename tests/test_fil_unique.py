@@ -186,3 +186,14 @@ class TestEconomies(unittest.TestCase):
             self.assertEqual([D.budget_du_jour(datetime.date(2026, 12, j)) for j in (1, 15, 31)], [9, 37, 60])
         self.assertEqual(D.genre_lieu("[semi] cozy apartment kitchen, chairs against the living room wall"), "kitchen")
         self.assertIsNotNone(D.meme_lieu("[semi] cozy living room, sofa")); self.assertIsNone(D.meme_lieu("[semi] spaceship"))
+
+    def test_image_illisible_secourue(self):
+        import subprocess, tempfile, doublage as D
+        with tempfile.TemporaryDirectory() as d:
+            bon = os.path.join(d, "bon.mp4"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=d=2:s=64x64", "-pix_fmt", "yuv420p", bon], check=True)
+            self.assertEqual(D.secourir_image(bon, "x", d), bon)
+            with unittest.mock.patch.object(D, "image_lisible", side_effect=lambda f: f != bon): r = D.secourir_image(bon, "x", d)
+            self.assertTrue(r.endswith("image_h264.mp4")); self.assertTrue(D.image_lisible(r))
+            faux = os.path.join(d, "faux.mp4"); open(faux, "wb").write(b"rien")
+            os.remove(r)
+            with unittest.mock.patch.object(D.subprocess, "run"): self.assertEqual(D.secourir_image(faux, "x", d), faux)   # jamais de fabrication perdue

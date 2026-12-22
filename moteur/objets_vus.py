@@ -93,7 +93,8 @@ def attribuer(reps, vus, journal=print):
 def appliquer(video, reps, journal=print):
     if not actif() or not video or not os.path.exists(video): return []
     try:                                                                   # Grounding DINO (idée 12, une passe avec les personnes)
-        vus = __import__("personnes_vues").objets(video)
+        P_ = __import__("personnes_vues")                                   # (22 décembre : seulement s'il a DÉJÀ tourné pour les personnes ;
+        vus = P_.objets(video) if video in P_._MEMO or os.environ.get("DINO_OBJETS", "0") == "1" else None   # sinon OWL-ViT, 5 fois plus rapide)
         if vus is not None: return attribuer(reps, vus, journal)
     except Exception as e: journal(f"  objets par Grounding DINO impossibles ({str(e)[:100]}) : OWL-ViT")
     try: vus = chercher(video)
