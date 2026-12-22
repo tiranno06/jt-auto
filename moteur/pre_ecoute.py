@@ -71,7 +71,7 @@ def _id(url):
 # -> la version est maintenant l'EMPREINTE des fichiers qui font l'écoute : tout changement de l'un d'eux jette les vieilles écoutes.
 FICHIERS_ECOUTE = ("doublage.py", "equipe.py", "locuteurs.py", "attribution.py", "video_ia.py", "ecoute.py", "fiche_tournage.py",
                    "qui_parle_lasd.py", "visages.py", "regard.py", "personnes_vues.py", "ocr.py", "objets_vus.py", "gag_visuel.py",
-                   "studio.py", "plans_parole.py", "verif_finale.py", "fil_unique.py")
+                   "studio.py", "plans_parole.py", "verif_finale.py", "fil_unique.py", "portraits.py")
 
 
 def version_ecoute():
@@ -209,6 +209,8 @@ def remplir(journal=print):
         if cr.get("claude") in ("secours", "absent"): os.environ["CLAUDE_INDISPONIBLE"] = "1"   # plus d'essai Claude « crédit trop bas »
         if cr.get("elevenlabs") in ("epuise", "absent"): os.environ["ELEVENLABS"] = "0"         # à chaque son (registre du 23 novembre)
     except (OSError, ValueError, AttributeError): pass
+    try: __import__("budget_modal").verifier(journal)                      # (22 décembre : la réserve dépensait sans regarder le plafond)
+    except Exception as _e: __import__("pannes").avale(_e)
     hist = []
     try: hist = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "episodes", "historique.json"), encoding="utf-8"))
     except (OSError, ValueError): pass
@@ -222,13 +224,15 @@ def remplir(journal=print):
         if ajoutes >= manque or time.time() - t0 > 100 * 60: break
         if _id(url) in os.environ["EVITER"].split(): continue
         locuteurs.ETAT["ressemblance"] = None
+        doublage.TIRAGE[0] = True
         try: prep = doublage.preparer(url)
+        except doublage.SonEcarte as e: journal(f"  {url} écarté : {e}"); profils_tiktok.marquer_ecarte(url, musique=True); continue
         except Exception as e: journal(f"  son de {url} écarté ({str(e)[:160]})"); continue
         r_ = locuteurs.ETAT.get("ressemblance")
         if doublage.trop_de_musique():
-            journal(f"  musique de fond dans {url} : écarté (risque de son coupé par TikTok)"); continue
-        if r_ is not None and r_ > seuil and seuil < 1:
-            journal(f"  voix trop proches dans {url} (ressemblance {r_:.2f}) : écarté (la journée en cherchera un autre)"); continue
+            profils_tiktok.marquer_ecarte(url, musique=True); journal(f"  musique de fond dans {url} : écarté (risque de son coupé par TikTok)"); continue
+        flou = doublage.mal_compris(prep[0], r_, seuil)                    # (22 décembre, idée 8)
+        if flou: journal(f"  {url} écarté : {flou}"); profils_tiktok.marquer_ecarte(url); continue
         preparer_mise_en_scene(prep[0], journal)                           # fiche de tournage écrite la nuit (18 décembre, P3)
         nom = deposer(url, prep, rel); ajoutes += 1
         os.environ["EVITER"] += " " + _id(url)

@@ -359,7 +359,11 @@ def verifier(video, sk, R):
         del fr
     except Exception as e: journal(f"  contrôle synchro / technique impossible ({str(e)[:120]})"); sautes.append("bouches et technique")
     try:
-        d7, accord = sous_titres(video, R); points += d7
+        d7, accord = sous_titres(video, R)
+        if float((sk.get("doublage") or {}).get("ecrit") or 0) >= 0.75:     # texte écrit par le créateur : la 2e transcription a tort, pas lui
+            for x_ in d7:
+                if "mais on entend" in x_["quoi"]: x_["grave"] = False
+        points += d7
         journal(f"  [vidéo finie · sous-titres] {'✔' if not [d for d in d7 if d['grave']] else '✘'} sous-titres vérifiés à l'oreille"
                 + (f" (accord {round(100 * accord)} %)" if accord is not None else ""))
     except Exception as e: journal(f"  contrôle des sous-titres impossible ({str(e)[:120]})"); sautes.append("sous-titres")

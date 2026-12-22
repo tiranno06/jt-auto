@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-155 interrupteurs.
+159 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -22,6 +22,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `BOUCHES_CORRIGEES` | principal.py |
 | `BOUCHE_MUETTE` | verif_finale.py |
 | `BOUCLE` | boucle.py |
+| `BUDGET_ETALE` | decors.py |
 | `BULLES_COUPEES` | doublage.py |
 | `CERTITUDE` | verif_finale.py |
 | `CLAP` | ecoute.py |
@@ -54,6 +55,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `ECOUTE_GEMINI` | video_ia.py |
 | `ECOUTE_MODAL` | ecoute.py |
 | `ECRAN_TEL` | cartoon.py |
+| `ECRIT` | ocr.py |
 | `ELEVENLABS` | doublage.py, voix_banque.py, voix_refs.py |
 | `EMOTION2VEC` | ecoute.py |
 | `EMOTION_VOIX` | ecoute.py |
@@ -66,6 +68,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `FICHE_2E_AVIS` | fiche_tournage.py |
 | `FICHE_RESERVE` | pre_ecoute.py |
 | `FIDELITE` | fiche_tournage.py, verif_finale.py |
+| `FIL_SEUL` | fil_unique.py |
 | `FIL_UNIQUE` | fil_unique.py |
 | `FORMATS` | formats.py |
 | `FRANCOPHONIE` | legende.py |
@@ -109,6 +112,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `PLANS_COUPE` | plans_parole.py |
 | `PLANS_PAROLE` | plans_parole.py |
 | `POINT_SAUVEGARDE` | reprise.py |
+| `PORTRAITS` | portraits.py |
 | `POSTURES` | postures.py |
 | `PRAAT` | voix_genre.py |
 | `PREPA_PARALLELE` | file_attente.py, principal.py |

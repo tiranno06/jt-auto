@@ -115,6 +115,9 @@ def deja_utilisees(historique):
 PRIS_H = 12
 
 
+ECARTE_J = 30            # un son écarté (musique, voix) n'est plus réécouté pendant 30 jours
+
+
 def _registre_actif():
     return (os.environ.get("SONS_PRIS") or "1") != "0" and (bool(os.environ.get("DESSIN_LOCAL")) or bool(
         os.environ.get("GITHUB_REPOSITORY") and (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))))
@@ -129,6 +132,8 @@ def pris_ailleurs():
         for a in pre_ecoute.DP.fichiers(pre_ecoute._release()):
             m = re.match(r"^pris_(\d+)_(\d+)\.txt$", a.get("name", ""))
             if m and _t.time() - int(m.group(2)) < PRIS_H * 3600: out.add(m.group(1))
+            e = re.match(r"^ecarte_(\d+)_(\d+)_(\w+)\.txt$", a.get("name", ""))   # (22 décembre : les mêmes sons réécoutés à chaque réserve)
+            if e and _t.time() - int(e.group(2)) < ECARTE_J * 86400 and e.group(3) in ("musique", f"v{pre_ecoute.VERSION_ECOUTE}"): out.add(e.group(1))
         return out
     except Exception as e:
         print(f"  registre des sons pris illisible ({str(e)[:100]})", flush=True); return set()
@@ -144,10 +149,26 @@ def marquer_pris(url):
         for a in pre_ecoute.DP.fichiers(rel):
             x = re.match(r"^pris_\d+_(\d+)\.txt$", a.get("name", ""))
             if x and now - int(x.group(1)) > 24 * 3600: pre_ecoute.DP.effacer(a)
+            y = re.match(r"^ecarte_\d+_(\d+)_", a.get("name", ""))
+            if y and now - int(y.group(1)) > ECARTE_J * 86400: pre_ecoute.DP.effacer(a)
         f = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False); f.write(str(url)); f.close()
         pre_ecoute.DP.envoyer(rel, f.name, f"pris_{m.group(1)}_{now}.txt"); return True
     except Exception as e:
         print(f"  registre des sons pris : marque impossible ({str(e)[:100]})", flush=True); return False
+
+
+def marquer_ecarte(url, musique=False):
+    """Son écarté au tirage : retenu pour tout le monde (musique : 30 jours ; voix mal comprises : jusqu'à la prochaine amélioration de
+    l'écoute). Un lien collé par l'auteur n'est jamais concerné."""
+    m = re.search(r"/video/(\d+)", str(url or ""))
+    if not m or not _registre_actif(): return False
+    try:
+        import pre_ecoute, tempfile, time as _t
+        f = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False); f.write(str(url)); f.close()
+        pre_ecoute.DP.envoyer(pre_ecoute._release(), f.name, f"ecarte_{m.group(1)}_{int(_t.time())}_{'musique' if musique else 'v%d' % pre_ecoute.VERSION_ECOUTE}.txt")
+        return True
+    except Exception as e:
+        print(f"  registre des sons écartés : marque impossible ({str(e)[:100]})", flush=True); return False
 
 
 VARIANTES = (["--impersonate", "chrome"], ["--extractor-args", "tiktok:api_hostname=api16-normal-c-useast1a.tiktokv.com"], [])

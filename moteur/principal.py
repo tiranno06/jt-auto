@@ -312,26 +312,34 @@ def main():
         print(f"Sons TikTok : vidéo tirée des profils {', '.join('@' + p for p in profils_tiktok.liste()) or '(aucun profil réglé)'}", flush=True)
         import locuteurs
         seuil_v = float(os.environ.get("VOIX_DIFFERENTES") or 0.6)          # au-delà : voix trop proches (même personne qui fait les deux)
-        garde_v, t_v = None, time.time()
+        garde_v, t_v = None, time.time(); musicales = []
         if not os.environ.get("SKETCH_TEST", "").strip():                  # pré-écoute de la nuit : un son déjà écouté, s'il en reste
             try: PROFIL_PREP = __import__("pre_ecoute").prendre(historique)
             except Exception as e: print(f"Pré-écoute indisponible ({str(e)[:120]})", flush=True)
         for url_ in ([] if PROFIL_PREP else profils_tiktok.choisir(historique, essais=6)):
             locuteurs.ETAT["ressemblance"] = None
+            doublage.TIRAGE[0] = True
             try: prep_ = doublage.preparer(url_)
+            except doublage.SonEcarte as e:
+                print(f"  {url_} écarté : {e}", flush=True); musicales.append(url_); profils_tiktok.marquer_ecarte(url_, musique=True); continue
             except Exception as e: print(f"  son de {url_} impossible ({str(e)[:160]}) : vidéo suivante", flush=True); continue
             r_ = locuteurs.ETAT.get("ressemblance")
             if doublage.trop_de_musique():                                 # musique de fond tout du long : son écarté (11 décembre, idée 5)
                 print(f"  musique de fond dans {url_} ({round(100 * doublage.MUSIQUE[0])} % du temps) : risque de son coupé par TikTok, on en cherche un autre", flush=True)
                 if garde_v is None: garde_v = (9.0, url_, prep_)            # (gardé en tout dernier recours)
                 continue
-            if r_ is None or r_ <= seuil_v or seuil_v >= 1:                 # voix bien différentes (ou une seule voix) : on la prend
+            flou_ = doublage.mal_compris(prep_[0], r_, seuil_v)             # (22 décembre, idée 8)
+            if not flou_:                                                  # on sait qui parle : on la prend
                 PROFIL_PREP = (url_, prep_); break
-            print(f"  voix trop proches dans {url_} (ressemblance {r_:.2f}) : on cherche une vidéo aux voix bien différentes", flush=True)
+            print(f"  {url_} : {flou_}, on cherche un son mieux compris", flush=True); r_ = 1.0 if r_ is None else r_
             if garde_v is None or r_ < garde_v[0]: garde_v = (r_, url_, prep_)
             if time.time() - t_v > 25 * 60: break                          # pas plus de 25 min de recherche
+        doublage.TIRAGE[0] = False
+        if PROFIL_PREP is None and not garde_v and musicales:              # que des sons à musique : le premier, en tout dernier recours
+            try: garde_v = (9.0, musicales[0], doublage.preparer(musicales[0]))
+            except Exception as e: print(f"  son de {musicales[0]} impossible ({str(e)[:160]})", flush=True)
         if PROFIL_PREP is None and garde_v:                                # que des voix proches : la plus nette (contrôle questions-réponses)
-            PROFIL_PREP = garde_v[1:]; print(f"  aucune vidéo aux voix bien différentes : on garde {garde_v[1]} (ressemblance {garde_v[0]:.2f})", flush=True)
+            PROFIL_PREP = garde_v[1:]; print(f"  aucun son parfaitement compris : on garde {garde_v[1]} (ressemblance {garde_v[0]:.2f})", flush=True)
         if PROFIL_PREP is not None: profils_tiktok.marquer_pris(PROFIL_PREP[0])   # registre partagé : personne d'autre ne le prendra
         if PROFIL_PREP is not None and __import__("file_attente").en_meme_temps() > 1:   # plusieurs vidéos à la fois : la suivante part
             lancer_suivante(PROFIL_PREP[0])                                # dès que notre son est choisi (elle attend une place libre)
@@ -564,7 +572,7 @@ def main():
             import semi_realiste as SR_
             if not S: sk["_decors_semi"] = []                              # (un sketch refait garde sinon l'ancienne liste)
             if S: decors = S["decors"]                                     # reprise : décors déjà faits
-            elif modal_ok and os.environ.get("DECORS", "1") != "0" and SR_.actif():   # décors semi-réalistes (réglage, par défaut)
+            elif os.environ.get("DECORS", "1") != "0" and SR_.actif():   # (22 déc. : même sans Modal, la banque sert) décors semi-réalistes (réglage, par défaut)
                 PR.etape(32, "Décors", forcer=True)
                 t_gpu = datetime.datetime.now()
                 decors = decors_mod.generer_semi(sk, graine=len(historique) + 7 + (datetime.datetime.now().microsecond % 997 if REFAIRE_MODE == "decors" else 0))

@@ -53,6 +53,7 @@ def sans_doublons(boites, seuil=0.5):
 def lire(video, duree_max=150):
     """[(instant, [boîte de personne…], [(objet, score)…])] une image toutes les PAS secondes ; [] si impossible. Gardé en mémoire."""
     if not actif() or not video or not os.path.exists(video): return []
+    if __import__("fil_unique").ETAT["suffit"]: return []                  # (22 décembre : 4 à 9 min par son pour rien, les plans + voix suffisent)
     if video in _MEMO: return _MEMO[video]
     try:
         import cv2, torch, objets_vus

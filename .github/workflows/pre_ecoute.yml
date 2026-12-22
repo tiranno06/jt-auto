@@ -59,6 +59,7 @@ jobs:
       GITHUB_MODELS_TOKEN: ${{ github.token }}        # GitHub Models : IA de secours sans clé (permission models: read)
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      BUDGET_MODAL: ${{ vars.BUDGET_MODAL }}            # (22 décembre) la réserve respecte aussi le plafond des dépenses Modal
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
