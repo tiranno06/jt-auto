@@ -220,7 +220,7 @@ class Perso:
             by = ey - b - (24 + 10 * s.src[i] + 16 * tri + 5 * joie) * K + (18 * col + 6 * s.cl[i]) * K; T = np.linspace(-1, 1, 26); inn = -g * T; e_ = 16 * K * float(s.tr.get("sourcils") or 1.) * (.62 if s.f else .7 if s.enfant else 1.)
             xs = ex + T * 60 * K; ys = by + (-10 * K * (1 - T * T)) * (1 - .7 * col) + inn * (25 * col - 20 * tri) * K; ep = 1 - np.abs(T) ** 2.2; ha = np.c_[xs, ys - e_ * (.3 + .7 * ep) * (1 + .25 * inn) / 1.6]; ba = np.c_[xs, ys + e_ * (.2 + .8 * ep) * (1 + .25 * inn) / 1.9]
             w_, m_ = forme(np.r_[ha, ba[::-1]]); sc = np.minimum(s.chev * .62, .45); pose(w_, m_, sc)
-            for j in range(0, 25): w_, m_ = forme([ba[j], ha[min(25, j + 2)] + (g * 2, -1)], 1, False); pose(w_, m_ * .35, sc * (1.35 if j % 3 == 0 else .6))
+            for j in range(0, 25): w_, m_ = forme([ba[j], ha[min(25, j + 2)] + (g * 2, -1)], 1, False); pose(w_, m_ * .22, sc * (1.25 if j % 3 == 0 else .7))
         if s.lunettes:
             for g in (-1, 1):
                 ex, ey = C0 + dx + g * 83 * K, C0 - 14 * K; sl, X, Y = zone(ex - 92 * K, ey - 92 * K, ex + 92 * K, ey + 92 * K); r = np.hypot(X - ex, Y - ey)
@@ -260,15 +260,16 @@ class Perso:
 
     def _bras(s, o, p, sens, ep):
         """La manche peinte, recourbée le long du vrai geste ; renvoie (bout, angle)."""
-        a, b, c = [np.array(q, float) for q in p]; t = np.linspace(0, 1, 40)[:, None]; q = (1 - t) ** 2 * a + 2 * t * (1 - t) * (b * 1.35 - (a + c) * .175) + t * t * c; x0, y0 = np.floor(q.min(0) - ep - 6).astype(int); x1, y1 = np.ceil(q.max(0) + ep + 6).astype(int); H, W = o.shape[:2]
+        a, b, c = [np.array(q, float) for q in p]; b[1] = max(b[1], a[1] + .30 * (c[1] - a[1])) if c[1] > a[1] else b[1]; t = np.linspace(0, 1, 40)[:, None]; q = (1 - t) ** 2 * a + 2 * t * (1 - t) * (b * 1.35 - (a + c) * .175) + t * t * c; x0, y0 = np.floor(q.min(0) - ep - 6).astype(int); x1, y1 = np.ceil(q.max(0) + ep + 6).astype(int); H, W = o.shape[:2]
         X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1); d = q[-1] - q[-6]; an = math.atan2(d[1], d[0]) + math.pi / 2
         if X1 - X0 < 4 or Y1 - Y0 < 4: return q[-1], an
         L = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; pas = 3; gx, gy = np.meshgrid(np.arange(X0, X1 + pas, pas), np.arange(Y0, Y1 + pas, pas)); P = np.c_[gx.ravel(), gy.ravel()].astype(A); D = ((P[:, None] - q[None].astype(A)) ** 2).sum(2); j = D.argmin(1).clip(1, 38)
-        tg = q[j + 1] - q[j - 1]; tg /= np.maximum(np.hypot(*tg.T), 1e-6)[:, None]; r = P - q[j]; al = (r * tg).sum(1); u = (L[j] + al) / L[-1]; v = sens * (tg[:, 0] * r[:, 1] - tg[:, 1] * r[:, 0]) / ep
+        tg = q[j + 1] - q[j - 1]; tg /= np.maximum(np.hypot(*tg.T), 1e-6)[:, None]; r = P - q[j]; al = (r * tg).sum(1); u = (L[j] + al) / L[-1]; v = sens * (tg[:, 0] * r[:, 1] - tg[:, 1] * r[:, 0]) / ep; di = np.hypot(r[:, 0], r[:, 1]) / ep; lu = np.clip(u / .16, 0, 1); lim = .45 + .75 * lu; v = np.clip(np.where(u < 0, 0, v), -lim, lim)          # épaule arrondie
         pr = np.interp(np.clip(u, 0, 1), np.linspace(0, 1, len(s.rb["profil"])), s.rb["profil"]); v = v / np.maximum(.55 + .45 * pr, .3); hh, ww = s.manche.shape[:2]
-        mu, mv = (u * (ww - 1)).reshape(gx.shape).astype(A), ((v / 1.06 + 1) / 2 * (hh - 1)).reshape(gx.shape).astype(A); g = lambda m: cv2.resize(m, (gx.shape[1] * pas, gx.shape[0] * pas), interpolation=cv2.INTER_LINEAR)
-        dec = pas // 2; mu, mv = [np.roll(g(m), 0)[dec:dec + Y1 - Y0, dec:dec + X1 - X0] for m in (mu, mv)]; hc, wc = mu.shape
-        k = cv2.remap(s.manche, np.clip(mu, 0, ww - 1), mv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); bout = np.clip(1.5 - np.abs(np.clip(mu, None, ww) - np.clip(mu, 0, ww - 1)) / 6, 0, 1) * np.clip((mu + ww * .06) / 4, 0, 1); k *= bout[..., None]
+        u0 = u; u = np.sign(u) * np.abs(u) ** 1.5 * s.rb.get("poignet", .77)                  # s'arrête au poignet (la main est une pièce à part) ; le tissu couvre bien l'épaule
+        fo = np.where(u0 < 0, np.clip((.85 - di) * 1.8, 0, 1), np.clip((.85 + .3 * lu - di) * (1.8 + 6 * lu), 0, 1)).reshape(gx.shape).astype(A); mu, mv = (np.maximum(u, 0) * (ww - 1)).reshape(gx.shape).astype(A), ((v / 1.06 + 1) / 2 * (hh - 1)).reshape(gx.shape).astype(A); g = lambda m: cv2.resize(m, (gx.shape[1] * pas, gx.shape[0] * pas), interpolation=cv2.INTER_LINEAR)
+        dec = pas // 2; mu, mv, fo = [g(m)[dec:dec + Y1 - Y0, dec:dec + X1 - X0] for m in (mu, mv, fo)]; hc, wc = mu.shape
+        k = cv2.remap(s.manche, np.clip(mu, 0, ww - 1), mv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); bout = np.clip((ww * s.rb.get("poignet", .77) - mu) / 3 + .5, 0, 1) * fo; k *= bout[..., None]
         z = o[Y0:Y0 + hc, X0:X0 + wc]; z *= 1 - k[..., 3:]; z += k; return q[-1], an
 
     def dessine(s, o, i, t, dx=0, leve=None):
@@ -280,9 +281,9 @@ class Perso:
             Y, X = np.mgrid[y0:y1, x0:x1].astype(A); v = (Y - (pied + 4 - hh)) / hh; cx = nx + (tx - nx) * .45 * (1 - np.clip(v, 0, 1)) ** 2; k = cv2.remap(premul(q) if not hasattr(s, "_c") else s._c, ((X - cx) / (e * ax) + rb["cx"]).astype(A), (v * bh).astype(A), cv2.INTER_AREA if False else cv2.INTER_LINEAR); z = o[y0:y1, x0:x1]; z *= 1 - k[..., 3:]; z += k
         ep = R * (.185 if not s.enfant else .16) * (.9 if s.f else 1.)
         for j in (0, 1):
-            a = s.bras[i][j].reshape(3, 2).copy(); sg = -1 if j == 0 else 1; a[0] = (nx + (tx - nx) * .4 + sg * (lt * ax * .5 - ep * .72), ny + R * .20 + ep * .3); al = reb * R * .10; a[2] += (sg * al * .5, -al); a[1] += (sg * al * .3, -al * .3); m = str((s.main[i] or ("ouverte", "ouverte"))[j]); m = GESTE_MAIN.get(m, "ouverte"); m = "tient" if m == "ouverte" and a[2][1] > ny + R * 1.0 else m     # bras le long du corps : main au repos
+            a = s.bras[i][j].reshape(3, 2).copy(); sg = -1 if j == 0 else 1; a[0] = (nx + (tx - nx) * .4 + sg * (lt * ax * .5 - ep * .5), ny + R * .20 + ep * .3); al = reb * R * .10; a[2] += (sg * al * .5, -al); a[1] += (sg * al * .3, -al * .3); m = str((s.main[i] or ("ouverte", "ouverte"))[j]); m = GESTE_MAIN.get(m, "ouverte"); m = "tient" if m == "ouverte" and a[2][1] > ny + R * 1.0 else m     # bras le long du corps : main au repos
             if leve and leve[0] == sg:                                        # il tend l'objet dont il parle
-                u = leve[1]; vise = np.array((nx + sg * R * 1.18, ny + R * .42)); cd = np.array((nx + sg * R * 1.0, ny + R * .98)); a[2] = a[2] * (1 - u) + vise * u; a[1] = a[1] * (1 - u) + cd * u; m = "ouverte" if u > .5 else m
+                u = leve[1]; vise = np.array((nx + sg * R * 1.22, ny + R * .30)); cd = np.array((nx + sg * R * .95, ny + R * .95)); a[2] = a[2] * (1 - u) + vise * u; a[1] = a[1] * (1 - u) + cd * u; m = "ouverte" if u > .5 else m
             (mx, my), an = s._bras(o, a, sg, ep); h = s.mains[m]
             if leve and leve[0] == sg: an = an * (1 - leve[1]) + sg * .18 * leve[1] if abs(an) < math.pi else sg * .18; main = (mx, my)
             pose_calque(o, h, mat(mx, my, h.shape[1] / 2, h.shape[0] * .90, an, sg if m != "pointe" else 1), f_a=True)
@@ -386,15 +387,17 @@ class Decor:
         else: raise FileNotFoundError(f"décor {nom}")
         l = s.a.mean(-1, keepdims=True)
         if moment in ("nuit", "soir") and secours is None or moment == "nuit":
-            k = (.62, .74, 1.02) if moment == "nuit" else (1.02, .84, .74); ch = np.clip((s.a[..., :1] - s.a[..., 2:]) * 2.2, 0, 1) * np.clip((l - .55) * 3, 0, 1); s.a = s.a * (1 - ch) * np.array(k, A) + s.a * ch * 1.12
+            k = (.84, .92, 1.14) if moment == "nuit" else (1.06, .90, .82); ch = np.clip((s.a[..., :1] - s.a[..., 2:]) * 2.2, 0, 1) * np.clip((l - .55) * 3, 0, 1); s.a = s.a * (1 - ch) * np.array(k, A) + s.a * ch * 1.18; s.a = np.clip(s.a, 0, 1.3)
+        s.a = s.a * borne(.40 / max(.05, float(s.a.mean())), .9, 1.75) ** .8              # décor peint trop sombre : remonté à une clarté lisible sur téléphone
         l = s.a.mean(-1, keepdims=True); v = np.linspace(0, 1, H, dtype=A)[:, None, None]
         s.b = f(f"d_{nom}_2") if nom and existe(f"d_{nom}_2") and existe(f"d_{nom}_1") else np.clip((.55 * s.a + .45 * l) * np.array((.52, .60, .98), A) * (.75 + .5 * l), 0, 1.2)
+        if nom and existe(f"d_{nom}_2"): s.b = np.clip(s.b * borne(.27 / max(.05, float(s.b.mean())), 1, 1.8), 0, 1.3)          # sombre, mais lisible sur un téléphone
         s.c = f(f"d_{nom}_3") if nom and existe(f"d_{nom}_3") and existe(f"d_{nom}_1") else np.clip(s.a * np.array((1.12, .95, .7), A) + .35 * np.clip(1 - np.abs(v - .38) * 2.4, 0, 1) * np.array((1., .75, .4), A), 0, 1.4)
 
 
 class Film:
     def __init__(s, W, H, FPS, persos, decors, P, visions, places, journal=print):
-        s.W, s.H, s.FPS, s.persos, s.decors, s.P, s.visions, s.places = W, H, FPS, persos, decors, P, visions, places; s.rates = 0; s.w, s.h = W // 2, H // 2; w, h = s.w, s.h; s.Y, s.X = np.mgrid[0:h, 0:w].astype(A)
+        s.W, s.H, s.FPS, s.persos, s.decors, s.P, s.visions, s.places = W, H, FPS, persos, decors, P, visions, places; s.mues = []; s.rates = 0; s.w, s.h = W // 2, H // 2; w, h = s.w, s.h; s.Y, s.X = np.mgrid[0:h, 0:w].astype(A)
         s.b1, s.b2 = bruit(960, h, 3, 6, 2), bruit(960, h, 5, 6, 8); r = np.hypot((s.X - w / 2) / w, (s.Y - h * .47) / h); s.rad = .75 * r / r.max() + .25 * s.b1[:, :w]; s.rad = (s.rad - s.rad.min()) / np.ptp(s.rad); s.fondu = .6 * s.b2[:, :w] + .4 * s.Y / h; s.fondu = (s.fondu - s.fondu.min()) / np.ptp(s.fondu)
         s.vig = (1 - .17 * (((s.X - w / 2) / w) ** 2 + ((s.Y - h / 2) / h) ** 2) * 2.2)[..., None]; s.lum = {}
         for x in ("billet", "coeur", "confetti", "flocon", "bulle", "note", "etoile", "feuille", "plume", "petale", "goutte", "message", "bougie", *[f"chiffre{c}" for c in "0123456789%€"]): dessin(x)
@@ -402,10 +405,16 @@ class Film:
         s.geants = {k: premul(charge(f"g_{k}")) for _a, _b, k in P["geants"] if existe(f"g_{k}")}; s.objets = {}
         for _a, _b, k, r_ in P["objets"]:
             if existe(f"o_{k}") and k not in s.objets: q = charge(f"o_{k}"); R = max(p.R for p in persos.values()); s.objets[k] = premul(reduit(q, 1.12 * R / max(q.shape[:2])))
-        s.cote = {}                                                           # main qui montre : toujours vers l'extérieur
+        s.cote = {}                                                           # où montrer un objet : dans le plus grand espace libre à côté de lui, jamais sur un visage
         for sc, rs in places.items():
-            xs = {r_: persos[r_].cou[0][0] for r_ in rs if r_ in persos}
-            for r_, x in xs.items(): s.cote[r_] = -1 if (x < W / 2 and x == min(xs.values())) else 1
+            xs = sorted((persos[r_].cou[0][0], r_) for r_ in rs if r_ in persos)
+            for k, (x, r_) in enumerate(xs):
+                g = (x - xs[k - 1][0]) / 2 if k else x - 20; d = (xs[k + 1][0] - x) / 2 if k + 1 < len(xs) else W - 20 - x; g, d = g * (1.9 if k else 1), d * (1.9 if k + 1 < len(xs) else 1); sg = 1 if d >= g else -1
+                vois = xs[k + sg][0] if 0 <= k + sg < len(xs) else (W if sg > 0 else 0); s.cote[r_] = (sg, (x + vois) / 2 if 0 <= k + sg < len(xs) else x + sg * min(1.55 * persos[r_].R, (abs(vois - x) + persos[r_].R * .8) / 2))
+
+    def _langue(s, t):
+        """Hauteur des flammes, colonne par colonne : des pointes qui dansent."""
+        x = np.arange(s.w); a = sum(np.abs(np.sin(x * k + t * v + p)) ** 3 * g for k, v, p, g in ((.045, 2.1, 0, .5), (.083, -3.2, 1.7, .35), (.151, 5.3, .6, .25))); return a.astype(A)
 
     def _fait(s, k, t):
         """(force 0..1, temps écoulé) de l'effet k à l'instant t."""
@@ -435,7 +444,7 @@ class Film:
     def image(s, t, sc, sobre=False):
         W, H, w, h, P = s.W, s.H, s.w, s.h, s.P; i = int(round(t * s.FPS)); f, ten, fin, vis = s.decor(sc, t, i); force = float(P["force"][min(i, len(P["force"]) - 1)]) if "force" in P else 0.
         F = (lambda k: (0., 0.)) if sobre else (lambda k: s._fait(k, t)); X, Y = s.X, s.Y; coups = [c for c in P["coups"] if 0 <= t - c < 1.2]; ec, te = F("eclair"); fl = max([0.] + [math.exp(-(t - c) * 6.5) * (.6 + .4 * math.cos((t - c) * 50)) for c in coups]) * (.25 + .75 * ten); fl = borne(max(fl, ec * math.exp(-te * 5) * (.65 + .35 * math.cos(te * 45))))
-        gy, tg = F("gyrophare"); 
+        gy, tg = F("gyrophare"); fl = max([fl] + [borne(math.exp(-(t - a) * 4)) for a, _r, _x in s.mues if a > 0 and 0 <= t - a < 1.5]); coups = coups + [a for a, _r, _x in s.mues if a > 0 and 0 <= t - a < 1.2]
         # --- lumière du décor -> lumière des personnages
         pt = cv2.resize(f, (27, 48), interpolation=cv2.INTER_AREA); l = pt[:34].mean(-1); amb = pt[8:40].reshape(-1, 3).mean(0); vif = np.unravel_index(int(cv2.GaussianBlur(l, (0, 0), 3).argmax()), l.shape); cou = pt[max(0, vif[0] - 2):vif[0] + 3, max(0, vif[1] - 2):vif[1] + 3].reshape(-1, 3).mean(0); lx = (vif[1] - 13) / 13
         f = f * (1 + 1.1 * fl) + fl * np.array((.13, .15, .24), A)
@@ -445,22 +454,23 @@ class Film:
             if k in s.geants and a <= t < b + .8:
                 u = doux(a, a + .75, t) * (1 - doux(b, b + .8, t)); q = s.geants[k]; e = min(w * 1.02 / q.shape[1], h * .60 / q.shape[0]) * (.86 + .14 * u + .012 * (t - a)) * (1 + .018 * force); bas = h * .70 + (1 - u) * h * .16; M = A([[e, 0, w / 2 - e * q.shape[1] / 2 + 3 * math.sin(t * 1.3)], [0, e, bas - e * q.shape[0]]]); g = cv2.warpAffine(q, M, (w, h), flags=cv2.INTER_AREA if e < 1 else cv2.INTER_LINEAR)
                 br = np.roll(s.b2, int(t * 40), 1)[:, :w]; m = u * np.clip((bas - Y) / (h * .16) + .25 * br, 0, 1) * np.clip((u * 1.6 - (1 - br) * .6) / .3, 0, 1); al = g[..., 3] * m; au = cv2.GaussianBlur(cv2.resize(g[..., 3], (w // 4, h // 4), interpolation=cv2.INTER_AREA), (0, 0), 7); au = cv2.resize(au, (w, h)); au = cv2.GaussianBlur(au, (0, 0), 3)
-                f = f * (1 - .42 * u) + (au * u * (.38 + .3 * force))[..., None] * (cou * .7 + np.array((.18, .15, .2), A)); c = g[..., :3] * (.62 + .5 * amb / max(.12, amb.mean()) * .6) * (1 + .5 * fl + .15 * force); f = f * (1 - al[..., None]) + c * m[..., None]; n = br * np.clip(1 - np.abs(Y - bas) / (h * .13), 0, 1) * u; f = f * (1 - .6 * n[..., None]) + n[..., None] * (amb * .8 + .12) * .6
+                f = f * (1 - .26 * u) + (au * u * (.38 + .3 * force))[..., None] * (cou * .7 + np.array((.18, .15, .2), A)); c = g[..., :3] * (.62 + .5 * amb / max(.12, amb.mean()) * .6) * (1 + .5 * fl + .15 * force); f = f * (1 - al[..., None]) + c * m[..., None]; n = br * np.clip(1 - np.abs(Y - bas) / (h * .13), 0, 1) * u; f = f * (1 - .6 * n[..., None]) + n[..., None] * (amb * .8 + .12) * .6
         # --- effets derrière les personnages (à mi-taille)
         E = dict(ech=.5); z = lambda k, *a_, **o_: semis(f, *a_, alpha=F(k)[0], **E, **o_) if F(k)[0] > .01 else None
-        z("pluie_billets", ["billet"], t, 34, 3, taille=120, vit=430); z("coeurs", ["coeur"], t, 24, 5, "monte", 78, 230, tours=.12); z("confettis", ["confetti"], t, 70, 6, taille=34, vit=380); z("neige", ["flocon"], t, 60, 7, taille=30, vit=130, tours=.4); z("bulles", ["bulle"], t, 34, 8, "monte", 80, 170, tours=0)
-        z("notes", ["note"], t, 20, 9, "monte", 90, 230, tours=.1); z("etoiles", ["etoile"], t, 40, 10, "place", 60, tours=.15); z("feuilles", ["feuille"], t, 30, 11, taille=52, vit=300); z("plumes", ["plume"], t, 26, 12, taille=64, vit=170, tours=.5); z("petales", ["petale"], t, 40, 13, taille=36, vit=200); z("messages", ["message"], t, 16, 14, "monte", 105, 260, tours=0); z("bougies", ["bougie"], t, 14, 15, "place", 110, tours=0); z("chiffres", [f"chiffre{c}" for c in "3€7%1902€5846"], t, 36, 16, taille=74, vit=330, tours=0)
+        z("pluie_billets", ["billet"], t, 34, 3, taille=120, vit=430); z("coeurs", ["coeur"], t, 30, 5, "monte", 115, 230, tours=.12); z("confettis", ["confetti"], t, 130, 6, taille=62, vit=380); z("neige", ["flocon"], t, 110, 7, taille=52, vit=130, tours=.4); z("bulles", ["bulle"], t, 34, 8, "monte", 80, 170, tours=0)
+        z("notes", ["note"], t, 26, 9, "monte", 135, 230, tours=.1); z("etoiles", ["etoile"], t, 46, 10, "place", 120, tours=.15); z("feuilles", ["feuille"], t, 46, 11, taille=92, vit=300); z("plumes", ["plume"], t, 34, 12, taille=120, vit=170, tours=.5); z("petales", ["petale"], t, 70, 13, taille=66, vit=200); z("messages", ["message"], t, 16, 14, "monte", 105, 260, tours=0); z("bougies", ["bougie"], t, 18, 15, "place", 170, tours=0); z("chiffres", [f"chiffre{c}" for c in "3€7%1902€5846"], t, 36, 16, taille=74, vit=330, tours=0)
         k, tk = F("eclaboussure")
-        if k > .01: semis(f, ["goutte"], tk, 46, 17, "jaillit", 58, alpha=k * borne(1.6 - tk), ech=.5, tours=.2)
+        if k > .01: semis(f, ["goutte"], tk, 70, 17, "jaillit", 95, alpha=k * borne(1.6 - tk), ech=.5, tours=.2)
         k = F("pluie")[0]
         if k > .01:
             r = np.random.default_rng(i); g = np.zeros((h, w), A); [cv2.line(g, (int(x), int(y)), (int(x - 8), int(y + 38)), .5, 1, cv2.LINE_AA) for x, y in r.random((90, 2)) * (w + 40, h)]; f = f * (1 - .2 * k) + (g * k)[..., None] * np.array((.55, .65, .8), A)
         k = F("flammes")[0]
         if k > .01:
-            n = np.roll(np.roll(s.b2, int(t * 260) * -1, 0), int(20 * math.sin(t * 2)), 1)[:, :w]; m = np.clip((n * 1.15 - np.clip((h * .74 - Y) / (h * .34), 0, 1.3) - .12 * (1 - force)) * 2.6, 0, 1) * (Y < h * .80); f += (m * k)[..., None] * np.array((1.35, .55, .12), A) + (m ** 3 * k)[..., None] * np.array((.4, .6, .25), A); points(f, t, 60 * k, 21, (12, -150), (1.5, .6, .15), .7, 2.)
+            y0 = h * .755; ha = h * (.10 + .10 * k + .05 * force) * (.45 + 1.1 * s._langue(t)); v = np.clip((y0 - Y) / ha[None], -.3, 1.3); n = np.roll(s.b2, -int(t * 330), 0)[:, 200:200 + w]     # langues de feu qui montent
+            m = np.clip((1.02 - v - .75 * n) * 3.2, 0, 1) * np.clip((y0 + 7 - Y) / 14, 0, 1) * k; c = np.clip((.62 - v - .55 * n) * 2.6, 0, 1); f = f * (1 - .55 * m[..., None]) + m[..., None] * (np.array((.95, .20, .03), A) + c[..., None] * np.array((.45, .52, .10), A)); lu = np.exp(-((Y - y0) / (h * .10)) ** 2) * k; f += lu[..., None] * np.array((.24, .08, .01), A); points(f, t, 60 * k, 21, (12, -150), (1.5, .6, .15), .7, 2.)
         k = F("fumee")[0]
-        if k > .01: n = np.roll(s.b1, int(t * 34), 1)[:, :w] * np.clip((Y - h * .3) / (h * .4), 0, 1); f = f * (1 - .5 * k * n[..., None]) + (k * n)[..., None] * (amb * .8 + .2) * .55
-        k = F("lucioles")[0]; points(f, t, 40, 22, (8, -12), (1., 1.15, .4), 1.2, 2.6, 1.2, 1.7 * k); k = F("poussiere")[0]; points(f, t, 60, 23, (7, -8), (1., .82, .5), .6, 1.7, .5, k)
+        if k > .01: n = np.roll(s.b1, int(t * 34), 1)[:, :w] * np.clip((Y - h * .3) / (h * .4), 0, 1); n = np.clip(n * 1.5 - .15, 0, 1); f = f * (1 - .75 * k * n[..., None]) + (k * n)[..., None] * (amb * .7 + .32) * .75
+        k = F("lucioles")[0]; points(f, t, 60, 22, (8, -12), (1., 1.15, .35), 2.2, 4.6, 2.2, 2.6 * k); k = F("poussiere")[0]; points(f, t, 110, 23, (7, -8), (1., .82, .5), 1., 3., .8, 1.5 * k)
         k, tk = F("electricite")
         if k > .01:
             r = np.random.default_rng(int(t * 12)); g = np.zeros((h, w), np.uint8)
@@ -481,9 +491,11 @@ class Film:
         o = s._calque = getattr(s, "_calque", None) if getattr(s, "_calque", None) is not None else np.zeros((H, W, 4), A); o[:] = 0; obj = []; roles = [r for r in s.places.get(sc, []) if r in s.persos]
         for r in roles:
             p = s.persos[r]; j = min(i, p.n - 1); mo = next(((a, b, k) for a, b, k, q in ([] if sobre else P["objets"]) if q == r and k in s.objets and a - .15 <= t < b + .35), None); lv = None
-            if mo: u = doux(mo[0] - .15, mo[0] + .22, t) * (1 - doux(mo[1], mo[1] + .35, t)); lv = (s.cote[r], u)
+            if mo: u = doux(mo[0] - .15, mo[0] + .22, t) * (1 - doux(mo[1], mo[1] + .35, t)); lv = (s.cote[r][0], u)
+            mu = next(((a, x) for a, q, x in s.mues if q == r and t >= a), None)      # « je suis un loup » : il se transforme sur le mot
+            if mu and (mu[0] <= 0 or t - mu[0] > .28 or int(t * 24) % 2): p = mu[1]
             m = p.dessine(o, j, t, leve=lv)
-            if mo and m: obj.append((mo, m, lv[1], p.R))
+            if mo and m: obj.append((mo, (s.cote[r][1], m[1]), lv[1], p.R))
         a = o[..., 3]; ys = np.where(a[::8].max(1) > .02)[0]
         if len(ys):
             y0, y1 = int(ys[0] * 8 // 2 * 2 - 8), int(ys[-1] * 8 + 16); y0, y1 = max(0, y0), min(H, y1) // 2 * 2; c = o[y0:y1]; pb = cv2.resize(c, (w, (y1 - y0) // 2), interpolation=cv2.INTER_AREA); m = np.clip(pb[..., 3], 0, 1); ya = y0 // 2; yb = ya + pb.shape[0]
@@ -505,7 +517,7 @@ class Film:
         if len(ys): al = c[..., 3:]; g[y0:y1] = g[y0:y1] * (1 - al) + ton(c3c / np.maximum(al, .02)) * al
         # --- objets dont on parle, au-dessus de la main
         for (a, b, k), (mx, my), u, R in obj:
-            q = s.objets[k]; v = t - a; e = u * (1 + .22 * math.exp(-max(0, v) * 5) * math.sin(max(0, v) * 16)); cy = my - R * .62 - q.shape[0] * .5 + 7 * math.sin(t * 3.1); cx = borne(mx, q.shape[1] * .5 + 14, W - q.shape[1] * .5 - 14); x0, y0_, x1, y1_ = [int(v_) for v_ in (max(0, cx - R * 1.3), max(0, cy - R * 1.3), min(W, cx + R * 1.3), min(H, cy + R * 1.3))]
+            q = s.objets[k]; v = t - a; e = u * (1 + .22 * math.exp(-max(0, v) * 5) * math.sin(max(0, v) * 16)); cy = my - R * .52 - q.shape[0] * .5 + 7 * math.sin(t * 3.1); cx = borne(mx, q.shape[1] * .5 + 14, W - q.shape[1] * .5 - 14); x0, y0_, x1, y1_ = [int(v_) for v_ in (max(0, cx - R * 1.3), max(0, cy - R * 1.3), min(W, cx + R * 1.3), min(H, cy + R * 1.3))]
             if x1 > x0 and y1_ > y0_: yy, xx = np.mgrid[y0_:y1_, x0:x1].astype(A); d2 = ((xx - cx) ** 2 + (yy - cy) ** 2) / (R * .62) ** 2; an_ = np.arctan2(yy - cy, xx - cx); g[y0_:y1_, x0:x1] += (np.exp(-d2) * (.34 + .16 * np.sin(an_ * 8 + t * 1.6) ** 2) * u)[..., None] * np.array((1., .82, .45), A)
             pose_calque(g, q, mat(cx, cy, q.shape[1] / 2, q.shape[0] / 2, .07 * math.sin(t * 2.3), max(.02, e), max(.02, e)))
         # --- quelques particules devant, sur les bords seulement (jamais sur un visage)
@@ -530,12 +542,17 @@ def preparer(sk, W, H, FPS, nf, ph, roles, places, fiches, B, decors, piste, jou
     for r in roles:
         sc = next((k for k, v in places.items() if r in v), None)
         if sc is None: continue
-        cost = ((B or {}).get("costumes") or {}).get(r) or {}; textes = [str(q["texte"]) for q in q_ if q["p"] == r]; met = " ".join(str(x) for x in (sk.get("invite_role") if r == "invite" else "", cost.get("metier") or ""))
-        p = Perso(r, dict(fiches[r]), cost, [piste(r, sc, i) for i in range(nf)], V.special(textes), met, str(cost.get("tenue") or ""), pris); pris.append(p.n_corps); persos[r] = p; p._c = premul(p.corps)
+        cost = ((B or {}).get("costumes") or {}).get(r) or {}; met = " ".join(str(x) for x in (sk.get("invite_role") if r == "invite" else "", cost.get("metier") or ""))
+        p = Perso(r, dict(fiches[r]), cost, [piste(r, sc, i) for i in range(nf)], next((k for a, q, k in P["mues"] if q == r and a <= 0), None), met, str(cost.get("tenue") or ""), pris); pris.append(p.n_corps); persos[r] = p; p._c = premul(p.corps)
     if not persos: return None
+    mues = []
+    for a, r, k in P["mues"]:                                                  # deuxième apparence, prête d'avance
+        sc = next((x for x, v in places.items() if r in v), None)
+        if a > 0 and r in persos and existe(C.SPECIAUX[k][1]):
+            p = Perso(r, dict(fiches[r]), ((B or {}).get("costumes") or {}).get(r) or {}, [piste(r, sc, i) for i in range(nf)], k); p._c = premul(p.corps); mues.append((a, r, p))
     D = {}
     for sc in places:
         l = lieux[sc] if sc < len(lieux) else lieu; n = V.lieu_peint(l); im = decors.get(sc); D[sc] = Decor(n if existe(f"d_{n}_1") else None, W // 2, H // 2, im, moment)
-    vis = {k: Decor(k, W // 2, H // 2, None, moment if moment == "nuit" else "jour") for _a, _b, k in P["visions"] if existe(f"d_{k}_1")}; F = Film(W, H, FPS, persos, D, P, vis, places)
+    vis = {k: Decor(k, W // 2, H // 2, None, moment if moment == "nuit" else "jour") for _a, _b, k in P["visions"] if existe(f"d_{k}_1")}; F = Film(W, H, FPS, persos, D, P, vis, places); F.mues = mues
     for t in np.linspace(.2, max(.3, duree - .3), 5): F.image(float(t), next(iter(places)))                         # répétition générale : un défaut se voit ICI, pas au milieu de la vidéo
     F._calque = None; journal("spectacle : " + ", ".join(f"{r} = {p.n_tete[2:]} + {p.n_corps[2:]}" for r, p in persos.items())); return F

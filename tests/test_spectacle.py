@@ -29,16 +29,34 @@ class Partition(unittest.TestCase):
 
     def test_couleur_de_fin_et_personnages_speciaux(self):
         ph, d = dialogue(("a", "Je t'aime mon amour", "amour"), ("b", "Moi aussi embrasse moi", "amour")); self.assertEqual(V.partition(ph, d, ia=False, journal=lambda m: None)["couleur"], "rose")
+        ph, d = dialogue(*[("a", "bla bla bla bla bla", "neutre")] * 5, ("b", "Je suis un loup", "cri")); self.assertEqual([(r, k) for t, r, k in V.metamorphoses(ph, d) if t > 5], [("b", "loup")])
         self.assertEqual(V.special(["Ho ho ho ! Joyeux Noël"]), "noel"); self.assertEqual(V.special(["je suis la mort"]), "mort"); self.assertIsNone(V.special(["je suis fatigué", "mort de rire"]))
 
     def test_ia_jamais_de_nom_inconnu(self):
-        import reseau
-        vrai = reseau.claude
+        import ecrire, reseau
+        vrai = ecrire._appel, reseau.ia_disponible, reseau.claude
         try:
-            reseau.claude = lambda *a, **k: '{"geants":[{"t":1,"nom":"loups"},{"t":2,"nom":"inconnu"}],"lieux":[{"t":1,"nom":"foret"}],"faits":[],"fin":"vert"}'
+            reseau.ia_disponible = lambda: True; reseau.claude = lambda *a, **k: None
+            ecrire._appel = lambda *a, **k: {"geants": [{"t": 1, "nom": "loups"}, {"t": 2, "nom": "inconnu"}, {"t": 99, "nom": "loups"}], "lieux": [{"t": 1, "nom": "foret"}], "faits": [], "fin": "vert"}
             I = V._ia([dict(deb=0, texte="x")], 10); self.assertEqual(I["geants"], [(1.0, "loups")]); self.assertIsNone(I["fin"])
-            reseau.claude = lambda *a, **k: "désolé"; self.assertEqual(V._ia([dict(deb=0, texte="x")], 10).get("geants"), [])
-        finally: reseau.claude = vrai
+            ecrire._appel = lambda *a, **k: None; self.assertEqual(V._ia([dict(deb=0, texte="x")], 10).get("geants"), [])
+            def panne(*a, **k): raise OSError("réseau")
+            ecrire._appel = panne; self.assertEqual(V._ia([dict(deb=0, texte="x")], 10), {})
+        finally: ecrire._appel, reseau.ia_disponible, reseau.claude = vrai
+
+
+class FauxAmis(unittest.TestCase):
+    def test_expressions(self):
+        """Une expression toute faite ne fait apparaître ni train, ni vache, ni forêt ; le vrai mot, si."""
+        def g(t, d, k): return bool(V.instants(dict(deb=0, fin=2, texte=t), d[k][1]))
+        A, L, O = C.APPARITIONS, C.LIEUX, C.OBJETS
+        for t, d, k in (("T'es en train de me mentir", A, "train"), ("Oh la vache !", A, "vache"), ("Tu bois quoi ?", L, "foret"), ("Du coup je viens", O, "gants_boxe"), ("Tu tombes bien", L, "cimetiere"),
+                        ("Fais-moi confiance", A, "bague"), ("Ferme ta gueule", L, "campagne"), ("Je suis à Paris.", L, "casino"), ("Passe l'aspirateur", A, "bateau"), ("Ça sort de là", O, "baguette_magique")): self.assertFalse(g(t, d, k), t)
+        for t, d, k in (("Le train arrive", A, "train"), ("On vit à la ferme", L, "campagne"), ("Dans les bois", L, "foret"), ("Une photo de toi bébé", O, "photo_bebe"), ("Le tribunal a tranché", L, "tribunal")): self.assertTrue(g(t, d, k), t)
+
+    def test_parent_present(self):
+        ph, d = dialogue(*[("a", "bla bla bla bla", "neutre")] * 2, ("b", "Je vais le dire à maman", "neutre"), ("a", "bla bla", "neutre")); self.assertIn("maman", [x[2] for x in V.partition(ph, d, ia=False)["geants"]])
+        ph, d = dialogue(("a", "Maman, tu m'entends", "neutre"), ("b", "bla bla bla", "neutre"), ("a", "Je t'aime maman.", "neutre")); self.assertNotIn("maman", [x[2] for x in V.partition(ph, d, ia=False)["geants"]])
 
 
 class Panoplie(unittest.TestCase):

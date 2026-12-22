@@ -44,7 +44,9 @@ def instants(q, motif):
     ms = _mots(q); txt, pos = "", []
     for w, a, b in ms: pos.append((len(txt), a)); txt += w + " "
     txt = txt.replace("’", "'"); out = []
+    txt = re.sub(r"\[[^\]]*\]", lambda m: "~" * len(m.group(0)), txt); txt = _rx(C.FAUX_AMIS).sub(lambda m: "~" * len(m.group(0)), txt)            # même longueur : les instants restent justes
     for m in _rx(motif).finditer(txt):
+        if m.start() and txt[m.start() - 1].isalpha() and m.group(0)[:1].isalpha(): continue      # « confiance » n'est pas une fiancée
         out.append((next((a for p, a in reversed(pos) if p <= m.start()), q["deb"]), m.group(0)))
     return out
 
@@ -56,13 +58,15 @@ def _ia(ph, duree):
     """Une seule demande à l'IA : ce que les voix évoquent sans le nommer (thème, image de fin, apparitions). {} si rien."""
     if os.environ.get("SPECTACLE_IA", "1") == "0": return {}
     try:
-        import reseau
-        l = "\n".join(f"{q['deb']:.1f}s : {q['texte']}" for q in ph)[:5000]
-        r = reseau.claude("Tu mets en scène un dialogue doublé. Réponds seulement en JSON. Dialogue minuté :\n" + l +
-                          "\nChoisis UNIQUEMENT dans ces listes. geants : " + ", ".join(C.APPARITIONS) + ". lieux : " + ", ".join(C.LIEUX) + ". faits : " + ", ".join(C.EVENEMENTS) +
-                          ". fin : or, rose, bleu, rouge.\n" + '{"geants":[{"t":secondes,"nom":""}],"lieux":[{"t":secondes,"nom":""}],"faits":[{"t":secondes,"nom":""}],"fin":""}'
-                          "\n6 choix au plus, seulement si le sens de la phrase le demande vraiment (image, sous-entendu, chute).", 700)
-        m = re.search(r"\{.*\}", r if isinstance(r, str) else json.dumps(r), re.S); d = json.loads(m.group(0)) if m else {}
+        import ecrire, reseau
+        if not reseau.ia_disponible(): return {}
+        l = "\n".join(f"{q['deb']:.1f}s {q.get('p', '')} : {q['texte']}" for q in ph).replace("presentateur", "A").replace("invite", "B").replace("envoyee", "C").replace("eleve", "D")[:5000]
+        def liste(noms): return {"type": "array", "items": ecrire._schema({"t": {"type": "number"}, "nom": {"type": "string", "enum": list(noms)}}, ["t", "nom"])}
+        outil = {"name": "mise_en_scene", "description": "Ce que les voix évoquent, à montrer derrière les personnages.", "input_schema": ecrire._schema(
+            {"geants": liste(C.APPARITIONS), "lieux": liste(C.LIEUX), "faits": liste(C.EVENEMENTS), "fin": {"type": "string", "enum": ["or", "rose", "bleu", "rouge"]}}, ["geants", "lieux", "faits", "fin"])}
+        d = ecrire._appel(reseau.claude(), None, [{"role": "user", "content": "Tu mets en images un dialogue drôle doublé. Dialogue minuté :\n" + l +
+            "\nChoisis ce que les phrases évoquent sans le nommer (image, sous-entendu, chute) : geants (apparition derrière eux), lieux (l'endroit dont ils parlent), faits (effet), chacun à la seconde "
+            "exacte où c'est dit. 6 choix au plus en tout, seulement si le sens le demande vraiment. fin : couleur de la dernière image (or = victoire ou magie, rose = amour, bleu = tristesse, rouge = danger ou colère)."}], outil, max_tokens=900) or {}
         ok = lambda k, dic: [(float(x["t"]), str(x["nom"])) for x in d.get(k) or [] if isinstance(x, dict) and str(x.get("nom")) in dic and 0 <= float(x.get("t", -1)) < duree][:4]
         return dict(geants=ok("geants", C.APPARITIONS), lieux=ok("lieux", C.LIEUX), faits=ok("faits", C.EVENEMENTS), fin=d.get("fin") if d.get("fin") in ("or", "rose", "bleu", "rouge") else None)
     except Exception as e:
@@ -82,6 +86,16 @@ def special(textes):
     for k, (m, a, b) in C.SPECIAUX.items():
         if _rx(m).search(t): return k
     return None
+
+
+def metamorphoses(ph, duree):
+    """[(instant, personnage, qui)] : la voix dit être quelqu'un d'extraordinaire (« je suis un loup »). Dit tôt : il l'est depuis le début ;
+    dit plus tard : il se transforme sous nos yeux, au mot près."""
+    out = []
+    for p in dict.fromkeys(q["p"] for q in ph):
+        l = sorted((t, k) for q in ph if q["p"] == p for k, (m, _a, _b) in C.SPECIAUX.items() for t, _w in instants(q, m)[:1])
+        if l: t, k = l[0]; out.append((0.0 if t < 0.3 * duree else t, p, k))
+    return out
 
 
 def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=print):
@@ -105,12 +119,16 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
         for k, (_, m) in C.LIEUX.items():
             if k != base: cand_v += [(t, q["fin"], k) for t, _w in instants(q, m)[:1]]
     cand_g += [(t, t + 2.5, k) for t, k in I.get("geants") or []]; cand_v += [(t, t + 2.5, k) for t, k in I.get("lieux") or [] if k != base]
+    ici = {k for k, m in C.PARLE_A.items() if any(_rx(m).search(str(q["texte"]).strip().replace("’", "'")) for q in ph)}      # il ou elle est déjà à l'écran
+    cand_g = [x for x in cand_g if x[2] not in ici]
     vus = {}; geants, visions = [], []
     rare = lambda k: 0 if k in ("tele", "point", "oeil", "horloge", "maman", "papa") else 1   # le plus parlant d'abord
     for t, f, k in sorted(cand_g, key=lambda x: (-rare(x[2]), x[0])):
         f = min(max(f + 0.5, t + 2.4), t + 5.0, duree)
         if vus.get(k, 0) >= 2 or not _libre(geants, t, f, 1.2): continue
         geants.append((max(0, t - 0.12), f, k)); vus[k] = vus.get(k, 0) + 1
+    if geants and geants[-1:] and max(g[1] for g in geants) > t_final - 1.5:                    # l'apparition de la chute reste jusqu'à la fin
+        j = max(range(len(geants)), key=lambda x: geants[x][1]); geants[j] = (geants[j][0], duree + 9, geants[j][2])
     vus = {}
     for t, f, k in sorted(cand_v, key=lambda x: x[0]):
         f = min(max(f + 0.4, t + 2.8), t + 6.0, duree)
@@ -142,7 +160,9 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
     em = np.zeros(n); poids = {"cri": 1.0, "colere": 0.9, "panique": 0.85, "choc": 0.7, "pleurs": 0.6, "sceptique": 0.3, "gene": 0.35, "triste": 0.5, "rire": 0.1, "joie": 0.0, "amour": 0.0}
     for q in ph: em[int(q["deb"] * fps):int(q["fin"] * fps) + 1] = poids.get(str(q.get("emo")), 0.2) * (0.75 + 0.15 * int(q.get("intensite") or 1))
     ten = 0.75 * G(em, 0.9 * fps) + 0.25 * dure / max(1e-6, dure.max()) + 0.35 * np.clip(T / max(1, t_final), 0, 1) ** 1.3
-    ten = np.clip((ten - 0.18) / 0.72, 0, 1) * np.clip((T - 1.2) / 2.0, 0, 1)
+    # chaque son va jusqu'à SA tempête : le moment le plus fort de ce dialogue atteint l'état tendu en entier, qu'on y crie ou non
+    u = ten[:max(2, int(duree * fps))]; b_, h_ = np.percentile(u, 12), np.percentile(u, 90); ten = np.clip((ten - b_) / max(0.12, h_ - b_), 0, 1); ten = ten * ten * (3 - 2 * ten)
+    av = np.clip(T / max(1, t_final), 0, 1); ten = G(np.clip(ten * (0.45 + 0.75 * av) + 0.45 * np.clip((av - 0.55) / 0.35, 0, 1), 0, 1), 0.35 * fps) * np.clip((T - 1.5) / 2.5, 0, 1)
     fin = np.clip((T - t_final) / max(0.8, min(2.4, dern["fin"] - t_final)), 0, 1); fin = fin * fin * (3 - 2 * fin)
     # --- couleur de la fin d'après le sens de l'histoire
     tout = " ".join(str(q["texte"]) for q in ph).lower(); fintxt = " ".join(str(q["texte"]) for q in ph[-3:]).lower()
@@ -159,12 +179,12 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
         q = next((x for x in ph if x["deb"] <= t <= x["fin"]), None) or min(ph, key=lambda x: abs(x["deb"] - t)); ms = _mots(q)
         t = min((m[1] for m in ms), key=lambda x: abs(x - t)) if ms else t                      # calé sur un mot, jamais dans le vide
         faits.append((t, min(t + 3.5, duree), DOUX.get(str(q.get("emo")), lib[(j + zlib.crc32(tout.encode())) % len(lib)]), 0.6))
-    P = dict(tension=ten, final=fin, couleur=couleur, visions=sorted(visions), geants=sorted(geants), objets=sorted(objets), faits=sorted(faits), coups=coups, t_final=t_final, base=base, force=force)
+    P = dict(tension=ten, final=fin, couleur=couleur, visions=sorted(visions), geants=sorted(geants), objets=sorted(objets), faits=sorted(faits), mues=metamorphoses(ph, duree), coups=coups, t_final=t_final, base=base, force=force)
     journal(f"spectacle : {len(visions)} vision(s), {len(geants)} apparition(s), {len(objets)} objet(s), {len(faits)} effet(s), {len(coups)} coup(s), fin « {couleur} »")
     return P
 
 
 def resume(P):
     """Partition en clair, pour le journal et la page d'essai."""
-    l = [(a, f"décor → {k}") for a, _, k in P["visions"]] + [(a, f"apparition : {k}") for a, _, k in P["geants"]] + [(a, f"objet : {k}") for a, _, k, _r in P["objets"]] + [(a, f"effet : {k}") for a, _, k, _f in P["faits"]] + [(P["t_final"], f"image finale ({P['couleur']})")]
+    l = [(a, f"décor → {k}") for a, _, k in P["visions"]] + [(a, f"apparition : {k}") for a, _, k in P["geants"]] + [(a, f"objet : {k}") for a, _, k, _r in P["objets"]] + [(a, f"effet : {k}") for a, _, k, _f in P["faits"]] + [(a, f"{r} devient : {k}") for a, r, k in P.get("mues", [])] + [(P["t_final"], f"image finale ({P['couleur']})")]
     return [f"{a:5.1f} s  {x}" for a, x in sorted(l)]

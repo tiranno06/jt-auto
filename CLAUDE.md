@@ -69,6 +69,12 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
   sous-titres karaoké à y = 1380 (zone visible de TikTok) ; @petitsdramas et « Abonne-toi pour la suite » en haut ; question à l'écran à la fin.
 - Le jury ne reproche jamais ce qui est voulu : plan fixe, vannes, rythme et durée du son d'origine, style croquis.
 
+## Style « spectacle » (`SPECTACLE=1`, ÉTEINT tant que l'auteur ne l'a pas validé ; choix « Le décor réagit » du 22 décembre 2026)
+- Mêmes voix, poses, places, textes et crédits ; le dessin change : personnages peints (`panoplie/`), **tout construit autour des voix** au mot près
+  (`spectacle_voix.py`) : décor calme / tendu / final, visions (le décor devient le lieu dont on parle), apparitions géantes, objets, effets, métamorphoses.
+- Plan toujours fixe et un seul lieu par son, mais ce lieu a le droit de se transformer. Rien devant les visages. Souci = style habituel.
+- Couvrir une situation de plus = une ligne dans `spectacle_catalogue.py`, puis « Peindre la panoplie » (gratuit), regarder, `spectacle_pieces.py`.
+
 ## Site et appli (`moteur/site.py`)
 - L'onglet 🎵 TikTok est la page d'accueil, en menus déroulants, dans cet ordre : « 📌 Ce qu'il faut savoir aujourd'hui », vidéos à publier,
   fabrication en cours, mes vidéos, profils, un lien, lancer des vidéos, automatiques, publication… `SITE_COMPLET=1` réaffiche l'ancien site.
