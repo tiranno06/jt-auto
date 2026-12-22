@@ -349,6 +349,7 @@ def generer_semi(sk, graine=7, scenes=None, delai=1200):
         if scenes is not None and k not in scenes: continue
         lieu = lieux[min(k, len(lieux) - 1)] if lieux else "salon"
         if lieu == "voiture": continue                                     # intérieur de voiture : décor dessiné (volant au premier plan)
+        if __import__("spectacle").a_ce_lieu(lieu): continue                # style « spectacle » : lieu déjà peint dans la panoplie, rien à payer
         n = len({reps[i]["p"] for i in sc.get("repliques", []) if 0 <= i < len(reps) and reps[i].get("p") != "narrateur"}) or len(roles) or 1
         n += len([f for f in ((sk.get("doublage") or {}).get("muets_vus") or [])]) if isinstance(sk.get("doublage"), dict) else 0
         demandes.append((k, SR.description(lieu, sc.get("decor", ""), lum), max(1, min(6, n))))

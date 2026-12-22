@@ -1,0 +1,43 @@
+name: Peindre la panoplie (style spectacle)
+# Peint gratuitement les pièces manquantes du style « spectacle » (moteur/spectacle_catalogue.py) sur plusieurs machines GitHub.
+# Les peintures sont rendues en « artifacts » ; elles sont regardées avant d'être ajoutées au dossier panoplie/.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/contenu-tiktok-automatise-k1o5uj"]
+    paths: ["outils/peindre_spectacle.py"]
+permissions:
+  contents: read
+concurrency: panoplie
+jobs:
+  peindre:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Faire de la place (le modèle pèse 15 Go)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1; lscpu | grep -i "model name\|flags" | cut -c1-90; lscpu | grep -o "avx512_bf16\|amx_bf16\|avx512f\|avx2" | sort -u | tr '\n' ' '; free -g | head -2
+      - name: Outils de peinture
+        run: |
+          pip install -q torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers==0.43.0 transformers==5.27.1 accelerate==1.16.0 safetensors==0.8.0 huggingface_hub==2.8.0 pillow
+          python -c "from huggingface_hub import snapshot_download as d; d('black-forest-labs/FLUX.2-klein-4B', local_dir='/tmp/klein', allow_patterns=['*.json', '*.txt', '*.jinja', 'transformer/*.safetensors', 'text_encoder/*.safetensors', 'vae/*.safetensors'])"
+      - name: Peindre
+        env:
+          KLEIN: /tmp/klein
+        run: python outils/peindre_spectacle.py peintures ${{ matrix.part }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: peintures-${{ matrix.part }}
+          path: peintures
+          retention-days: 7

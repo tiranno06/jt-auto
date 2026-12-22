@@ -318,7 +318,7 @@ def liste_ia(video, sk, R):
     try:
         contenu = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(p).decode()}}
                    for p in controle.planches(video, instants)]
-        contenu.append({"type": "text", "text": QUESTIONS.format(contexte="\n".join(ctx), nb=len(roles))})
+        contenu.append({"type": "text", "text": __import__("spectacle").consigne() + QUESTIONS.format(contexte="\n".join(ctx), nb=len(roles))})
         cl = reseau.claude()
         try: r = ecrire._appel(cl, None, [{"role": "user", "content": contenu}], OUTIL, max_tokens=2500)
         except Exception as e1:                                            # réponse vide ou illisible (registre des pannes du 19 novembre) :
