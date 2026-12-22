@@ -153,7 +153,11 @@ def partition(ph, duree, lieu="salon", fps=30, ia=True, idees=None, journal=prin
         for i in np.where((force[1:-1] >= s) & (force[1:-1] >= force[:-2]) & (force[1:-1] > force[2:]))[0]:
             t = (i + 1) / fps
             if all(abs(t - c) > 2.2 for c in coups): coups.append(t)
-    coups = sorted(c for c in coups if c < duree)
+    # au plus un éclat toutes les 4,5 s, les plus forts d'abord : un accent, pas une boîte de nuit
+    fort = lambda c: float(force[int(c * fps):int((c + 0.4) * fps) + 1].max()) if int(c * fps) < n else 0.0; garde = []
+    for c in sorted((c for c in coups if c < duree), key=lambda c: (-round(fort(c), 3), c)):
+        if all(abs(c - g) >= 4.5 for g in garde): garde.append(c)
+    coups = sorted(garde[:max(3, int(duree / 8))])
     # --- tension : émotions + voix + avancée de l'histoire ; elle redescend un peu quand le ton se calme
     em = np.zeros(n); poids = {"cri": 1.0, "colere": 0.9, "panique": 0.85, "choc": 0.7, "pleurs": 0.6, "sceptique": 0.3, "gene": 0.35, "triste": 0.5, "rire": 0.1, "joie": 0.0, "amour": 0.0}
     for q in ph: em[int(q["deb"] * fps):int(q["fin"] * fps) + 1] = poids.get(str(q.get("emo")), 0.2) * (0.75 + 0.15 * int(q.get("intensite") or 1))

@@ -449,8 +449,9 @@ class Film:
 
     def image(s, t, sc, sobre=False):
         W, H, w, h, P = s.W, s.H, s.w, s.h, s.P; i = int(round(t * s.FPS)); f, ten, fin, vis = s.decor(sc, t, i); force = float(P["force"][min(i, len(P["force"]) - 1)]) if "force" in P else 0.
-        F = (lambda k: (0., 0.)) if sobre else (lambda k: s._fait(k, t)); X, Y = s.X, s.Y; coups = [c for c in P["coups"] if 0 <= t - c < 1.2]; ec, te = F("eclair"); fl = max([0.] + [math.exp(-(t - c) * 6.5) * (.6 + .4 * math.cos((t - c) * 50)) for c in coups]) * (.25 + .75 * ten); fl = borne(max(fl, ec * math.exp(-te * 5) * (.65 + .35 * math.cos(te * 45))))
-        gy, tg = F("gyrophare"); fl = max([fl] + [borne(math.exp(-(t - a) * 4)) for a, _r, _x in s.mues if a > 0 and 0 <= t - a < 1.5]); coups = coups + [a for a, _r, _x in s.mues if a > 0 and 0 <= t - a < 1.2]
+        F = (lambda k: (0., 0.)) if sobre else (lambda k: s._fait(k, t)); X, Y = s.X, s.Y; coups = [c for c in P["coups"] if 0 <= t - c < 1.2]; ec, te = F("eclair"); lueur = lambda d: min(1., (d + .034) / .17) * math.exp(-max(0., d - .13) * 3.2) * .5 if d >= 0 else 0.                    # une lueur qui monte et retombe : JAMAIS de clignotement (personnes sensibles aux flashs)
+        fl = max([0.] + [lueur(t - c) for c in coups]) * (.25 + .75 * ten); fl = borne(max(fl, ec * lueur(te)))
+        gy, tg = F("gyrophare"); fl = max([fl] + [1.3 * lueur(t - a) for a, _r, _x in s.mues if a > 0 and 0 <= t - a < 1.5]); coups = coups + [a for a, _r, _x in s.mues if a > 0 and 0 <= t - a < 1.2]
         # --- lumière du décor -> lumière des personnages
         pt = cv2.resize(f, (27, 48), interpolation=cv2.INTER_AREA); l = pt[:34].mean(-1); amb = pt[8:40].reshape(-1, 3).mean(0); vif = np.unravel_index(int(cv2.GaussianBlur(l, (0, 0), 3).argmax()), l.shape); cou = pt[max(0, vif[0] - 2):vif[0] + 3, max(0, vif[1] - 2):vif[1] + 3].reshape(-1, 3).mean(0); lx = (vif[1] - 13) / 13
         f = f * (1 + 1.1 * fl) + fl * np.array((.13, .15, .24), A)
@@ -499,7 +500,7 @@ class Film:
             p = s.persos[r]; j = min(i, p.n - 1); mo = next(((a, b, k) for a, b, k, q in ([] if sobre else P["objets"]) if q == r and k in s.objets and a - .15 <= t < b + .35), None); lv = None
             if mo: u = doux(mo[0] - .15, mo[0] + .22, t) * (1 - doux(mo[1], mo[1] + .35, t)); lv = (s.cote[r][0], u)
             mu = next(((a, x) for a, q, x in s.mues if q == r and t >= a), None)      # « je suis un loup » : il se transforme sur le mot
-            if mu and (mu[0] <= 0 or t - mu[0] > .28 or int(t * 24) % 2): p = mu[1]
+            if mu and (mu[0] <= 0 or t - mu[0] > .13): p = mu[1]                      # au sommet de la lueur
             m = p.dessine(o, j, t, leve=lv)
             if mo and m: obj.append((mo, (s.cote[r][1], m[1]), lv[1], p.R))
         a = o[..., 3]; ys = np.where(a[::8].max(1) > .02)[0]
@@ -531,8 +532,8 @@ class Film:
         z2("pluie_billets", ["billet"], 6, 43, ta=210, vi=620); z2("coeurs", ["coeur"], 5, 45, "monte", 130, 300, .12); z2("confettis", ["confetti"], 14, 46, ta=60, vi=560); z2("neige", ["flocon"], 12, 47, ta=58, vi=210, to=.4); z2("bulles", ["bulle"], 6, 48, "monte", 150, 240, 0); z2("feuilles", ["feuille"], 6, 49, ta=92, vi=430); z2("petales", ["petale"], 8, 50, ta=64, vi=310); z2("plumes", ["plume"], 5, 51, ta=110, vi=240, to=.5); z2("messages", ["message"], 4, 52, "monte", 170, 330, 0)
         # --- halo des parties vives, puis petite secousse sur les éclats
         q = np.clip(cv2.resize(g, (w // 2, h // 2), interpolation=cv2.INTER_AREA) - .70, 0, 1); q = cv2.GaussianBlur(q, (0, 0), 5) + cv2.GaussianBlur(q, (0, 0), 16); g = cv2.scaleAdd(cv2.resize(q, (W, H)), .30 + .22 * fin, g)
-        k, tk = F("tremblement"); am = 13 * sum(math.exp(-(t - x) * 5) for x in coups) * (.35 + .65 * ten) + 9 * k; img = (np.clip(g, 0, 1) * 255 + .5).astype(np.uint8)
-        if am > .6: img = cv2.warpAffine(img, A([[1.018, 0, -.009 * W + am * math.sin(t * 61)], [0, 1.018, -.009 * H + am * math.cos(t * 53)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        k, tk = F("tremblement"); am = 9 * max([0.] + [math.exp(-(t - x) * 6) for x in coups]) * (.35 + .65 * ten) + 8 * k * math.exp(-tk * 2.2); img = (np.clip(g, 0, 1) * 255 + .5).astype(np.uint8)
+        if am > .6: img = cv2.warpAffine(img, A([[1.018, 0, -.009 * W + am * math.sin(t * 37)], [0, 1.018, -.009 * H + am * .7 * math.cos(t * 31)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return img
 
 

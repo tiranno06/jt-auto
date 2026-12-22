@@ -59,6 +59,20 @@ class FauxAmis(unittest.TestCase):
         ph, d = dialogue(("a", "Maman, tu m'entends", "neutre"), ("b", "bla bla bla", "neutre"), ("a", "Je t'aime maman.", "neutre")); self.assertNotIn("maman", [x[2] for x in V.partition(ph, d, ia=False)["geants"]])
 
 
+class PasDeClignotement(unittest.TestCase):
+    def test_flashs(self):
+        """Personnes sensibles : jamais plus de 3 éclairs par seconde, quel que soit l'effet (la clarté de l'image ne fait pas d'allers-retours)."""
+        f = Dessinateur("test_image_et_repli").film(120); f.P["coups"] = [1.0]
+        for k in ("eclair", "gyrophare", "electricite"):
+            f.P["faits"] = [(1.0, 4.0, k, 1.0)]; L = [float(f.image(1 + i / 15, 0)[::8, ::8].mean()) for i in range(16)]
+            sens, tours, ref = 0, 0, L[0]
+            for x in L[1:]:
+                if abs(x - ref) >= 20:
+                    s = 1 if x > ref else -1; tours += s != sens; sens = s; ref = x
+                elif (x - ref) * sens > 0: ref = x
+            self.assertLessEqual(tours, 4, (k, [round(x) for x in L]))
+
+
 class Variantes(unittest.TestCase):
     def test_choix(self):
         """Lieu fréquent : plusieurs peintures, choix stable pour une même vidéo ; lieu inconnu : aucun choix (décor habituel gardé)."""
