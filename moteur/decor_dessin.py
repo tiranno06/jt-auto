@@ -334,15 +334,6 @@ def tele(img, x0, x1, y_sol, rng):
     for k in range(2): boite(img, x0 + 20 + k * (x1 - x0) / 2, y_sol - 140, x0 + (k + 1) * (x1 - x0) / 2 - 10, y_sol - 20, (170, 120, 80), 4)
     return ecran(img, x0 + 10, y_sol - 460, x1 - 10, y_sol - 170, "bleu")
 
-def bureau_meuble(img, x0, x1, y_sol, rng, ordinateur=True):
-    ombre_portee(img, x0, x1, y_sol)
-    boite(img, x0, y_sol - 300, x1, y_sol - 270, (190, 150, 110), 6)
-    for xx in (x0 + 20, x1 - 44): boite(img, xx, y_sol - 272, xx + 24, y_sol, (120, 120, 130), 4)
-    if ordinateur:
-        e = ecran(img, x0 + 40, y_sol - 520, x0 + 300, y_sol - 340, rng.choice(["graphique", "code", "bleu"]), rng); boite(img, x0 + 150, y_sol - 340, x0 + 190, y_sol - 300, (60, 60, 70), 4)
-        boite(img, x0 + 330, y_sol - 340, x0 + 380, y_sol - 300, (250, 250, 248), 4); ligne(img, (x0 + 380, y_sol - 330), (x0 + 396, y_sol - 318), TRAIT, 5)   # tasse
-        return e
-
 def plan_travail(img, y_haut, couleur, rng):
     """Cuisine : placards hauts, crédence carrelée, plan de travail, placards bas, évier, plaques, casserole."""
     for x in range(40, W - 40, 250): boite(img, x, 260, x + 240, 600, couleur, 6, 8); boite(img, x + 100, 420, x + 140, 436, (200, 200, 205), 3)

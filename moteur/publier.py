@@ -61,11 +61,6 @@ def canaux(cle):
     if os.environ.get("BUFFER_CHANNEL_ID"): out["tiktok"] = os.environ["BUFFER_CHANNEL_ID"]
     return out
 
-def canal_tiktok(cle):
-    c = canaux(cle).get("tiktok")
-    if not c: raise RuntimeError("Aucun compte TikTok connecté à Buffer")
-    return c
-
 def _quand():
     """Heure de publication choisie dans l'appli (heure de Paris, ex. 2026-10-12T18:30) -> UTC ; None = tout de suite."""
     q = (os.environ.get("QUAND") or "").strip()
