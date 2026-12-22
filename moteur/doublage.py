@@ -154,6 +154,34 @@ def couper_silences(tmp, info, coupes, chemin_voix=None):
     return piste, mono, voix
 
 
+def image_lisible(src):
+    """L'image de la vidéo s'ouvre-t-elle vraiment (début et milieu) ?"""
+    import cv2
+    c = cv2.VideoCapture(src); n = int(c.get(cv2.CAP_PROP_FRAME_COUNT) or 0); ok = c.read()[0]
+    if ok and n > 20: c.set(cv2.CAP_PROP_POS_FRAMES, n // 2); ok = c.read()[0]
+    c.release(); return bool(ok)
+
+
+def secourir_image(src, url, tmp):
+    """Vidéo téléchargée dont l'image ne s'ouvre pas (22 décembre : un son sans aucun témoin image, donc écarté à tort) : conversion,
+    puis nouveau téléchargement en H.264. Renvoie le fichier à utiliser pour l'IMAGE (le son, lui, est déjà bon)."""
+    import sys
+    try:
+        if image_lisible(src): return src
+    except Exception as e: __import__("pannes").avale(e); return src
+    journal("  image de la vidéo illisible : conversion puis nouveau téléchargement")
+    dst = f"{tmp}/image_h264.mp4"
+    essais = [["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", dst]]
+    essais += [[sys.executable, "-m", "yt_dlp", "--no-playlist", "--no-warnings", "--force-overwrites", "--socket-timeout", "30", *v,
+                "-f", "best[vcodec^=h264][acodec!=none]", "-o", dst, url] for v in VARIANTES[::2]]
+    for c in essais:
+        try:
+            subprocess.run(c, capture_output=True, timeout=300)
+            if os.path.exists(dst) and image_lisible(dst): journal("  image récupérée"); return dst
+        except Exception as e: __import__("pannes").avale(e)
+    journal("  image toujours illisible : le son seul est écouté"); return src
+
+
 def telecharger(url, tmp):
     """Son de la vidéo -> (infos, piste stéréo 44,1 kHz pour le montage, piste mono 22 kHz pour l'analyse)."""
     url = (url or "").strip()
@@ -171,6 +199,7 @@ def telecharger(url, tmp):
     mono = _vers_mono(piste, f"{tmp}/mono.wav")
     if len(mono) / SR > DUREE_MAX + 5: raise RuntimeError(f"vidéo trop longue ({len(mono) / SR:.0f} s, {DUREE_MAX} s au plus)")
     if np.abs(mono).max() < 0.01: raise RuntimeError("la vidéo n'a pas de son")
+    info["_fichier"] = secourir_image(src, url, tmp)
     return info, piste, mono
 
 class _Rep:
