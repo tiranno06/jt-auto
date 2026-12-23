@@ -99,7 +99,7 @@ class TestVoixGraveEtBandeSon(unittest.TestCase):
         dit = []; f = piste(10.0)
         self.assertEqual(doublage.piste_calee({"piste": f, "duree": 10.0}, dit.append), f); self.assertEqual(dit, [])
         g = doublage.piste_calee({"piste": piste(10.0), "duree": 7.0, "silences": [[2.0, 4.0], [6.0, 7.0]]}, dit.append)   # silences oubliés
-        with wave.open(g) as w: self.assertAlmostEqual(w.getnframes() / w.getframerate(), 7.0, delta=0.05)
+        with wave.open(g) as w: self.assertAlmostEqual(w.getnframes() / w.getframerate(), 7.0, delta=0.01)   # exact, quelle que soit la version de ffmpeg
         self.assertEqual(len(dit), 1)
         with self.assertRaises(ValueError): doublage.piste_calee({"piste": piste(10.0), "duree": 7.0}, dit.append)           # inexplicable : jamais montée
 

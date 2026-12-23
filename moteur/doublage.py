@@ -133,22 +133,23 @@ def decaler(t, coupes):
 
 
 def couper_silences(tmp, info, coupes, chemin_voix=None):
-    """Retire les mêmes morceaux de la vidéo d'origine, de la piste, du son mono et de la voix isolée. Renvoie (piste, mono, voix)."""
+    """Retire les mêmes morceaux de la vidéo d'origine, de la piste, du son mono et de la voix isolée. Renvoie (piste, mono, voix).
+    asetnsamples : coupe au millième (sinon par paquets, dont la taille change avec la version de ffmpeg : 65 ms d'écart le 23 décembre)."""
     garde = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in coupes)
     src = info.get("_fichier") or ""
     if src and os.path.exists(src):
         dst = f"{tmp}/src_silences.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"select='not({garde})',setpts=N/FRAME_RATE/TB",
-                        "-af", f"aselect='not({garde})',asetpts=N/SR/TB", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", dst], check=True)
+                        "-af", f"asetnsamples=n=64:p=0,aselect='not({garde})',asetpts=N/SR/TB", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", dst], check=True)
         info["_fichier"] = dst
     piste = f"{tmp}/piste.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", piste, "-af", f"aselect='not({garde})',asetpts=N/SR/TB",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", piste, "-af", f"asetnsamples=n=64:p=0,aselect='not({garde})',asetpts=N/SR/TB",
                     "-ac", "2", "-ar", str(SRM), f"{tmp}/piste_s.wav"], check=True)
     os.replace(f"{tmp}/piste_s.wav", piste)
     mono = _vers_mono(piste, f"{tmp}/mono.wav"); voix = None
     if chemin_voix and os.path.exists(chemin_voix) and chemin_voix != f"{tmp}/mono.wav":
         c2 = chemin_voix.rsplit(".", 1)[0] + "_s.wav"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", chemin_voix, "-af", f"aselect='not({garde})',asetpts=N/SR/TB",
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", chemin_voix, "-af", f"asetnsamples=n=64:p=0,aselect='not({garde})',asetpts=N/SR/TB",
                         "-ac", "1", "-ar", str(SR), c2], check=True)
         os.replace(c2, chemin_voix); voix = _lire_wav(chemin_voix)
     return piste, mono, voix

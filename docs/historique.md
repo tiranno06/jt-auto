@@ -1316,3 +1316,4 @@ Limite : deux personnes TOUJOURS ensemble à l'image, jamais seules, restent à 
   (médiane des phrases écoutées). À la place, le contrôle cite les répliques vraiment incertaines (certitude < 75 %, `FLOU`).
 - Limite : « Mal. » (0,16 s, à cheval sur un changement de plan) reste au père ; plus de poids à la voix ne suffit pas. Il est cité.
 - Coupe « haute » (afro haute, dessus plat) ajoutée aux portraits et au dessin : celle du copain, rangée faute de mieux dans « hérissé ».
+- **Coupe des silences exacte** : ffmpeg de secours (version du jour) coupait par gros paquets, 65 ms d'écart sur 3 s retirées ; `asetnsamples=64` avant `aselect`.
