@@ -1328,3 +1328,6 @@ Limite : deux personnes TOUJOURS ensemble à l'image, jamais seules, restent à 
 - 2e écoute (18 h) : la réécoute seule marche, mais « Non. » était devenu « Voulez-vous. » (début de la phrase d'à côté) et l'IA n'avait pas vu
   « nifan ». `accepte` refuse un morceau entendu qui ne ressemble pas au texte gardé, sauf si le reste de la phrase est le même ; le dictionnaire
   (`orthographe.mots_inconnus`, LanguageTool, déjà utilisé) signale les mots qui n'existent pas : nifan, Def, bouleurs, laitise (vérifié en vrai).
+- 3e écoute (19 h) : passage bien repéré, mais l'IA gratuite laissait « nifan » et changeait « revenir » en « remis » (une seule écoute). Donc deux
+  règles fixes : `MARQUES` (mot absent du dictionnaire qui sonne à 70 % comme une marque connue) ; un mot qui ne sonne pas comme le texte gardé
+  doit avoir été entendu par DEUX écoutes.

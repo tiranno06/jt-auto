@@ -10,6 +10,8 @@ Les instants ne bougent pas. Sans IA ou en cas de souci : texte d'avant. MOTS_JU
 import difflib, os, re, unicodedata
 
 PHRASES_MAX, ISOLEES = 60, 10
+MARQUES = ("OnlyFans", "Snapchat", "Instagram", "WhatsApp", "TikTok", "YouTube", "Netflix", "Vinted", "Leboncoin", "Blablacar", "Deliveroo",
+           "Doctolib", "Spider-Man", "PlayStation", "Decathlon", "Carrefour", "Leclerc", "Tinder", "Facebook", "Pôle emploi")
 
 
 def nu(w): return re.sub(r"[^\w'-]", "", str(w).lower().replace("’", "'"))
@@ -39,7 +41,8 @@ def pendant(autre, a, b): return " ".join(m["w"] for m in autre if a - 0.15 <= (
 
 def accepte(avant, apres, entendus):
     """La correction est-elle sûre ? Chaque morceau changé a été entendu tel quel par une des écoutes, ou sonne presque pareil. Un morceau entendu
-    qui ne ressemble pas du tout au texte gardé n'est cru que si le reste de la phrase est le même (« Non. » -> « Voulez-vous. » = la phrase d'à côté)."""
+    qui ne sonne pas comme le texte gardé doit l'avoir été par DEUX écoutes (« revenir » -> « remis » : une seule), et le reste de la phrase être le
+    même (« Non. » -> « Voulez-vous. » = la phrase d'à côté)."""
     a, b = [nu(w) for w in avant], [nu(w) for w in apres]
     if not b or not any(b) or len(b) > len(a) * 1.6 + 2 or len(b) < len(a) * 0.5: return False
     vus = [" " + " ".join(nu(w) for w in str(e).split()) + " " for e in entendus if e]
@@ -47,11 +50,23 @@ def accepte(avant, apres, entendus):
     for op, i1, i2, j1, j2 in S.get_opcodes():
         if op == "equal": continue
         neuf = " ".join(b[j1:j2])
-        if neuf and any(" " + neuf + " " in v for v in vus) and (meme or not a[i1:i2] or proche(a[i1:i2], b[j1:j2]) >= 0.35): continue
+        n = sum(" " + neuf + " " in v for v in vus) if neuf else 0
+        if n and (not a[i1:i2] or n >= 2 and (meme or proche(a[i1:i2], b[j1:j2]) >= 0.35)): continue
         if not neuf and any(" " + " ".join(a[max(0, i1 - 1):i1] + a[i2:i2 + 1]) + " " in v for v in vus): continue   # mot de trop : une écoute ne l'a pas
         if a[i1:i2] and neuf and proche(a[i1:i2], b[j1:j2]) >= 0.6: continue
         return False
     return True
+
+
+def marque(texte, inconnus):
+    """« sur un nifan » -> « sur OnlyFans » : un mot absent du dictionnaire qui sonne comme une marque connue."""
+    w = texte.split()
+    for i, x in enumerate(w):
+        if len(nu(x)) < 5 or nu(x) not in {nu(m) for m in inconnus}: continue
+        s, m = max((proche([nu(x)], [m.replace(" ", "")]), m) for m in MARQUES); d = i
+        if i and m[0] in "OI" and nu(w[i - 1]) in ("un", "on", "en", "in"): d = i - 1   # « un nifan » : le « On » d'OnlyFans pris pour un mot
+        if s >= 0.7: return " ".join(w[:d] + [m + (re.search(r"[.,!?…]*$", x).group())] + w[i + 1:])
+    return texte
 
 
 def poser(mots, idx, texte):
@@ -102,7 +117,7 @@ def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, i
     if os.environ.get("MOTS_JUSTES", "1") == "0" or not mots: return mots
     demander = demander or _demander; P = phrases(mots); T = [" ".join(mots[i]["w"] for i in p) for p in P]
     bornes = [(float(mots[p[0]]["s"]), float(mots[p[-1]]["e"])) for p in P]
-    var = [[v for v in dict.fromkeys(pendant(a, *b) for a in autres if a) if v] for b in bornes]
+    var = [[v for v in (pendant(a, *b) for a in autres if a) if v] for b in bornes]      # doublons gardés : deux écoutes d'accord comptent double
     plat = lambda t: " ".join(nu(w) for w in t.split() if nu(w))
     voir = {k for k in range(len(P)) if any(plat(v) != plat(T[k]) for v in var[k])}
     try: louches = set(demander([f"{k}. {t}" for k, t in enumerate(T)], SENS, {"probleme": {"type": "string"}})) & set(range(len(P)))
@@ -125,13 +140,15 @@ def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, i
     for k in sorted(voir):
         lignes.append(f"{k}. (avant : « {T[k - 1] if k else ''} » ; après : « {T[k + 1] if k + 1 < len(T) else ''} »)" + (" [bizarre]" if k in louches else "")
                       + (f" [absent du dictionnaire : {', '.join(inconnus[k])}]" if k in inconnus else "")
-                      + f" A : « {T[k]} »" + "".join(f" | {chr(66 + j)} : « {v} »" for j, v in enumerate(var[k])))
+                      + f" A : « {T[k]} »" + "".join(f" | {chr(66 + j)} : « {v} »" for j, v in enumerate(dict.fromkeys(var[k]))))
     try: rep = demander(lignes, JUSTE, {"texte": {"type": "string"}})
-    except Exception as e: __import__("pannes").avale(e); return mots
+    except Exception as e: __import__("pannes").avale(e); rep = {}
     fait, out = [], []
     for k, p in enumerate(P):
         t = str((rep.get(k) or {}).get("texte") or "").strip(" «»\"") if k in voir else ""
-        if t and t != T[k] and accepte(T[k].split(), t.split(), var[k]):
+        sur = bool(t) and accepte(T[k].split(), t.split(), var[k]); base = t if sur else T[k]
+        nom = marque(base, inconnus.get(k, [])); sur = sur or nom != base; t = nom
+        if sur and t != T[k]:
             if not re.search(r"[.!?…]$", t) and re.search(r"[.!?…]$", T[k]): t += T[k][-1]
             out += poser(mots, p, t); fait.append(f"« {T[k][:45]} » → « {t[:45]} »")
         else: out += [mots[i] for i in p]
