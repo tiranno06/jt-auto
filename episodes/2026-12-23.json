@@ -62,7 +62,7 @@
    "_geste": "pointe_d"
   },
   {
-   "p": "invite",
+   "p": "envoyee",
    "t": "Papa.",
    "_deb": 1.624,
    "_fin": 1.885,
@@ -77,7 +77,8 @@
    ],
    "_plan_ok": true,
    "_signe": "goutte",
-   "_geste": "mains_hanches"
+   "_geste": "mains_hanches",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -273,7 +274,6 @@
     ]
    ],
    "_plan_ok": true,
-   "objet": "bouteille",
    "_geste": "poing"
   },
   {
@@ -495,7 +495,7 @@
    "_geste": "pouce"
   },
   {
-   "p": "envoyee",
+   "p": "invite",
    "t": "C'est pas vrai.",
    "_deb": 19.782,
    "_fin": 20.283,
@@ -520,7 +520,8 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "facepalm"
+   "_geste": "facepalm",
+   "_auteur": true
   },
   {
    "p": "presentateur",
@@ -1916,7 +1917,7 @@
   }
  },
  "doublage": {
-  "piste": "/tmp/tmpvzufsyfh/piste.wav",
+  "piste": "/tmp/tmpngvo56lo/piste.wav",
   "duree": 60.63,
   "source": "https://www.tiktok.com/@yan_animation0/video/7682421198180994336",
   "auteur": "yan_animation0",
@@ -5033,9 +5034,9 @@
  "_accroche_source": "ia",
  "_decors_semi": [],
  "_voix_hz": {
-  "presentateur": 175,
-  "invite": 130,
-  "envoyee": 226
+  "presentateur": 176,
+  "invite": 132,
+  "envoyee": 223
  },
  "_voix_genre": {
   "presentateur": "h",
@@ -5044,8 +5045,8 @@
  },
  "_voix_timbre": {
   "presentateur": 1017,
-  "invite": 1019,
-  "envoyee": 1069
+  "invite": 1021,
+  "envoyee": 1071
  },
  "_voix_mesuree": [
   "presentateur",
@@ -5138,12 +5139,12 @@
     ]
    }
   },
-  "invite": {
+  "envoyee": {
    "fiche": {
-    "genre": "h",
+    "genre": "f",
     "age": 15,
     "corpulence": 0.12,
-    "taille": 1.04,
+    "taille": 0.97,
     "peau": [
      130,
      86,
@@ -5157,71 +5158,8 @@
     ],
     "yeux": 1.068459878930444,
     "nez": "fort",
-    "levres": 0.970086681704331,
-    "sourcils": 1.0711557572384562,
-    "cheveux": "herisse",
-    "c_cheveux": [
-     35,
-     30,
-     32
-    ],
-    "barbe": "",
-    "lunettes": "",
-    "maquillage": false
-   },
-   "costume": {
-    "haut": "tshirt",
-    "c_haut": [
-     150,
-     150,
-     158
-    ],
-    "bas": "pantalon",
-    "c_bas": [
-     40,
-     40,
-     46
-    ],
-    "chaussures": "baskets",
-    "c_chaussures": [
-     240,
-     240,
-     240
-    ],
-    "details": [],
-    "c_motif": [
-     108,
-     108,
-     113
-    ],
-    "c_cheveux": [
-     35,
-     30,
-     32
-    ]
-   }
-  },
-  "envoyee": {
-   "fiche": {
-    "genre": "f",
-    "age": 15,
-    "corpulence": 0.12,
-    "taille": 0.97,
-    "peau": [
-     255,
-     226,
-     200
-    ],
-    "visage": "long",
-    "iris": [
-     60,
-     110,
-     150
-    ],
-    "yeux": 1.06792636935745,
-    "nez": "rond",
-    "levres": 0.9397022471861115,
-    "sourcils": 1.1537437377773847,
+    "levres": 1.0864970835088508,
+    "sourcils": 0.8382958100127049,
     "cheveux": "tresses",
     "c_cheveux": [
      35,
@@ -5265,9 +5203,72 @@
      32
     ]
    }
+  },
+  "invite": {
+   "fiche": {
+    "genre": "h",
+    "age": 15,
+    "corpulence": 0.12,
+    "taille": 1.04,
+    "peau": [
+     255,
+     226,
+     200
+    ],
+    "visage": "long",
+    "iris": [
+     60,
+     110,
+     150
+    ],
+    "yeux": 1.06792636935745,
+    "nez": "rond",
+    "levres": 0.839019863559028,
+    "sourcils": 1.4742281093822136,
+    "cheveux": "herisse",
+    "c_cheveux": [
+     35,
+     30,
+     32
+    ],
+    "barbe": "",
+    "lunettes": "",
+    "maquillage": false
+   },
+   "costume": {
+    "haut": "tshirt",
+    "c_haut": [
+     150,
+     150,
+     158
+    ],
+    "bas": "pantalon",
+    "c_bas": [
+     40,
+     40,
+     46
+    ],
+    "chaussures": "baskets",
+    "c_chaussures": [
+     240,
+     240,
+     240
+    ],
+    "details": [],
+    "c_motif": [
+     108,
+     108,
+     113
+    ],
+    "c_cheveux": [
+     35,
+     30,
+     32
+    ]
+   }
   }
  },
- "_type_couverture": "reaction",
+ "_type_couverture": "debut",
  "_spectacle_ia": {
   "geants": [],
   "lieux": [],
@@ -5306,8 +5307,8 @@
   "source": "auteur+image",
   "tenues": {
    "presentateur": "chemise",
-   "invite": "tshirt",
-   "envoyee": "debardeur"
+   "envoyee": "debardeur",
+   "invite": "tshirt"
   },
   "plans": [
    "large/fixe",
