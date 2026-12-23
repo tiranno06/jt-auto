@@ -1257,6 +1257,7 @@ validé l'extrait avec ses personnages croquis (« Continue avec ce style »). C
   transparence, puis éclairé par le décor. Gestes lissés, corps qui rebondit sur la voix, clignement et ressort avant un changement d'émotion, sursaut quand le décor gronde,
   main écartée quand elle cache la bouche de celui qui parle. « Je suis un loup » : c'est LUI qui change (oreilles, crocs, fourrure, queue). `SPECTACLE_PERSOS=peints` : essai refusé.
 - `peindre_spectacle.py` ne peint plus que lieux, apparitions et objets (`PANOPLIE_PERSOS=0`). Environ 1 min 15 par image sur une machine GitHub.
+- 23 décembre : deux machines sur huit (processeur sans `avx512_bf16`) ont fait 1 image en 5 h ; elles passent maintenant leur tour tout de suite, relancer « Peindre la panoplie » reprend leur part. Descriptions corrigées : serpent et sapin (le vert est mangé au découpage), assiette, bar et classe (variante 2). Variantes extérieures de « voiture » retirées (jamais utilisées : le lieu est l'habitacle).
 - Lieu « voiture » = `habitacle` : vu du pare-brise, comme les originaux ; `C.AVANT` = ce qui passe devant les personnages (tableau de bord, volant), effacé pendant une vision.
 - La scène reste vivante jusqu'au bout (plus d'arrêt sur image dans ce style). L'apparition de la chute est servie en premier. Objets d'une même phrase : l'un chasse l'autre.
 - Accroche coupée au milieu (« POV : Quand ta meuf », toutes vidéos) : `ecrire.titre_entier` garde la phrase entière jusqu'à 60 caractères (TITRE_ENTIER=0).
