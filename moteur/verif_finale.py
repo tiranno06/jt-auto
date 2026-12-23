@@ -128,6 +128,8 @@ def bouches_muettes(R, fr, fps, mesures=None):
     for r, e in stats.items():
         if e["parle"][1] < fps or e["ecoute"][1] < 2 * fps: continue      # trop peu d'images pour juger
         parle, ecoute = e["parle"][0] / e["parle"][1], e["ecoute"][0] / e["ecoute"][1]
+        if len(e["pires"]) >= 4: ecoute = min(ecoute, float(np.median([m for m, _q in e["pires"]])))   # un sursaut ou une réaction ne dure qu'une
+        #   phrase ou deux ; une bouche animée sur la voix de l'autre bouge dans la plupart (fausse alerte du 23 décembre, « Le pire beau-père »)
         if mesures is not None: mesures[r] = (round(parle, 4), round(ecoute, 4))
         if parle < 0.004: continue                                         # bouche presque immobile même en parlant : rien à comparer
         if ecoute >= BOUCHE_MUETTE * parle:
@@ -232,17 +234,19 @@ def technique(video, R, fr=None, fps=None):
     if not fr: return out
     prevus = [float(x.get("t0") or 0) for x in R.get("plans") or []] + [t for tr in R.get("transitions") or [] for t in tr]
     if R.get("fin_carte"): prevus.append(float(R["fin_carte"]))           # carton de fin « Abonne-toi » : voulu (signalé à tort jusqu'ici)
-    fin = len(fr) / fps
+    voulus = [(float(x[0]) - 0.1, float(x[0]) + 0.8) for x in R.get("visions") or []] + [(float(x[1]) - 0.1, float(x[1]) + 0.9) for x in R.get("visions") or []]
+    fin = len(fr) / fps                                                   # style spectacle : le décor se transforme (0,7 s), c'est voulu
     lum = np.array([float(f.mean()) for f in fr])
     sauts = []
     for i in range(1, len(fr)):
         t = i / fps
         if t > fin - 3.6 or t < 0.2: continue                              # début (titre), carton de fin et fin en boucle : voulus
         d = float(np.mean(np.abs(fr[i] - fr[i - 1]) > 30))
-        if d > 0.35 and not any(abs(t - p) < 0.25 for p in prevus): sauts.append(t)
+        if d > 0.35 and not any(abs(t - p) < 0.25 for p in prevus) and not any(a <= t <= b for a, b in voulus): sauts.append(t)
     for t in sauts[:4]: out.append(_defaut(t, "technique", "saut d'image hors d'une coupe prévue"))
     clign = [i / fps for i in range(1, len(lum) - 1) if abs(lum[i] - lum[i - 1]) > 14 and abs(lum[i + 1] - lum[i]) > 14
-             and np.sign(lum[i] - lum[i - 1]) != np.sign(lum[i + 1] - lum[i]) and i / fps < fin - 1.0]
+             and np.sign(lum[i] - lum[i - 1]) != np.sign(lum[i + 1] - lum[i]) and i / fps < fin - 1.0
+             and not any(a <= i / fps <= b for a, b in voulus)]
     for t in clign[:3]: out.append(_defaut(t, "technique", "clignotement de l'image"))
     for d in (R.get("defauts_image") or [])[:6]:                           # contrôle image du dessin (têtes coupées, chevauchements…)
         out.append(_defaut(d.get("t"), "technique", f"{d.get('type', 'défaut').replace('_', ' ')} ({d.get('role', '')})", grave=False))

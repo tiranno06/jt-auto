@@ -810,7 +810,7 @@ def casting_auteur(sk, fiches, costumes, roles, graine):
         F = dict(fiches[role]); n += 1
         g = c.get("genre") if c.get("genre") in ("h", "f") else None
         age = AGES_AUTEUR.get(str(c.get("age") or ""))
-        coiff = c.get("cheveux") if c.get("cheveux") in tuple(H_.COIFFURES_H) + tuple(H_.COIFFURES_F) else None
+        coiff = c.get("cheveux") if c.get("cheveux") in tuple(H_.COIFFURES_H) + tuple(H_.COIFFURES_F) + ("haute",) else None
         if g or age or coiff:                                              # nouveau personnage (même graine : il reste reconnaissable)
             garde = {x: F[x] for x in (("espece", "c_poil", "silhouette") if age else ("taille", "espece", "c_poil", "silhouette")) if x in F}   # (nouvel âge : sa taille)
             F = H_.creer(graine + 31 * k, genre=g or F.get("genre"), age=age or F.get("age"), cheveux=coiff or (F.get("cheveux") if not g else None),

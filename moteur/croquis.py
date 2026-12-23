@@ -778,7 +778,8 @@ def deco_buste(nom, coul=None):
 
 # ------------------------------------------------------------------ coiffures, âge, décors passés au croquis (2e série)
 def coiffure(style, coul=(70, 50, 40)):
-    """Cheveux posés sur la tête ronde (appelés après la tête) : courts, longs, queue, chignon, carré, boucles, blancs, afro."""
+    """Cheveux posés sur la tête ronde (appelés après la tête) : courts, longs, queue, chignon, carré, boucles, blancs, afro, hérissés (du volume et des pointes :
+    trois traits au crayon faisaient un crâne chauve, remarque de l'auteur du 23 décembre), tresses."""
     def f(img, c, R):
         ep = R * 0.04; x, y = c
         cap = cercle_pts(c, R * 1.04, R * 1.03, 207, 333, 30)
@@ -789,6 +790,33 @@ def coiffure(style, coul=(70, 50, 40)):
             for k in range(4):                                             # mèches au crayon
                 a = math.radians(-150 + k * 22); p = (x + R * 0.8 * math.cos(a), y + R * 0.8 * math.sin(a))
                 encre(img, courbe(p, (p[0] + R * 0.1, p[1] + R * 0.05), (p[0] + R * 0.22, p[1] + R * 0.12)), ep * 0.6)
+        if style == "herisse":                                             # masse haute aux pointes irrégulières, jusqu'aux tempes
+            haut = [(0.96, 1.0), (1.22, 1.0), (1.05, 1.0), (1.36, 1.0), (1.12, 1.0), (1.46, 1.0), (1.16, 1.0), (1.42, 1.0), (1.12, 1.0), (1.34, 1.0), (1.06, 1.0), (1.2, 1.0), (0.96, 1.0)]
+            pts = [(x + R * r * math.cos(math.radians(196 + k * 148 / 12)), y + R * r * math.sin(math.radians(196 + k * 148 / 12))) for k, (r, _u) in enumerate(haut)]
+            front = [(x + R * u, y - R * v) for u, v in ((0.9, 0.3), (0.72, 0.62), (0.5, 0.5), (0.3, 0.72), (0.08, 0.56), (-0.14, 0.74), (-0.36, 0.54), (-0.56, 0.68), (-0.74, 0.5), (-0.9, 0.3))]
+            _forme(img, pts + front, coul, ep)
+            clair = tuple(int(v + (255 - v) * 0.22) for v in coul)
+            for k in range(7):                                             # mèches plus claires : on voit la matière, même en noir
+                a = math.radians(212 + k * 19); encre(img, [(x + R * 0.86 * math.cos(a), y + R * 0.86 * math.sin(a)), (x + R * 1.1 * math.cos(a + 0.05), y + R * 1.1 * math.sin(a + 0.05))], ep * 0.6, coul=clair)
+        if style == "haute":                                               # coupe afro haute : côtés courts, dessus dense et plat
+            bord = [(-0.97, -0.62), (-1.0, -0.92), (-0.96, -1.2), (-0.84, -1.42), (-0.6, -1.52), (-0.3, -1.5), (0.0, -1.56), (0.3, -1.5), (0.6, -1.53), (0.85, -1.41), (0.97, -1.18), (1.0, -0.9), (0.97, -0.62)]
+            pts = [(x + R * a, y + R * b) for a, b in bord]; tour = []
+            for k in range(len(pts) - 1):                                  # contour bouclé
+                (xa, ya), (xb, yb) = pts[k], pts[k + 1]; mx, my = (xa + xb) / 2, (ya + yb) / 2; d = math.hypot(mx - x, my - (y - R * 1.1)) + 1e-6
+                tour += courbe((xa, ya), (mx + (mx - x) / d * R * 0.13, my + (my - (y - R * 1.1)) / d * R * 0.13), (xb, yb), 8)
+            _forme(img, tour + courbe((x + R * 0.93, y - R * 0.36), (x, y - R * 0.76), (x - R * 0.93, y - R * 0.36), 16), coul, ep)
+            clair = tuple(int(v + (255 - v) * 0.22) for v in coul)
+            for k in range(9):                                             # petites boucles claires
+                a_, b_ = -0.72 + 0.17 * k, -1.26 + 0.19 * ((k * 2) % 3); encre(img, courbe((x + R * a_, y + R * b_), (x + R * (a_ + 0.05), y + R * (b_ - 0.09)), (x + R * (a_ + 0.11), y + R * b_), 6), ep * 0.55, coul=clair)
+        if style == "tresses":                                             # raie au milieu, deux nattes à maillons, élastiques
+            bas = R * 0.4; front = courbe((x + R * 0.92, y - bas), (x + R * 0.1, y - R * 0.72), (x - R * 0.92, y - bas), 16)
+            _forme(img, cap + front, coul, ep); encre(img, [(x, y - R * 1.02), (x, y - R * 0.58)], ep * 0.7, coul=tuple(int(v + (255 - v) * 0.35) for v in coul))
+            for sg in (-1, 1):
+                for k in range(6):
+                    u = k / 5; _forme(img, cercle_pts((x + sg * R * (1.0 + 0.07 * math.sin(u * 3)), y + R * (-0.22 + 0.27 * k)), R * (0.19 - 0.05 * u), R * 0.17), coul, ep * 0.7)
+                yb = y + R * (-0.22 + 0.27 * 6)
+                _forme(img, cercle_pts((x + sg * R * 1.0, yb - R * 0.1), R * 0.1, R * 0.06), (210, 60, 80), ep * 0.6)
+                _forme(img, [(x + sg * R * 0.94, yb - R * 0.05), (x + sg * R * 1.06, yb - R * 0.05), (x + sg * R * 1.03, yb + R * 0.17)], coul, ep * 0.7)
         if style in ("longs", "carre"):
             L = R * (1.35 if style == "longs" else 0.75)
             for sg in (-1, 1):
@@ -801,6 +829,8 @@ def coiffure(style, coul=(70, 50, 40)):
         if style == "chignon": _forme(img, cercle_pts((x, y - R * 1.12), R * 0.32, R * 0.27), coul, ep)
         if style in ("boucles", "afro"):
             k_ = 1.25 if style == "afro" else 1.08
+            e_, h_ = (1.26, 1.3) if style == "afro" else (1.06, 1.08)      # masse pleine (sans elle, front dégarni)
+            _forme(img, cercle_pts(c, R * e_, R * h_, 200, 340, 30) + courbe((x + R * 0.92, y - R * 0.36), (x, y - R * 0.74), (x - R * 0.92, y - R * 0.36), 16), coul, ep * 0.7)
             for a in range(190, 355, 14):
                 t = math.radians(a); _forme(img, cercle_pts((x + R * k_ * 0.92 * math.cos(t), y + R * k_ * 0.92 * math.sin(t)), R * 0.2), coul, ep * 0.7)
     return f

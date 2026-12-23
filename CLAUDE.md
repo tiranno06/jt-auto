@@ -37,11 +37,13 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 2. **Écouter** : `pre_ecoute.py` (réserve de RESERVE_SONS = 6 sons, toutes les 2 h ; sa version = empreinte de `FICHIERS_ECOUTE`, une écoute
    plus ancienne est refaite) ou en direct dans `doublage.preparer`. Au tirage : trop de musique (≥ 50 %) écarté AVANT la longue écoute ;
    « qui parle » incertain plus de 15 % du temps = écarté (`doublage.mal_compris`). Un lien collé à la main n'est jamais refusé.
-   Voix isolée (Demucs), deux transcriptions + une 3e pour départager, calage de chaque mot ; **si le créateur a écrit ses sous-titres,
+   Voix isolée (Demucs), deux transcriptions + une 3e pour départager, calage de chaque mot ; chaque phrase différente ou bizarre
+   est relue avec toutes les écoutes (`mots_justes.py` ; jamais un mot que personne n'a entendu) ; **si le créateur a écrit ses sous-titres,
    son texte fait foi** (`ocr.ecrit_fait_foi`).
 3. **Qui parle** : anciens témoins (empreintes, hauteur, visages, Light-ASD, Gemini, dialogue : `equipe.py`, `attribution.py`,
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
-   personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO`). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
+   personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO` ;
+   l'endroit qui bouge à l'image, seulement s'il est d'accord avec les phrases sûres, `FIL_GESTES`). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
    Voix hors champ ou écho = sous-titre sans personnage. Jamais plus de personnes que dans l'original.
    Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`). La bande
    son montée doit durer ce que l'écoute a mesuré, sinon recalée ou refusée (`doublage.piste_calee`) : tout essai fait à la main passe par elle.
@@ -67,6 +69,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
   pas de saison ni de panneau inventé.
 - **Le maximum de détails** (tenues, coiffures, expressions, décors), construits autour de l'audio ET de l'original : âge, genre, allure,
   émotions, gestes, réactions au bon mot. Barbe mal rasée au plus, jamais sur un enfant.
+- Cheveux hérissés, afro, bouclés ou tresses : dessinés avec du VOLUME, jamais un crâne qui a l'air chauve (`CHEVEUX_PLEINS`).
 - Titre d'ouverture = accroche de l'original (30 caractères, 6 mots visés ; jamais coupée au milieu de la phrase, 60 au plus) ; 1re parole dans la 1re demi-seconde ; longs silences raccourcis ;
   sous-titres karaoké à y = 1380 (zone visible de TikTok) ; @petitsdramas et « Abonne-toi pour la suite » en haut ; question à l'écran à la fin.
 - Le jury ne reproche jamais ce qui est voulu : plan fixe, vannes, rythme et durée du son d'origine, style croquis.

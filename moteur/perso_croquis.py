@@ -27,7 +27,7 @@ CHAPEAUX = {"casque_pompier", "casquette_officier", "casquette", "toque", "calot
             "chapeau_paille", "casque_audio", "casque_astronaute", "bonnet", "chapeau_cowboy", "chapeau", "melon", "chapeau_sorcier", "charlotte",
             "tricorne", "bob", "bandana", "couronne", "bonnet_noel", "casque_chevalier", "oreilles_lapin"}
 COIFF = {"court": "courts", "raie": "courts", "rase": "courts", "court_texture": "courts", "banane": "courts", "frange": "carre",
-         "degarni": "courts", "nuque": "courts", "meches": "courts", "herisse": "herisse", "boucles": "boucles", "afro": "afro",
+         "degarni": "courts", "nuque": "courts", "meches": "courts", "herisse": "herisse", "boucles": "boucles", "afro": "afro", "haute": "haute",
          "long": "longs", "ondule": "longs", "tresses": "longs", "mi_long": "carre", "carre": "carre", "queue": "queue", "chignon": "chignon"}
 DECO = {"stethoscope": "stetho", "badge": "badge", "noeud_pap": "noeud", "veste_pompier": "bandes", "salopette": "salopette", "blouse": "blouse",
         "bandes": "bandes", "cravate": "cravate", "cape": "cape", "logo": "logo", "bandelettes": "bandelettes", "antennes": "antennes",
@@ -140,8 +140,10 @@ def _tenue(F, C_):
     col = tuple(F.get("c_cheveux") or (70, 50, 40))
     if F.get("age", 30) >= 62 and st in ("courts", "carre"): st = "blancs"; col = (225, 225, 228)
     coiffe = C_.get("chapeau") in CHAPEAUX and C_.get("chapeau") not in ("casque_audio",)
-    if coiffe and st in ("courts", "blancs", "herisse"): st = None                 # cheveux courts : cachés sous le chapeau
-    coif = [C.coiffure(st, col)] if st and st != "herisse" else []
+    if coiffe and st in ("courts", "blancs", "herisse", "haute"): st = None                 # cheveux courts : cachés sous le chapeau
+    plein = os.environ.get("CHEVEUX_PLEINS", "1") != "0"                  # hérissés et tresses avec du volume (23 décembre)
+    if plein and str(F.get("cheveux")) in ("tresses", "nattes"): st = "tresses"
+    coif = [C.coiffure(st, col)] if st and (plein or st != "herisse") else []
     if F.get("age", 30) >= 55: coif.append(C.rides)
     if F.get("barbe") == "moustache": coif.append(C.moustache)
     elif F.get("barbe") in ("trois_jours", "barbe", "bouc") and F.get("age", 30) >= 16: coif.append(C.mal_rase)
@@ -158,7 +160,7 @@ def _tenue(F, C_):
                         (tuple(int(v * 0.85) for v in (C_.get("c_haut") or (220, 60, 60))), tuple(C_.get("c_haut") or (220, 60, 60))) if tenue == "doudoune" else None,
                 c_mains=(200, 50, 60) if "gants" in det else None, montre="montre" in det,
                 teint=tuple(C_["teint"]) if C_.get("teint") else None,
-                cheveux="herisse" if st == "herisse" else None)
+                cheveux="herisse" if st == "herisse" and not plein else None)
 
 
 def dessiner(img, F, p):

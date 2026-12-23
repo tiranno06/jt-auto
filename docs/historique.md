@@ -1299,3 +1299,20 @@ personnage, 0,1 avec les autres). `fil_unique.plans_a_deux` : si les voix entend
 personnage connu sur son propre plan (>= 0,5 ; l'autre paquet <= 0,3), l'image ne choisit plus entre eux, la voix décide. 77 -> 97 % sur ce son,
 rien ne bouge ailleurs (seuils de 0,4 à 0,65 essayés : même résultat). Un seul doubleur : la règle se tait. Son ajouté au banc (16 vidéos, 95,1 %).
 Limite : deux personnes TOUJOURS ensemble à l'image, jamais seules, restent à la charge des autres témoins. `FIL_DUO=0` pour couper.
+
+## 23 décembre 2026 (suite) : les causes des défauts de « Le pire beau-père » (demande : « règle le souci à la source »)
+- **Répliques très courtes au mauvais personnage** (« Papa. », « C'est pas vrai. ») : une voix de 0,3 s ne se reconnaît pas. Nouveau témoin
+  dans `fil_unique.py` : `gestes` (où ça bouge à l'image pendant la phrase, plans zoomés recalés par points communs) et `_bouge` (comparé aux
+  phrases sûres de chaque personne). Il n'est écouté que s'il donne raison à 85 % des phrases sûres de CETTE vidéo : « argent_mort » bouge
+  partout, 68 %, ignoré. Seul dans son plan mais immobile = ce n'est pas lui. Banc : beau_pere 97 -> 100 %, moyenne 95,2 %, aucune baisse
+  (`A` rangé dans les fichiers de `tests/banc_fil`). `FIL_GESTES=0`. Environ 15 à 30 s d'écoute en plus.
+- **Mots faux à l'écran** (« films de bouleurs », « t'es laitise », « beau pape ») : les deux écoutes faisaient la même faute, donc aucun doute
+  relevé ; et une phrase avec un mot en plus ou en moins n'était jamais comparée ; la 3e écoute était jetée quand A = B. `mots_justes.py` : toutes
+  les versions comparées phrase par phrase, l'IA signale les phrases sans sens, Gemini réécoute, correction acceptée seulement si le mot a
+  été entendu ou sonne presque pareil (`accepte`). `MOTS_JUSTES=0`. Le grand Whisper réécoute aussi chaque
+  phrase bizarre TOUTE SEULE (`doublage.isolee`) : « chez Def » dans le son entier devient « chez EDF » (jeu de mots avec « OF »), « bouleurs » -> « boulard ».
+- **Copain chauve** : « hérissé » = 9 traits au crayon et des points. Vrai volume pour hérissés, afro, bouclés, tresses. `CHEVEUX_PLEINS=0`.
+- **Fausses alertes** : transformation du décor comptée comme « saut d'image » (`RENDU["visions"]`), sursaut compté comme « bouche qui bouge »
+  (médiane des phrases écoutées). À la place, le contrôle cite les répliques vraiment incertaines (certitude < 75 %, `FLOU`).
+- Limite : « Mal. » (0,16 s, à cheval sur un changement de plan) reste au père ; plus de poids à la voix ne suffit pas. Il est cité.
+- Coupe « haute » (afro haute, dessus plat) ajoutée aux portraits et au dessin : celle du copain, rangée faute de mieux dans « hérissé ».

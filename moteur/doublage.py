@@ -331,6 +331,12 @@ def transcrire(chemin, mono):
     if not mots: raise RuntimeError("aucune parole reconnue dans la vidéo")
     return mots
 
+def isolee(chemin, a, b):
+    """Un seul passage du son, transcrit à part par le grand Whisper de Groq (gratuit) ; "" si impossible."""
+    p = os.path.join(tempfile.mkdtemp(), "passage.wav")
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", chemin, "-af", "apad=pad_dur=0.5", "-ac", "1", "-ar", "16000", p], capture_output=True)
+    return "" if r.returncode or not os.path.exists(p) else " ".join(m["w"] for m in ecoute.groq(p, modele="whisper-large-v3"))
+
 def whisper_local(mono):
     """Repli 100 % gratuit : Whisper (faster-whisper, modèle « large-v3-turbo » : bien moins de fautes que « small », ponctuation
     juste) tourne directement sur la machine GitHub, sans crédit (modèle gardé en cache par le workflow)."""
@@ -753,8 +759,15 @@ def preparer(url):
     if SOURCE_MOTS[0] != "elevenlabs":                                    # 2e transcription par un autre outil, comparée mot à mot
         try:
             autre = whisper_local(mono) if SOURCE_MOTS[0] == "groq" else ecoute.groq(chemin_voix)
-            if autre: mots = equipe.deux_transcriptions(mots, autre, B, troisieme=lambda: ecoute.groq(chemin_voix, modele="whisper-large-v3"),
-                                                          ecouter=lambda ps: __import__("video_ia").ecouter(chemin_voix, ps))
+            tierce = []
+            def troisieme():
+                if not tierce: tierce.append(ecoute.groq(chemin_voix, modele="whisper-large-v3") or [])
+                return tierce[0]
+            entendre = lambda ps: __import__("video_ia").ecouter(chemin_voix, ps)
+            if autre:
+                brut = [dict(m) for m in mots]
+                mots = equipe.deux_transcriptions(mots, autre, B, troisieme=troisieme, ecouter=entendre)
+                mots = __import__("mots_justes").corriger(mots, [brut, autre, troisieme()], B, entendre, journal, isoler=lambda a, b: isolee(chemin_voix, a, b))   # même faute dans deux écoutes (23 décembre)
         except Exception as e: journal(f"  2e transcription impossible ({str(e)[:120]})")
         mots = ecoute.aligner(mots, sig)                                   # chaque mot recalé sur la voix (lèvres, sous-titres)
         __import__("locuteurs").fins_de_phrase(mots)                       # points oubliés par Whisper (« …rouge Mais pourquoi… »)

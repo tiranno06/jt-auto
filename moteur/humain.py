@@ -24,7 +24,7 @@ P_F = [0.15, 0.11, 0.1, 0.1, 0.07, 0.05, 0.17, 0.13, 0.06, 0.06]
 # coiffures cohérentes avec le genre (donné par la voix) : une coiffure imposée qui ne va pas est remplacée par la plus proche
 POUR_H = {"long": "raie", "carre": "raie", "mi_long": "raie", "queue": "court_texture", "chignon": "court_texture", "ondule": "banane",
           "frange": "raie", "tresses": "court_texture"}
-POUR_F = {"court": "carre", "raie": "frange", "rase": "carre", "banane": "frange", "herisse": "ondule", "degarni": "chignon",
+POUR_F = {"haute": "afro", "court": "carre", "raie": "frange", "rase": "carre", "banane": "frange", "herisse": "ondule", "degarni": "chignon",
           "chauve": "chignon", "court_texture": "carre", "meches": "carre", "nuque": "carre", "couronne": "chignon"}
 
 COURTS_JEUNE_H = ("court", "court_texture", "herisse")  # garçon ado : coiffures courtes de son âge
@@ -46,7 +46,7 @@ def creer(graine, genre=None, age=None, cheveux=None, c_cheveux=None, corpulence
     if a >= 50 and not c_cheveux: cc = _melange(cc, (190, 190, 192), min(1.0, (a - 45) / 25))       # grisonnant
     jeune = a < 18                                                         # ado ou enfant : plus petit, cheveux courts, jamais de barbe
     if jeune:
-        if g == "h" and style not in COURTS_JEUNE_H: style = COURTS_JEUNE_H[int(rng.integers(len(COURTS_JEUNE_H)))]
+        if g == "h" and style not in COURTS_JEUNE_H and not (cheveux and style in ("haute", "afro", "boucles")): style = COURTS_JEUNE_H[int(rng.integers(len(COURTS_JEUNE_H)))]
         corpulence = min(float(corpulence if corpulence is not None else rng.beta(2, 3)), 0.45)
         barbe = "trois_jours" if (a >= 16 and g == "h" and barbe in ("trois_jours", "courte", "barbe_pleine", "favoris", "barbe_courte")) else ""   # grand ado : mal rasé au plus
     if barbe in ("courte", "barbe_pleine", "favoris", "barbe_courte"): barbe = "trois_jours"   # jamais de grosse barbe (consigne de l'auteur)

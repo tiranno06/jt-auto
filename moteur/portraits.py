@@ -9,7 +9,7 @@ import os
 
 AGES = {"enfant": (4, 12, 9), "ado": (13, 17, 15), "adulte": (18, 59, 32), "senior": (60, 99, 68)}
 COIFFURES = {"chauve": ("chauve", "chauve"), "rase": ("rase", "chauve"), "court": ("court", "carre"), "herisse": ("herisse", "carre"), "boucle": ("boucles", "boucles"),
-             "afro": ("afro", "afro"), "tresses": ("tresses", "tresses"), "carre": ("court_texture", "carre"), "long": ("court_texture", "long"),
+             "afro": ("afro", "afro"), "afro_haute_dessus_plat": ("haute", "afro"), "tresses": ("tresses", "tresses"), "carre": ("court_texture", "carre"), "long": ("court_texture", "long"),
              "chignon": ("court_texture", "chignon"), "queue": ("court_texture", "queue")}
 CHAPEAUX = {"casquette": "casquette", "bonnet": "bonnet", "chapeau": "chapeau", "bob": "bob", "aucun": None}
 CHEVEUX = ("noir", "brun", "chatain", "blond", "roux", "gris", "blanc")
