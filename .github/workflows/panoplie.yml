@@ -24,17 +24,23 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
           df -h / | tail -1; lscpu | grep -i "model name\|flags" | cut -c1-90; lscpu | grep -o "avx512_bf16\|amx_bf16\|avx512f\|avx2" | sort -u | tr '\n' ' '; free -g | head -2
+      - name: Processeur assez récent ?
+        id: cpu                     # sans avx512_bf16 : 5 h pour UNE image (deux machines perdues le 22 décembre 2026) -> on passe, le prochain lancement reprend leur part
+        run: |
+          if grep -q avx512_bf16 /proc/cpuinfo; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::warning::Processeur trop ancien pour peindre : part laissée au prochain lancement"; fi
       - name: Outils de peinture
+        if: steps.cpu.outputs.ok == '1'
         run: |
           pip install -q torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers==0.43.0 transformers==5.27.1 accelerate==1.16.0 safetensors==0.8.0 huggingface_hub==2.8.0 pillow
           python -c "from huggingface_hub import snapshot_download as d; d('black-forest-labs/FLUX.2-klein-4B', local_dir='/tmp/klein', allow_patterns=['*.json', '*.txt', '*.jinja', 'transformer/*.safetensors', 'text_encoder/*.safetensors', 'vae/*.safetensors'])"
       - name: Peindre
+        if: steps.cpu.outputs.ok == '1'
         env:
           KLEIN: /tmp/klein
         run: python moteur/peindre_spectacle.py peintures ${{ matrix.part }} 8
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.cpu.outputs.ok == '1'
         with:
           name: peintures-${{ matrix.part }}
           path: peintures
