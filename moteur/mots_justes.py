@@ -65,7 +65,7 @@ def marque(texte, inconnus):
         if len(nu(x)) < 5 or nu(x) not in {nu(m) for m in inconnus}: continue
         s, m = max((proche([nu(x)], [m.replace(" ", "")]), m) for m in MARQUES); d = i
         if i and m[0] in "OI" and nu(w[i - 1]) in ("un", "on", "en", "in"): d = i - 1   # « un nifan » : le « On » d'OnlyFans pris pour un mot
-        if s >= 0.7: return " ".join(w[:d] + [m + (re.search(r"[.,!?…]*$", x).group())] + w[i + 1:])
+        if s >= 0.75: return " ".join(w[:d] + [m + (re.search(r"[.,!?…]*$", x).group())] + w[i + 1:])
     return texte
 
 
