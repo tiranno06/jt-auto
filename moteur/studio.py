@@ -673,6 +673,7 @@ def genre_texte(sk, role):
     appels = [str(r.get("t") or "").lower().strip() for r in reps if r.get("p") not in (role, None, "narrateur")]
     d = sk.get("doublage") if isinstance(sk.get("doublage"), dict) else {}
     titre = (str(d.get("legende_ecran") or "") + " " + str(d.get("titre") or "")).lower()
+    if __import__("portraits").genres_vus(sk): titre = ""                   # un homme ET une femme à l'image : « les hommes souffrent » ne vaut pas pour tous
     f = 2 * len(re.findall(ROLE_F, siennes)) + sum(len(re.findall(APPEL_F, a)) for a in appels) + len(re.findall(ACCORD_F, siennes))
     h = 2 * len(re.findall(ROLE_H, siennes)) + sum(len(re.findall(APPEL_H, a)) for a in appels) + len(re.findall(ACCORD_H, siennes))
     f += 3 * len(re.findall(IDENT_F, siennes)); h += 3 * len(re.findall(IDENT_H, siennes))
@@ -722,7 +723,9 @@ def genre_voix(sk, role, d=None, detail=False):
         if g_h and not (g_vu and g_vu != g_h) and not (g_vu and vu_autre and g_vu == vu_autre):   # jamais contre ce que Gemini a VU
             votes[g_h] += 2.5                                              # (ni deux hommes / deux femmes vus : écart = cris)
     g_txt, force = genre_texte(sk, role)
-    if un_acteur(sk) or force >= 4:                                        # un acteur joue tous les rôles (audit du 23 novembre), ou
+    vus = __import__("portraits").genres_vus(sk)                            # portraits pris sur l'original : un homme ET une femme (23 décembre)
+    if vus.get(role): votes[vus[role]] += 3
+    if (un_acteur(sk) and not vus) or force >= 4:                                        # un acteur joue tous les rôles (audit du 23 novembre), ou
                                                                            # les mots ne laissent aucun doute (« ma robe », « m'épiler ») :
         votes = {k: v * 0.35 for k, v in votes.items()}                    # la voix et l'allure sont les siennes, pas celles du rôle
         if g_txt and force >= 2: votes[g_txt] += min(6.0, 2.0 + 1.5 * force)   # les mots décident (un indice isolé ne suffit pas :

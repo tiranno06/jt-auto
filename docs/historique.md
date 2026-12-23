@@ -1280,3 +1280,14 @@ Vidéo complète validée par l'auteur, qui a demandé de l'activer. `emission.y
 Vérifié en même temps, aucun conflit avec buzz-insolite (« Curieuse Terre ») : dépôts, sites et réglages séparés ; Buffer commun mais chacun nomme son
 compte TikTok (petitsdramas / curieuseterre) et refuse les autres ; elle n'utilise pas Modal. Partagés : les quotas des IA gratuites (le style ne
 demande qu'un petit appel de plus par vidéo) et les 20 machines GitHub du compte (« Peindre la panoplie » limitée à 4 machines).
+
+## 23 décembre 2026 : première vraie vidéo du style, « POV : Devine ce qui ne va pas » (recalée par le robot)
+Couple en voiture, un seul doubleur (voix ressemblantes à 0,86), l'homme et la femme filmés tour à tour. Trois défauts, trois causes :
+1. **24 répliques sur 25 au même personnage** : `fil_unique` avait bien séparé les deux plans, puis les avait FONDUS (même voix) et gardé la
+   dernière image comme 2e personne. Mesure sur le banc : les bonnes fusions de grands cadres se répondent directement 0 à 2 fois, ici 11 fois.
+   Règle : 4 échanges ou plus = deux personnes (`ECHANGES`, `FIL_ECHANGES=0`). Banc inchangé (95,0 %). Ce son reste difficile (beaucoup de plans sur
+   celui qui écoute : 63 -> 69 % juste) mais le doute est maintenant dit (25 %) : au-dessus de 15 %, le tirage l'écarte. Cas : `tests/banc_echange`.
+2. **La femme dessinée en homme à moustache** : le titre « Les hommes souffrent » valait pour tous les rôles et le portrait (« femme, tresses »)
+   ne votait pas. `portraits.genres_vus` : portraits d'un homme ET d'une femme = 3 voix, titre ignoré, l'avis « un seul acteur » aussi. `PORTRAIT_GENRE=0`.
+3. **Chien, lion, coffre sans rapport avec les mots** : choisis par l'IA. Elle ne propose plus que des effets et la couleur de fin
+   (`SPECTACLE_IDEES=1` pour revenir). Mots ajoutés : aboyer, deviner, Jedi / Yoda. Cœur et œil géants nettoyés (restes du fond vert).

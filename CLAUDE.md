@@ -41,12 +41,12 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    son texte fait foi** (`ocr.ecrit_fait_foi`).
 3. **Qui parle** : anciens témoins (empreintes, hauteur, visages, Light-ASD, Gemini, dialogue : `equipe.py`, `attribution.py`,
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
-   personnages). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
+   personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES`). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
    Voix hors champ ou écho = sous-titre sans personnage. Jamais plus de personnes que dans l'original.
    Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`). La bande
    son montée doit durer ce que l'écoute a mesuré, sinon recalée ou refusée (`doublage.piste_calee`) : tout essai fait à la main passe par elle.
 4. **Mettre en scène** : `fiche_tournage.py` (Gemini écoute et regarde l'original, 3 contrôles ; ce qui est DIT gagne) ; `coherence.py` (« je suis
-   ta mère » passe avant la voix, l'image et l'IA) ; `studio.genre_voix` (vote homme / femme) ; `portraits.py` (cheveux, barbe, haut… vus sur
+   ta mère » passe avant la voix, l'image et l'IA) ; `studio.genre_voix` (vote homme / femme ; un homme ET une femme vus sur les portraits comptent) ; `portraits.py` (cheveux, barbe, haut… vus sur
    l'original) ; `studio.distinguer` (deux personnages jamais identiques) ; `gag_visuel.py`, `objets_tri.py` (objet gardé seulement s'il est
    dit ou sert au gag) ; `suites.py` (partie 2 = mêmes personnages et même décor).
 5. **Dessiner** : `cartoon.rendre` (outils `_r_…` au niveau du module), `croquis.py` + `perso_croquis.py`, décors `decors.py` + `semi_realiste.py` ;
@@ -75,6 +75,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 - **Personnages croquis de la chaîne, jamais de personnages peints** (refusés par l'auteur le 22 décembre ; visages humains peints écartés : `C.HUMAINS`), plus vivants :
   gestes souples, ressort, sursaut, lumière du décor, main jamais devant la bouche de celui qui parle. Mêmes voix, textes et crédits. **Tout est construit autour des voix** au mot près
   (`spectacle_voix.py`) : décor calme / tendu / final, visions (le décor devient le lieu dont on parle), apparitions géantes, objets, effets, métamorphoses.
+- Apparitions et lieux = seulement ce qui est DIT (dictionnaire) ; l'IA ne choisit plus que les effets et la couleur de fin (`SPECTACLE_IDEES`).
 - Plan toujours fixe et un seul lieu par son, mais ce lieu a le droit de se transformer. Rien devant les visages. Souci = style habituel.
 - Couvrir une situation de plus = une ligne dans `spectacle_catalogue.py`, puis « Peindre la panoplie » (gratuit), regarder, `spectacle_pieces.py`.
 
