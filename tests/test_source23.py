@@ -51,6 +51,17 @@ class TestMotsJustes(unittest.TestCase):
     def test_phrase_d_a_cote_refusee(self):
         self.assertFalse(J.accepte(["Non."], ["Voulez-vous."], ["Voulez-vous"])); self.assertTrue(J.accepte("Je prends mon corps".split(), "Je vends mon corps".split(), ["je vends mon corps"]))
         self.assertTrue(J.accepte("tu le connais douce mec".split(), "tu le connais d'où ce mec".split(), ["tu le connais d'où ce mec"]))
+    def test_mot_different_deux_ecoutes(self):
+        A = "Moi ! Tu peux revenir.".split(); N = "Moi ! Tu peux remis.".split()
+        self.assertFalse(J.accepte(A, N, ["Moi tu peux remis"])); self.assertTrue(J.accepte(A, N, ["Moi tu peux remis", "Moi ! Tu peux remis."]))
+    def test_marques(self):
+        self.assertEqual(J.marque("Bah, je vends mon corps sur un nifan.", ["nifan"]), "Bah, je vends mon corps sur OnlyFans.")
+        self.assertEqual(J.marque("Je suis sur Omni-Fan !", ["Omni-Fan"]), "Je suis sur OnlyFans !")
+        for t, m in (("Il est teubé, lui.", "teubé"), ("Wallah, starfoullah !", "starfoullah"), ("Demande à Kylian.", "Kylian"), ("Le daron est là.", "daron"), ("T'es laitise.", "laitise"), ("Salut Mathéo.", "Mathéo"),
+                     ("La puissance du chenet.", "chenet"), ("Ouais, frérot.", "frérot"), ("Elle s'appelle Tiffany.", "Tiffany"), ("Un truc de boloss.", "boloss")): self.assertEqual(J.marque(t, [m]), t)
+        for ia in ({0: "Je vends mon corps sur un nifan."}, {}):              # l'IA ne trouve pas, ou ne répond pas
+            out = J.corriger(mots("Je vends mon corps sur un nifan."), [], demander=self._ia(ia), journal=lambda *_: None, dico=lambda T: {0: ["nifan"]})
+            self.assertEqual([x["w"] for x in out][-2:], ["sur", "OnlyFans."]); self.assertAlmostEqual(out[-1]["e"], 2.08, 1)
     def test_mot_absent_du_dictionnaire(self):
         import orthographe
         t = ["Bah, ça va.", "Je vends mon corps sur un nifan."]; o = "\n\n".join(t).index("nifan"); regle = lambda c: {"category": {"id": c}}
