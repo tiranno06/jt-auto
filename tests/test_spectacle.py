@@ -38,11 +38,11 @@ class Partition(unittest.TestCase):
         try:
             reseau.ia_disponible = lambda: True; reseau.claude = lambda *a, **k: None
             ecrire._appel = lambda *a, **k: {"geants": [{"t": 1, "nom": "loups"}, {"t": 2, "nom": "inconnu"}, {"t": 99, "nom": "loups"}], "lieux": [{"t": 1, "nom": "foret"}], "faits": [], "fin": "vert"}
-            I = V._ia([dict(deb=0, texte="x")], 10); self.assertEqual(I["geants"], [(1.0, "loups")]); self.assertIsNone(I["fin"])
+            os.environ["SPECTACLE_IDEES"] = "1"; I = V._ia([dict(deb=0, texte="x")], 10); self.assertEqual(I["geants"], [(1.0, "loups")]); self.assertIsNone(I["fin"])
             ecrire._appel = lambda *a, **k: None; self.assertEqual(V._ia([dict(deb=0, texte="x")], 10).get("geants"), [])
             def panne(*a, **k): raise OSError("réseau")
             ecrire._appel = panne; self.assertEqual(V._ia([dict(deb=0, texte="x")], 10), {})
-        finally: ecrire._appel, reseau.ia_disponible, reseau.claude = vrai
+        finally: ecrire._appel, reseau.ia_disponible, reseau.claude = vrai; os.environ.pop("SPECTACLE_IDEES", None)
 
 
 class FauxAmis(unittest.TestCase):

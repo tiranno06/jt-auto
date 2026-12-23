@@ -68,7 +68,9 @@ def _ia(ph, duree):
             "\nChoisis ce que les phrases évoquent sans le nommer (image, sous-entendu, chute) : geants (apparition derrière eux), lieux (l'endroit dont ils parlent), faits (effet), chacun à la seconde "
             "exacte où c'est dit. 6 choix au plus en tout, seulement si le sens le demande vraiment. fin : couleur de la dernière image (or = victoire ou magie, rose = amour, bleu = tristesse, rouge = danger ou colère)."}], outil, max_tokens=900) or {}
         ok = lambda k, dic: [(float(x["t"]), str(x["nom"])) for x in d.get(k) or [] if isinstance(x, dict) and str(x.get("nom")) in dic and 0 <= float(x.get("t", -1)) < duree][:4]
-        return dict(geants=ok("geants", C.APPARITIONS), lieux=ok("lieux", C.LIEUX), faits=ok("faits", C.EVENEMENTS), fin=d.get("fin") if d.get("fin") in ("or", "rose", "bleu", "rouge") else None)
+        mots = os.environ.get("SPECTACLE_IDEES", "0") != "1"                # (23 décembre : un chien sur « qu'est-ce qu'il y a encore », un coffre sur
+        return dict(geants=[] if mots else ok("geants", C.APPARITIONS), lieux=[] if mots else ok("lieux", C.LIEUX),   # « et bien ok » : apparitions et lieux = ce qui est DIT, rien d'autre
+                    faits=ok("faits", C.EVENEMENTS), fin=d.get("fin") if d.get("fin") in ("or", "rose", "bleu", "rouge") else None)
     except Exception as e:
         __import__("pannes").avale(e); return {}
 

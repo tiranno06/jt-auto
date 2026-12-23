@@ -24,6 +24,7 @@ PAS = 0.1            # une image toutes les 0,1 s
 POIDS_ROBOT, POIDS_VOIX, PLAN_SUR = 1.0, 0.8, 0.84   # (81 combinaisons essayées : 93,7 à 95,1 %, réglage sans importance)
 PENTES = (0, 1, 2, 4, 6, 8, 11, 14)
 MAX_PERSONNES = 4
+ECHANGES = 4         # deux cadres qui se répondent au moins 4 fois (champ / contrechamp) = deux personnes, jamais mêlées (FIL_ECHANGES=0 pour couper)
 DOUTE = 0.75         # certitude sous laquelle une phrase est « incertaine »
 
 
@@ -168,13 +169,16 @@ def fil(M, T, lab, U, E, nb_plans):
         K = len(G); dp = (Q * du[:, None]).sum(0); nb = (Q > 0.5).sum(0); cen = _nrm((Q ** 2 * poids[:, None]).T @ EE)
         gros = [p for p in range(K) if dp[p] >= 0.1 * du.sum()]; sims = [float(cen[p] @ cen[q]) for p in gros for q in gros if q < p]
         qui = [max(set(R), key=lambda r: sum(Q[i, x] * du[i] for i in range(n) if R[i] == r)) for x in range(K)]
-        cand = []
+        suite = Q.argmax(1); cand = []                                     # (23 décembre : un doubleur pour le couple, voix à 0,86 : homme et femme
+        repond = Counter(frozenset(x) for x in zip(suite.tolist(), suite[1:].tolist()))   # fondus en un seul alors qu'ils se répondaient 11 fois ;
+        mini = ECHANGES if os.environ.get("FIL_ECHANGES", "1") != "0" else 10 ** 9        # sur le banc, les bonnes fusions : 0 à 2 fois)
         for p in range(K):
             for q in range(p):
                 a, z = (p, q) if dp[p] <= dp[q] else (q, p); sim = float(cen[a] @ cen[z]); wa = Q[:, a] * du * ok
                 propre = float((wa * (C[:, a] - C[:, z])).sum() / (wa.sum() + 1e-9)); petit = dp[a] < 0.05 * du.sum() or nb[a] < 2
                 rien = dp[a] < 0.035 * du.sum() or nb[a] < 2               # trop peu de parole pour être un personnage
                 meme = qui[a] == qui[z]
+                if repond[frozenset((p, q))] >= mini and dp[a] >= 0.1 * du.sum(): continue
                 if not (petit or meme or (sims and min(sims) <= sim - 0.3)): continue   # deux grands rôles au même doubleur : jamais mêlés
                 cand.append((sim + (0.12 if meme else -0.12) + (0.3 if petit else 0) + (1 if rien else 0) - max(0.0, propre), a, z, petit and sim < 0.35))
         if not cand or max(cand)[0] < 0.45: break

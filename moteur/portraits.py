@@ -63,6 +63,15 @@ def prendre(sk, video, journal=print):
     return len(out)
 
 
+def genres_vus(sk):
+    """{rôle: "h" / "f"} quand les portraits montrent À LA FOIS un homme et une femme (23 décembre 2026 : « les hommes souffrent », un seul
+    doubleur, la femme aux tresses dessinée en homme à moustache). Un acteur qui joue tous les rôles a le même genre partout : {}."""
+    P = (sk.get("doublage") or {}).get("portraits") if actif() and os.environ.get("PORTRAIT_GENRE", "1") != "0" and isinstance(sk.get("doublage"), dict) else None
+    g = {r: {"homme": "h", "femme": "f"}.get(str((x or {}).get("genre") or "")) for r, x in (P or {}).items() if isinstance(x, dict)}
+    g = {r: v for r, v in g.items() if v}
+    return g if len(set(g.values())) == 2 else {}
+
+
 def age_vu(sk, role, age):
     """Âge du casting ramené dans la tranche vue sur le portrait."""
     x = AGES.get(str((((sk.get("doublage") or {}).get("portraits") or {}).get(role) or {}).get("age") or "")) if actif() else None
