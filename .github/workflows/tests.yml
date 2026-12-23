@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Bibliothèques
-        run: pip install -q -r requirements.txt -c contraintes.txt
+        run: pip install -q -r requirements.txt pyflakes -c contraintes.txt
       - name: "ffmpeg (miroir apt lent, repli sur la version statique)"
         timeout-minutes: 8
         run: |

@@ -334,6 +334,7 @@ def transcrire(chemin, mono):
 
 def isolee(chemin, a, b):
     """Un seul passage du son, transcrit à part par le grand Whisper de Groq (gratuit) ; "" si impossible."""
+    import ecoute
     p = os.path.join(tempfile.mkdtemp(), "passage.wav")
     r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", chemin, "-af", "apad=pad_dur=0.5", "-ac", "1", "-ar", "16000", p], capture_output=True)
     return "" if r.returncode or not os.path.exists(p) else " ".join(m["w"] for m in ecoute.groq(p, modele="whisper-large-v3"))

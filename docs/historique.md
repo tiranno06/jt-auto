@@ -1317,3 +1317,11 @@ Limite : deux personnes TOUJOURS ensemble à l'image, jamais seules, restent à 
 - Limite : « Mal. » (0,16 s, à cheval sur un changement de plan) reste au père ; plus de poids à la voix ne suffit pas. Il est cité.
 - Coupe « haute » (afro haute, dessus plat) ajoutée aux portraits et au dessin : celle du copain, rangée faute de mieux dans « hérissé ».
 - **Coupe des silences exacte** : ffmpeg de secours (version du jour) coupait par gros paquets, 65 ms d'écart sur 3 s retirées ; `asetnsamples=64` avant `aselect`.
+
+### Vérifié sur les vrais sons le soir même (journal de la pré-écoute du 23 décembre)
+- La réécoute du passage seul (`doublage.isolee`) n'avait JAMAIS marché sur le robot : import oublié, erreur cachée par `pannes.avale`, et le test
+  mettait un remplaçant à sa place. Réparé ; le test passe maintenant par la vraie fonction.
+- Pour que ça ne se reproduise pas : `TestNomsOublies` (pyflakes) relit tout `moteur/` et refuse un nom jamais défini. Trouvé en même temps :
+  `principal.py` plantait au lieu de finir proprement quand aucun son TikTok n'était utilisable (import mal placé).
+- « sur un nifan » = « OnlyFans » : la consigne demande d'écrire juste les marques entendues de travers, et de chercher au son quand aucune
+  écoute n'a de sens. Le contrôle `accepte` (entendu ou presque même son) ne change pas.
