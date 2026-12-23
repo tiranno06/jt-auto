@@ -45,11 +45,33 @@ class TestMotsJustes(unittest.TestCase):
         vu = []; out = J.corriger(mots("Tu bosses pas chez Def."), [], demander=self._ia({0: "Tu bosses pas chez EDF ?"}, [0]), journal=lambda *_: None,
                                   isoler=lambda a, b: vu.append((a, b)) or "tu bosses pas chez EDF ?")
         self.assertEqual(len(vu), 1); self.assertIn("EDF", " ".join(x["w"] for x in out))
+    def test_marque_ecrite_comme_elle_s_entend(self):
+        out = J.corriger(mots("Je vends mon corps sur un nifan."), [], demander=self._ia({0: "Je vends mon corps sur OnlyFans."}, [0]), journal=lambda *_: None)
+        self.assertEqual(out[-1]["w"], "OnlyFans.")
+    def test_isolee_pour_de_vrai(self):
+        """La vraie fonction (pas un remplaçant) : l'import oublié la rendait muette sur le robot."""
+        import doublage, ecoute, tempfile, wave
+        p = os.path.join(tempfile.mkdtemp(), "son.wav")
+        with wave.open(p, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(bytes(64000))
+        with mock.patch.object(ecoute, "groq", side_effect=lambda c, **k: mots("chez EDF") if os.path.getsize(c) > 1000 else []): self.assertEqual(doublage.isolee(p, .2, 1.2), "chez EDF")
     def test_replis(self):
         m = mots("Je suis bouleurs.")
         def casse(*a): raise RuntimeError("quota")
         self.assertEqual(J.corriger(m, [mots("Je suis boules.")], demander=casse, journal=lambda *_: None), m)
         with mock.patch.dict(os.environ, MOTS_JUSTES="0"): self.assertIs(J.corriger(m, [], demander=self._ia({0: "x"}, [0])), m)
+
+
+class TestNomsOublies(unittest.TestCase):
+    def test_aucun_nom_inconnu(self):
+        """Un import oublié ne se voit qu'au moment où la ligne tourne (et `pannes.avale` le cache) : tout le code est relu ici."""
+        try: from pyflakes import checker, messages as M
+        except ImportError: self.skipTest("pyflakes absent")
+        import ast, glob
+        faux = []
+        for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "..", "moteur", "**", "*.py"), recursive=True)):
+            with open(f, encoding="utf-8") as h: arbre = ast.parse(h.read())
+            faux += [f"{os.path.basename(f)}:{m.lineno} {m.message % m.message_args}" for m in checker.Checker(arbre, f).messages if isinstance(m, (M.UndefinedName, M.UndefinedLocal))]
+        self.assertEqual(faux, [])
 
 
 class TestCheveux(unittest.TestCase):

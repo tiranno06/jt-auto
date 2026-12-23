@@ -90,7 +90,9 @@ SENS = ("Voici un dialogue de sketch TikTok français (langage parlé, argot, bl
         "un mot qui manque). L'argot, les gros mots, les prénoms, les marques et les phrases drôles sont normaux : ne les signale pas.")
 JUSTE = ("Dialogue de sketch TikTok français. Pour chaque phrase, plusieurs logiciels ont écrit ce qu'ils ont entendu. Écris la phrase réellement "
          "PRONONCÉE, mot pour mot, bien orthographiée (« t'es » et non « t'est », accords justes). Choisis parmi ce qui a été entendu ; n'invente "
-         "rien, n'embellis pas, garde l'argot, les gros mots, les répétitions et les fautes de français parlé. En cas de doute, garde la version A.")
+         "rien, n'embellis pas, garde l'argot, les gros mots, les répétitions et les fautes de français parlé. Une marque ou un nom connu écrit "
+         "comme il s'entend s'écrit juste (« sur un nifan » : « sur OnlyFans » ; « chez Def » : « chez EDF »). Phrase [bizarre] où aucune version n'a de "
+         "sens : écris celle qui SONNE presque pareil et répond à la phrase d'avant. En cas de doute, garde la version A.")
 
 
 def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, isoler=None):

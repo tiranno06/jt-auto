@@ -82,7 +82,7 @@ def analyser(chemin, duree_max=200):
     coupes, plans_tailles, obs, mvt, energie, fond_px, pal_px = [], [], [], [], [], [], []
     corps_mvt = []                                                         # P4 : ce qui bouge sous les visages (bras, mains) image par image
     lum, chal, sat = [], [], []
-    prec_hist = prec_gris = None; debut_plan = [0]; difs = []
+    prec_hist = prec_gris = prec_petit = None; debut_plan = [0]; difs = []
     try: tn_ = __import__("plans_video").coupes(chemin)                    # TransNetV2 (idée 10) : les vraies coupes du montage
     except Exception: tn_ = None
     t_prec = None

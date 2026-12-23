@@ -394,7 +394,6 @@ def main():
         print("Aucune idée de sketch obtenue : pas d'émission.", flush=True); return
     titres = candidats[0][0]
     recents = [f"{h.get('titre', '')} : {h.get('accroche', '')}" for h in historique[-10:]]
-    from zoneinfo import ZoneInfo
     dimanche = datetime.datetime.now(ZoneInfo("Europe/Paris")).weekday() == 6 and os.environ.get("INFOS_DEMAIN", "1") != "0"
     gags = [h.get("running_gag") for h in historique[-15:] if h.get("running_gag")]
     test = os.environ.get("SKETCH_TEST", "").strip()
