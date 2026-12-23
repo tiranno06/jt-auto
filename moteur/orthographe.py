@@ -33,6 +33,16 @@ def _demander(texte, delai=20):
     with urllib.request.urlopen(req, timeout=delai) as r: return json.loads(r.read().decode())
 
 
+def mots_inconnus(lignes, demander=None):
+    """{numéro de ligne: [mots absents du dictionnaire]} : « nifan », « bouleurs »… (argot et prénoms compris : une alerte, pas une correction)."""
+    if os.environ.get("ORTHOGRAPHE", "1") == "0" or not lignes or len("\n\n".join(lignes)) > 18000: return {}
+    out, texte = {}, "\n\n".join(lignes)
+    for m in (demander or _demander)(texte).get("matches") or []:
+        if m.get("rule", {}).get("category", {}).get("id") != "TYPOS": continue
+        o = int(m["offset"]); out.setdefault(texte[:o].count("\n\n"), []).append(texte[o:o + int(m["length"])])
+    return out
+
+
 def corriger_lignes(lignes, demander=None):
     """(lignes corrigées, nombre de corrections). Une seule demande au service pour toutes les lignes."""
     if os.environ.get("ORTHOGRAPHE", "1") == "0" or not lignes: return list(lignes), 0

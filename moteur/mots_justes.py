@@ -3,7 +3,7 @@
 « Producteur de films de bouleurs », « t'es laitise », « beau pape » : deux logiciels d'écoute avaient fait la MÊME faute, donc personne ne la
 relevait (seuls leurs désaccords, et seulement mot pour mot, étaient vérifiés). Ici chaque phrase est relue avec TOUTES les écoutes :
   1. les versions différentes de chaque écoute (même quand le nombre de mots change) ;
-  2. l'IA (gratuite) signale les phrases qui ne veulent rien dire ;
+  2. l'IA (gratuite) signale les phrases qui ne veulent rien dire, et le dictionnaire (gratuit) les mots qui n'existent pas ;
   3. Gemini réécoute le son de ces seules phrases, et le grand Whisper (gratuit) chaque phrase bizarre toute seule ;
   4. l'IA rend la bonne phrase, contrôlée : un mot nouveau doit avoir été entendu par une des écoutes, ou sonner presque pareil.
 Les instants ne bougent pas. Sans IA ou en cas de souci : texte d'avant. MOTS_JUSTES=0 pour couper."""
@@ -38,14 +38,16 @@ def pendant(autre, a, b): return " ".join(m["w"] for m in autre if a - 0.15 <= (
 
 
 def accepte(avant, apres, entendus):
-    """La correction est-elle sûre ? Chaque morceau changé a été entendu tel quel par une des écoutes, ou sonne presque pareil."""
+    """La correction est-elle sûre ? Chaque morceau changé a été entendu tel quel par une des écoutes, ou sonne presque pareil. Un morceau entendu
+    qui ne ressemble pas du tout au texte gardé n'est cru que si le reste de la phrase est le même (« Non. » -> « Voulez-vous. » = la phrase d'à côté)."""
     a, b = [nu(w) for w in avant], [nu(w) for w in apres]
     if not b or not any(b) or len(b) > len(a) * 1.6 + 2 or len(b) < len(a) * 0.5: return False
     vus = [" " + " ".join(nu(w) for w in str(e).split()) + " " for e in entendus if e]
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+    S = difflib.SequenceMatcher(None, a, b, autojunk=False); meme = sum(m.size for m in S.get_matching_blocks()) >= len(a) / 2
+    for op, i1, i2, j1, j2 in S.get_opcodes():
         if op == "equal": continue
         neuf = " ".join(b[j1:j2])
-        if neuf and any(" " + neuf + " " in v for v in vus): continue
+        if neuf and any(" " + neuf + " " in v for v in vus) and (meme or not a[i1:i2] or proche(a[i1:i2], b[j1:j2]) >= 0.35): continue
         if not neuf and any(" " + " ".join(a[max(0, i1 - 1):i1] + a[i2:i2 + 1]) + " " in v for v in vus): continue   # mot de trop : une écoute ne l'a pas
         if a[i1:i2] and neuf and proche(a[i1:i2], b[j1:j2]) >= 0.6: continue
         return False
@@ -92,10 +94,10 @@ JUSTE = ("Dialogue de sketch TikTok français. Pour chaque phrase, plusieurs log
          "PRONONCÉE, mot pour mot, bien orthographiée (« t'es » et non « t'est », accords justes). Choisis parmi ce qui a été entendu ; n'invente "
          "rien, n'embellis pas, garde l'argot, les gros mots, les répétitions et les fautes de français parlé. Une marque ou un nom connu écrit "
          "comme il s'entend s'écrit juste (« sur un nifan » : « sur OnlyFans » ; « chez Def » : « chez EDF »). Phrase [bizarre] où aucune version n'a de "
-         "sens : écris celle qui SONNE presque pareil et répond à la phrase d'avant. En cas de doute, garde la version A.")
+         "sens : écris celle qui SONNE presque pareil (un mot absent du dictionnaire est de l'argot, un prénom, ou un mot mal entendu) et répond à la phrase d'avant. En cas de doute, garde la version A.")
 
 
-def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, isoler=None):
+def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, isoler=None, dico=None):
     """mots : l'écoute gardée ; autres : les autres écoutes (listes de mots avec leurs instants). -> mots corrigés (mêmes instants)."""
     if os.environ.get("MOTS_JUSTES", "1") == "0" or not mots: return mots
     demander = demander or _demander; P = phrases(mots); T = [" ".join(mots[i]["w"] for i in p) for p in P]
@@ -105,6 +107,9 @@ def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, i
     voir = {k for k in range(len(P)) if any(plat(v) != plat(T[k]) for v in var[k])}
     try: louches = set(demander([f"{k}. {t}" for k, t in enumerate(T)], SENS, {"probleme": {"type": "string"}})) & set(range(len(P)))
     except Exception as e: __import__("pannes").avale(e); louches = set()
+    try: inconnus = {k: v for k, v in (dico(T) if dico else {}).items() if 0 <= k < len(P)}
+    except Exception as e: __import__("pannes").avale(e); inconnus = {}
+    louches |= set(inconnus)
     voir = sorted(voir | louches, key=lambda k: (k not in louches, k))[:PHRASES_MAX]
     if not voir: return mots
     if ecouter:
@@ -119,6 +124,7 @@ def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, i
     lignes = []
     for k in sorted(voir):
         lignes.append(f"{k}. (avant : « {T[k - 1] if k else ''} » ; après : « {T[k + 1] if k + 1 < len(T) else ''} »)" + (" [bizarre]" if k in louches else "")
+                      + (f" [absent du dictionnaire : {', '.join(inconnus[k])}]" if k in inconnus else "")
                       + f" A : « {T[k]} »" + "".join(f" | {chr(66 + j)} : « {v} »" for j, v in enumerate(var[k])))
     try: rep = demander(lignes, JUSTE, {"texte": {"type": "string"}})
     except Exception as e: __import__("pannes").avale(e); return mots

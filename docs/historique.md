@@ -1324,4 +1324,7 @@ Limite : deux personnes TOUJOURS ensemble à l'image, jamais seules, restent à 
 - Pour que ça ne se reproduise pas : `TestNomsOublies` (pyflakes) relit tout `moteur/` et refuse un nom jamais défini. Trouvé en même temps :
   `principal.py` plantait au lieu de finir proprement quand aucun son TikTok n'était utilisable (import mal placé).
 - « sur un nifan » = « OnlyFans » : la consigne demande d'écrire juste les marques entendues de travers, et de chercher au son quand aucune
-  écoute n'a de sens. Le contrôle `accepte` (entendu ou presque même son) ne change pas.
+  écoute n'a de sens.
+- 2e écoute (18 h) : la réécoute seule marche, mais « Non. » était devenu « Voulez-vous. » (début de la phrase d'à côté) et l'IA n'avait pas vu
+  « nifan ». `accepte` refuse un morceau entendu qui ne ressemble pas au texte gardé, sauf si le reste de la phrase est le même ; le dictionnaire
+  (`orthographe.mots_inconnus`, LanguageTool, déjà utilisé) signale les mots qui n'existent pas : nifan, Def, bouleurs, laitise (vérifié en vrai).
