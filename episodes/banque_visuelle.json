@@ -59575,8 +59575,8 @@
       136
      ],
      "cheveux": [
-      197,
-      139,
+      196,
+      138,
       88
      ],
      "sourire": 0.0,
@@ -59604,7 +59604,7 @@
      95,
      83,
      75,
-     0.139
+     0.141
     ],
     [
      22,
@@ -59622,13 +59622,13 @@
      134,
      132,
      134,
-     0.05
+     0.049
     ],
     [
-     179,
-     54,
+     182,
+     53,
      44,
-     0.022
+     0.02
     ]
    ],
    "lumiere": {
@@ -59663,44 +59663,44 @@
    "nb_voix": 3,
    "voix": [
     {
-     "hz": 223,
+     "hz": 212,
      "genre": "f",
-     "part": 0.21
+     "part": 0.37
     },
     {
-     "hz": 172,
+     "hz": 181,
      "genre": "?",
-     "part": 0.52
+     "part": 0.49
     },
     {
-     "hz": 148,
+     "hz": 111,
      "genre": "h",
-     "part": 0.27
+     "part": 0.14
     }
    ],
-   "debit": 4.32,
-   "blanc_moyen": 0.5,
+   "debit": 4.56,
+   "blanc_moyen": 0.47,
    "coupes": 0,
-   "dynamique_db": 25.7,
+   "dynamique_db": 25.5,
    "cris": 0.014,
    "musique": 0.41,
-   "impacts": 39,
-   "impacts_10s": 6.43,
-   "graves": 6,
-   "aigus": 33,
+   "impacts": 38,
+   "impacts_10s": 6.27,
+   "graves": 7,
+   "aigus": 31,
    "sur_vanne": 12,
    "evenements": {
     "laughter": 1
    },
    "emotions": {
-    "neutral": 4,
-    "happy": 4,
-    "amused": 3,
-    "annoyed": 2,
-    "curious": 2,
-    "shocked": 2,
-    "polite": 1,
-    "sarcastic": 1
+    "colere": 11,
+    "joie": 4,
+    "neutre": 3,
+    "blase": 2,
+    "gene": 2,
+    "choc": 2,
+    "amour": 2,
+    "reflechit": 1
    }
   },
   "claude": {
@@ -59708,24 +59708,90 @@
     "salon"
    ],
    "moment": "jour",
-   "costumes": {},
+   "costumes": {
+    "presentateur": {
+     "bas": "pantalon",
+     "c_bas": "noir",
+     "c_haut": "gris",
+     "chaussures": "baskets",
+     "details": [
+      "lunettes_soleil",
+      "barbe_courte"
+     ],
+     "haut": "chemise",
+     "motif": "uni"
+    },
+    "invite": {
+     "bas": "pantalon",
+     "c_bas": "noir",
+     "c_haut": "gris",
+     "chaussures": "baskets",
+     "details": [],
+     "haut": "tshirt",
+     "motif": "uni"
+    },
+    "envoyee": {
+     "bas": "jupe",
+     "c_bas": "rouge",
+     "c_haut": "rouge",
+     "chaussures": "baskets",
+     "details": [
+      "boucles_oreilles"
+     ],
+     "haut": "robe",
+     "motif": "uni"
+    }
+   },
    "objets": [
     {
-     "replique": 0,
-     "objet": "bouteille"
+     "objet": "bouteille",
+     "replique": 0
     },
     {
-     "objet": "ordinateur",
-     "replique": 0
+     "replique": 18,
+     "objet": "billet"
+    },
+    {
+     "replique": 8,
+     "objet": "tablette"
     }
    ],
    "gags": [
-    "Affiche : Cristiano R est le meilleur joueur du monde. Qui n'est pas d'accord ?"
+    "Christiano R est le meilleur joueur du monde. Qui n'est pas d'accord"
    ],
    "ambiances": [
     "poussiere"
    ],
-   "plans": []
+   "plans": [
+    {
+     "mouvement": "fixe",
+     "replique": 0,
+     "plan": "moyen",
+     "geste": "explique",
+     "reaction": "sceptique"
+    },
+    {
+     "plan": "serre",
+     "mouvement": "fixe",
+     "geste": "compte",
+     "reaction": "aucune",
+     "replique": 11
+    },
+    {
+     "reaction": "choc",
+     "mouvement": "zoom_choc",
+     "replique": 15,
+     "plan": "tres_serre",
+     "geste": "facepalm"
+    },
+    {
+     "reaction": "rires",
+     "replique": 29,
+     "plan": "large",
+     "mouvement": "fixe",
+     "geste": "bras_ouverts"
+    }
+   ]
   },
   "realisation": {
    "moment": "jour",
@@ -59733,7 +59799,7 @@
     "salon"
    ],
    "gags": [
-    "Affiche : Cristiano R est le meilleur joueur du monde. Qui n'est pas d'accord ?"
+    "Christiano R est le meilleur joueur du monde. Qui n'est pas d'accord"
    ],
    "ambiances": [
     "neige",
@@ -59742,10 +59808,16 @@
    "source": "auteur+image",
    "tenues": {
     "presentateur": "chemise",
-    "envoyee": "debardeur",
-    "invite": "tshirt"
+    "invite": "tshirt",
+    "envoyee": "debardeur"
    },
    "plans": [
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
+    "large/fixe",
     "large/fixe",
     "large/fixe",
     "large/fixe",
@@ -59775,6 +59847,6 @@
     "large/fixe"
    ]
   },
-  "video": "2026-12-23_11h12_emission.mp4"
+  "video": "2026-12-23_14h20_emission.mp4"
  }
 ]
