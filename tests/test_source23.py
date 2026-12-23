@@ -58,7 +58,7 @@ class TestMotsJustes(unittest.TestCase):
         self.assertEqual(J.marque("Bah, je vends mon corps sur un nifan.", ["nifan"]), "Bah, je vends mon corps sur OnlyFans.")
         self.assertEqual(J.marque("Je suis sur Omni-Fan !", ["Omni-Fan"]), "Je suis sur OnlyFans !")
         for t, m in (("Il est teubé, lui.", "teubé"), ("Wallah, starfoullah !", "starfoullah"), ("Demande à Kylian.", "Kylian"), ("Le daron est là.", "daron"), ("T'es laitise.", "laitise"), ("Salut Mathéo.", "Mathéo"),
-                     ("La puissance du chenet.", "chenet"), ("Ouais, frérot.", "frérot"), ("Elle s'appelle Tiffany.", "Tiffany"), ("Un truc de boloss.", "boloss")): self.assertEqual(J.marque(t, [m]), t)
+                     ("La puissance du chenet.", "chenet"), ("Ouais, frérot.", "frérot"), ("Elle s'appelle Tiffany.", "Tiffany"), ("Un truc de boloss.", "boloss"), ("Je sors avec Vianney.", "Vianney")): self.assertEqual(J.marque(t, [m]), t)
         for ia in ({0: "Je vends mon corps sur un nifan."}, {}):              # l'IA ne trouve pas, ou ne répond pas
             out = J.corriger(mots("Je vends mon corps sur un nifan."), [], demander=self._ia(ia), journal=lambda *_: None, dico=lambda T: {0: ["nifan"]})
             self.assertEqual([x["w"] for x in out][-2:], ["sur", "OnlyFans."]); self.assertAlmostEqual(out[-1]["e"], 2.08, 1)
