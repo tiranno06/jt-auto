@@ -3,9 +3,9 @@ name: Tests
 on:                                   # avant chaque mise à jour du robot : chaque demande de fusion et chaque envoi sur main
   push:
     branches: [main]
-    paths: ["moteur/**", "tests/**", "contraintes.txt", "requirements.txt"]
+    paths: ["moteur/**", "panoplie/**", "tests/**", "contraintes.txt", "requirements.txt"]
   pull_request:
-    paths: ["moteur/**", "tests/**", ".github/workflows/**", "contraintes.txt", "requirements.txt"]
+    paths: ["moteur/**", "panoplie/**", "tests/**", ".github/workflows/**", "contraintes.txt", "requirements.txt"]
   workflow_dispatch:
 
 permissions:
