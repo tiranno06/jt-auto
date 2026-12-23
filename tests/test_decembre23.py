@@ -22,6 +22,18 @@ class TestEchanges(unittest.TestCase):
         qui = lambda mot: next(o for m, o in zip(c["M"], out) if m[2].startswith(mot)); self.assertEqual(qui("Mais"), qui("pourquoi"))
 
 
+class TestPlanADeux(unittest.TestCase):
+    """« Rencontre avec ton beau-père » : la fille et le copain assis côte à côte, tout donné à la fille (« ravi de vous rencontrer monsieur »)."""
+    def juste(self):
+        import banc_fil as B, fil_unique as F
+        c = B.charger(os.path.join(B.DOSSIER, "beau_pere.npz")); out, _i = F.fil(c["M"], c["T"], c["lab"], F.phrases(c["M"]), c["E"], c["nb"])
+        return B.score(c["M"], c["vrai"], out)
+
+    def test_deux_personnes_dans_le_meme_plan(self):
+        self.assertGreater(self.juste(), 0.95)
+        with mock.patch.dict(os.environ, {"FIL_DUO": "0"}): self.assertLess(self.juste(), 0.8)
+
+
 class TestGenreDuPortrait(unittest.TestCase):
     def sk(self, a, b):
         return {"repliques": [{"p": "presentateur", "t": "Qu'est-ce qu'il y a encore ?"}, {"p": "invite", "t": "Il n'y a rien."}],

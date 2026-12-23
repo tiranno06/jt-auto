@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "moteur"))
 import tests.commun  # noqa: F401
 MOTEUR = os.path.join(os.path.dirname(__file__), "..", "moteur")
 # score exigé sur chaque vidéo du banc (score du 22 décembre moins 2 points) : une amélioration qui en casse une autre se voit
-EXIGE = {"amis_tensions": .97, "argent_mort": .94, "boulangerie": .95, "canicule": .74, "couple_voiture": .98, "dispute_voiture": .97, "election": .97,
+EXIGE = {"beau_pere": 0.95, "amis_tensions": .97, "argent_mort": .94, "boulangerie": .95, "canicule": .74, "couple_voiture": .98, "dispute_voiture": .97, "election": .97,
          "fils_harceleur": .95, "genealogie": .85, "noel_ivre": .97, "petit_frere": .95, "pire_date": .96, "prix_ami": .94, "vengeance": .75, "virement_banque": .96}
 
 

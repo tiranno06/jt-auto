@@ -25,6 +25,7 @@ POIDS_ROBOT, POIDS_VOIX, PLAN_SUR = 1.0, 0.8, 0.84   # (81 combinaisons essayée
 PENTES = (0, 1, 2, 4, 6, 8, 11, 14)
 MAX_PERSONNES = 4
 ECHANGES = 4         # deux cadres qui se répondent au moins 4 fois (champ / contrechamp) = deux personnes, jamais mêlées (FIL_ECHANGES=0 pour couper)
+DUO_MEME, DUO_AUTRE = 0.5, 0.3   # plan à deux : ressemblance avec la voix connue (au moins), avec l'autre paquet (au plus) (FIL_DUO=0 pour couper)
 DOUTE = 0.75         # certitude sous laquelle une phrase est « incertaine »
 
 
@@ -146,10 +147,14 @@ def fil(M, T, lab, U, E, nb_plans):
     G = [[int(k)] for k in np.argsort(-part) if part[k] >= max(0.8, 0.02 * du.sum())]
     if len(G) < 2: return None, "un seul cadre où l'on parle"
 
-    def peser(G):
+    def peser(G, a_deux=None):
         K = len(G); Pl = np.stack([S[:, q].sum(1) for q in G], 1)
+        for k, (p, q) in (a_deux or {}).items(): Pl[:, p] -= S[:, k] / 2; Pl[:, q] += S[:, k] / 2   # plan à deux : l'image ne choisit pas entre eux
         Lp = np.log((Pl + (1 - Pl.sum(1))[:, None] / K).clip(0) * PLAN_SUR + (1 - PLAN_SUR) / K)
         Q = (Pl + 1e-3) / (Pl + 1e-3).sum(1, keepdims=True)
+        for k, (p, q) in (a_deux or {}).items():                           # au départ, la voix déjà reconnue sur son propre plan
+            for i in np.where(S[:, k] > 0.5)[0]:
+                if ok[i]: Q[i] = 0.02; Q[i, q if EE[i] @ seul[k][1] > EE[i] @ seul[k][0] else p] = 1; Q[i] /= Q[i].sum()
         ii = np.where((ok > 0) & (Pl.max(1) > 0.8) & (du > 0.35))[0]
         for _ in range(4):
             A = Q ** 2 * poids[:, None]; tot = A.T @ EE; C = np.zeros((n, K))
@@ -185,6 +190,8 @@ def fil(M, T, lab, U, E, nb_plans):
         _, a, z, vide = max(cand)
         if not vide: G[z] = G[z] + G[a]
         del G[a]; Q, C, pente = peser(G)
+    seul = {}; duo = plans_a_deux(G, S, du * ok, EE, seul) if os.environ.get("FIL_DUO", "1") != "0" else {}
+    if duo: Q, C, pente = peser(G, duo)
     for i in range(1, n):                                                  # suite d'une phrase commencée (« un virement de / 6000 euros ») :
         a, b = M[U[i - 1][-1]][2], M[U[i][0]][2]                           # sans indice net, elle reste à celui qui l'a commencée
         if Q[i].max() < 0.8 and not re.search(r"[.!?…]$", a) and not b[:1].isupper(): Q[i] = np.maximum(Q[i], 0) * 0.2 + Q[i - 1] * 0.8
@@ -193,6 +200,31 @@ def fil(M, T, lab, U, E, nb_plans):
         for i in u: out[i] = int(q.argmax()); sur[i] = float(q.max())
     doute = float(du[Q.max(1) < DOUTE].sum() / du.sum())
     return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur, "cadres": G}
+
+
+def plans_a_deux(G, S, du, EE, seul):
+    """{cadre: (personne, autre)} : plans où l'on entend DEUX personnes (23 décembre 2026, « Rencontre avec ton beau-père » : la fille et le
+    copain assis côte à côte, tout donné à la fille). Preuve demandée : les voix entendues sur ce cadre font deux paquets nets, et l'un d'eux
+    est la voix d'un personnage déjà connu sur SON propre plan. Un seul doubleur pour tous : les paquets se ressemblent, rien ne change.
+    seul[cadre] = (voix de la personne, voix de l'autre)."""
+    n, K = len(EE), len(G); par = S.argmax(1); sur = (S.max(1) > 0.8) & (du >= 0.35); w = np.minimum(3, du); res = {}
+    for p in range(K):
+        for k in G[p]:
+            ii = np.where(sur & (par == k))[0]
+            if len(ii) < 4: continue
+            for q in range(K):
+                jj = np.where(sur & np.isin(par, G[q]))[0]
+                if q == p or w[jj].sum() < 1.5: continue
+                vq = _nrm((EE[jj] * w[jj, None]).sum(0)); s = EE[ii] @ vq; x = s >= s.mean()
+                for _ in range(6):                                         # deux paquets : proche de q / le reste
+                    if x.all() or not x.any(): break
+                    A, B = (_nrm((EE[ii[y]] * w[ii[y], None]).sum(0)) for y in (x, ~x)); y = EE[ii] @ A > EE[ii] @ B
+                    if (y == x).all(): break
+                    x = y
+                if x.sum() < 2 or (~x).sum() < 2 or min(w[ii[x]].sum(), w[ii[~x]].sum()) < 1.5: continue
+                A, B = (_nrm((EE[ii[y]] * w[ii[y], None]).sum(0)) for y in (x, ~x)); autre = max(float(B @ vq), float(A @ B)); force = float(A @ vq) - autre
+                if float(A @ vq) >= DUO_MEME and autre <= DUO_AUTRE and force > res.get(k, (0, 0, 0))[2]: res[k] = (p, q, force); seul[k] = (B, vq)
+    return {k: v[:2] for k, v in res.items()}
 
 
 def _instants(M, T, lab, out, sur, G):

@@ -1291,3 +1291,11 @@ Couple en voiture, un seul doubleur (voix ressemblantes à 0,86), l'homme et la 
    ne votait pas. `portraits.genres_vus` : portraits d'un homme ET d'une femme = 3 voix, titre ignoré, l'avis « un seul acteur » aussi. `PORTRAIT_GENRE=0`.
 3. **Chien, lion, coffre sans rapport avec les mots** : choisis par l'IA. Elle ne propose plus que des effets et la couleur de fin
    (`SPECTACLE_IDEES=1` pour revenir). Mots ajoutés : aboyer, deviner, Jedi / Yoda. Cœur et œil géants nettoyés (restes du fond vert).
+
+### Même jour, vidéo de remplacement « Rencontre avec ton beau-père » : deux personnes dans le même plan
+Son calé (0,01 s au plus), mais environ 8 répliques du copain données à la fille : ils sont assis côte à côte et la méthode croyait qu'un plan de
+caméra = une personne. Le doute annoncé était 0,4 % et aucun contrôle ne l'a vu. Pourtant les voix étaient très différentes (0,4 à 0,6 avec le bon
+personnage, 0,1 avec les autres). `fil_unique.plans_a_deux` : si les voix entendues sur un cadre font deux paquets nets et que l'un est la voix d'un
+personnage connu sur son propre plan (>= 0,5 ; l'autre paquet <= 0,3), l'image ne choisit plus entre eux, la voix décide. 77 -> 97 % sur ce son,
+rien ne bouge ailleurs (seuils de 0,4 à 0,65 essayés : même résultat). Un seul doubleur : la règle se tait. Son ajouté au banc (16 vidéos, 95,1 %).
+Limite : deux personnes TOUJOURS ensemble à l'image, jamais seules, restent à la charge des autres témoins. `FIL_DUO=0` pour couper.
