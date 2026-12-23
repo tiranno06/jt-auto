@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-167 interrupteurs.
+170 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -25,6 +25,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `BUDGET_ETALE` | decors.py |
 | `BULLES_COUPEES` | doublage.py |
 | `CERTITUDE` | verif_finale.py |
+| `CHEVEUX_PLEINS` | perso_croquis.py |
 | `CLAP` | ecoute.py |
 | `COHERENCE` | coherence.py |
 | `COMPO_ORIGINALE` | decors.py |
@@ -70,6 +71,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `FIDELITE` | fiche_tournage.py, verif_finale.py |
 | `FIL_DUO` | fil_unique.py |
 | `FIL_ECHANGES` | fil_unique.py |
+| `FIL_GESTES` | fil_unique.py |
 | `FIL_SEUL` | fil_unique.py |
 | `FIL_UNIQUE` | fil_unique.py |
 | `FORMATS` | formats.py |
@@ -97,6 +99,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `LUMIERE_DECOR` | cartoon.py |
 | `MAINS` | visages.py |
 | `MANGA` | cartoon.py |
+| `MOTS_JUSTES` | mots_justes.py |
 | `MUETS_VUS` | studio.py |
 | `MUSIQUE_IA` | sons_modernes.py |
 | `NOM_RESERVE` | nom_video.py |

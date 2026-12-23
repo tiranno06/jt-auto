@@ -13,7 +13,7 @@
  "repliques": [
   {
    "p": "presentateur",
-   "t": "Alors c'est toi qui baises ma fille",
+   "t": "Alors c'est toi qui baises ma fille ?",
    "_deb": 0.16,
    "_fin": 1.424,
    "objet": "bouteille",
@@ -40,7 +40,7 @@
      0.522
     ],
     [
-     "baise",
+     "baises",
      0.602,
      0.823
     ],
@@ -52,6 +52,11 @@
     [
      "fille",
      1.043,
+     1.153
+    ],
+    [
+     "?",
+     1.153,
      1.264
     ]
    ],
@@ -59,19 +64,25 @@
    "_objet_gag": true,
    "action": "montrer",
    "_signe": "veine",
-   "_geste": "pointe_d"
+   "_geste": "pointe_d",
+   "_auteur": true
   },
   {
    "p": "envoyee",
-   "t": "Papa.",
+   "t": "Papa !",
    "_deb": 1.624,
    "_fin": 1.885,
    "objet": "bouteille",
    "_certitude": 67,
    "_mots": [
     [
-     "Papa.",
+     "Papa",
      0.0,
+     0.131
+    ],
+    [
+     "!",
+     0.131,
      0.261
     ]
    ],
@@ -82,10 +93,10 @@
   },
   {
    "p": "invite",
-   "t": "Bonjour, oui.",
+   "t": "Bonjour, oui ?",
    "_deb": 2.807,
    "_fin": 3.389,
-   "d": "[neutre] Bonjour, oui.",
+   "d": "[neutre] Bonjour, oui ?",
    "_certitude": 100,
    "_mots": [
     [
@@ -94,13 +105,19 @@
      0.381
     ],
     [
-     "oui.",
+     "oui",
      0.482,
+     0.532
+    ],
+    [
+     "?",
+     0.532,
      0.582
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pouce"
+   "_geste": "pouce",
+   "_auteur": true
   },
   {
    "p": "envoyee",
@@ -152,7 +169,8 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "croises"
+   "_geste": "croises",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -174,7 +192,8 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "haussement"
+   "_geste": "haussement",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -237,14 +256,15 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "mains_hanches"
+   "_geste": "mains_hanches",
+   "_auteur": true
   },
   {
    "p": "presentateur",
-   "t": "Ouais, c'est ça ta gueule.",
+   "t": "Ouais, c'est ça, ta gueule.",
    "_deb": 9.046,
    "_fin": 9.949,
-   "d": "[colere] Ouais, c'est ça ta gueule.",
+   "d": "[colere] Ouais, c'est ça, ta gueule.",
    "_certitude": 100,
    "_mots": [
     [
@@ -258,7 +278,7 @@
      0.341
     ],
     [
-     "ça",
+     "ça,",
      0.341,
      0.401
     ],
@@ -274,7 +294,8 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "poing"
+   "_geste": "poing",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -291,11 +312,12 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pouce"
+   "_geste": "pouce",
+   "_auteur": true
   },
   {
    "p": "envoyee",
-   "t": "Je vais aller vous chercher à boire Tom, tu veux quoi",
+   "t": "Je vais aller vous chercher à boire. Tom, tu veux quoi ?",
    "_deb": 10.814,
    "_fin": 12.179,
    "_certitude": 97,
@@ -331,7 +353,7 @@
      0.602
     ],
     [
-     "boire",
+     "boire.",
      0.642,
      0.763
     ],
@@ -353,11 +375,17 @@
     [
      "quoi",
      1.265,
+     1.315
+    ],
+    [
+     "?",
+     1.315,
      1.365
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pointe_d"
+   "_geste": "pointe_d",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -373,14 +401,15 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "stop"
+   "_geste": "stop",
+   "_auteur": true
   },
   {
    "p": "envoyee",
-   "t": "Pff, t'est bête, t'est laitise.",
+   "t": "Pff, t'es bête, t'es bêtise.",
    "_deb": 13.204,
    "_fin": 14.228,
-   "d": "[moqueur] Pff, t'es bête, t'es laitise.",
+   "d": "[moqueur] Pff, t'es bête, t'es bêtise.",
    "_certitude": 99,
    "_mots": [
     [
@@ -404,28 +433,29 @@
      0.622
     ],
     [
-     "laitise.",
+     "bêtise.",
      0.642,
      1.024
     ]
    ],
    "_plan_ok": true,
-   "_geste": "menton"
+   "_geste": "menton",
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "Alors vous... faites quoi dans la vie",
+   "t": "Alors, vous faites quoi dans la vie ?",
    "_deb": 15.791,
    "_fin": 17.596,
    "_certitude": 95,
    "_mots": [
     [
-     "Alors",
+     "Alors,",
      0.0,
      0.221
     ],
     [
-     "vous...",
+     "vous",
      0.281,
      0.441
     ],
@@ -452,15 +482,21 @@
     [
      "vie",
      1.705,
+     1.755
+    ],
+    [
+     "?",
+     1.755,
      1.805
     ]
    ],
    "_plan_ok": true,
-   "_geste": "gratte_tete"
+   "_geste": "gratte_tete",
+   "_auteur": true
   },
   {
    "p": "presentateur",
-   "t": "Producteur de films de Bouleurs.",
+   "t": "Producteur de films de boulard.",
    "_deb": 17.977,
    "_fin": 19.361,
    "_certitude": 100,
@@ -486,13 +522,14 @@
      1.023
     ],
     [
-     "bouleurs.",
+     "boulard.",
      1.103,
      1.384
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pouce"
+   "_geste": "pouce",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -525,10 +562,10 @@
   },
   {
    "p": "presentateur",
-   "t": "Il mesure combien de ton chibre.",
+   "t": "Il mesure combien, ton chibre ?",
    "_deb": 20.664,
    "_fin": 21.767,
-   "d": "[colere] Il mesure combien de te chibres.",
+   "d": "[colere] Il mesure combien, ton chibre ?",
    "_certitude": 100,
    "_mots": [
     [
@@ -542,13 +579,8 @@
      0.301
     ],
     [
-     "combien",
+     "combien,",
      0.361,
-     0.562
-    ],
-    [
-     "de",
-     0.622,
      0.682
     ],
     [
@@ -557,20 +589,26 @@
      0.802
     ],
     [
-     "chibre.",
+     "chibre",
      0.822,
+     0.963
+    ],
+    [
+     "?",
+     0.963,
      1.103
     ]
    ],
    "_plan_ok": true,
-   "_geste": "compte"
+   "_geste": "compte",
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "Oh là là, alors là je suis gêné, beau pape.",
+   "t": "Oh là là, alors là je suis gêné, beau-pap.",
    "_deb": 22.028,
    "_fin": 23.414,
-   "d": "[gene] Oh là là, alors là je suis gêné, beau pap.",
+   "d": "[gene] Oh là là, alors là je suis gêné, beau-pap.",
    "_certitude": 100,
    "_mots": [
     [
@@ -590,13 +628,13 @@
     ],
     [
      "alors",
-     0.481,
-     0.501
+     0.423,
+     0.481
     ],
     [
      "là",
-     0.423,
-     0.483
+     0.481,
+     0.501
     ],
     [
      "je",
@@ -614,26 +652,22 @@
      1.025
     ],
     [
-     "beau",
+     "beau-pap.",
      1.125,
-     1.226
-    ],
-    [
-     "pap.",
-     1.266,
      1.386
     ]
    ],
    "_plan_ok": true,
    "_signe": "goutte",
-   "_geste": "cache_yeux"
+   "_geste": "cache_yeux",
+   "_auteur": true
   },
   {
    "p": "presentateur",
-   "t": "Je trouve que t'as une bonne tête de pinard du dimanche, j'ai du boulot pour toi.",
+   "t": "Je trouve que t'as une bonne tête de pineur du dimanche, j'ai du boulot pour toi.",
    "_deb": 23.635,
    "_fin": 26.406,
-   "d": "[colere] Je trouve que t'as une bonne tête de pinard du dimanche, j'ai du boulot pour toi.",
+   "d": "[colere] Je trouve que t'as une bonne tête de pineur du dimanche, j'ai du boulot pour toi.",
    "_certitude": 100,
    "_mots": [
     [
@@ -677,7 +711,7 @@
      1.325
     ],
     [
-     "pinard",
+     "pineur",
      1.386,
      1.647
     ],
@@ -718,7 +752,8 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "bras_ouverts"
+   "_geste": "bras_ouverts",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -740,13 +775,13 @@
     ],
     [
      "on",
-     0.603,
-     0.623
+     0.524,
+     0.603
     ],
     [
      "adore",
-     0.524,
-     0.704
+     0.603,
+     0.623
     ],
     [
      "la",
@@ -795,14 +830,15 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pouce"
+   "_geste": "pouce",
+   "_auteur": true
   },
   {
    "p": "presentateur",
-   "t": "Tu fais une petite tape, je te ramène une belle gonzesse, t'inquiète, tu prends ton petit billet pour lui taper dans",
+   "t": "Tu fais une petite tape, je te ramène une belle gonzesse, t'inquiète, tu prends ton petit billet pour lui taper dans…",
    "_deb": 29.417,
    "_fin": 35.194,
-   "d": "[colere] Tu fais une petite tape, je te ramène une belle gonzesse, t'inquiète, tu prends ton petit billet pour lui taper dans",
+   "d": "[colere] Tu fais une petite tape, je te ramène une belle gonzesse, t'inquiète, tu prends ton petit billet pour lui taper dans…",
    "objet": "billet",
    "_certitude": 100,
    "_mots": [
@@ -907,37 +943,44 @@
      5.396
     ],
     [
-     "dans",
+     "dans…",
      5.437,
      5.777
     ]
    ],
    "_plan_ok": true,
    "_action": "donner",
-   "_geste": "compte"
+   "_geste": "compte",
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "La lune.",
+   "t": "La lune ?",
    "_deb": 35.575,
    "_fin": 35.916,
-   "d": "[joie] la lune.",
+   "d": "[joie] La lune ?",
    "_voix_corrigee": true,
    "_certitude": 100,
    "_mots": [
     [
-     "la",
+     "La",
      0.0,
      0.081
     ],
     [
-     "lune.",
+     "lune",
      0.141,
+     0.241
+    ],
+    [
+     "?",
+     0.241,
      0.341
     ]
    ],
    "_plan_ok": true,
-   "_geste": "haussement"
+   "_geste": "haussement",
+   "_auteur": true
   },
   {
    "p": "invite",
@@ -973,7 +1016,8 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "menton"
+   "_geste": "menton",
+   "_auteur": true
   },
   {
    "p": "presentateur",
@@ -994,14 +1038,15 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pouce"
+   "_geste": "pouce",
+   "_auteur": true
   },
   {
    "p": "envoyee",
-   "t": "Mes amours, comment ça va Mal.",
+   "t": "Mes amours, comment ça va ?",
    "_deb": 38.082,
-   "_fin": 39.365,
-   "d": "[amour] Mes amours, comment ça va Mal.",
+   "_fin": 39.054,
+   "d": "[amour] Mes amours, comment ça va ?",
    "_certitude": 60,
    "_mots": [
     [
@@ -1027,28 +1072,51 @@
     [
      "va",
      0.862,
-     0.942
+     0.902
     ],
     [
-     "Mal.",
-     1.123,
-     1.283
+     "?",
+     0.902,
+     0.942
     ]
    ],
    "_plan_ok": true,
-   "_geste": "ventre"
+   "_geste": "ventre",
+   "_auteur": true
+  },
+  {
+   "p": "invite",
+   "t": "Mal.",
+   "_deb": 39.205,
+   "_fin": 39.405,
+   "_mots": [
+    [
+     "Mal.",
+     0.0,
+     0.16
+    ]
+   ],
+   "_certitude": 100,
+   "_plan_ok": true,
+   "_auteur": true,
+   "d": "[gene] Mal."
   },
   {
    "p": "presentateur",
-   "t": "Nickel, va bientôt bosser pour nous, ton petit copain",
+   "t": "Nickel, il va bientôt bosser pour nous, ton petit copain.",
    "_deb": 39.606,
    "_fin": 42.094,
-   "d": "[colere] Nickel, va bientôt bosser pour nous, ton petit copain",
+   "d": "[colere] Nickel, il va bientôt bosser pour nous, ton petit copain.",
    "_certitude": 100,
    "_mots": [
     [
      "Nickel,",
      0.0,
+     0.301
+    ],
+    [
+     "il",
+     0.301,
      0.601
     ],
     [
@@ -1087,76 +1155,89 @@
      2.147
     ],
     [
-     "copain",
+     "copain.",
      2.187,
      2.488
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pouce"
+   "_geste": "pouce",
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "Là. Pourquoi vous, tu",
+   "t": "Pourquoi, pourquoi vous ?",
    "_deb": 42.495,
-   "_fin": 43.417,
-   "d": "[choc] là. Pourquoi vous, tu",
+   "_fin": 43.257,
+   "d": "[choc] Pourquoi, pourquoi vous ?",
    "_certitude": 91,
    "_mots": [
     [
-     "là.",
+     "Pourquoi,",
      0.0,
      0.1
     ],
     [
-     "Pourquoi",
+     "pourquoi",
      0.28,
      0.481
     ],
     [
-     "vous,",
+     "vous",
      0.601,
-     0.742
+     0.671
     ],
     [
-     "tu",
-     0.842,
-     0.922
+     "?",
+     0.671,
+     0.742
     ]
    ],
    "_plan_ok": true,
-   "_geste": "mains_hanches"
+   "_geste": "mains_hanches",
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "Bosses pas chez Def.",
-   "_deb": 43.918,
+   "t": "Tu bosses pas chez EDF ?",
+   "_deb": 43.337,
    "_fin": 44.54,
    "_certitude": 99,
    "_mots": [
     [
-     "bosses",
+     "Tu",
      0.0,
-     0.141
+     0.08
+    ],
+    [
+     "bosses",
+     0.581,
+     0.722
     ],
     [
      "pas",
-     0.161,
-     0.241
+     0.742,
+     0.822
     ],
     [
      "chez",
-     0.261,
-     0.402
+     0.842,
+     0.983
     ],
     [
-     "Def.",
-     0.422,
-     0.622
+     "EDF",
+     1.003,
+     1.136
+    ],
+    [
+     "?",
+     1.136,
+     1.203
     ]
    ],
    "_plan_ok": true,
-   "_geste": "haussement"
+   "_geste": "haussement",
+   "_auteur": true
   },
   {
    "p": "envoyee",
@@ -1227,14 +1308,15 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "explique"
+   "_geste": "explique",
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "Ah, tu relèves pas les compteurs.",
+   "t": "Ah, tu relèves pas les compteurs ?",
    "_deb": 48.214,
    "_fin": 49.246,
-   "d": "[colere] Ah, tu relèves pas les compteurs.",
+   "d": "[colere] Ah, tu relèves pas les compteurs ?",
    "_certitude": 98,
    "_mots": [
     [
@@ -1263,13 +1345,19 @@
      0.668
     ],
     [
-     "compteurs.",
+     "compteurs",
      0.688,
+     0.86
+    ],
+    [
+     "?",
+     0.86,
      1.032
     ]
    ],
    "_plan_ok": true,
-   "_geste": "facepalm"
+   "_geste": "facepalm",
+   "_auteur": true
   },
   {
    "p": "envoyee",
@@ -1317,7 +1405,8 @@
    ],
    "_plan_ok": true,
    "_signe": "coeurs",
-   "_geste": "bras_ouverts"
+   "_geste": "bras_ouverts",
+   "_auteur": true
   },
   {
    "p": "envoyee",
@@ -1399,14 +1488,15 @@
     ]
    ],
    "_plan_ok": true,
-   "_geste": "pointe_d"
+   "_geste": "pointe_d",
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "La reine des neiges.",
+   "t": "La reine des neiges ?",
    "_deb": 57.101,
    "_fin": 58.104,
-   "d": "[colere] La reine des neiges.",
+   "d": "[colere] La reine des neiges ?",
    "_certitude": 98,
    "_mots": [
     [
@@ -1425,20 +1515,26 @@
      0.702
     ],
     [
-     "neiges.",
+     "neiges",
      0.742,
+     0.873
+    ],
+    [
+     "?",
+     0.873,
      1.003
     ]
    ],
    "_plan_ok": true,
-   "_geste": "haussement"
+   "_geste": "haussement",
+   "_auteur": true
   },
   {
    "p": "presentateur",
-   "t": "La reine des chiens.",
+   "t": "La reine des chiennes.",
    "_deb": 58.304,
    "_fin": 59.187,
-   "d": "[joie] La reine des chiens.",
+   "d": "[joie] La reine des chiennes.",
    "_voix_corrigee": true,
    "_certitude": 99,
    "_mots": [
@@ -1458,19 +1554,20 @@
      0.482
     ],
     [
-     "chiens.",
+     "chiennes.",
      0.542,
      0.883
     ]
    ],
-   "_plan_ok": true
+   "_plan_ok": true,
+   "_auteur": true
   },
   {
    "p": "invite",
-   "t": "Oh là là, super",
+   "t": "Oh là là, super.",
    "_deb": 59.528,
    "_fin": 60.526,
-   "d": "[colere] Oh là là, super",
+   "d": "[colere] Oh là là, super.",
    "chute": true,
    "_certitude": 98,
    "_mots": [
@@ -1490,13 +1587,14 @@
      0.441
     ],
     [
-     "super",
+     "super.",
      0.69,
      0.998
     ]
    ],
    "_plan_ok": true,
-   "_geste": "facepalm"
+   "_geste": "facepalm",
+   "_auteur": true
   }
  ],
  "bandeau": [],
@@ -1549,7 +1647,8 @@
     29,
     30,
     31,
-    32
+    32,
+    33
    ],
    "lieu": "",
    "son": "",
@@ -1590,7 +1689,7 @@
    },
    {
     "reaction": "rires",
-    "replique": 29,
+    "replique": 30,
     "plan": "large",
     "mouvement": "fixe",
     "geste": "bras_ouverts"
@@ -1808,37 +1907,37 @@
     "geste": "ventre"
    },
    {
-    "replique": 23,
+    "replique": 24,
     "emotion": "fier",
     "intensite": 2,
     "geste": "pouce"
    },
    {
-    "replique": 26,
+    "replique": 27,
     "emotion": "neutre",
     "intensite": 1,
     "geste": "explique"
    },
    {
-    "replique": 27,
+    "replique": 28,
     "emotion": "choc",
     "intensite": 2,
     "geste": "facepalm"
    },
    {
-    "replique": 28,
+    "replique": 29,
     "emotion": "amour",
     "intensite": 2,
     "geste": "bras_ouverts"
    },
    {
-    "replique": 30,
+    "replique": 31,
     "emotion": "sceptique",
     "intensite": 1,
     "geste": "haussement"
    },
    {
-    "replique": 32,
+    "replique": 33,
     "emotion": "choc",
     "intensite": 2,
     "geste": "facepalm"
@@ -2660,7 +2759,8 @@
      29,
      30,
      31,
-     32
+     32,
+     33
     ],
     "lieu": "",
     "son": "",
@@ -4927,48 +5027,48 @@
     "intensite": 1,
     "geste": "ventre"
    },
-   "23": {
+   "24": {
     "emotion": "fier",
     "intensite": 2,
     "geste": "pouce"
    },
-   "24": {
+   "25": {
     "intensite": 2,
     "geste": "mains_hanches"
    },
-   "25": {
+   "26": {
     "intensite": 1,
     "geste": "haussement"
    },
-   "26": {
+   "27": {
     "emotion": "neutre",
     "intensite": 1,
     "geste": "explique"
    },
-   "27": {
+   "28": {
     "emotion": "choc",
     "intensite": 2,
     "geste": "facepalm"
    },
-   "28": {
+   "29": {
     "emotion": "amour",
     "intensite": 2,
     "geste": "bras_ouverts",
     "signe": "coeurs"
    },
-   "29": {
+   "30": {
     "intensite": 2,
     "geste": "pointe_d"
    },
-   "30": {
+   "31": {
     "emotion": "sceptique",
     "intensite": 1,
     "geste": "haussement"
    },
-   "31": {
+   "32": {
     "intensite": 2
    },
-   "32": {
+   "33": {
     "emotion": "choc",
     "intensite": 2,
     "geste": "facepalm"
@@ -5352,5 +5452,12 @@
   "persos": 3,
   "partie": false
  },
- "_controles_sautes": []
+ "_controles_sautes": [],
+ "_casting_auteur": {
+  "invite": {
+   "genre": "h",
+   "age": "ado",
+   "cheveux": "haute"
+  }
+ }
 }

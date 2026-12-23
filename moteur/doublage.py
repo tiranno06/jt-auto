@@ -133,22 +133,23 @@ def decaler(t, coupes):
 
 
 def couper_silences(tmp, info, coupes, chemin_voix=None):
-    """Retire les mêmes morceaux de la vidéo d'origine, de la piste, du son mono et de la voix isolée. Renvoie (piste, mono, voix)."""
+    """Retire les mêmes morceaux de la vidéo d'origine, de la piste, du son mono et de la voix isolée. Renvoie (piste, mono, voix).
+    asetnsamples : coupe au millième (sinon par paquets, dont la taille change avec la version de ffmpeg : 65 ms d'écart le 23 décembre)."""
     garde = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in coupes)
     src = info.get("_fichier") or ""
     if src and os.path.exists(src):
         dst = f"{tmp}/src_silences.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"select='not({garde})',setpts=N/FRAME_RATE/TB",
-                        "-af", f"aselect='not({garde})',asetpts=N/SR/TB", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", dst], check=True)
+                        "-af", f"asetnsamples=n=64:p=0,aselect='not({garde})',asetpts=N/SR/TB", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", dst], check=True)
         info["_fichier"] = dst
     piste = f"{tmp}/piste.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", piste, "-af", f"aselect='not({garde})',asetpts=N/SR/TB",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", piste, "-af", f"asetnsamples=n=64:p=0,aselect='not({garde})',asetpts=N/SR/TB",
                     "-ac", "2", "-ar", str(SRM), f"{tmp}/piste_s.wav"], check=True)
     os.replace(f"{tmp}/piste_s.wav", piste)
     mono = _vers_mono(piste, f"{tmp}/mono.wav"); voix = None
     if chemin_voix and os.path.exists(chemin_voix) and chemin_voix != f"{tmp}/mono.wav":
         c2 = chemin_voix.rsplit(".", 1)[0] + "_s.wav"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", chemin_voix, "-af", f"aselect='not({garde})',asetpts=N/SR/TB",
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", chemin_voix, "-af", f"asetnsamples=n=64:p=0,aselect='not({garde})',asetpts=N/SR/TB",
                         "-ac", "1", "-ar", str(SR), c2], check=True)
         os.replace(c2, chemin_voix); voix = _lire_wav(chemin_voix)
     return piste, mono, voix
@@ -330,6 +331,12 @@ def transcrire(chemin, mono):
     if not mots: mots = whisper_local(mono)                               # ni ElevenLabs ni Modal : Whisper gratuit sur la machine
     if not mots: raise RuntimeError("aucune parole reconnue dans la vidéo")
     return mots
+
+def isolee(chemin, a, b):
+    """Un seul passage du son, transcrit à part par le grand Whisper de Groq (gratuit) ; "" si impossible."""
+    p = os.path.join(tempfile.mkdtemp(), "passage.wav")
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", chemin, "-af", "apad=pad_dur=0.5", "-ac", "1", "-ar", "16000", p], capture_output=True)
+    return "" if r.returncode or not os.path.exists(p) else " ".join(m["w"] for m in ecoute.groq(p, modele="whisper-large-v3"))
 
 def whisper_local(mono):
     """Repli 100 % gratuit : Whisper (faster-whisper, modèle « large-v3-turbo » : bien moins de fautes que « small », ponctuation
@@ -753,8 +760,15 @@ def preparer(url):
     if SOURCE_MOTS[0] != "elevenlabs":                                    # 2e transcription par un autre outil, comparée mot à mot
         try:
             autre = whisper_local(mono) if SOURCE_MOTS[0] == "groq" else ecoute.groq(chemin_voix)
-            if autre: mots = equipe.deux_transcriptions(mots, autre, B, troisieme=lambda: ecoute.groq(chemin_voix, modele="whisper-large-v3"),
-                                                          ecouter=lambda ps: __import__("video_ia").ecouter(chemin_voix, ps))
+            tierce = []
+            def troisieme():
+                if not tierce: tierce.append(ecoute.groq(chemin_voix, modele="whisper-large-v3") or [])
+                return tierce[0]
+            entendre = lambda ps: __import__("video_ia").ecouter(chemin_voix, ps)
+            if autre:
+                brut = [dict(m) for m in mots]
+                mots = equipe.deux_transcriptions(mots, autre, B, troisieme=troisieme, ecouter=entendre)
+                mots = __import__("mots_justes").corriger(mots, [brut, autre, troisieme()], B, entendre, journal, isoler=lambda a, b: isolee(chemin_voix, a, b))   # même faute dans deux écoutes (23 décembre)
         except Exception as e: journal(f"  2e transcription impossible ({str(e)[:120]})")
         mots = ecoute.aligner(mots, sig)                                   # chaque mot recalé sur la voix (lèvres, sous-titres)
         __import__("locuteurs").fins_de_phrase(mots)                       # points oubliés par Whisper (« …rouge Mais pourquoi… »)

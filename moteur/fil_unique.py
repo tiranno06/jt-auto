@@ -26,6 +26,8 @@ PENTES = (0, 1, 2, 4, 6, 8, 11, 14)
 MAX_PERSONNES = 4
 ECHANGES = 4         # deux cadres qui se répondent au moins 4 fois (champ / contrechamp) = deux personnes, jamais mêlées (FIL_ECHANGES=0 pour couper)
 DUO_MEME, DUO_AUTRE = 0.5, 0.3   # plan à deux : ressemblance avec la voix connue (au moins), avec l'autre paquet (au plus) (FIL_DUO=0 pour couper)
+GESTES_SUR, POIDS_GESTES = 0.85, 8.0   # témoin « où ça bouge » : accord demandé avec les phrases sûres, force
+FLOU = 75   # certitude (%) sous laquelle une réplique est citée dans le contrôle final
 DOUTE = 0.75         # certitude sous laquelle une phrase est « incertaine »
 
 
@@ -128,8 +130,67 @@ def _voix(s16, a, b):
     return wespeaker.empreinte(x) if len(x) > 8000 else None
 
 
+def gestes(video,spans,large=480):
+    """Témoin « où ça bouge » (23 décembre 2026) : pendant une phrase, ce qui bouge à l'image est surtout la bouche de celui qui parle.
+    A[i, j] = ressemblance entre l'endroit qui bouge pendant la phrase i et pendant la phrase j, recalée sur le cadrage de i (plan zoomé ou
+    décalé) ; nan si ce n'est pas le même décor. Aucune reconnaissance de visage : marche sur les dessins animés. FIL_GESTES=0 pour couper."""
+    import cv2
+    v = cv2.VideoCapture(video); fps = v.get(cv2.CAP_PROP_FPS) or 25; pas=max(1,round(fps/25)); n=len(spans); I=[[] for _ in spans]; k=0
+    fin=max(b for a,b in spans)+.3
+    while v.grab():
+        t=k/fps; k+=1
+        if t>fin:break
+        if (k-1)%pas:continue
+        w=[i for i,(a,b) in enumerate(spans) if a-.02<=t<=max(b,a+.2)]
+        if not w:continue
+        ok,x=v.retrieve()
+        if not ok:continue
+        h_,w_=x.shape[:2]; e=large/max(h_,w_); g=cv2.cvtColor(cv2.resize(x,(round(w_*e),round(h_*e)),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY)
+        for i in w:I[i].append(g)
+    orb=cv2.ORB_create(600,fastThreshold=8); bf=cv2.BFMatcher(cv2.NORM_HAMMING,crossCheck=True); P=[]
+    for g in I:
+        if len(g)<4:P.append(None); continue
+        X=np.stack(g).astype(np.float32); d=np.abs(X[1:]-X[:-1]); c=[0]+[i+1 for i in np.where(d.mean((1,2))>8)[0]]+[len(X)]
+        a,b=max(zip(c,c[1:]),key=lambda z:z[1]-z[0]); X=X[a:b]
+        if len(X)<3:P.append(None); continue
+        d=np.abs(X[1:]-X[:-1]); m=cv2.GaussianBlur(np.clip(d-6,0,40).mean(0),(0,0),4); im=np.median(X[::max(1,len(X)//9)],0).astype(np.uint8); kp,de=orb.detectAndCompute(im,None)
+        P.append(None if de is None or len(kp)<20 or m.max()<.02 else (m,kp,de))
+    A=np.full((n,n),np.nan,np.float32)
+    for i in range(n):
+        if P[i] is None:continue
+        mi,ki,di=P[i]; ni=np.linalg.norm(mi)+1e-6
+        for j in range(n):
+            if j==i or P[j] is None:continue
+            mj,kj,dj=P[j]; mt=bf.match(dj,di)
+            if len(mt)<20:continue
+            H,inl=cv2.estimateAffinePartial2D(np.float32([kj[z.queryIdx].pt for z in mt]),np.float32([ki[z.trainIdx].pt for z in mt]),ransacReprojThreshold=3)
+            if H is None or inl.sum()<30 or inl.mean()<.3 or not .4<np.hypot(H[0,0],H[0,1])<2.5:continue
+            w=cv2.warpAffine(mj,H,(mi.shape[1],mi.shape[0])); A[i,j]=float((mi*w).sum()/(ni*(np.linalg.norm(w)+1e-6)))
+    return A
+def _bouge(A, Q, du):
+    """Ce que le mouvement ajoute à chaque phrase (n x personnes, 0 = rien à dire). Il n'est écouté que s'il est d'accord avec les phrases
+    déjà sûres de CETTE vidéo (banc : une vidéo sur seize bouge partout à la fois, il se trompait une fois sur quatre)."""
+    n, K = Q.shape; q = Q.argmax(1); s = Q.max(1); R = np.full((n, K), np.nan); autre = ~np.eye(n, dtype=bool)
+    for p in range(K):
+        for i in range(n):
+            j = np.where((q == p) & (s > 0.9) & (du > 0.5) & autre[i] & ~np.isnan(A[i]))[0]
+            if len(j) >= 2: w = np.minimum(2, du[j]); R[i, p] = float((A[i, j] * w).sum() / w.sum())
+    vu = (~np.isnan(R)).sum(1) >= 2; Z = np.zeros((n, K))
+    if not vu.any(): return Z, 0.0
+    best = np.where(np.isnan(R), -9, R).argmax(1); tri = np.sort(np.where(np.isnan(R), -9, R), 1); net = vu & (tri[:, -1] - tri[:, -2] > 0.1)
+    juge = net & (s > 0.9) & (du > 0.5); accord = float((best[juge] == q[juge]).mean()) if juge.sum() >= 6 else 0.0
+    if accord < GESTES_SUR: return Z, accord
+    for i in np.where(vu)[0]:
+        k = ~np.isnan(R[i]); Z[i, k] = np.clip(POIDS_GESTES * (R[i, k] - R[i, k].mean()), -2, 2)
+    for p in range(K):                                                     # une seule personne connue dans ce plan, et ce n'est pas elle qui bouge
+        sien = R[(q == p) & (s > 0.9) & ~np.isnan(R[:, p]), p]
+        if len(sien) < 3 or np.median(sien) < 0.7: continue
+        for i in np.where(~vu & (R[:, p] < 0.5 * np.median(sien)))[0]: Z[i, p] = -2.0
+    return Z, accord
+
+
 # ------------------------------------------------------------------ 3. le fil : tout ensemble
-def fil(M, T, lab, U, E, nb_plans):
+def fil(M, T, lab, U, E, nb_plans, A=None):
     """(personne de chaque mot, infos) ou (None, raison). M : [(début, fin, mot, rôle donné)], E : empreinte de chaque phrase."""
     if nb_plans < 4: return None, "un seul plan de caméra"
     n = len(U)
@@ -192,6 +253,10 @@ def fil(M, T, lab, U, E, nb_plans):
         del G[a]; Q, C, pente = peser(G)
     seul = {}; duo = plans_a_deux(G, S, du * ok, EE, seul) if os.environ.get("FIL_DUO", "1") != "0" else {}
     if duo: Q, C, pente = peser(G, duo)
+    accord = 0.0
+    if A is not None and len(A) == n and os.environ.get("FIL_GESTES", "1") != "0":   # 4e témoin : où ça bouge pendant la phrase
+        Z, accord = _bouge(np.asarray(A, float), Q, du)
+        Q = Q ** 0.9 * np.exp(Z); Q /= Q.sum(1, keepdims=True)
     for i in range(1, n):                                                  # suite d'une phrase commencée (« un virement de / 6000 euros ») :
         a, b = M[U[i - 1][-1]][2], M[U[i][0]][2]                           # sans indice net, elle reste à celui qui l'a commencée
         if Q[i].max() < 0.8 and not re.search(r"[.!?…]$", a) and not b[:1].isupper(): Q[i] = np.maximum(Q[i], 0) * 0.2 + Q[i - 1] * 0.8
@@ -199,7 +264,7 @@ def fil(M, T, lab, U, E, nb_plans):
     for u, q in zip(U, Q):
         for i in u: out[i] = int(q.argmax()); sur[i] = float(q.max())
     doute = float(du[Q.max(1) < DOUTE].sum() / du.sum())
-    return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur, "cadres": G}
+    return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur, "cadres": G, "gestes": round(accord, 2)}
 
 
 def plans_a_deux(G, S, du, EE, seul):
@@ -279,7 +344,11 @@ def appliquer(sk, video, sig, sr, journal=print):
     from scipy.signal import resample_poly
     g = gcd(16000, int(sr)); s16 = np.asarray(resample_poly(np.asarray(sig, np.float32), 16000 // g, int(sr) // g), np.float32) if sr != 16000 else np.asarray(sig, np.float32)
     U = phrases(M); E = [_voix(s16, M[u[0]][0], M[u[-1]][1]) for u in U] if nb >= 4 else [None] * len(U)
-    out, info = fil(M, T, lab, U, E, nb)
+    A = None
+    if nb >= 4 and os.environ.get("FIL_GESTES", "1") != "0":
+        try: A = gestes(video, [(M[u[0]][0], M[u[-1]][1]) for u in U])
+        except Exception as e: __import__("pannes").avale(e)
+    out, info = fil(M, T, lab, U, E, nb, A)
     if out is None: return rien(info)
     if info["personnes"] > MAX_PERSONNES: return rien(f"{info['personnes']} personnes à l'image")
     # personnes -> rôles déjà connus (le plus de parole en commun), sinon un nouveau rôle
@@ -338,4 +407,7 @@ def points(sk):
     if not isinstance(f, dict): return [], None
     if "muet" in f: return [], False
     d = float(f.get("doute") or 0)
-    return ([(f"qui parle reste incertain pendant {d:.0%} de la parole", d >= 0.3)] if d >= 0.12 else []), True
+    flous = [str(r.get("t") or "")[:24] for r in (sk or {}).get("repliques") or [] if r.get("_certitude") is not None and r["_certitude"] < FLOU
+             and not r.get("_auteur") and not r.get("_hors_champ")]            # répliques très courtes : à écouter en premier (23 décembre)
+    court = [(f"répliques à vérifier (qui parle) : {', '.join('« ' + x + ' »' for x in flous[:4])}", False)] if flous else []
+    return court + ([(f"qui parle reste incertain pendant {d:.0%} de la parole", d >= 0.3)] if d >= 0.12 else []), True

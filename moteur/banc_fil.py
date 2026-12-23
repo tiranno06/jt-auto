@@ -20,7 +20,7 @@ def score(M, vrai, lab, plusieurs=False):
 def charger(f):
     z = np.load(f, allow_pickle=False); d = json.loads(str(z["mots"]))
     E = [e if np.abs(e).sum() else None for e in z["E"].astype(np.float32)]
-    return dict(M=[tuple(m[:4]) for m in d["M"]], vrai=[m[4] for m in d["M"]], groupes=d["groupes"], T=z["T"].astype(float), lab=z["lab"].astype(int), E=E, nb=int(z["nb"]))
+    return dict(M=[tuple(m[:4]) for m in d["M"]], vrai=[m[4] for m in d["M"]], groupes=d["groupes"], T=z["T"].astype(float), lab=z["lab"].astype(int), E=E, nb=int(z["nb"]), A=z["A"].astype(np.float32) if "A" in z.files else None)
 
 
 def tout(journal=lambda m: None):
@@ -28,7 +28,7 @@ def tout(journal=lambda m: None):
     R = {}
     for f in sorted(glob.glob(os.path.join(DOSSIER, "*.npz"))):
         c = charger(f); av = score(c["M"], c["vrai"], [m[3] for m in c["M"]], c["groupes"])
-        out, i = F.fil(c["M"], c["T"], c["lab"], F.phrases(c["M"]), c["E"], c["nb"])
+        out, i = F.fil(c["M"], c["T"], c["lab"], F.phrases(c["M"]), c["E"], c["nb"], c["A"])
         if out is not None and i["personnes"] > F.MAX_PERSONNES: out = None
         ap = score(c["M"], c["vrai"], out, c["groupes"]) if out else av
         R[os.path.basename(f)[:-4]] = (av, ap); journal(f"{os.path.basename(f)[:-4]:<24} {av:4.0%} -> {ap:4.0%}   {({k: v for k, v in i.items() if k != 'sur'}) if out else 'muette'}")
