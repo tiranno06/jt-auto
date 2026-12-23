@@ -22,7 +22,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 - Chaque amélioration : un interrupteur, un repli, un test ; un paragraphe COURT ici si une règle change, le détail dans `docs/historique.md`.
 - Tests : `python -m unittest discover -s tests` (~4 min ; possible par fichier, 4 à la fois). Ils modifient `episodes/` : `git checkout episodes`
   ensuite ; ne jamais committer `episodes/alertes.json`.
-- **Toute modification de « qui parle » passe d'abord par `python moteur/banc_fil.py`** (15 vraies vidéos, 95 % de la parole au bon
+- **Toute modification de « qui parle » passe d'abord par `python moteur/banc_fil.py`** (16 vraies vidéos, 95 % de la parole au bon
   personnage ; le test refuse une baisse) et `moteur/banc_voix.py`. Une vérité tirée de l'image seule est fausse quand la caméra montre
   celui qui ÉCOUTE. **Ne plus empiler de contrôle qui décide seul** : ajouter un témoin à la méthode unique.
 - Dessin : comparer les images BRUTES avant / après (`PYTHONHASHSEED=0`, empreinte de `cartoon._image_octets`) : l'encodeur vidéo, lui,
@@ -41,7 +41,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    son texte fait foi** (`ocr.ecrit_fait_foi`).
 3. **Qui parle** : anciens témoins (empreintes, hauteur, visages, Light-ASD, Gemini, dialogue : `equipe.py`, `attribution.py`,
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
-   personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES`). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
+   personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO`). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
    Voix hors champ ou écho = sous-titre sans personnage. Jamais plus de personnes que dans l'original.
    Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`). La bande
    son montée doit durer ce que l'écoute a mesuré, sinon recalée ou refusée (`doublage.piste_calee`) : tout essai fait à la main passe par elle.
