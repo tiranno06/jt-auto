@@ -55,7 +55,8 @@ class TestMotsJustes(unittest.TestCase):
         import orthographe
         t = ["Bah, ça va.", "Je vends mon corps sur un nifan."]; o = "\n\n".join(t).index("nifan"); regle = lambda c: {"category": {"id": c}}
         faux = lambda texte: {"matches": [{"offset": o, "length": 5, "rule": regle("TYPOS")}, {"offset": 0, "length": 3, "rule": regle("CAT_GRAMMAIRE")}]}
-        self.assertEqual(orthographe.mots_inconnus(t, faux), {1: ["nifan"]})
+        with mock.patch.dict(os.environ, ORTHOGRAPHE="1"): self.assertEqual(orthographe.mots_inconnus(t, faux), {1: ["nifan"]})
+        with mock.patch.dict(os.environ, ORTHOGRAPHE="0"): self.assertEqual(orthographe.mots_inconnus(t, faux), {})
         vu = []; out = J.corriger(mots(t[1]), [], demander=self._ia({0: "Je vends mon corps sur OnlyFans."}), journal=lambda *_: None, dico=lambda T: {0: ["nifan"]}, isoler=lambda a, b: vu.append(a) or "")
         self.assertEqual((len(vu), out[-1]["w"]), (1, "OnlyFans."))
     def test_isolee_pour_de_vrai(self):
