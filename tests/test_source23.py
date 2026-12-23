@@ -48,6 +48,16 @@ class TestMotsJustes(unittest.TestCase):
     def test_marque_ecrite_comme_elle_s_entend(self):
         out = J.corriger(mots("Je vends mon corps sur un nifan."), [], demander=self._ia({0: "Je vends mon corps sur OnlyFans."}, [0]), journal=lambda *_: None)
         self.assertEqual(out[-1]["w"], "OnlyFans.")
+    def test_phrase_d_a_cote_refusee(self):
+        self.assertFalse(J.accepte(["Non."], ["Voulez-vous."], ["Voulez-vous"])); self.assertTrue(J.accepte("Je prends mon corps".split(), "Je vends mon corps".split(), ["je vends mon corps"]))
+        self.assertTrue(J.accepte("tu le connais douce mec".split(), "tu le connais d'où ce mec".split(), ["tu le connais d'où ce mec"]))
+    def test_mot_absent_du_dictionnaire(self):
+        import orthographe
+        t = ["Bah, ça va.", "Je vends mon corps sur un nifan."]; o = "\n\n".join(t).index("nifan"); regle = lambda c: {"category": {"id": c}}
+        faux = lambda texte: {"matches": [{"offset": o, "length": 5, "rule": regle("TYPOS")}, {"offset": 0, "length": 3, "rule": regle("CAT_GRAMMAIRE")}]}
+        self.assertEqual(orthographe.mots_inconnus(t, faux), {1: ["nifan"]})
+        vu = []; out = J.corriger(mots(t[1]), [], demander=self._ia({0: "Je vends mon corps sur OnlyFans."}), journal=lambda *_: None, dico=lambda T: {0: ["nifan"]}, isoler=lambda a, b: vu.append(a) or "")
+        self.assertEqual((len(vu), out[-1]["w"]), (1, "OnlyFans."))
     def test_isolee_pour_de_vrai(self):
         """La vraie fonction (pas un remplaçant) : l'import oublié la rendait muette sur le robot."""
         import doublage, ecoute, tempfile, wave

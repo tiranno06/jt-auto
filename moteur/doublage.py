@@ -769,7 +769,8 @@ def preparer(url):
             if autre:
                 brut = [dict(m) for m in mots]
                 mots = equipe.deux_transcriptions(mots, autre, B, troisieme=troisieme, ecouter=entendre)
-                mots = __import__("mots_justes").corriger(mots, [brut, autre, troisieme()], B, entendre, journal, isoler=lambda a, b: isolee(chemin_voix, a, b))   # même faute dans deux écoutes (23 décembre)
+                mots = __import__("mots_justes").corriger(mots, [brut, autre, troisieme()], B, entendre, journal, isoler=lambda a, b: isolee(chemin_voix, a, b),
+                                                                dico=__import__("orthographe").mots_inconnus)   # même faute dans deux écoutes (23 décembre)
         except Exception as e: journal(f"  2e transcription impossible ({str(e)[:120]})")
         mots = ecoute.aligner(mots, sig)                                   # chaque mot recalé sur la voix (lèvres, sous-titres)
         __import__("locuteurs").fins_de_phrase(mots)                       # points oubliés par Whisper (« …rouge Mais pourquoi… »)
