@@ -1,4 +1,4 @@
-"""Banc d'essai de « qui parle » (22 décembre 2026) : 16 vraies vidéos dont on sait QUI dit chaque mot (vérifié à l'image et au texte :
+"""Banc d'essai de « qui parle » (22 décembre 2026) : 27 vraies vidéos dont on sait QUI dit chaque mot (vérifié à l'image et au texte :
 dessins animés, vraies personnes, 2 à 4 personnages, un seul doubleur ou voix différentes). tests/banc_fil/*.npz garde ce que la méthode
 lit (instants des mots, plans de caméra, empreintes de voix), pas la vidéo : le banc tourne en 2 secondes. `python moteur/banc_fil.py`."""
 import glob, itertools, json, os, sys

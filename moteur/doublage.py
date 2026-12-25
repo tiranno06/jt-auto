@@ -754,6 +754,7 @@ def preparer(url):
     visuel, cles = {}, []
     try:                                                                   # l'image de la vidéo : cadrages, personnes, habits, couleurs, lumière
         import analyse_video
+        __import__("ocr").d_avance(info.get("_fichier") or "")             # textes à l'écran lus en parallèle du reste (25 décembre, point 24)
         visuel, cles = analyse_video.analyser(info.get("_fichier") or "")
         journal("  image de la vidéo : " + analyse_video.texte(visuel))
     except Exception as e: journal(f"  analyse de l'image impossible ({str(e)[:150]}) : mise en scène d'après le son seul")
@@ -777,7 +778,7 @@ def preparer(url):
     lignes_ocr = []                                                        # sous-titres écrits par le créateur (idée 21) : mots relus
     try:
         import ocr
-        lignes_ocr = ocr.lire(info.get("_fichier") or "")
+        lignes_ocr = ocr.recuperer(info.get("_fichier") or "")
         ocr.ETAT["accord"] = 0.0
         if lignes_ocr: mots = ocr.corriger_mots(ocr.ecrit_fait_foi(mots, lignes_ocr, B, journal), lignes_ocr, B)   # le texte écrit fait foi (22 déc.)
     except Exception as e: journal(f"  sous-titres de l'original illisibles ({str(e)[:120]})")
@@ -1183,13 +1184,24 @@ def depuis_sketch(sk, controle=False):
             __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", mono, SR, journal=journal)   # tous les indices ensemble (22 déc.)
             __import__("portraits").prendre(sk, info.get("_fichier") or "", journal)
         except Exception as e: journal(f"  contrôle des voix de la vidéo refaite impossible ({str(e)[:120]})")
+    elif os.environ.get("FIL_REJOUER", "1") != "0" and not (d.get("fil") or {}).get("personnes") and not any(r.get("_auteur") for r in sk.get("repliques") or []):
+        try:                                                               # « juste le décor », vidéo rejouée : elle gardait l'ancienne répartition des
+            if __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", mono, SR, journal=journal):   # voix, faite avant la méthode unique
+                __import__("portraits").prendre(sk, info.get("_fichier") or "", journal)   # (25 décembre : 3 phrases du frère données à sa sœur)
+        except Exception as e: journal(f"  contrôle des voix de la vidéo rejouée impossible ({str(e)[:120]})")
+    audios, mots = recouper(sk, mono)
+    journal(f"  son d'origine repris pour {len(audios)} répliques (mêmes instants)")
+    return audios, mots
+
+
+def recouper(sk, mono):
+    """(sons, mots) de chaque réplique, coupés dans le son d'origine aux instants gardés dans le sketch."""
     audios, mots = [], []
     for r in sk["repliques"]:
         deb, fin = float(r.get("_deb", 0)), float(r.get("_fin", 0))
         a0, a1 = int(deb * SR), max(int(fin * SR) + int(0.05 * SR), int(deb * SR) + int(0.2 * SR))
         audios.append(np.asarray(mono[a0:a1], np.float32))
-        mots.append([(str(w), float(a), float(b)) for w, a, b in r["_mots"]] if r.get("_mots") else None)
-    journal(f"  son d'origine repris pour {len(audios)} répliques (mêmes instants)")
+        mots.append([(str(w), float(a), float(b)) for w, a, b in r["_mots"]] if r.get("_mots") and not r.get("_mots_estimes") else None)
     return audios, mots
 
 def credit(sk):

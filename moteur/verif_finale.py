@@ -23,7 +23,10 @@ NATUREL = 0.05                                                             # ret
 def journal(m): print(m, flush=True)
 
 
-def _defaut(t, poste, quoi, grave=True): return {"t": None if t is None else round(float(t), 1), "poste": poste, "quoi": str(quoi)[:180], "grave": bool(grave)}
+from noms_roles import clair, nom as nom_perso
+
+
+def _defaut(t, poste, quoi, grave=True): return {"t": None if t is None else round(float(t), 1), "poste": poste, "quoi": clair(quoi)[:180], "grave": bool(grave)}
 
 
 def _son(video, sr=16000):
@@ -135,7 +138,7 @@ def bouches_muettes(R, fr, fps, mesures=None):
         if ecoute >= BOUCHE_MUETTE * parle:
             pires = sorted(e["pires"], key=lambda x: -x[0])[:3]
             q0 = pires[0][1] if pires else {}
-            out.append(_defaut(q0.get("deb"), "bouches", f"la bouche {DE_ROLES.get(r, 'de ' + str(r))} bouge alors qu'il / elle se tait ({round(100 * ecoute / parle)} % "
+            out.append(_defaut(q0.get("deb"), "bouches", f"la bouche de {nom_perso(r)} bouge alors qu'il / elle se tait ({round(100 * ecoute / parle)} % "
                                f"du mouvement de quand il / elle parle), par ex. pendant « {str(q0.get('texte') or '')[:40]} »"))
     return out
 
@@ -153,7 +156,31 @@ def recaler(video, decalage):
 def _nu(t): return [w for w in re.sub(r"[^\w'’ -]", " ", str(t).lower()).replace("’", "'").split() if w]
 
 
-def sous_titres(video, R, son=None):
+REECOUTES = 14
+
+
+def _reecouter(wav, doutes, out, ecrit=False):
+    """Chaque passage où le sous-titre et la voix diffèrent est réécouté à part (Groq, gratuit) : sous-titre confirmé = effacé ; deux écoutes
+    d'accord contre lui = corrigé tout seul (d["texte"]) ; sinon, comme avant. Renvoie les écarts restants."""
+    import doublage, mots_justes
+    reste = []
+    for n, (q, ent, r) in enumerate(sorted(doutes, key=lambda x: x[2])):
+        g = doublage.isolee(wav, max(0.0, float(q["deb"]) - 0.12), float(q["fin"]) + 0.15) if n < REECOUTES else ""
+        if not g:
+            if r < 0.5 and len(_nu(q["texte"])) >= 3: reste.append((q, ent, r))
+            continue
+        att, iso = _nu(q["texte"]), _nu(g)
+        if mots_justes.proche(att, iso) >= 0.8 and not (mots_justes.proche(ent, iso) >= 0.97 and mots_justes.proche(att, iso) < 0.9): journal(f"  sous-titre « {str(q['texte'])[:40]} » confirmé par une écoute à part"); continue
+        if not ecrit and q.get("i") is not None and mots_justes.proche(ent, iso) >= 0.85 and mots_justes.accepte(str(q["texte"]).split(), g.split(), [" ".join(ent), g]):
+            fin = re.search(r"\s*[.!?…]+$", str(q["texte"])); t = re.sub(r"[\s.!?…,]+$", "", g).strip()
+            t = t[:1].upper() + t[1:] + (fin.group(0) if fin else "")
+            d = _defaut(q["deb"], "sous-titres", f"sous-titre « {str(q['texte'])[:50]} » mais deux écoutes entendent « {t[:50]} »")
+            d["texte"] = {"replique": int(q["i"]), "t": t, "avant": str(q["texte"])}; out.append(d); continue
+        if r < 0.5 and len(att) >= 3: reste.append((q, iso, difflib.SequenceMatcher(None, att, iso).ratio()))
+    return sorted(reste, key=lambda x: float(x[0]["deb"]))
+
+
+def sous_titres(video, R, son=None, ecrit=False):
     """Le son de la vidéo finie est retranscrit et comparé au texte affiché de chaque réplique."""
     if son is None: son = _son(video)
     sig, sr = son; out = []
@@ -167,7 +194,8 @@ def sous_titres(video, R, son=None):
         from scipy.signal import resample_poly
         mots = doublage.whisper_local(resample_poly(sig, 441, 320).astype(np.float32))   # 16 kHz -> 22,05 kHz attendu
     if not mots: return out, None
-    import locuteurs
+    import locuteurs, mots_justes
+    complete = os.environ.get("ECOUTE_COMPLETE", "1") != "0"
     mots = locuteurs.sans_hallucinations(mots)                             # « Sous-titrage Société Radio-Canada » sur un silence…
     ph = R.get("ph") or []; vus = set(); scores = []; doutes = []
     for q in ph:
@@ -176,9 +204,12 @@ def sous_titres(video, R, son=None):
         idx = [i for i, m in enumerate(mots) if m["s"] >= a and m["e"] <= b + 0.2]
         vus.update(idx)
         att, ent = _nu(q["texte"]), _nu(" ".join(mots[i]["w"] for i in idx))
-        if len(att) < 3: continue
-        r = difflib.SequenceMatcher(None, att, ent).ratio(); scores.append(r)
-        if r < 0.5: doutes.append((q, ent, r))
+        if len(att) < 3 and not (complete and att and ent): continue
+        r = difflib.SequenceMatcher(None, att, ent).ratio()
+        if len(att) >= 3: scores.append(r)
+        if (r < 0.5 if not complete else mots_justes.proche(att, ent) < 0.85): doutes.append((q, ent, r))
+    if complete and doutes:                                                # point 17 : TOUTE la vidéo est comparée ; chaque écart est réécouté seul
+        doutes = _reecouter(wav, doutes, out, ecrit)
     ecoute_g = {}
     if doutes:                                                             # Gemini réécoute les seules répliques en désaccord (audit, idée 2) :
         try: ecoute_g = __import__("video_ia").ecouter(video, [(float(q["deb"]) - 0.3, float(q["fin"]) + 0.3) for q, _, _ in doutes]) or {}
@@ -363,7 +394,7 @@ def verifier(video, sk, R):
         del fr
     except Exception as e: journal(f"  contrôle synchro / technique impossible ({str(e)[:120]})"); sautes.append("bouches et technique")
     try:
-        d7, accord = sous_titres(video, R)
+        d7, accord = sous_titres(video, R, ecrit=float((sk.get("doublage") or {}).get("ecrit") or 0) >= 0.75)
         if float((sk.get("doublage") or {}).get("ecrit") or 0) >= 0.75:     # texte écrit par le créateur : la 2e transcription a tort, pas lui
             for x_ in d7:
                 if "mais on entend" in x_["quoi"]: x_["grave"] = False
@@ -381,7 +412,7 @@ def verifier(video, sk, R):
         if pbs is None and os.environ.get("FIDELITE", "1") != "0": sautes.append("fidélité à l'audio (Gemini n'a pas répondu)")
         if pbs is not None:
             for x in pbs:
-                d_ = _defaut(x["t"], "fidélité à l'audio", x["probleme"], grave=True)
+                d_ = _defaut(x["t"], "fidélité à l'audio", x["probleme"], grave=not x.get("leger"))
                 if x.get("champ"): d_["correction"] = [{"champ": x["champ"], "valeur": x.get("valeur"), "raison": x["probleme"][:100]}]
                 points.append(d_)
             journal(f"  [vidéo finie · fidélité à l'audio] {'✔' if not pbs else '✘'} Gemini a regardé et écouté la vidéo finie" + (f" : {len(pbs)} écart(s)" if pbs else ""))
@@ -411,7 +442,14 @@ def verifier(video, sk, R):
         points += [_defaut(None, "qui parle", q_, grave=g_) for q_, g_ in pts_]
     except Exception as e: journal(f"  contrôle « qui parle » impossible ({str(e)[:120]})")
     if not fait_ and sk.get("doublage") and not (sk["doublage"] or {}).get("vue") and os.environ.get("ATTRIBUTION", "1") != "0":
-        sautes.append("qui parle d'après l'image de l'original (image illisible)")
+        v_ = None
+        try: v_ = voix_rangees(sk, *_son(video)) if os.environ.get("VOIX_RANGEES", "1") != "0" else None   # image illisible : les timbres
+        except Exception as e: __import__("pannes").avale(e)
+        if v_:
+            journal(f"  [vidéo finie · qui parle] {'✔' if v_[0] >= 0.9 else '✘'} image de l'original illisible, contrôlé par le timbre des voix : {v_[0]:.0%} bien rangé")
+            if v_[0] < 0.9: points.append(_defaut(None, "qui parle", f"{1 - v_[0]:.0%} de la parole ne ressemble pas à la voix de son personnage (répliques "
+                                                  f"{', '.join(str(i + 1) for i in v_[1][:6])})", grave=v_[0] < 0.8))
+        else: sautes.append("qui parle d'après l'image de l'original (image illisible)")
     if sautes: journal(f"  contrôles qui n'ont pas pu se faire : {', '.join(sautes)} (note de confiance plafonnée)")
     for l in sk.get("equipe") or []:                                       # défauts de l'équipe que personne n'a pu corriger
         if l.get("revoir"): points.append(_defaut(None, l.get("poste", "équipe"), f"{l.get('controle')} : {l.get('detail')}"))
@@ -422,8 +460,37 @@ def verifier(video, sk, R):
     return points[:20]                                                     # sort propre : seuls les vrais défauts restent signalés
 
 
-NOMS_ROLES = {"presentateur": "le présentateur", "invite": "l'invitée", "envoyee": "l'envoyée"}
-DE_ROLES = {"presentateur": "du présentateur", "invite": "de l'invitée", "envoyee": "de l'envoyée"}
+def empreintes_roles(reps, son, sr):
+    """Pour chaque réplique : {rôle: ressemblance avec la voix de ce rôle}, mesurée sur le son FINI, la réplique jugée non comptée (25 décembre
+    2026). {} = trop courte ou illisible."""
+    import fil_unique as F
+    from scipy.signal import resample_poly
+    s16 = np.asarray(son, np.float32) if sr == 16000 else resample_poly(np.asarray(son, np.float32), 16000, sr).astype(np.float32)
+    E, du = {}, {}
+    for i, r in enumerate(reps):
+        if r.get("p") in (None, "narrateur") or r.get("_hors_champ") or r.get("_deb") is None or float(r["_fin"]) - float(r["_deb"]) < 0.5: continue
+        e = F._voix(s16, float(r["_deb"]), float(r["_fin"]))
+        if e is not None: E[i] = e / (np.linalg.norm(e) + 1e-9); du[i] = min(3.0, float(r["_fin"]) - float(r["_deb"]))
+    out = [{} for _ in reps]
+    for i in E:
+        for role in {reps[k]["p"] for k in E}:
+            L = [k for k in E if k != i and reps[k]["p"] == role]
+            if sum(du[k] for k in L) < 1.5: continue
+            m = sum(E[k] * du[k] for k in L); out[i][role] = float(E[i] @ m / (np.linalg.norm(m) + 1e-9))
+    return out
+
+
+def voix_rangees(sk, son, sr):
+    """Remplaçant de l'image quand l'original est illisible (point 3) : chaque réplique ressemble-t-elle à la voix de SON personnage ? Renvoie
+    (part de la parole bien rangée, répliques douteuses) ou None si les voix sont trop proches pour en juger."""
+    reps = (sk or {}).get("repliques") or []; S = empreintes_roles(reps, son, sr); bien = tot = net = 0.0; doute = []
+    for i, s in enumerate(S):
+        if len(s) < 2 or reps[i]["p"] not in s: continue
+        d = min(3.0, float(reps[i]["_fin"]) - float(reps[i]["_deb"])); e = s[reps[i]["p"]] - max(v for r, v in s.items() if r != reps[i]["p"])
+        tot += d; net += d * abs(e); bien += d * (e > 0)
+        if e < -0.08: doute.append(i)
+    if tot < 8 or net / tot < 0.15: return None
+    return bien / tot, doute
 
 
 def voix_dessin(video, sk):
@@ -443,6 +510,7 @@ def voix_dessin(video, sk):
     H0 = sk2.get("_hauteurs_roles") or {}
     import locuteurs as _LO
     t_, f_ = _LO.f0_trames(son, sr) if len(H0) == 2 else (None, None)
+    S_ = None
     for i, (a, b) in enumerate(zip(reps0, sk2["repliques"])):
         if a.get("p") != b.get("p"):
             if a.get("_plan_ok") or a.get("_recousue") or a.get("_auteur") or a.get("_image_ok"): continue   # 19 déc. : l'image du plan / la phrase recousue décident
@@ -451,8 +519,14 @@ def voix_dessin(video, sk):
                 if k_.sum() >= 10 and b["p"] in H0 and a["p"] in H0:      # de voix doit être plus près de la voix entendue que de l'autre
                     lz = np.log(f_[k_]); cb, ca = np.log(H0[b["p"]]), np.log(H0[a["p"]])
                     if float(np.mean(np.abs(lz - cb) < np.abs(lz - ca))) < 0.6: continue
-            d_ = _defaut(a.get("_deb"), "voix et dessin", f"réplique {i + 1} « {str(a.get('t') or '')[:50]} » : c'est la voix "
-                         f"{DE_ROLES.get(b['p'], b['p'])}, pas {DE_ROLES.get(a['p'], a['p'])} (hauteur de la voix)")
+            if os.environ.get("HAUTEUR_SEULE", "0") != "1":              # 25 décembre (« Historique compromettant » : le frère qui s'énerve parle plus
+                try: S_ = S_ if S_ is not None else empreintes_roles([dict(x, p=y["p"]) for x, y in zip(reps0, sk2["repliques"])], son, sr)   # aigu : 3 phrases données à sa sœur, confiance 28 -> 64) :
+                except Exception as e: __import__("pannes").avale(e); S_ = [{}] * len(reps0)   # la hauteur ne décide plus seule, il faut aussi le timbre (comparé au rangement PROPOSÉ : au départ tout peut être mélangé)
+                s_ = S_[i]                                                # (outil du timbre absent : la hauteur seule, comme avant)
+                if any(S_) and not (b["p"] in s_ and a["p"] in s_ and s_[b["p"]] > s_[a["p"]] + 0.08):
+                    journal(f"    réplique {i + 1} : hauteur de voix proche de {nom_perso(b['p'])}, mais le timbre ne le confirme pas : rien changé"); continue
+            d_ = _defaut(a.get("_deb"), "voix et dessin", f"réplique {i + 1} « {str(a.get('t') or '')[:50]} » : c'est la voix de "
+                         f"{nom_perso(b['p'])}, pas de {nom_perso(a['p'])} (hauteur et timbre de la voix)")
             d_["qui"] = {"replique": i, "role": b["p"]}; out.append(d_)
     H = sk2.get("_hauteurs_roles") or {}
     if len(H) == 2:
@@ -469,10 +543,10 @@ def voix_dessin(video, sk):
         if H[haut] >= 200 and H[bas] <= 170 and H[haut] >= 1.4 * H[bas] and H[haut] <= __import__("locuteurs").CRIS_HZ and not meme_vu \
                 and not any(g_ and (f_ >= 4 or g_ == gen.get(r)) for r, (g_, f_) in txt.items()):
             if gen.get(haut) == "h" and age.get(haut, 30) >= 13 and vu.get(haut) != "h":
-                d_ = _defaut(None, "voix et dessin", f"{NOMS_ROLES.get(haut, haut)} a une voix de femme ({H[haut]} Hz) mais est dessiné(e) en homme : c'est une femme")
+                d_ = _defaut(None, "voix et dessin", f"{nom_perso(haut)} a une voix de femme ({H[haut]} Hz) mais est dessiné(e) en homme : c'est une femme")
                 d_["genre"] = {"role": haut, "genre": "f"}; out.append(d_)
             if gen.get(bas) == "f" and vu.get(bas) != "f":
-                d_ = _defaut(None, "voix et dessin", f"{NOMS_ROLES.get(bas, bas)} a une voix d'homme ({H[bas]} Hz) mais est dessiné(e) en femme : c'est un homme")
+                d_ = _defaut(None, "voix et dessin", f"{nom_perso(bas)} a une voix d'homme ({H[bas]} Hz) mais est dessiné(e) en femme : c'est un homme")
                 d_["genre"] = {"role": bas, "genre": "h"}; out.append(d_)
     return out[:12]
 
@@ -790,6 +864,15 @@ def appliquer_voix(sk, points):
     l'auteur a déjà choisi). Renvoie la liste lisible des changements."""
     faits, reps = [], sk.get("repliques") or []
     for d in points or []:
+        x_ = d.get("texte")                                                # sous-titre corrigé par deux écoutes (point 17)
+        if isinstance(x_, dict) and 0 <= int(x_.get("replique", -1)) < len(reps):
+            r = reps[int(x_["replique"])]
+            if not r.get("_auteur") and str(r.get("t") or "").strip() == str(x_.get("avant") or "").strip():
+                import mots_justes
+                M_ = [{"w": w, "s": float(a), "e": float(b)} for w, a, b in r.get("_mots") or []]
+                if M_: r["_mots"] = [[m["w"], round(float(m["s"]), 3), round(float(m["e"]), 3)] for m in mots_justes.poser(M_, list(range(len(M_))), x_["t"])]
+                r["t"] = x_["t"]; r.pop("texte", None); sk.setdefault("_textes_corriges", []).append(int(x_["replique"]))
+                faits.append(f"sous-titre {int(x_['replique']) + 1} : « {x_['avant'][:40]} » -> « {x_['t'][:40]} »")
         for k_, r_ in (d.get("qui_liste") or {}).items():                 # « attribution » : l'image de l'original décide (un acteur)
             k_ = int(k_)
             if 0 <= k_ < len(reps) and not reps[k_].get("_auteur") and reps[k_].get("p") != r_:
@@ -822,6 +905,6 @@ def confiance(equipe, points, Q=None, sautes=None):
     n = 100 - 6 * len(sautes) - 12 * sum(1 for d in points or [] if d.get("grave")) - 4 * sum(1 for d in points or [] if not d.get("grave"))
     n -= sum(8 if l.get("revoir") else 2 for l in equipe or [] if not l.get("ok"))
     try:
-        if Q and float(Q.get("note") or 10) < 6: n -= int((6 - float(Q["note"])) * 5)
+        if Q and float(Q.get("note_jury") or Q.get("note") or 10) < 6: n -= int((6 - float(Q.get("note_jury") or Q["note"])) * 5)   # (défauts mesurés : déjà comptés)
     except (TypeError, ValueError): pass
     return max(0, min(90 if sautes else 100, int(n)))

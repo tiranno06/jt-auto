@@ -131,6 +131,24 @@ MAINS_TOON = [("ouverte", "paume"), ("paume", "ouverte"), ("paume", "paume"), ("
 GESTES_TETE = ("facepalm", "gratte_tete", "menton", "telephone", "desespoir", "pouce", "cache_yeux")   # gestes qui montent vraiment près du visage
 
 
+def z_ecoute(ph, role, scene, tm):
+    """Un autre personnage parle-t-il en ce moment ?"""
+    return any(z["p"] != role and z["deb"] - 0.05 <= tm <= z["fin"] + 0.05 for z in ph)
+
+
+def reaction_corps(p, rf, tm, s, vers):
+    """La réaction de celui qui écoute se lit dans tout le corps (point 13, 25 décembre 2026) : tête, épaules, recul, hochement. vers = +1 si
+    celui qui parle est à sa droite. Mouvements courts et mesurés : c'est toujours celui qui parle qu'on regarde."""
+    u = _ressort((tm - rf[0]) / 0.35) * (1 - _ease((tm - rf[1] + 0.3) / 0.3)); k = rf[3]; v = min(1.0, max(0.0, (tm - rf[0]) / 0.4))
+    if k in ("choque", "mains_bouche"): p["x"] -= vers * 16 * s * u; p["tilt"] -= vers * 5 * u; p["y"] -= 14 * s * math.sin(math.pi * v)
+    elif k == "sceptique": p["tilt"] += vers * 7 * u; p["sourcil_leve"] = max(p.get("sourcil_leve", 0.0), u)
+    elif k == "gene": p["epaules"] = max(p.get("epaules", 0.0), 0.8 * u); p["tilt"] -= vers * 6 * u
+    elif k in ("yeux_au_ciel", "soupir"): p["tilt"] -= vers * 7 * u; p["epaules"] = max(p.get("epaules", 0.0), 0.5 * math.sin(math.pi * v))
+    elif k == "hoche": p["y"] += 8 * s * max(0.0, math.sin((tm - rf[0]) * 9)) * u; p["tilt"] += vers * 3 * u
+    elif k == "sourire_coin": p["tilt"] += vers * 5 * u
+    elif k == "poings_serres": p["x"] += vers * 12 * s * u; p["epaules"] = max(p.get("epaules", 0.0), 0.6 * u)
+
+
 def bras_naturel(b, g=None):
     """Style toon : bras ramené dans une amplitude naturelle (pas de bras tendus à l'horizontale ni levés derrière la tête),
     sauf pour les gestes qui vont vraiment vers le visage ou au-dessus."""
@@ -154,6 +172,7 @@ def _ressort(u):
     v = (u - 0.15) / 0.85
     return min(1.22, 1 - math.exp(-4.5 * v) * math.cos(6.5 * v))           # dépassement amorti
 
+ECOUTE_VIVANTE = os.environ.get("ECOUTE_VIVANTE", "1") != "0"              # celui qui écoute : bouche fermée, corps qui réagit (25 décembre 2026)
 BOUCHE_ECOUTE = {"o": "moue", "cri": "dents", "grand_sourire": "sourire"}   # bouche fermée de celui qui écoute (même émotion)
 
 def viseme(c):
@@ -1453,7 +1472,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                 q_ = ph[x_["n"]]
                 t0_ = t_mot(q_, x_.get("mot"))
                 t0_ = (t0_ + 0.15) if t0_ is not None else t_reaction(q_)
-                REAC_F.append((t0_, t0_ + 1.4, x_["qui"], x_["reaction"], q_["scene"]))
+                REAC_F.append((t0_, t0_ + (max(1.4, min(2.2, q_["fin"] - t0_ + 0.3)) if ECOUTE_VIVANTE else 1.4), x_["qui"], x_["reaction"], q_["scene"]))
         except Exception as e_:
             __import__("pannes").avale(e_)
     SURSAUTS = sorted(float(e_[0]) for e_ in ((DOUB or {}).get("evenements") or [])   # porte qui claque, verre cassé, tonnerre : on sursaute
@@ -1477,6 +1496,7 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         u_emo = min(_ease((tm - mien["deb"] + 0.15) / 0.35), 1 - _ease((tm - mien["fin"] - 0.25) / 0.4)) if mien else 0.0
         # synchro corrigée (vidéo finie) : pendant cette réplique, celui qui écoute reste calme (c'est celui qui parle qui doit bouger)
         calme = (not parle) and q["p"] != role and bool(q.get("calme")) and q["deb"] - 0.3 <= tm <= q["fin"] + 0.4
+        if calme and ECOUTE_VIVANTE: emo, u_emo = "neutre", 0.0            # (25 décembre : le rire de SA réplique d'avant durait encore, « corrigé » en vain)
         # réaction de celui qui écoute après une chute de l'autre
         prev = next((z for z in reversed(ph) if z["fin"] <= tm and z["p"] != role), None)
         if not parle and not calme and prev and prev["chute"] and tm - prev["fin"] < 1.0 and (not mien or mien["fin"] < prev["deb"]):
@@ -1506,6 +1526,8 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
             elif k_r == "sourire_coin": emo = "sceptique"
             elif k_r == "poings_serres": emo = "colere"
             elif k_r == "mains_bouche": emo = "choc"; reac_geste = "facepalm"
+            elif k_r == "soupir": emo = "soupir"
+            elif k_r == "bras_croises": emo = "blase"; reac_geste = "croises"
         yeux, sour, forme, bg, bd, eff, roug, trem = STYLE.get(emo, STYLE["neutre"])
         p.update(yeux=yeux, sourcils=sour, forme=forme, effets=eff, rougeur=roug, tremble=trem, joues=emo in ("rire", "joie"), emo=emo)
         if B:                                                              # rendu détaillé : costume, lumière, visage, mains
@@ -1533,6 +1555,9 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
                 if emo == "gene" or (emo == "choc" and q.get("intensite", 1) >= 3): ex_ += ("sueur",)
                 p["effets"] = ex_
             if cam_regard: p.update(forme="coin" if (len(role) + int(tm)) % 2 else "neutre", sourcils="neutre")
+        if ECOUTE_VIVANTE and CROQUIS and not parle and z_ecoute(ph, role, scene, tm):
+            p["ecoute"] = True                                             # quelqu'un d'autre parle : bouche FERMÉE, même quand il rit (perso_croquis)
+            if rf: reaction_corps(p, rf, tm, s, 1 if position(scene, q["p"])[0] > x else -1)
         if recule:                                                         # recul face à quelqu'un qui crie
             xa = position(scene, q["p"])[0]; u_r = _ressort((tm - t_r) / 0.35) * (1 - _ease((tm - q["fin"] - 0.1) / 0.3))
             p["x"] += (-1 if xa > x else 1) * 26 * s * u_r; p["tilt"] += (-1 if xa > x else 1) * 6 * u_r
@@ -1596,8 +1621,9 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         if parle and q["emo"] in ("colere", "cri") and len(places[scene]) <= 2:   # il s'avance vers celui qu'il engueule (pas à 3 : ils se marcheraient dessus)
             cible = next((r2 for r2 in places[scene] if r2 != role), None)
             if cible: p["x"] += (1 if position(scene, cible)[0] > x else -1) * 30 * s * _ease((tm - q["deb"]) / 0.3)
-        if emo == "rire": p["y"] -= abs(math.sin(tm * 12)) * 18 * s
-        if emo == "joie": p["y"] -= abs(math.sin(tm * 8)) * 40 * s
+        k_e = 0.35 if p.get("ecoute") else 1.0                             # celui qui écoute rit sans voler la vedette à celui qui parle
+        if emo == "rire": p["y"] -= abs(math.sin(tm * 12)) * 18 * s * k_e
+        if emo == "joie": p["y"] -= abs(math.sin(tm * 8)) * 40 * s * k_e
         if emo == "soupir": p["sq"] -= 0.05
         # gestes : ceux de l'émotion, sinon gestes de conversation qui changent toutes les ~1,2 s
         g_txt = (q["geste"] if parle else None) or (mien["geste"] if (mien and mien["geste"] in ("croises",) and tm <= mien["fin"] + 0.6) else None)
@@ -1747,10 +1773,10 @@ def rendre(sk, sortie, audios, mots=None, decors=None, mini=False, apercu=False,
         if B and mien and mien["deb"] - 0.1 <= tm <= mien["fin"] + 0.5 and os.environ.get("SIGNES", "1") != "0":
             sg = None if mien.get("prudent") else (mien.get("signe") or ("veine" if emo in ("colere", "cri") and mien.get("intensite", 1) >= 3 else "coeurs" if emo == "amour" else None))
         if sg: p["signe"] = sg; p["signe_u"] = float(min(1.0, (tm - mien["deb"] + 0.1) / 0.4))
-        if JEU_O is not None:                                              # nuances de jeu de la vraie personne au même instant
+        if JEU_O is not None and not (calme and ECOUTE_VIVANTE):                                              # nuances de jeu de la vraie personne au même instant
             try: jeu_original.appliquer(p, JEU_O, role, tm, parle, EXAGERE)
             except Exception as _e: __import__("pannes").avale(_e)
-        if JEU_D is not None:                                              # émotion vue dans le dessin animé d'origine
+        if JEU_D is not None and not (calme and ECOUTE_VIVANTE):                                              # émotion vue dans le dessin animé d'origine
             try: jeu_dessin.appliquer(p, JEU_D, role, tm, parle)
             except Exception as _e: __import__("pannes").avale(_e)
         return p

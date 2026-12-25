@@ -239,12 +239,13 @@ def _distant(app, cls, methode, *args, delai=600):
     """Appel Modal avec délai maximal : un moteur qui ne démarre pas ne bloque plus le robot."""
     import modal
     if cls in EN_PANNE: raise RuntimeError(f"{cls} en panne")
+    f = None
     try:
         f = getattr(modal.Cls.from_name(app, cls)(), methode).spawn(*args)
         return f.get(timeout=delai)
     except Exception as e:
         EN_PANNE.add(cls)
-        try: f.cancel()
+        try: f is not None and f.cancel()
         except Exception as _e: __import__("pannes").avale(_e)
         raise RuntimeError(f"{cls} : {type(e).__name__} {str(e)[:120]}")
 

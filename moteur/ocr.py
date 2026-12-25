@@ -50,6 +50,35 @@ def couleur(zone_bgr):
     return best[0]
 
 
+def _immobile(vus, n):
+    """Premier passage (n images étalées sur toute la vidéo) : aucun texte, ou seulement un texte posé du début à la fin. Un seul texte qui va et vient
+    (sous-titre, nom de personnage) et tout est relu, image par image, comme avant."""
+    if n < 6: return False
+    groupes = []
+    for v in vus:
+        g = next((g for g in groupes if difflib.SequenceMatcher(None, _nu(g[0]["txt"]), _nu(v["txt"])).ratio() > 0.85), None)
+        if g: g.append(v)
+        else: groupes.append([v])
+    return all(len({v["t"] for v in g}) >= 0.8 * n for g in groupes)
+
+
+_AVANCE = {}
+
+
+def d_avance(video):
+    """Lance la lecture dans un fil à part, pendant que les transcriptions attendent leurs réponses. OCR_AVANCE=0 pour couper."""
+    if os.environ.get("OCR_AVANCE", "1") == "0" or not actif() or not video or not os.path.exists(video): return
+    from concurrent.futures import ThreadPoolExecutor
+    ex = ThreadPoolExecutor(1); _AVANCE.clear(); _AVANCE[video] = ex.submit(lire, video); ex.shutdown(wait=False)
+
+
+def recuperer(video):
+    """Les lignes lues d'avance, ou lues maintenant."""
+    f = _AVANCE.pop(video, None)
+    try: return f.result(timeout=400) if f else lire(video)
+    except Exception as e: __import__("pannes").avale(e); return lire(video)
+
+
 def lire(video, journal=print, pas=PAS):
     """Lignes de texte vues à l'écran : [{deb, fin, t, couleur, n}] (n = nombre d'images où la ligne est vue)."""
     if not actif() or not video or not os.path.exists(video): return []
@@ -57,10 +86,13 @@ def lire(video, journal=print, pas=PAS):
     if m is None: journal("  sous-titres de l'original : lecture de texte indisponible (RapidOCR absent)"); return []
     import cv2
     cap = cv2.VideoCapture(video); fps = cap.get(cv2.CAP_PROP_FPS) or 30; n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
-    vus, k = [], 0
-    while k < n:
+    vus, k = [], 0; saut = max(1, int(round(pas * fps))); images = list(range(0, n, saut)); rapide = os.environ.get("OCR_RAPIDE", "1") != "0" and len(images) >= 24
+    if rapide: images = images[::4] + [x for q, x in enumerate(images) if q % 4]   # une image sur 4 d'abord ; rien d'écrit qui change = le reste est inutile
+    for q, k in enumerate(images):
+        if rapide and q == -(-len(range(0, n, saut)) // 4) and _immobile(vus, q):
+            journal(f"  textes à l'écran : rien qui change sur {q} images, lecture arrêtée là"); pas *= 4; break
         cap.set(cv2.CAP_PROP_POS_FRAMES, k); ok, im = cap.read()
-        if not ok: break
+        if not ok: continue
         t = k / fps; h, w = im.shape[:2]
         if w > 720: im = cv2.resize(im, (720, int(h * 720 / w)), interpolation=cv2.INTER_AREA); h, w = im.shape[:2]
         try: res, _ = m(im)
@@ -71,7 +103,6 @@ def lire(video, journal=print, pas=PAS):
             if min(ys) < 0.06 * h: continue                                # haut de l'image : pseudo, filigrane
             z = im[int(max(0, min(ys))):int(max(ys)), int(max(0, min(xs))):int(max(xs))]
             vus.append(dict(t=round(t, 2), txt=txt, y=(min(ys) + max(ys)) / 2 / h, couleur=couleur(z)))
-        k += max(1, int(round(pas * fps)))
     cap.release()
     lignes = []                                                            # même texte sur des images qui se suivent = une ligne
     for v in sorted(vus, key=lambda v: (v["t"], v["y"])):

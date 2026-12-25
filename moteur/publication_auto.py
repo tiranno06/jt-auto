@@ -24,6 +24,15 @@ def remplacant(n, historique):
     return n
 
 
+def auto_ok(h):
+    """Vidéo que le ROBOT a mise lui-même en file (rejouer.py) : elle ne part que sans défaut connu et avec une confiance d'au moins 75 (25 décembre
+    2026 : « Historique compromettant », confiance 64 et deux erreurs signalées, allait partir seule). Cochée par l'auteur : toujours publiée."""
+    if not (h or {}).get("publier_auto"): return False
+    if os.environ.get("AUTO_SUR", "1") == "0": return True
+    c = h.get("confiance")
+    return not any(p.get("grave") for p in h.get("a_verifier") or [] if isinstance(p, dict)) and (c is None or float(c) >= 75)
+
+
 def file_attente(brut, historique):
     """Vidéos cochées (dans l'ordre) qui existent et ne sont pas encore publiées. Une vidéo dont la publication a échoué est sautée
     (elle ne bloque pas les suivantes) : l'auteur la republie à la main depuis sa fiche. Une vidéo refaite garde la place de l'ancienne."""
@@ -31,7 +40,7 @@ def file_attente(brut, historique):
     out = []
     coches = [remplacant(x.strip(), historique) for x in str(brut or "").splitlines()]
     non = {x.strip() for x in str(os.environ.get("PUBLI_NON") or "").splitlines() if x.strip()}   # retirées par l'auteur sur le site
-    coches += [h["fichier"] for h in historique if h.get("publier_auto") and h.get("fichier") and h["fichier"] not in non]   # ajoutées par le robot (rejouer.py), en dernier
+    coches += [h["fichier"] for h in historique if auto_ok(h) and h.get("fichier") and h["fichier"] not in non]   # ajoutées par le robot (rejouer.py), en dernier
     for n in coches:
         if n and n in connues and connues[n].get("publie") is None and n not in out: out.append(n)
     return out

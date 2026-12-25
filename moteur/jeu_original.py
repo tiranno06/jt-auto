@@ -156,7 +156,7 @@ def appliquer(p, jeu, role, tm, parle, exagere=1.25):
         rx, ry = (float(r_[0]), float(r_[1])) if r_ is not None and len(r_) >= 2 else (0.0, 0.0)
         p["regard"] = (float(rx), float(np.clip(ry + 1.6 * v["pitch"], -0.9, 0.9)))                   # tête baissée : regard baissé
     f, u = jeu.main(role, tm)
-    if f and u > 0 and not p.get("main_d"):                                # geste des doigts (main droite, si elle ne tient rien)
+    if f and u > 0 and p.get("main_d") is None:                                # geste des doigts (main droite, si elle ne tient rien)
         cible = BRAS_DOIGTS.get(f)
         b0 = p.get("bras_d"); b0 = (float(b0[0]), float(b0[1])) if b0 is not None and len(b0) >= 2 else (0.0, 0.0)
         if cible: p["bras_d"] = (b0[0] + (cible[0] - b0[0]) * u, b0[1] + (cible[1] - b0[1]) * u)

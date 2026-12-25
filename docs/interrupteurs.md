@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-170 interrupteurs.
+183 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -16,6 +16,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `APPEL_CONTINU` | cartoon.py |
 | `APPEL_PARTAGE` | cartoon.py |
 | `ATTRIBUTION` | verif_finale.py |
+| `AUTO_SUR` | publication_auto.py |
 | `BANQUE_STRICTE` | decors.py |
 | `BARRIERE` | deuxieme_chance.py |
 | `BEAUTE` | beaute.py |
@@ -53,8 +54,11 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `DISTINGUER` | studio.py |
 | `ECAPA` | locuteurs.py |
 | `ECLAIREUR` | profils_tiktok.py |
+| `ECOUTE_COMPLETE` | verif_finale.py |
 | `ECOUTE_GEMINI` | video_ia.py |
+| `ECOUTE_LEGERE` | pre_ecoute.py |
 | `ECOUTE_MODAL` | ecoute.py |
+| `ECOUTE_VIVANTE` | cartoon.py, reactions_auto.py |
 | `ECRAN_TEL` | cartoon.py |
 | `ECRIT` | ocr.py |
 | `ELEVENLABS` | doublage.py, voix_banque.py, voix_refs.py |
@@ -69,9 +73,13 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `FICHE_2E_AVIS` | fiche_tournage.py |
 | `FICHE_RESERVE` | pre_ecoute.py |
 | `FIDELITE` | fiche_tournage.py, verif_finale.py |
+| `FIDELITE_IMAGES` | fiche_tournage.py |
 | `FIL_DUO` | fil_unique.py |
 | `FIL_ECHANGES` | fil_unique.py |
+| `FIL_FANTOME` | fil_unique.py |
+| `FIL_FIXE` | fil_unique.py |
 | `FIL_GESTES` | fil_unique.py |
+| `FIL_REJOUER` | doublage.py |
 | `FIL_SEUL` | fil_unique.py |
 | `FIL_UNIQUE` | fil_unique.py |
 | `FORMATS` | formats.py |
@@ -91,6 +99,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `JEU_DESSIN` | jeu_dessin.py |
 | `JEU_ORIGINAL` | jeu_original.py |
 | `JURY` | principal.py |
+| `JURY_HONNETE` | qualite.py |
 | `KARAOKE` | jt.py |
 | `LIEU_METIER` | studio.py |
 | `LIEU_VU` | doublage.py |
@@ -104,9 +113,12 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `MUSIQUE_IA` | sons_modernes.py |
 | `NOM_RESERVE` | nom_video.py |
 | `NUMBA` | rapide.py |
+| `OBJETS_RAPIDE` | objets_vus.py |
 | `OBJETS_TRI` | objets_tri.py |
 | `OBJETS_VUS` | objets_vus.py |
 | `OCR` | ocr.py |
+| `OCR_AVANCE` | ocr.py |
+| `OCR_RAPIDE` | ocr.py |
 | `OMBRES` | cartoon.py |
 | `ORIGINES` | decouverte.py, profils_tiktok.py |
 | `ORTHOGRAPHE` | orthographe.py |
@@ -175,5 +187,6 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `VOIX_FINALES` | equipe.py |
 | `VOIX_GRAVE` | equipe.py |
 | `VOIX_OFF` | principal.py |
+| `VOIX_RANGEES` | verif_finale.py |
 | `VOLUME_STATIQUE` | jt.py |
 | `WESPEAKER` | wespeaker.py |

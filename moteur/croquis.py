@@ -260,6 +260,14 @@ def visage(img, c, R, expr="neutre", regard=(0, 0), rng=None, profil=0.0, nez_vu
             ouverte(bw * (0.95 + 0.25 * ouv), R * (0.04 + 0.12 * ouv), rire=True, dents=True, langue=False)
         else:
             ouverte(bw * (0.55 + 0.45 * ouv + (0.3 if rieur else 0)), R * (0.06 + 0.3 * ouv), rire=rieur, dents=ouv > 0.35, langue=ouv > 0.5)
+    elif fx.get("ecoute") and E in ("heureux", "joie", "excitation", "peur", "colere"):   # il écoute : la même émotion, bouche fermée (25 décembre : la
+        if E == "colere":                                                  # sœur riait bouche grande ouverte sur la voix de son frère)
+            encre(img, [(bouche[0] - bw * 0.8, bouche[1] + R * 0.06), (bouche[0] - bw * 0.3, bouche[1] - R * 0.02), (bouche[0] + bw * 0.3, bouche[1] - R * 0.02), (bouche[0] + bw * 0.8, bouche[1] + R * 0.06)], ep * 1.5, rng=rng)
+        elif E == "peur": encre(img, [(bouche[0] + kk * bw * 0.3, bouche[1] + (R * 0.035 if kk % 2 else -R * 0.02)) for kk in range(-3, 4)], ep * 1.3, rng=rng)
+        else:
+            w = bw * (1.05 if E == "heureux" else 1.25)
+            encre(img, courbe((bouche[0] - w, bouche[1] - R * 0.05), (bouche[0], bouche[1] + R * 0.3), (bouche[0] + w, bouche[1] - R * 0.05)), ep * 1.5, rng=rng)
+            for sg in (-1, 1): encre(img, courbe((bouche[0] + sg * w * 0.94, bouche[1] - R * 0.11), (bouche[0] + sg * w * 1.1, bouche[1] - R * 0.05), (bouche[0] + sg * w * 1.0, bouche[1] + R * 0.02)), ep, rng=rng)
     elif E in ("heureux", "joie", "excitation"): ouverte(bw * (1.15 if E == "heureux" else 1.35), R * (0.42 if E == "heureux" else 0.5))
     elif E in ("surpris",): ouverte(bw * 0.45, R * 0.16, rire=False, dents=False, langue=E == "surpris") if False else (
         cv2.ellipse(img, _pts([bouche])[0], (int(bw * 0.45 * 4), int(R * 0.15 * 4)), 0, 0, 360, (95, 35, 40), -1, AA, 2),

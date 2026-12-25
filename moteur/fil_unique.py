@@ -24,6 +24,8 @@ PAS = 0.1            # une image toutes les 0,1 s
 POIDS_ROBOT, POIDS_VOIX, PLAN_SUR = 1.0, 0.8, 0.84   # (81 combinaisons essayées : 93,7 à 95,1 %, réglage sans importance)
 PENTES = (0, 1, 2, 4, 6, 8, 11, 14)
 MAX_PERSONNES = 4
+FIXE_NET, FIXE_LOIN, FIXE_PART, FIXE_PENTE = 0.41, 0.3, 0.06, 10   # plan fixe : deux voix nettement séparées, sinon muette
+FIXE_TROIS = 0.28, 0.12                                                # écart et part de parole d'une 3e voix (un cri isolé ne compte pas)
 ECHANGES = 4         # deux cadres qui se répondent au moins 4 fois (champ / contrechamp) = deux personnes, jamais mêlées (FIL_ECHANGES=0 pour couper)
 DUO_MEME, DUO_AUTRE = 0.5, 0.3   # plan à deux : ressemblance avec la voix connue (au moins), avec l'autre paquet (au plus) (FIL_DUO=0 pour couper)
 GESTES_SUR, POIDS_GESTES = 0.85, 8.0   # témoin « où ça bouge » : accord demandé avec les phrases sûres, force
@@ -192,7 +194,7 @@ def _bouge(A, Q, du):
 # ------------------------------------------------------------------ 3. le fil : tout ensemble
 def fil(M, T, lab, U, E, nb_plans, A=None):
     """(personne de chaque mot, infos) ou (None, raison). M : [(début, fin, mot, rôle donné)], E : empreinte de chaque phrase."""
-    if nb_plans < 4: return None, "un seul plan de caméra"
+    if nb_plans < 4: return fixe(M, U, E, "un seul plan de caméra")
     n = len(U)
     if n < 4: return None, "trop peu de phrases"
     du = np.array([max(0.05, M[u[-1]][1] - M[u[0]][0]) for u in U]); ok = np.array([e is not None for e in E], float)
@@ -206,7 +208,7 @@ def fil(M, T, lab, U, E, nb_plans, A=None):
         S[i] /= S[i].sum() + 1e-9
     poids = np.minimum(3, du) * ok; part = (S * du[:, None]).sum(0)
     G = [[int(k)] for k in np.argsort(-part) if part[k] >= max(0.8, 0.02 * du.sum())]
-    if len(G) < 2: return None, "un seul cadre où l'on parle"
+    if len(G) < 2: return fixe(M, U, E, "un seul cadre où l'on parle")
 
     def peser(G, a_deux=None):
         K = len(G); Pl = np.stack([S[:, q].sum(1) for q in G], 1)
@@ -251,6 +253,14 @@ def fil(M, T, lab, U, E, nb_plans, A=None):
         _, a, z, vide = max(cand)
         if not vide: G[z] = G[z] + G[a]
         del G[a]; Q, C, pente = peser(G)
+    while len(G) > 2 and os.environ.get("FIL_FANTOME", "1") != "0":        # personnage fantôme (25 décembre) : le frère, seul dans un autre plan à
+        dp = (Q * du[:, None]).sum(0); cen = _nrm((Q ** 2 * poids[:, None]).T @ EE); sim = cen @ cen.T; np.fill_diagonal(sim, -1); f = None   # la fin,
+        for p in np.argsort(dp):                                           # devenait une 3e personne. Preuve : jamais une phrase sûre, ou presque
+            z = int(sim[p].argmax()); autres = np.delete(sim[p], [p, z]).max()   # rien à dire et la voix nette d'UN autre personnage
+            jamais = Q[Q.argmax(1) == p, p].max(initial=0) < 0.85
+            if (jamais and dp[p] < 0.2 * du.sum()) or (dp[p] < 0.15 * du.sum() and sim[p, z] >= 0.5 and autres <= sim[p, z] - 0.35): f = (int(p), z); break
+        if f is None: break
+        G[f[1]] = G[f[1]] + G[f[0]]; del G[f[0]]; Q, C, pente = peser(G)
     seul = {}; duo = plans_a_deux(G, S, du * ok, EE, seul) if os.environ.get("FIL_DUO", "1") != "0" else {}
     if duo: Q, C, pente = peser(G, duo)
     accord = 0.0
@@ -265,6 +275,57 @@ def fil(M, T, lab, U, E, nb_plans, A=None):
         for i in u: out[i] = int(q.argmax()); sur[i] = float(q.max())
     doute = float(du[Q.max(1) < DOUTE].sum() / du.sum())
     return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur, "cadres": G, "gestes": round(accord, 2)}
+
+
+def _deux_paquets(X, w, du):
+    """Les phrases en deux voix : (paquet de chaque phrase, écart à chaque voix, sûreté) ou None. Voix moyenne calculée SANS la phrase jugée."""
+    from scipy.cluster.hierarchy import fcluster, linkage
+    n = len(X); L = np.where((w > 0) & (du >= 0.5))[0]; best = None
+    if len(L) < 4: return None
+    for m in ("average", "complete", "ward"):
+        q = np.full(n, -1); q[L] = fcluster(linkage(X[L], m), 2, "maxclust") - 1
+        for _ in range(12):
+            s = X @ np.stack([_nrm((X * (w * (q == k))[:, None]).sum(0)) for k in (0, 1)]).T; q2 = np.where(w > 0, s.argmax(1), -1)
+            if (q2 == q).all(): break
+            q = q2
+        parts = [(w * (q == k)).sum() for k in (0, 1)]
+        if min(parts) < FIXE_PART * w.sum(): continue
+        c = float((w * np.where(q == 1, s[:, 1], s[:, 0])).sum())
+        if best is None or c > best[0]: best = (c, q)
+    if best is None: return None
+    q = best[1]; C = [_nrm((X * (w * (q == k))[:, None]).sum(0)) for k in (0, 1)]; S = np.zeros((n, 2))
+    for k in (0, 1):
+        m = w * (q == k); tot = (X * m[:, None]).sum(0); S[:, k] = (X * _nrm(tot - X * m[:, None])).sum(1)
+    d = S[:, 1] - S[:, 0]
+    return q, d, float((np.abs(d) * w).sum() / w.sum()) if float(C[0] @ C[1]) <= FIXE_LOIN else 0.0
+
+
+def fixe(M, U, E, raison):
+    """Plan FIXE (25 décembre 2026) : l'image ne change jamais, la méthode restait muette sur un son sur trois et l'ancienne répartition gardait
+    ses fautes (« Oubli d'anniversaire » : 65 % au bon personnage). Deux voix nettement différentes = la voix décide (banc : 85 -> 99 % sur 8
+    vidéos). Muette comme avant si les voix se ressemblent (un seul doubleur) ou si l'on entend plus de deux voix. FIL_FIXE=0 pour couper."""
+    n = len(U)
+    if os.environ.get("FIL_FIXE", "1") == "0" or n < 6: return None, raison
+    du = np.array([max(0.05, M[u[-1]][1] - M[u[0]][0]) for u in U]); ok = np.array([e is not None for e in E], float)
+    dim = next((len(e) for e in E if e is not None), 1); X = np.stack([_nrm(np.asarray(e, float)) if e is not None else np.zeros(dim) for e in E])
+    w = np.minimum(2, du) * ok; r = _deux_paquets(X, w, du)
+    if r is None or r[2] < FIXE_NET: return None, raison
+    q, d, net = r
+    for k in (0, 1):                                                       # une 3e voix cachée dans un des deux paquets ?
+        r3 = _deux_paquets(X[q == k], w[q == k], du[q == k])
+        if r3 is not None and r3[2] >= FIXE_TROIS[0] and min((w[q == k] * (r3[0] == z)).sum() for z in (0, 1)) >= FIXE_TROIS[1] * w.sum():
+            return None, raison + ", plus de deux voix"
+    R = [Counter(M[i][3] for i in u).most_common(1)[0][0] for u in U]; N = [Counter(), Counter()]
+    for i in range(n):
+        if q[i] >= 0: N[q[i]][R[i]] += du[i]
+    L = d * FIXE_PENTE * np.minimum(1, du / 0.5) * ok                      # l'avis d'avant ne compte que pour les phrases très courtes ou floues
+    L += np.array([np.log((N[1][x] / (sum(N[1].values()) + 1e-9) + 0.2) / (N[0][x] / (sum(N[0].values()) + 1e-9) + 0.2)) for x in R])
+    P = 1 / (1 + np.exp(-L)); out, sur = [None] * len(M), [0.0] * len(M)
+    for u, p in zip(U, P):
+        for i in u: out[i] = int(p > 0.5); sur[i] = float(max(p, 1 - p))
+    if len(set(out)) < 2: return None, raison
+    return out, {"personnes": 2, "voix": FIXE_PENTE, "doute": round(float(du[np.maximum(P, 1 - P) < DOUTE].sum() / du.sum()), 3), "sur": sur,
+                 "cadres": [[], []], "gestes": 0.0, "fixe": round(net, 2)}
 
 
 def plans_a_deux(G, S, du, EE, seul):
@@ -319,6 +380,20 @@ def _jetons(t):
     return out
 
 
+def mots_estimes(sk):
+    """Sketchs d'avant novembre : pas d'instants par mot (« _mots »), la méthode restait muette (25 décembre 2026, « Historique compromettant »
+    rejouée : trois phrases du frère données à la sœur). Mots placés dans la réplique d'après leur longueur : assez juste pour savoir quel plan
+    et quelle voix vont avec chaque phrase. Renvoie le nombre de répliques complétées."""
+    n = 0
+    for r in sk.get("repliques") or []:
+        if r.get("_mots") or r.get("_deb") is None or r.get("_fin") is None: continue
+        js = _jetons(r.get("t")); du = float(r["_fin"]) - float(r["_deb"])
+        if not js or du <= 0: continue
+        po = np.array([len(re.sub(r"\W", "", j)) + 1.5 for j in js]); b = np.concatenate([[0], np.cumsum(po) / po.sum()]) * du
+        r["_mots"] = [[j, round(float(x), 3), round(float(y), 3)] for j, x, y in zip(js, b, b[1:])]; r["_mots_estimes"] = True; n += 1
+    return n
+
+
 def _compte(r): return bool(r.get("_mots")) and r.get("_deb") is not None and (r.get("p") not in (None, "narrateur") or bool(r.get("_hors_champ")))
 
 
@@ -330,6 +405,7 @@ def appliquer(sk, video, sig, sr, journal=print):
     def rien(raison):
         D["fil"] = {"muet": raison}; journal(f"  qui parle (plans + voix ensemble) : {raison}, les autres contrôles gardent la main"); return 0
     if not video or not os.path.exists(video): return rien("vidéo d'origine absente")
+    mots_estimes(sk)
     M, ou = [], []
     for k, r in enumerate(reps):
         if not _compte(r): continue
@@ -343,7 +419,7 @@ def appliquer(sk, video, sig, sr, journal=print):
     from math import gcd
     from scipy.signal import resample_poly
     g = gcd(16000, int(sr)); s16 = np.asarray(resample_poly(np.asarray(sig, np.float32), 16000 // g, int(sr) // g), np.float32) if sr != 16000 else np.asarray(sig, np.float32)
-    U = phrases(M); E = [_voix(s16, M[u[0]][0], M[u[-1]][1]) for u in U] if nb >= 4 else [None] * len(U)
+    U = phrases(M); E = [_voix(s16, M[u[0]][0], M[u[-1]][1]) for u in U]
     A = None
     if nb >= 4 and os.environ.get("FIL_GESTES", "1") != "0":
         try: A = gestes(video, [(M[u[0]][0], M[u[-1]][1]) for u in U])

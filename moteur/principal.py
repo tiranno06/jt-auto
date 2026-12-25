@@ -190,10 +190,10 @@ def corriger_compte_rendu(sk, base, audios, mots, decors, fmt, points, modal_ok,
     import compte_rendu as CR, verif_finale, remarque, qualite, controle, cartoon, copy, shutil
     if not CR.actif() or not cartoon.RENDU or not os.path.exists(base + "_avant_boucle.mp4"): return points
     Q = QUALITE["Q"] or {}
-    conf = verif_finale.confiance(sk.get("equipe"), points, Q, sk.get("_controles_sautes"))
+    qualite.note_honnete(Q, sk, points); conf = verif_finale.confiance(sk.get("equipe"), points, Q, sk.get("_controles_sautes"))
     for tour in range(CR.tours()):
         txt = CR.texte(points, Q.get("jury"), sk.get("equipe"))
-        directs = any(p.get("qui") or p.get("genre") or p.get("qui_liste") for p in points or [])   # corrigés sans IA (voix, image)
+        directs = any(p.get("qui") or p.get("texte") or p.get("genre") or p.get("qui_liste") for p in points or [])   # corrigés sans IA (voix, image)
         if (not txt and not directs) or conf >= 100: break
         print(f"Compte rendu (tour {tour + 1}, confiance {conf}/100) : corrections demandées au robot :\n{txt}", flush=True)
         sk4 = copy.deepcopy(sk)
@@ -204,6 +204,9 @@ def corriger_compte_rendu(sk, base, audios, mots, decors, fmt, points, modal_ok,
         faits = faits_f + faits_v + ((remarque.appliquer(sk4, txt, memoriser=False) or []) if txt else [])
         if not faits: print("Compte rendu : rien que le robot sache corriger lui-même", flush=True); break
         print("Compte rendu : " + " ; ".join(faits), flush=True)
+        mots4 = list(mots) if isinstance(mots, list) else mots             # sous-titre corrigé : ses mots (karaoké, lèvres) suivent
+        for k_ in sk4.pop("_textes_corriges", []):
+            if isinstance(mots4, list) and k_ < len(mots4) and sk4["repliques"][k_].get("_mots"): mots4[k_] = [(w, float(a), float(b)) for w, a, b in sk4["repliques"][k_]["_mots"]]
         dec4 = dict(decors or {})
         for k_ in sk4.pop("_decors_a_refaire", []): dec4.pop(k_, None)
         try:
@@ -216,7 +219,7 @@ def corriger_compte_rendu(sk, base, audios, mots, decors, fmt, points, modal_ok,
         etat = {k_: copy.copy(getattr(cartoon, k_)) for k_ in ("MINUTAGE", "PH", "BRUITAGES", "RENDU", "COUVERTURE", "COUVERTURE_MS")}
         try:
             cartoon.APRES_BLOC[0] = None
-            d4 = cartoon.rendre(sk4, base + "_c.mp4", audios, mots=mots, decors=dec4, mini=fmt == "mini",
+            d4 = cartoon.rendre(sk4, base + "_c.mp4", audios, mots=mots4, decors=dec4, mini=fmt == "mini",
                                 reprise={"video": base + "_avant_boucle.mp4", "rendu": copy.deepcopy(etat["RENDU"])}, limite=limite_job())
             t_ok, _r = controle.technique(base + "_c.mp4", d4, cartoon.MINUTAGE[-1][1] if cartoon.MINUTAGE else None)
             if not t_ok: raise RuntimeError("contrôle technique raté")
@@ -225,7 +228,7 @@ def corriger_compte_rendu(sk, base, audios, mots, decors, fmt, points, modal_ok,
             except Exception as _e: __import__("pannes").avale(_e)
             pts4 = verif_finale.verifier(base + "_c.mp4", sk4, cartoon.RENDU)
             Q4 = qualite.evaluer(base + "_c.mp4", cartoon.RENDU, sk4, "")
-            conf4 = verif_finale.confiance(sk4.get("equipe"), pts4, Q4, sk4.get("_controles_sautes"))
+            qualite.note_honnete(Q4, sk4, pts4); conf4 = verif_finale.confiance(sk4.get("equipe"), pts4, Q4, sk4.get("_controles_sautes"))
         except BaseException as e:                                         # (limite de temps comprise : on garde la vidéo telle quelle)
             for k_, v_ in etat.items(): setattr(cartoon, k_, v_)
             for f_ in (base + "_c.mp4", base + "_c_avant_boucle.mp4"):
@@ -233,7 +236,7 @@ def corriger_compte_rendu(sk, base, audios, mots, decors, fmt, points, modal_ok,
             print(f"Compte rendu : version corrigée impossible ({str(e)[:120]}) : on garde la vidéo", flush=True); break
         if CR.meilleure(conf, conf4, Q.get("note"), Q4.get("note"), sk, sk4, points, pts4):
             os.replace(base + "_c.mp4", base + ".mp4"); os.replace(base + "_c_avant_boucle.mp4", base + "_avant_boucle.mp4")
-            sk.clear(); sk.update(sk4); decors = dec4; points = pts4; QUALITE["Q"] = Q = Q4; QUALITE["corrigees"] += faits
+            sk.clear(); sk.update(sk4); decors = dec4; points = pts4; mots = mots4; QUALITE["Q"] = Q = Q4; QUALITE["corrigees"] += faits
             print(f"Compte rendu corrigé : confiance {conf} → {conf4}/100, jury {Q.get('note')}/10", flush=True); conf = conf4
         else:
             for k_, v_ in etat.items(): setattr(cartoon, k_, v_)
@@ -811,7 +814,7 @@ def main():
                                        voix=("tiktok" if DOUB else "elevenlabs" if "eleven" in str(moteur).lower() else "chatterbox" if "chatterbox" in str(moteur).lower() else "piper"),
                                        decors=("ia" if decors else "dessines"), eco=ECO)))
     if QUALITE["Q"]:                                                       # fiche du jury : notes, remarques, corrections faites
-        Q_ = QUALITE["Q"]
+        Q_ = __import__("qualite").note_honnete(QUALITE["Q"], sk, A_VERIFIER)
         historique[-1]["jury"] = dict(note=Q_["note"], source=Q_["source"], notes={k: v["note"] for k, v in Q_["jury"].items()},
                                       remarques=[r_["probleme"][:140] for v in Q_["jury"].values() for r_ in v["remarques"]][:12],
                                       corrigees=QUALITE["corrigees"][:10], manques=Q_.get("manques_origine") or [])
@@ -867,7 +870,7 @@ def main():
     if DOUB and sk.get("_anglais"): historique[-1]["anglais"] = True       # sous-titres anglais (essai de 10 vidéos, recette.py compare)
     if REFAIRE and REFAIRE.endswith("|compte_rendu|soir"): historique[-1]["refait_par_soir"] = True   # contrôleur du soir : jamais en boucle
     if REFAIRE and REFAIRE.endswith("|decors|rejouer") and ANCIEN:          # nouvelle version d'une vidéo qui a marché (rejouer.py) :
-        historique[-1]["rejoue_de"] = ANCIEN.get("fichier"); historique[-1]["publier_auto"] = True   # publiée toute seule, en dernier
+        historique[-1]["rejoue_de"] = ANCIEN.get("fichier"); historique[-1]["publier_auto"] = True   # publiée toute seule, en dernier (sauf défaut connu)
     if DOUB: historique[-1]["fin_carte"] = not sk.get("_sans_fin")          # essai du carton de fin (recette.py compare)
     if REFAIRE and ANCIEN and not test and historique[-1].get("fichier") != ANCIEN.get("fichier"):
         try:                                                               # vidéo refaite : elle REMPLACE l'ancienne dans la liste (pas de doublon)
