@@ -112,6 +112,8 @@ class TestReactionsVivantes(unittest.TestCase):
         F = dict(HU.creer(7, genre="f", age=28), silhouette="petit")
         sombre = lambda ec: int((np.abs(R._perso(F, "joie", 0.0, {"haut": "tshirt"}, ecoute=ec).astype(int) - (95, 35, 40)).sum(-1) < 12).sum())
         self.assertGreater(sombre(False), 200); self.assertLess(sombre(True), sombre(False) // 5)   # plus d'intérieur de bouche visible
+        parle = lambda ec: int((np.abs(R._perso(F, "panique", 0.4, {"haut": "tshirt"}, ecoute=ec).astype(int) - (95, 35, 40)).sum(-1) < 12).sum())
+        self.assertLess(parle(True), parle(False) // 5)                                    # même quand un tremblement lui ouvrait la bouche
 
 
 class TestRemplacants(unittest.TestCase):

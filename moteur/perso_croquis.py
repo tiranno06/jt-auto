@@ -177,7 +177,7 @@ def dessiner(img, F, p):
     for (e_, c_, m_) in g["bras"]:
         devant = math.hypot(m_[0] - tc[0], m_[1] - tc[1]) < R * 1.15 and m_[1] < tc[1] + R * 1.1   # main sur le visage : devant la tête
         bras.append(("pts", dec(c_), dec(m_), devant))
-    ouv = float(p.get("bouche") or 0.0)
+    ouv = 0.0 if p.get("ecoute") else float(p.get("bouche") or 0.0)        # quelqu'un d'autre parle : jamais la bouche ouverte (panique, tremblement…)
     cl = 1.0 if p.get("yeux") in ("fermes",) else float(p.get("paupiere") or 0.0) * 0.6
     peau = T.get("teint") or (tuple(p["peau"]) if p.get("peau") else None)   # zombie, extraterrestre, vampire : teint du costume
     if not peau and e in ("colere", "fache"):                              # colère : le visage rosit peu à peu (audit du 20 novembre : il passait
