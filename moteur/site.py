@@ -77,6 +77,7 @@ def fiche(e):
                 source=e.get("source_audio") or "", reps=repliques_de(e), confiance=e.get("confiance"), commentaire=e.get("commentaire") or "",
                 remplace=e.get("remplace"), controles_sautes=e.get("controles_sautes") or [], publier_auto=bool(e.get("publier_auto")),
                 rejoue_de=e.get("rejoue_de"), retiree_le=e.get("retiree_le"), envoi_rate=e.get("envoi_rate"), musique=e.get("musique"), incertaines=e.get("incertaines"), jury_axes=e.get("jury_axes"),
+                buffer_post=e.get("buffer_post"), url_tiktok=e.get("url_tiktok"),   # publiée par le robot ou à la main (essai « son officiel »)
                 lien_tiktok=e.get("lien_tiktok"))   # (vidéo refaite : place « À publier » reprise)
 
 
@@ -472,6 +473,15 @@ video{width:100%;border-radius:12px;margin:0 0 8px;max-height:34vh;background:#0
     <p class="note" id="pubResume"></p>
     <h3 style="margin:14px 0 6px">🗓️ Calendrier de publication</h3><div id="calendrier"></div>
     <p class="note">Jamais deux sons du même profil d'affilée : le robot alterne les comptes d'origine (l'ordre ci-dessus en tient compte).</p></details>
+  <details class="groupe repliTk" data-cle="officiel"><summary>🧪 Essai : 5 vidéos avec le son officiel</summary>
+    <p class="note">Le robot envoie la vidéo avec le son DEDANS : TikTok ne la relie pas à la page du son du créateur. Seule l'application TikTok permet ce lien. Essai : 5 vidéos publiées à la main avec le son officiel, comparées à celles du robot.</p>
+    <ol class="note" style="padding-left:20px;margin:6px 0">
+      <li>Retirez la vidéo choisie de « À publier » (sinon elle partirait deux fois), ouvrez-la, puis « Partage manuel » : elle est enregistrée et sa légende est copiée.</li>
+      <li>Touchez « Vidéo d'origine » ci-dessous. Dans TikTok, touchez le disque qui tourne en bas à droite, puis « Utiliser ce son ».</li>
+      <li>Choisissez votre vidéo dans la galerie (pas de nouvelle prise).</li>
+      <li>Ouvrez « Volume » : « Son d'origine » (votre vidéo) à 100, « Son ajouté » à 0 ou 1. Les voix restent ainsi calées sur les personnages.</li>
+      <li>Collez la légende SANS changer la ligne « Son original », activez « Contenu généré par l'IA », publiez.</li></ol>
+    <div id="officiel"></div></details>
   <details class="groupe repliTk" data-cle="semaine"><summary>📅 Ma semaine (7 derniers jours)</summary>
     <div id="semaine"><p class="note">Chargement…</p></div></details>
   <details class="groupe repliTk" data-cle="recette"><summary>📈 Ce qui marche (recette du succès)</summary>
@@ -1096,9 +1106,9 @@ async function actualiserStats(){
     if(pn&&typeof pn==="object") rendrePannes(pn);
     if(cr&&cr.date){CRED=cr; rendreOutils(); rendreQuotaIA()}
     if(Array.isArray(h)){const par={}; h.forEach(e=>{if(e.fichier)par[e.fichier]=e});
-      try{const K=["jury_axes","incertaines","musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
+      try{const K=["buffer_post","url_tiktok","jury_axes","incertaines","musique","retiree_le","envoi_rate","lien_tiktok","remplace","controles_sautes","publier_auto","rejoue_de","fichier","titre","date","tag","web","filiere","source_audio","theme","manuel","legende","publie","vues","format","avis","note","note_auteur","programmee","duree","likes","commentaires","partages","a_verifier","confiance","recette","commentaire","couts"];
         localStorage.setItem("jt_historique",JSON.stringify(h.filter(e=>e.fichier).map(e=>Object.fromEntries(K.filter(k=>e[k]!==undefined).map(k=>[k,e[k]])))))}catch(e){}   // copie légère pour la prochaine ouverture
-      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique","incertaines","jury_axes"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
+      DATA.forEach(v=>{const e=par[v.fichier]; if(!e)return; ["buffer_post","url_tiktok","vues","likes","commentaires","partages","publie","couts","programmee","a_verifier","confiance","jury","recette","commentaire","remplace","controles_sautes","publier_auto","rejoue_de","retiree_le","envoi_rate","lien_tiktok","musique","incertaines","jury_axes"].forEach(k=>{if(e[k]!==undefined)v[k]=e[k]})});
       ajouterNouvelles(h); rendreTemps(h);
       const faites=h.filter(e=>e.fichier), der=faites[faites.length-1];
       if(der){OUTILS={outils:(der.outils&&typeof der.outils==="object")?der.outils:null,date:der.date||"",titre:der.titre||""}; rendreOutils()}}
@@ -1296,9 +1306,23 @@ function rendreQuotaIA(){
   z.innerHTML=`<div class="t">🤖 IA gratuites aujourd'hui${du.length?" ("+du.length+" vidéo"+(du.length>1?"s":"")+")":""}</div>`+lig.join("")
     +(tous?'<div class="avert">Toutes les IA gratuites sont à court : les prochaines vidéos partiront en mode simple (sans mise en scène).</div>':"");
 }
+const ESSAI_SON="2026-12-25";                                              // point 8 (25 décembre 2026) : essai « son officiel », suivi tout seul
+const misEnLigne=v=>{const m=String(v.url_tiktok||"").match(/video\/(\d+)/); return m?new Date(Number(BigInt(m[1])>>32n)*1000):null};   // l'identifiant TikTok contient la date
+function rendreOfficiel(){
+  const z=$("#officiel"); if(!z) return; const tk=DATA.filter(v=>v.origine==="tiktok"&&!v.essai);
+  const depuis=tk.filter(v=>v.publie===true&&(misEnLigne(v)||0)>=new Date(ESSAI_SON)), main_=depuis.filter(v=>!v.buffer_post), robot=depuis.filter(v=>v.buffer_post);
+  const med=L=>{const a=L.map(v=>v.vues).filter(x=>typeof x==="number").sort((x,y)=>x-y); return a.length?a[Math.floor(a.length/2)]:null};
+  const e_=t=>String(t||"").replace(/[<>&"]/g,""), lien=v=>/^https:\/\/(www|vm)\.tiktok\.com\//.test(v.source||"")?`<a style="color:var(--bleu)" href="${e_(v.source)}" target="_blank" rel="noopener">Vidéo d'origine ↗</a>`:"";
+  let h=`<p class="note"><b>${Math.min(5,main_.length)} / 5 publiées à la main</b>`+(main_.length?` · milieu : ${med(main_)??"—"} vues`:"")+(robot.length?` ; par le robot depuis le même jour : ${med(robot)??"—"} vues (${robot.length})`:"")+`</p>`;
+  if(main_.length>=5&&robot.length>=3){const a=med(main_),b=med(robot); h+=`<p class="note">${a>b*1.5?"✅ Le son officiel fait nettement plus de vues : à garder.":a<b*0.7?"❌ Le son officiel fait moins bien : inutile de continuer.":"➖ Pas de vraie différence : le plafond ne vient pas de là."}</p>`}
+  main_.slice(0,5).forEach(v=>{h+=`<div class="auto"><div class="txt"><b>${e_(v.titre)}</b><small>${v.vues??"—"} vues</small></div></div>`});
+  if(main_.length<5){const L=tk.filter(v=>v.publie==null&&!(v.a_verifier||[]).some(p=>p.grave)&&v.source&&!v.rejoue_de).sort((a,b)=>(b.confiance||0)-(a.confiance||0)).slice(0,5-main_.length);
+    h+=L.length?`<p class="note">Les plus sûres à prendre :</p>`+L.map(v=>`<div class="auto"><div class="txt"><b>${e_(v.titre)}</b><small>${typeof v.confiance==="number"?"confiance "+v.confiance+" · ":""}${lien(v)}</small></div><button class="second" data-voir="${DATA.indexOf(v)}">Ouvrir</button></div>`).join(""):`<p class="note">Aucune vidéo prête pour l'instant.</p>`}
+  z.innerHTML=h; z.querySelectorAll("[data-voir]").forEach(b=>b.onclick=()=>choisir(+b.dataset.voir));
+}
 function rendreTk(){                                                       // onglet TikTok : ses vidéos à lui
   const L=$("#listeTk"); L.innerHTML="";
-  initFiltres(); rendreQuotaIA();
+  initFiltres(); rendreQuotaIA(); try{rendreOfficiel()}catch(e){}
   const tout=DATA.map((v,i)=>[v,i]).filter(([v])=>v.origine==="tiktok"&&!v.essai).sort(recentsDabord), vis=filtrerTk(tout);
   if(!tout.length){L.innerHTML='<p class="vide">Aucune vidéo sur un son TikTok pour l\'instant.</p>';resumePubli();return}
   if(!vis.length){L.innerHTML='<p class="vide">Aucune vidéo ne correspond à la recherche.</p>';resumePubli();return}

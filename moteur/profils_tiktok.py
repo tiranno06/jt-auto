@@ -133,7 +133,7 @@ def pris_ailleurs():
             m = re.match(r"^pris_(\d+)_(\d+)\.txt$", a.get("name", ""))
             if m and _t.time() - int(m.group(2)) < PRIS_H * 3600: out.add(m.group(1))
             e = re.match(r"^ecarte_(\d+)_(\d+)_(\w+)\.txt$", a.get("name", ""))   # (22 décembre : les mêmes sons réécoutés à chaque réserve)
-            if e and _t.time() - int(e.group(2)) < ECARTE_J * 86400 and e.group(3) in ("musique", f"v{pre_ecoute.VERSION_ECOUTE}"): out.add(e.group(1))
+            if e and _t.time() - int(e.group(2)) < ECARTE_J * 86400 and e.group(3) in ("musique", f"v{pre_ecoute.version_ecart()}"): out.add(e.group(1))
         return out
     except Exception as e:
         print(f"  registre des sons pris illisible ({str(e)[:100]})", flush=True); return set()
@@ -165,7 +165,7 @@ def marquer_ecarte(url, musique=False):
     try:
         import pre_ecoute, tempfile, time as _t
         f = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False); f.write(str(url)); f.close()
-        pre_ecoute.DP.envoyer(pre_ecoute._release(), f.name, f"ecarte_{m.group(1)}_{int(_t.time())}_{'musique' if musique else 'v%d' % pre_ecoute.VERSION_ECOUTE}.txt")
+        pre_ecoute.DP.envoyer(pre_ecoute._release(), f.name, f"ecarte_{m.group(1)}_{int(_t.time())}_{'musique' if musique else 'v%d' % pre_ecoute.version_ecart()}.txt")
         return True
     except Exception as e:
         print(f"  registre des sons écartés : marque impossible ({str(e)[:100]})", flush=True); return False

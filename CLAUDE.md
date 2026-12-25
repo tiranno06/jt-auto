@@ -9,7 +9,8 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
   publication, tout le code qui la touche) ne se change JAMAIS.
 - **On ne travaille QUE sur la filière « Sons TikTok »** (11 novembre 2026). Sketchs, émissions, personnages Jojo / Kévin / Lila,
   styles toon et marionnettes, voix de synthèse, vitrine, bêtisier : masqués ou coupés, pas effacés ; on n'y touche pas, on ne les
-  propose pas. (« presentateur », « invite », « envoyee », « eleve » = noms internes des personnages : jamais montrés à une IA ni à l'écran.)
+  propose pas. (« presentateur », « invite », « envoyee », « eleve » = noms internes des personnages : jamais montrés à une IA ni à l'écran :
+  passer par `noms_roles.py`, « Personnage 1, 2, 3 ».)
 - **Répondre et documenter en français simple.** L'auteur n'est pas développeur.
 - **Jamais de vidéo supprimée, refaite ou publiée sans l'accord de l'auteur** (sauf ce que les robots font déjà). Une vidéo refaite
   REMPLACE toujours l'ancienne (pas de doublon), sauf si l'ancienne est déjà sur TikTok.
@@ -22,7 +23,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 - Chaque amélioration : un interrupteur, un repli, un test ; un paragraphe COURT ici si une règle change, le détail dans `docs/historique.md`.
 - Tests : `python -m unittest discover -s tests` (~4 min ; possible par fichier, 4 à la fois). Ils modifient `episodes/` : `git checkout episodes`
   ensuite ; ne jamais committer `episodes/alertes.json`.
-- **Toute modification de « qui parle » passe d'abord par `python moteur/banc_fil.py`** (16 vraies vidéos, 95 % de la parole au bon
+- **Toute modification de « qui parle » passe d'abord par `python moteur/banc_fil.py`** (27 vraies vidéos, 96 % de la parole au bon
   personnage ; le test refuse une baisse) et `moteur/banc_voix.py`. Une vérité tirée de l'image seule est fausse quand la caméra montre
   celui qui ÉCOUTE. **Ne plus empiler de contrôle qui décide seul** : ajouter un témoin à la méthode unique.
 - Dessin : comparer les images BRUTES avant / après (`PYTHONHASHSEED=0`, empreinte de `cartoon._image_octets`) : l'encodeur vidéo, lui,
@@ -35,7 +36,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    `eclaireur.yml` (toutes les 3 h, liste de candidats), `decouverte.py` (nouveaux créateurs, créateurs d'origine), `concurrence.py`.
    Jamais deux fois le même son (registre « pris_ » de la release « sons-prets ») ; un son écarté est retenu 30 jours (« ecarte_ »).
 2. **Écouter** : `pre_ecoute.py` (réserve de RESERVE_SONS = 6 sons, toutes les 2 h ; sa version = empreinte de `FICHIERS_ECOUTE`, une écoute
-   plus ancienne est refaite) ou en direct dans `doublage.preparer`. Au tirage : trop de musique (≥ 50 %) écarté AVANT la longue écoute ;
+   plus ancienne est refaite ; si seuls les fichiers `LEGERS` ont changé, elle est remise à jour en quelques secondes) ou en direct dans `doublage.preparer`. Au tirage : trop de musique (≥ 50 %) écarté AVANT la longue écoute ;
    « qui parle » incertain plus de 15 % du temps = écarté (`doublage.mal_compris`). Un lien collé à la main n'est jamais refusé.
    Voix isolée (Demucs), deux transcriptions + une 3e pour départager, calage de chaque mot ; chaque phrase différente ou bizarre
    est relue avec toutes les écoutes (`mots_justes.py` ; jamais un mot que personne n'a entendu) ; **si le créateur a écrit ses sous-titres,
@@ -43,9 +44,12 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 3. **Qui parle** : anciens témoins (empreintes, hauteur, visages, Light-ASD, Gemini, dialogue : `equipe.py`, `attribution.py`,
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
    personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO` ;
-   l'endroit qui bouge à l'image, seulement s'il est d'accord avec les phrases sûres, `FIL_GESTES`). Muette si un seul plan, plus de 4 personnes ou correction de l'auteur. 6 plans ou plus : témoins lents / payants sautés.
+   l'endroit qui bouge à l'image, seulement s'il est d'accord avec les phrases sûres, `FIL_GESTES`). Un seul plan fixe : les deux voix décident si elles sont nettement différentes (`FIL_FIXE`) ; un personnage
+   presque muet qui a la voix d'un autre = la même personne (`FIL_FANTOME`). Muette si voix trop proches, plus de 4 personnes ou correction de l'auteur.
+   Une vidéo rejouée ou « juste le décor » y passe aussi (`FIL_REJOUER`). 6 plans ou plus : témoins lents / payants sautés.
    Voix hors champ ou écho = sous-titre sans personnage. Jamais plus de personnes que dans l'original.
-   Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`). La bande
+   Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`).
+   La hauteur seule ne déplace plus une réplique : le timbre doit être d'accord (`HAUTEUR_SEULE=1` pour l'ancien). La bande
    son montée doit durer ce que l'écoute a mesuré, sinon recalée ou refusée (`doublage.piste_calee`) : tout essai fait à la main passe par elle.
 4. **Mettre en scène** : `fiche_tournage.py` (Gemini écoute et regarde l'original, 3 contrôles ; ce qui est DIT gagne) ; `coherence.py` (« je suis
    ta mère » passe avant la voix, l'image et l'IA) ; `studio.genre_voix` (vote homme / femme ; un homme ET une femme vus sur les portraits comptent) ; `portraits.py` (cheveux, barbe, haut… vus sur
@@ -56,7 +60,8 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 6. **Contrôler** : `verif_finale.py` (qui parle, voix et dessin, synchro, sous-titres, fidélité, karaoké), `qualite.py` (jury), `compte_rendu.py`
    (corrige tout de suite, 2 tours ; n'a pas le droit de changer qui parle, le genre ou le nombre de personnages), `deuxieme_chance.py`
    (barrière : une vidéo tirée au hasard avec un défaut grave mesuré est recalée et remplacée, 2 fois au plus). **Confiance honnête** : un
-   contrôle sauté ou une parole incertaine (> 12 %) baisse la note.
+   contrôle sauté ou une parole incertaine (> 12 %) baisse la note. **Écoute complète** (`ECOUTE_COMPLETE`) : chaque écart entre sous-titre et voix est réécouté à part.
+   La note du jury ne dépasse jamais ce qui est mesuré (`JURY_HONNETE`). Gemini muet = une autre IA contrôle sur images (`FIDELITE_IMAGES`).
 7. **Publier** : `publication_auto.py` + `publier.py` (Buffer, seulement le compte @petitsdramas), `verif_envois.py` (chaque envoi relu),
    `legende.py` (description, ~15 hashtags, francophonie, phrase d'abonnement, commentaire à épingler).
 
@@ -68,7 +73,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 - Image toujours nette ; pas de rires enregistrés, pas de bruitages ajoutés sur un son TikTok ; pas de figurants, de voiture ou de chute au hasard ;
   pas de saison ni de panneau inventé.
 - **Le maximum de détails** (tenues, coiffures, expressions, décors), construits autour de l'audio ET de l'original : âge, genre, allure,
-  émotions, gestes, réactions au bon mot. Barbe mal rasée au plus, jamais sur un enfant.
+  émotions, gestes, réactions au bon mot. Celui qui écoute réagit bouche FERMÉE (`ECOUTE_VIVANTE`). Barbe mal rasée au plus, jamais sur un enfant.
 - Cheveux hérissés, afro, bouclés ou tresses : dessinés avec du VOLUME, jamais un crâne qui a l'air chauve (`CHEVEUX_PLEINS`).
 - Titre d'ouverture = accroche de l'original (30 caractères, 6 mots visés ; jamais coupée au milieu de la phrase, 60 au plus) ; 1re parole dans la 1re demi-seconde ; longs silences raccourcis ;
   sous-titres karaoké à y = 1380 (zone visible de TikTok) ; @petitsdramas et « Abonne-toi pour la suite » en haut ; question à l'écran à la fin.
@@ -89,6 +94,8 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 - Le robot ne peut PAS changer les réglages (variables GitHub) : l'auteur le fait sur le site.
 
 ## Publication
+- Une vidéo mise en file par le ROBOT ne part que sans défaut grave et avec une confiance de 75 ou plus (`AUTO_SUR`) ; cochée par l'auteur : toujours.
+- Essai « son officiel » (5 vidéos publiées à la main) : menu 🧪 de l'onglet TikTok, suivi tout seul.
 - File « À publier » (PUBLI_FILE) ; deux vidéos par jour si PUBLI_DEUX : heure de France + 22 h 30 pour la francophonie ; jamais deux fois de suite le
   même créateur ni le même lieu ; son récent qui monte et vidéo qui décolle passent devant ; son long = deux parties.
 - Descriptions pour toute la francophonie, sans lien, sans #france / #fyp ; hashtags à risque retirés.

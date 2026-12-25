@@ -128,3 +128,51 @@ class TestRemplacants(unittest.TestCase):
 
     def test_outils_d_ecoute_pour_toute_vidéo_refaite(self):
         with open(os.path.join(RACINE, ".github", "workflows", "emission.yml"), encoding="utf-8") as f: self.assertNotIn("contains(inputs.refaire, '|qui|')", f.read())
+
+
+class TestEcoutePlusRapide(unittest.TestCase):                              # point 24
+    def test_commentaire_ne_jette_plus_la_reserve(self):
+        import pre_ecoute as P, tempfile
+        d = tempfile.mkdtemp(); f = os.path.join(d, "x.py")
+        def code(t):
+            with open(f, "w", encoding="utf-8") as g: g.write(t)
+            with mock.patch.object(P.os.path, "dirname", return_value=d): return P._code("x.py")
+        self.assertEqual(code("a = 1  # avant\n# note\nb = 2\n"), code("a = 1   # après\n\nb = 2\n")); self.assertNotEqual(code("a = 1\n"), code("a = 2\n"))
+        self.assertNotIn("def depuis_sketch", P._code("doublage.py")); self.assertIn("def credit", P._code("doublage.py")); self.assertIn("def preparer", P._code("doublage.py"))
+
+    def test_version_lourde_et_legere(self):
+        import pre_ecoute as P
+        vrai = P._code; v, e = P.version_ecoute(), P.version_ecart()
+        with mock.patch.object(P, "_code", side_effect=lambda n: vrai(n) + ("x" if n == "fil_unique.py" else "")):
+            self.assertEqual(P.version_ecoute(), v); self.assertNotEqual(P.version_ecart(), e)
+            with mock.patch.dict(os.environ, {"ECOUTE_LEGERE": "0"}): self.assertNotEqual(P.version_ecoute(), v)
+        with mock.patch.object(P, "_code", side_effect=lambda n: vrai(n) + ("x" if n == "ecoute.py" else "")): self.assertNotEqual(P.version_ecoute(), v)
+
+    def test_remise_a_jour(self):
+        import doublage, fil_unique, portraits, pre_ecoute as P
+        prep = ({"repliques": [{"p": "invite", "t": "a"}], "doublage": {"piste": __file__}, "_fiche": {"x": 1}}, ["son"], [None])
+        self.assertIs(P.rafraichir(prep, P.versions_legeres()), prep)
+        def fil(sk, *a, **k): sk["repliques"][0]["p"] = "presentateur"
+        with mock.patch.object(fil_unique, "appliquer", side_effect=fil), mock.patch.object(portraits, "prendre"), mock.patch.object(doublage, "_vers_mono", return_value=np.zeros(30000)):
+            sk, a, m = P.rafraichir(prep, dict(P.versions_legeres(), **{"fil_unique.py": "vieux"}), lambda t: None)
+        self.assertNotIn("_fiche", sk); self.assertEqual((len(a), m), (1, [None])); self.assertNotIsInstance(a[0], str)
+
+    def _ocr(self, textes, **env):
+        """Nombre d'images lues dans une vidéo de 30 s où textes(t) est écrit à l'écran."""
+        import cv2, ocr
+        vu = []; F = {cv2.CAP_PROP_FPS: 10, cv2.CAP_PROP_FRAME_COUNT: 300}
+        class Cap:
+            def get(self, k): return F[k]
+            def set(self, k, v): self.k = v
+            def read(self): return True, np.full((200, 100, 3), 255, np.uint8)
+            def release(self): pass
+        c = Cap()
+        def m(im): vu.append(c.k); return [([(10, 90), (90, 90), (90, 110), (10, 110)], x, .99) for x in textes(c.k / 10)], 0
+        with mock.patch.object(cv2, "VideoCapture", return_value=c), mock.patch.object(ocr, "_moteur", return_value=m), mock.patch.dict(os.environ, {"OCR": "1", **env}):
+            return len(vu), ocr.lire(__file__, journal=lambda t: None), len(vu)
+
+    def test_ocr_s_arrete_si_rien_ne_change(self):
+        _, L, n = self._ocr(lambda t: []); self.assertEqual((L, n), ([], 13))
+        _, L, n = self._ocr(lambda t: ["POV au bureau"]); self.assertEqual(n, 13); self.assertEqual(len(L), 1); self.assertGreater(L[0]["fin"] - L[0]["deb"], 25)
+        parle = lambda t: [["Bonjour madame", "Vous allez bien", "Très bien merci"][int(t // 10)]]
+        _, L, n = self._ocr(parle); _, L0, n0 = self._ocr(parle, OCR_RAPIDE="0"); self.assertEqual((n, n0), (50, 50)); self.assertEqual(L, L0)

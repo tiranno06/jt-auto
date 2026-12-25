@@ -3,7 +3,7 @@
 Vers 2 h du matin (heure de Paris), le garde lance le workflow « Pré-écoute des sons TikTok » (pre_ecoute.yml). Il tire au hasard
 quelques sons des profils (comme une vraie fabrication : jamais déjà utilisés, voix bien différentes d'abord) et fait TOUTE l'écoute
 à l'avance : téléchargement, voix isolée, transcriptions, qui parle, image de l'original, mise en scène par l'IA. Le résultat est
-rangé dans la release « sons-prets » (3 jours au plus). À l'heure du créneau, la fabrication prend le plus ancien son prêt et passe
+rangé dans la release « sons-prets » (7 jours au plus). À l'heure du créneau, la fabrication prend le plus ancien son prêt et passe
 tout de suite au dessin. Les sons ratés (aucune parole, trop longs, refusés) sont écartés la nuit, sans faire attendre personne.
 Rien de prêt (option coupée, stock vide, son repris entre-temps) : la fabrication écoute elle-même un son, comme avant.
 Nombre de sons préparés : STOCK_SONS (par défaut, autant que de créneaux TikTok dans la journée, 1 à 4).
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dessin_partage as DP
 
 TAG = "sons-prets"
-AGE_MAX = 3 * 86400
+AGE_MAX = 7 * 86400                                                        # (3 jours avant le 25 décembre 2026 : six sons réécoutés pour rien)
 
 
 def actif():
@@ -72,19 +72,62 @@ def _id(url):
 FICHIERS_ECOUTE = ("doublage.py", "equipe.py", "locuteurs.py", "attribution.py", "video_ia.py", "ecoute.py", "fiche_tournage.py",
                    "qui_parle_lasd.py", "visages.py", "regard.py", "personnes_vues.py", "ocr.py", "objets_vus.py", "gag_visuel.py",
                    "studio.py", "plans_parole.py", "verif_finale.py", "fil_unique.py", "portraits.py", "mots_justes.py")
+# (25 décembre 2026, point 24) ceux qui passent EN DERNIER, sur une écoute déjà faite : quand eux seuls changent, le son n'est plus réécouté
+# (~9 min chacun), il est remis à jour en quelques secondes au moment d'être pris (rafraichir). ECOUTE_LEGERE=0 : tout est réécouté, comme avant.
+LEGERS = ("fil_unique.py", "portraits.py", "verif_finale.py", "fiche_tournage.py", "gag_visuel.py", "studio.py")
+SANS_ECOUTE = {"doublage.py": ("depuis_sketch", "piste_calee", "recouper")}  # fonctions qui ne servent pas à l'écoute
+
+
+def _code(n):
+    """Le code d'un fichier sans ses commentaires (en changer un ne jette plus la réserve), identique d'une version de Python à l'autre."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), encoding="utf-8") as f_: s = f_.read()
+    except OSError: return n
+    for nom in SANS_ECOUTE.get(n, ()): s = re.sub(rf"(?ms)^def {nom}\(.*?(?=^\S)", "", s)
+    return "\n".join(l for l in (re.sub(r"(^|\s\s)\s*#.*$", "", l).rstrip() for l in s.split("\n")) if l)
+
+
+def leger(): return os.environ.get("ECOUTE_LEGERE", "1") != "0"
+
+
+def versions_legeres():
+    import hashlib
+    return {n: hashlib.sha1(_code(n).encode()).hexdigest()[:8] for n in LEGERS} if leger() else {}
 
 
 def version_ecoute():
     import hashlib
     h = hashlib.sha1()
     for n in FICHIERS_ECOUTE:
-        try:
-            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), n), "rb") as f_: h.update(f_.read())
-        except OSError: h.update(n.encode())
+        if not (leger() and n in LEGERS): h.update(_code(n).encode())
     return int(h.hexdigest()[:7], 16)
 
 
 VERSION_ECOUTE = version_ecoute()
+
+
+def version_ecart():
+    """Un son écarté parce qu'on ne savait pas qui parle retente sa chance dès que N'IMPORTE quel fichier de l'écoute change."""
+    import zlib
+    return VERSION_ECOUTE ^ zlib.crc32(json.dumps(versions_legeres(), sort_keys=True).encode()) if leger() else VERSION_ECOUTE
+
+
+def rafraichir(prep, avant, journal=print):
+    """Son écouté avant un changement de LEGERS : qui parle (et portraits) repassent sur l'écoute déjà faite, la fiche de tournage est redemandée
+    si elle a changé. Renvoie l'écoute à jour."""
+    apres = versions_legeres(); change = {n for n in apres if (avant or {}).get(n) != apres[n]}
+    if not change: return prep
+    sk, audios, mots = prep; d = sk.get("doublage") or {}
+    if change & {"fil_unique.py", "portraits.py", "verif_finale.py"} and os.path.exists(d.get("piste") or ""):
+        import doublage, fil_unique, portraits
+        mono = doublage._vers_mono(d["piste"], os.path.join(tempfile.mkdtemp(), "mono.wav"))
+        roles = [(r.get("p"), r.get("t")) for r in sk.get("repliques") or []]
+        fil_unique.appliquer(sk, d.get("video_origine") or "", mono, doublage.SR, journal=journal)
+        if [(r.get("p"), r.get("t")) for r in sk["repliques"]] != roles:
+            portraits.prendre(sk, d.get("video_origine") or "", journal); audios, mots = doublage.recouper(sk, mono); change.add("fiche_tournage.py")
+    if change & {"fiche_tournage.py", "gag_visuel.py"}: sk.pop("_fiche", None)   # (refaite par la fabrication)
+    journal(f"  son de la réserve remis à jour sans tout réécouter ({', '.join(sorted(change))})")
+    return sk, audios, mots
 
 
 def stock(rel=None):
@@ -133,7 +176,7 @@ def deposer(url, prep, rel=None):
     for k, chemin in enumerate(sorted(_fichiers_de(prep, tempfile.gettempdir()))):
         n = f"{nom}_f{k}{os.path.splitext(chemin)[1]}"; DP.envoyer(rel, chemin, n); noms[chemin] = n
     with gzip.open(f"{tmp}/etat.pkl.gz", "wb") as f:
-        pickle.dump({"url": url, "prep": prep, "etats": _etats(), "fichiers": noms, "date": time.time()}, f)
+        pickle.dump({"url": url, "prep": prep, "etats": _etats(), "fichiers": noms, "date": time.time(), "legers": versions_legeres()}, f)
     DP.envoyer(rel, f"{tmp}/etat.pkl.gz", f"{nom}_etat.pkl.gz")
     return nom
 
@@ -174,7 +217,11 @@ def prendre(historique, journal=print):
                 if b["name"] != s["asset"]["name"]: DP.effacer(b)          # pris : fichiers retirés du stock
             _remettre(d.get("etats") or {})
             journal(f"Réserve de sons : son déjà écouté pris dans la réserve ({d['url']}) : on passe directement à la suite")
-            return d["url"], _remplacer(d["prep"], local)
+            prep = _remplacer(d["prep"], local)
+            if leger():
+                try: prep = rafraichir(prep, d.get("legers"), journal)
+                except Exception as e: journal(f"  remise à jour impossible ({str(e)[:120]}) : écoute gardée telle quelle")
+            return d["url"], prep
     except Exception as e: journal(f"Pré-écoute : stock illisible ({str(e)[:150]}) : écoute normale")
     return None
 

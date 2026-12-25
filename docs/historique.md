@@ -1331,3 +1331,38 @@ Limite : deux personnes TOUJOURS ensemble à l'image, jamais seules, restent à 
 - 3e écoute (19 h) : passage bien repéré, mais l'IA gratuite laissait « nifan » et changeait « revenir » en « remis » (une seule écoute). Donc deux
   règles fixes : `MARQUES` (mot absent du dictionnaire qui sonne à 75 % comme une marque connue) ; un mot qui ne sonne pas comme le texte gardé
   doit avoir été entendu par DEUX écoutes.
+
+## 25 décembre 2026 : treize améliorations choisies par l'auteur (points 2, 3, 4, 6, 7, 8, 13, 15, 16, 17, 18, 24, 26)
+
+**Qui parle (2, 16).** « Historique compromettant », rejouée le matin, avait 3 phrases du frère données à sa sœur : une vidéo rejouée ne passait pas par
+la méthode unique, puis la hauteur de voix seule (le frère s'énerve, sa voix monte) avait déplacé les répliques, et la confiance était passée de 28 à 64.
+Corrigé : `FIL_REJOUER`, timbre exigé en plus de la hauteur (`verif_finale.empreintes_roles`, comparé au rangement PROPOSÉ, sinon « Pire date », mélangée à
+57 %, n'était plus réparée). Plan fixe : `fil_unique.fixe` (deux voix nettes, écart 0,41 au moins ; 3e voix à 0,28 et 12 % de la parole). Banc : 16 -> 27
+vidéos, 84,3 % -> 96,6 % (les 16 anciennes : 95,2 %, comme avant ; les 8 en plan fixe : 65-100 % -> 91-100 %). Les vérités des vidéos à plusieurs plans
+ont été relues en partant de la réponse du robot : à prendre avec prudence. Encore muet : voix presque identiques (un seul acteur), 5 personnes et plus.
+
+**Contrôles (3, 17).** Fidélité : 12 images + texte à une autre IA quand Gemini est muet. « Qui parle » sans image lisible : `voix_rangees` (chaque réplique ressemble-t-elle
+à la voix de son personnage). Écoute complète : 9 doutes sur 12 levés sur la vidéo d'essai, 3 gardés. Correction toute seule seulement si deux écoutes sont d'accord,
+jamais sur un texte écrit par le créateur ni corrigé par l'auteur.
+
+**Erreurs cachées (4).** `main_d` (image comparée comme un oui / non), `lieu_precis` absent, `f` inconnu dans voix_banque, Silero (« torch.jit has no attribute load »),
+et surtout les vidéos rejouées tournaient sans les outils d'écoute (condition du workflow : maintenant tout `|mode`).
+
+**Jury (15).** 10/10 pour une vidéo avec 10 répliques douteuses : +0,8 point PAR reproche retiré. Maintenant 0,8 en tout, et `note_honnete` plafonne (notes détaillées,
+répliques douteuses, défauts mesurés, contrôles sautés). `note_jury` garde l'avis d'origine ; les anciennes notes ne sont pas recalculées.
+
+**Celui qui écoute (13).** Bouche toujours fermée, corps qui réagit (`cartoon.reaction_corps`), plus de mots reconnus (`reactions_auto.FORTS`), jamais deux fois la même réaction.
+
+**Vues (7).** 75 vidéos suivies : octobre 786 vues (milieu), novembre 303, décembre 298. La chute date du 31 octobre - 1er novembre, trois semaines après l'ouverture du compte et AVANT
+la publication par Buffer (25 novembre) : Buffer n'est donc pas la cause de départ. 10 % de « j'aime » (bon), mais 39 partages et 25 commentaires pour 34 000 vues (très faible).
+Pistes, non prouvées : fin du coup de pouce aux nouveaux comptes, contenu jugé « non original » par TikTok. À vérifier par l'auteur : « État du compte » dans l'application.
+
+**Son officiel (8).** Menu 🧪 : mode d'emploi, vidéos conseillées, comparaison automatique (une vidéo sans envoi Buffer mise en ligne depuis le 25 décembre = publiée à la main).
+
+**Profils (18).** Créateurs crédités plusieurs fois par les profils suivis, lus sur TikTok le 25 décembre : ton_pote_gillian (1,2 M de vues au milieu), douglefrise (873 000), rockylevrai (280 000),
+julieventurelli (72 000), guimauve.tv (67 000), estebanvial (1 M, plus rien depuis 166 jours). « ben » proposé par le robot est un compte anglais : à ignorer.
+
+**Écoute (24).** ~9 min par son, 55 min pour la réserve. Un changement des fichiers `LEGERS` ne fait plus tout réécouter (`rafraichir`), les commentaires ne comptent plus, la réserve
+vaut 7 jours (3 avant), textes à l'écran lus en parallèle (`OCR_AVANCE`) et arrêtés après une image sur 4 si rien ne change (`OCR_RAPIDE`), objets cherchés seulement s'ils sont dits (`OBJETS_RAPIDE`).
+
+**Alléger (26).** Rien n'a été effacé. 23 Go de vidéos archivées, dont 8 Go qui ne sont plus dans la liste (~100 vidéos) : à l'auteur de décider. Les archives GitHub ne coûtent rien.

@@ -8,7 +8,7 @@ décor (ordinateur de bureau, meubles) : l'essai du 11 novembre donnait un écra
 Sans l'IA de mise en scène, ou quand elle oublie un objet, la vidéo le montre quand même. OBJETS_VUS=0 pour couper.
 Depuis le 11 novembre (idée 12) : Grounding DINO cherche d'abord (moteur/personnes_vues.py, même passe que les personnes) ;
 OWL-ViT reste en repli."""
-import os
+import os, re
 
 MODELE = "google/owlvit-base-patch32"
 SEUIL = 0.2
@@ -97,6 +97,10 @@ def appliquer(video, reps, journal=print):
         vus = P_.objets(video) if video in P_._MEMO or os.environ.get("DINO_OBJETS", "0") == "1" else None   # sinon OWL-ViT, 5 fois plus rapide)
         if vus is not None: return attribuer(reps, vus, journal)
     except Exception as e: journal(f"  objets par Grounding DINO impossibles ({str(e)[:100]}) : OWL-ViT")
+    dit = " ".join(str(r.get("t") or "") for r in reps or []).lower()     # (25 décembre, point 24 : 75 s par son) Gemini a déjà regardé toute la vidéo et
+    if (os.environ.get("OBJETS_RAPIDE", "1") != "0" and __import__("video_ia").DERNIER   # aucun objet du dialogue à retrouver : les autres sont écartés
+            and not any(re.search(m, dit) for m in MOTS_OBJETS.values())):               # ensuite de toute façon (objets_tri)
+        journal("  objets : la vidéo a déjà été regardée par Gemini et le dialogue n'en cite aucun, 2e recherche sautée"); return []
     try: vus = chercher(video)
     except Exception as e:
         journal(f"  objets de l'original non cherchés ({str(e)[:120]})"); return []
