@@ -1183,12 +1183,17 @@ def depuis_sketch(sk, controle=False):
             __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", mono, SR, journal=journal)   # tous les indices ensemble (22 déc.)
             __import__("portraits").prendre(sk, info.get("_fichier") or "", journal)
         except Exception as e: journal(f"  contrôle des voix de la vidéo refaite impossible ({str(e)[:120]})")
+    elif os.environ.get("FIL_REJOUER", "1") != "0" and not (d.get("fil") or {}).get("personnes") and not any(r.get("_auteur") for r in sk.get("repliques") or []):
+        try:                                                               # « juste le décor », vidéo rejouée : elle gardait l'ancienne répartition des
+            if __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", mono, SR, journal=journal):   # voix, faite avant la méthode unique
+                __import__("portraits").prendre(sk, info.get("_fichier") or "", journal)   # (25 décembre : 3 phrases du frère données à sa sœur)
+        except Exception as e: journal(f"  contrôle des voix de la vidéo rejouée impossible ({str(e)[:120]})")
     audios, mots = [], []
     for r in sk["repliques"]:
         deb, fin = float(r.get("_deb", 0)), float(r.get("_fin", 0))
         a0, a1 = int(deb * SR), max(int(fin * SR) + int(0.05 * SR), int(deb * SR) + int(0.2 * SR))
         audios.append(np.asarray(mono[a0:a1], np.float32))
-        mots.append([(str(w), float(a), float(b)) for w, a, b in r["_mots"]] if r.get("_mots") else None)
+        mots.append([(str(w), float(a), float(b)) for w, a, b in r["_mots"]] if r.get("_mots") and not r.get("_mots_estimes") else None)
     journal(f"  son d'origine repris pour {len(audios)} répliques (mêmes instants)")
     return audios, mots
 

@@ -6,7 +6,10 @@ import tests.commun  # noqa: F401
 MOTEUR = os.path.join(os.path.dirname(__file__), "..", "moteur")
 # score exigé sur chaque vidéo du banc (score du 22 décembre moins 2 points) : une amélioration qui en casse une autre se voit
 EXIGE = {"beau_pere": 0.95, "amis_tensions": .97, "argent_mort": .94, "boulangerie": .95, "canicule": .74, "couple_voiture": .98, "dispute_voiture": .97, "election": .97,
-         "fils_harceleur": .95, "genealogie": .85, "noel_ivre": .97, "petit_frere": .95, "pire_date": .96, "prix_ami": .94, "vengeance": .75, "virement_banque": .96}
+         "fils_harceleur": .95, "genealogie": .85, "noel_ivre": .97, "petit_frere": .95, "pire_date": .96, "prix_ami": .94, "vengeance": .75, "virement_banque": .96,
+         # 25 décembre 2026 : 8 vidéos filmées en plan fixe (deux voix), « Historique », « Psychologie », et une à 3 personnes
+         "fixe_ce_soir": .97, "fixe_allo_bebe": .95, "fixe_gaetan": .97, "fixe_tupperware": .97, "fixe_audience": .97, "fixe_anniversaire": .97,
+         "fixe_voiture_odeur": .89, "fixe_voiture_age": .97, "historique": .97, "psychologie": .97, "acteur_menage": .97}
 
 
 class TestBancFil(unittest.TestCase):
@@ -15,7 +18,7 @@ class TestBancFil(unittest.TestCase):
         R = banc_fil.tout()
         self.assertEqual(set(R), set(EXIGE))
         for v, m in EXIGE.items(): self.assertGreaterEqual(R[v][1], m, v)
-        self.assertGreaterEqual(np.mean([b for _, b in R.values()]), .94)
+        self.assertGreaterEqual(np.mean([b for _, b in R.values()]), .955)
 
     def test_nombre_de_personnages(self):
         import banc_fil, fil_unique as F
@@ -65,10 +68,18 @@ class TestAppliquer(unittest.TestCase):
         self.assertEqual(self._lance(sk, *a), 0); self.assertEqual(sk["repliques"][3]["p"], "presentateur")
         sk, *a = _faux(roles); self.assertEqual(self._lance(sk, *a, FIL_UNIQUE="0"), 0)
 
-    def test_un_seul_plan_muet(self):
+    def test_plan_fixe_les_voix_decident(self):
+        roles = ["presentateur", "invite"] * 6; roles[4] = "invite"                      # une réplique mal rangée, caméra immobile
+        sk, T, X, v = _faux(roles); X[:] = X[0]
+        self.assertGreater(self._lance(sk, T, X, v), 0); self.assertEqual([r["p"] for r in sk["repliques"]], ["presentateur", "invite"] * 6)
+        self.assertGreater(sk["doublage"]["fil"]["fixe"], 0.4)
+
+    def test_plan_fixe_muet_si_voix_semblables_ou_coupe(self):
         import fil_unique as F
         sk, T, X, v = _faux(["presentateur", "invite"] * 6); X[:] = X[0]
-        self.assertEqual(self._lance(sk, T, X, v), 0); self.assertIn("muet", sk["doublage"]["fil"]); self.assertEqual(F.points(sk), ([], False))
+        self.assertEqual(self._lance(sk, T, X, lambda s, a, b: np.ones(8)), 0); self.assertIn("muet", sk["doublage"]["fil"]); self.assertEqual(F.points(sk), ([], False))
+        sk, T, X, v = _faux(["presentateur", "invite"] * 6); X[:] = X[0]
+        self.assertEqual(self._lance(sk, T, X, v, FIL_FIXE="0"), 0); self.assertIn("muet", sk["doublage"]["fil"])
 
 
 class TestBranchement(unittest.TestCase):

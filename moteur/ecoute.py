@@ -41,9 +41,11 @@ _VAD = {}
 def parole(sig, sr=SR):
     """Moments où quelqu'un parle vraiment : [(début, fin)] en secondes (Silero VAD, petit réseau sur la machine, quelques secondes
     par vidéo), ou None si l'outil manque. VAD=0 pour couper."""
-    if os.environ.get("VAD", "1") == "0" or sig is None or len(sig) < sr * 0.5 or _VAD.get("echec"): return None
+    if os.environ.get("VAD", "1") == "0" or sig is None or len(sig) < sr * 0.5: return None
+    if _VAD.get("echec"): return _parole_secours(sig, sr)
     try:
-        import torch
+        import torch, torch.jit._serialization as TS                       # (19-23 décembre, 9 fois : « torch.jit has no attribute 'load' » : une
+        if not hasattr(torch.jit, "load"): torch.jit.load = TS.load        # bibliothèque chargée en même temps le laissait à moitié prêt)
         from silero_vad import load_silero_vad, get_speech_timestamps
         if "m" not in _VAD: _VAD["m"] = load_silero_vad()
         x = torch.from_numpy(_r16(sig, sr))
@@ -51,7 +53,18 @@ def parole(sig, sr=SR):
         return [(round(t["start"] / 16000, 3), round(t["end"] / 16000, 3)) for t in ts]
     except Exception as e:
         journal(f"  Silero VAD indisponible ({str(e)[:100]})"); _VAD["echec"] = True
-        return None
+        return _parole_secours(sig, sr)
+
+
+def _parole_secours(sig, sr=SR):
+    """Le même détecteur Silero livré avec faster-whisper (sans torch) ; None si lui non plus n'est pas là."""
+    if _VAD.get("echec2"): return None
+    try:
+        from faster_whisper.vad import VadOptions, get_speech_timestamps
+        ts = get_speech_timestamps(_r16(sig, sr), VadOptions(min_speech_duration_ms=150, min_silence_duration_ms=120, speech_pad_ms=40))
+        return [(round(t["start"] / 16000, 3), round(t["end"] / 16000, 3)) for t in ts]
+    except Exception as e:
+        journal(f"  détecteur de parole de secours indisponible ({str(e)[:100]})"); _VAD["echec2"] = True; return None
 
 
 def mots_sans_voix(mots, zones, marge=0.3, n_min=3):

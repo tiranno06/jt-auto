@@ -57,13 +57,13 @@ def son_impose(R): return bool((R or {}).get("doublage"))
 
 def sans_reproches_son_impose(jury):
     """Son TikTok : retire les remarques sur ce qui vient de la bande son d'origine (vannes, chute, rythme, voix, silences…), sauf
-    celles qui proposent une correction que le robot sait faire (jeu, bruitage) ; +0,8 point par remarque retirée."""
+    celles qui proposent une correction que le robot sait faire (jeu, bruitage) ; 0,8 point rendu en tout."""
     n = 0
     for k, v in jury.items():
         garde = [r_ for r_ in v["remarques"] if not re.search(SON_IMPOSE_TXT, str(r_.get("probleme", "")).lower())
                  or (isinstance(r_.get("correction"), dict) and r_["correction"].get("type") in ("jeu", "bruitage", "reaction"))]
         retire = len(v["remarques"]) - len(garde)
-        if retire: v["remarques"] = garde; v["note"] = round(min(10.0, v["note"] + 0.8 * retire), 1); n += retire
+        if retire: v["remarques"] = garde; rendre_points(v, retire); n += retire
     return n
 
 
@@ -80,7 +80,7 @@ def sans_reproches_large(jury):
         garde = [r_ for r_ in v["remarques"] if not (re.search(LARGE_TXT, str(r_.get("probleme", "")).lower())
                                                      or (isinstance(r_.get("correction"), dict) and r_["correction"].get("type") == "plan"))]
         retire = len(v["remarques"]) - len(garde)
-        if retire: v["remarques"] = garde; v["note"] = round(min(10.0, v["note"] + 0.8 * retire), 1); n += retire
+        if retire: v["remarques"] = garde; rendre_points(v, retire); n += retire
     return n
 
 
@@ -296,12 +296,13 @@ def jury_claude(video, R, sk, gratuit):
             origine = ", puis celles de la VIDÉO TIKTOK D'ORIGINE aux mêmes instants"
             consigne_o = ("COMPARE avec l'original : liste dans \"manques_origine\" tout ce qu'on voit ou entend dans l'original et qui manque ou ne colle "
                           "pas chez nous (personnes, âge, sexe, lieux, objets, gestes, suite des plans, ambiance) et propose la correction qui le recrée.\n")
-        texte = "\n".join(f"{q['deb']:.1f}–{q['fin']:.1f} s · {q['p']} : {q['texte']}" for q in ph)[:6000]
-        persos_ = ", ".join(f"{r}: " + (f"{F.get('espece')} qui parle (voulu)" if F.get("espece") else f"{F.get('genre')}/{F.get('age')} ans")
+        from noms_roles import clair, demasque, masque
+        texte = "\n".join(f"{q['deb']:.1f}–{q['fin']:.1f} s · {masque(q['p'])} : {q['texte']}" for q in ph)[:6000]
+        persos_ = ", ".join(f"{masque(r)}: " + (f"{F.get('espece')} qui parle (voulu)" if F.get("espece") else f"{F.get('genre')}/{F.get('age')} ans")
                             for r, F in (R.get("fiches") or {}).items())
         mesures = f"durée {total:.0f} s, {len(R.get('plans') or [])} plans, bruitages {[(n, round(t, 1)) for n, t, _ in (R.get('bruitages') or [])][:20]}, " \
                   f"personnages {{{persos_}}}, lieux {R.get('lieux')}"
-        gr = "; ".join(f"{NOMS[c]} : {x['probleme']}" for c in CRITIQUES for x in gratuit[c]["remarques"])[:1500] or "aucune"
+        gr = "; ".join(f"{NOMS[c]} : {clair(x['probleme'])}" for c in CRITIQUES for x in gratuit[c]["remarques"])[:1500] or "aucune"
         contenu.append({"type": "text", "text": __import__("spectacle").consigne() + PROMPT.format(origine=origine, texte=texte, mesures=mesures, gratuit=gr, consigne_origine=consigne_o, auteur="",
                                                               plans=", ".join(studio.PLANS), mouvements=", ".join(studio.MOUVEMENTS), reactions=", ".join(studio.REACTIONS),
                                                               sons=", ".join(bruitages.CATALOGUE), lieux=", ".join(DD.LIEUX)) + (CONSIGNE_LARGE if plan_large() else "") + (CONSIGNE_SON_IMPOSE if son_impose(R) else "") + regles_apprises()})
@@ -312,7 +313,7 @@ def jury_claude(video, R, sk, gratuit):
                 res = ecrire._appel(reseau.claude(), None, [{"role": "user", "content": contenu}], OUTIL, max_tokens=8000)   # (21 novembre : 4 000 coupait la réponse des 5 critiques)
             except Exception as e:
                 print(f"  jury : réponse illisible ({str(e)[:100]}), nouvel essai avec l'IA suivante", flush=True); res = None
-            if isinstance(res, dict) and ecrire._liste(res.get("critiques")): return res
+            if isinstance(res, dict) and ecrire._liste(res.get("critiques")): return demasque(res)
         print("Jury IA sans réponse utilisable : jury gratuit seul (note non comptée comme un avis d'IA).", flush=True)
         return None
     except Exception as e:
@@ -330,7 +331,7 @@ def evaluer(video, R, sk, rapport_tech=""):
         jury, source = {}, "ia"
         for x in c["critiques"]:
             if isinstance(x, dict) and x.get("critique") in CRITIQUES:
-                rem = [dict(critique=x["critique"], moment=r_.get("moment"), probleme=str(r_.get("probleme", ""))[:200],
+                rem = [dict(critique=x["critique"], moment=r_.get("moment"), probleme=__import__("noms_roles").clair(r_.get("probleme", ""))[:200],
                             correction=r_.get("correction") if isinstance(r_.get("correction"), dict) else None, poids=1.0, categorie=x["critique"])
                        for r_ in (x.get("remarques") or [])[:3] if isinstance(r_, dict)]
                 try: note = float(x.get("note"))
@@ -359,8 +360,35 @@ def evaluer(video, R, sk, rapport_tech=""):
     if manques: print("Manque par rapport à la vidéo d'origine : " + " ; ".join(manques), flush=True)
     corrections += corrections_des_remarques(sk, R, [r_["probleme"] for k in CRITIQUES for r_ in jury[k]["remarques"]] + manques, corrections)
     axes = axes_jury(c if isinstance(c, dict) else None, sk)
-    return dict(note=note, jury=jury, corrections=corrections, defauts_graves=graves, manques_origine=manques, rapport=rapport, source=source,
-                axes=axes)
+    Q = dict(note=note, jury=jury, corrections=corrections, defauts_graves=graves, manques_origine=manques, rapport=rapport, source=source,
+             axes=axes)
+    return note_honnete(Q, sk)
+
+
+def rendre_points(v, n):
+    """Points rendus à un critique dont n reproches ont été retirés (choses voulues par l'auteur) : 0,8 AU TOTAL (25 décembre 2026 : 0,8 PAR
+    remarque faisait monter une vidéo ordinaire à 10/10). JURY_HONNETE=0 pour l'ancien calcul."""
+    v["note"] = round(min(10.0, v["note"] + 0.8 * (n if os.environ.get("JURY_HONNETE", "1") == "0" else min(1, n))), 1)
+
+
+def note_honnete(Q, sk, points=()):
+    """La note du jury ne dépasse plus ce que les contrôles ont MESURÉ (point 15, 25 décembre 2026 : 10/10 pour une vidéo où le robot doutait de
+    dix répliques). Q["note_jury"] = l'avis du jury, Q["note"] = la note gardée, Q["plafonds"] = pourquoi. JURY_HONNETE=0 pour couper."""
+    if os.environ.get("JURY_HONNETE", "1") == "0" or not isinstance(Q, dict) or Q.get("note") is None: return Q
+    Q.setdefault("note_jury", Q["note"]); L = []
+    ax = [x for x in (Q.get("axes") or {}).values() if x is not None]
+    if len(ax) >= 4: L.append((round(sum(ax) / len(ax) + 0.7, 1), "ses notes détaillées"))
+    reps = [r for r in (sk or {}).get("repliques") or [] if r.get("p") not in (None, "narrateur")]
+    flou = sum(1 for r in reps if r.get("_certitude") is not None and r["_certitude"] < 50 and not r.get("_auteur"))
+    if flou >= 3: L.append((6.0 if flou >= 8 or flou > 0.2 * len(reps) else 7.0, f"{flou} répliques dont on ne sait pas qui les dit"))
+    graves = [p for p in points or [] if p.get("grave")]
+    if graves: L.append((max(5.0, 9.0 - len(graves)), f"{len(graves)} défaut(s) mesuré(s)"))
+    if (sk or {}).get("_controles_sautes"): L.append((8.5, "contrôles pas faits"))
+    if Q.get("source") != "ia": L.append((7.5, "aucune IA n'a regardé"))
+    Q["plafonds"] = [f"{n} : {q}" for n, q in sorted(L) if n < Q["note_jury"]]
+    Q["note"] = round(min([float(Q["note_jury"])] + [n for n, _ in L]), 1)
+    if Q["plafonds"]: print(f"Jury : note ramenée de {Q['note_jury']} à {Q['note']}/10 ({Q['plafonds'][0]})", flush=True)
+    return Q
 
 
 AXES = ("technique", "dessin", "fidelite", "animation", "jeu", "comprehension", "humour", "retention")

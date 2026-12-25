@@ -1244,6 +1244,13 @@ function majPointTk(){                                                     // no
 function marquerVusTk(){try{const vus=lireVus(); DATA.filter(v=>v.origine==="tiktok").forEach(v=>vus.add(v.fichier)); localStorage.setItem("tk_vus",JSON.stringify([...vus].slice(-300)))}catch(e){} majPointTk()}
 // note de confiance (choix de l'auteur) : calculée par le robot (bulletin de l'équipe, contrôles de la vidéo finie, jury) ;
 // anciennes vidéos : d'après les points à vérifier
+const autoOk=v=>!!v.publier_auto&&!(v.a_verifier||[]).some(p=>p.grave)&&!(typeof v.confiance==="number"&&v.confiance<75);   // même règle que publication_auto.auto_ok
+const clair=t=>String(t||"").split(/(«[^»]*(?:»|$))/).map((b,i)=>{if(i%2)return b;                       // noms internes -> Personnage 1, 2, 3 (jamais dans les paroles)
+  for(const [f,n] of [["pr[ée]sentat(?:eur|rice)",1],["invit[ée]e?",2],["envoy[ée]e?",3]])
+    b=b.replace(new RegExp("(\\b[Dd]e )?(?:\\b(?:[Ll]e |[Ll]a )|\\b[Ll]['’]|\\b([Dd]u) )(?:personnage )?['\"]?(?:"+f+")(?![\\wÀ-ÿ])['\"]?","g"),(_,d,u)=>(d||u?"de ":"")+"Personnage "+n);
+  for(const [f,n] of [["pr[ée]sentateur",1],["invite",2],["envoyee",3]])
+    b=b.replace(new RegExp("(^|[^\\wÀ-ÿ])(?<!(?:^|[^\\wÀ-ÿ])(?:il|elle|on|qui|me|te|se)[ ]|[jtms]['’])['\"]?"+f+"(?![\\wÀ-ÿ])['\"]?","g"),(_,d)=>d+"Personnage "+n);
+  return b}).join("");
 function confiance(v){if(typeof v.confiance==="number") return v.confiance; const a=v.a_verifier||[];
   return Math.max(0,Math.min(100,100-12*a.filter(p=>p.grave).length-4*a.filter(p=>!p.grave).length))}
 const badgeConf=v=>{const c=confiance(v), sa=(v.controles_sautes||[]); return `<span class="conf ${c>=75?"v":c>=50?"o":"r"}" title="Note de confiance : contrôles de l'équipe et de la vidéo finie${sa.length?" — contrôles qui n'ont pas pu se faire : "+sa.join(", ").replace(/"/g,""):""}">🛡️ ${c}${sa.length?" ⚠":""}</span>`};
@@ -1302,7 +1309,7 @@ function rendreTk(){                                                       // on
     c.querySelector(".infos").insertAdjacentHTML("beforeend",badgeConf(v));
     if(v.publie!==true&&(v.a_verifier||[]).length){                        // feu rouge : les points que le robot n'a pas pu corriger seul
       const d=document.createElement("details"); d.className="averif"; d.onclick=ev=>ev.stopPropagation();
-      d.innerHTML=`<summary>⚠️ À vérifier (${v.a_verifier.length})</summary><ul>`+v.a_verifier.map(p=>`<li>${p.t!=null?"<b>"+p.t+" s</b> · ":""}${String(p.quoi||"").replace(/[<>&]/g,"")}</li>`).join("")+"</ul>";
+      d.innerHTML=`<summary>⚠️ À vérifier (${v.a_verifier.length})</summary><ul>`+v.a_verifier.map(p=>`<li>${p.t!=null?"<b>"+p.t+" s</b> · ":""}${clair(p.quoi).replace(/[<>&]/g,"")}</li>`).join("")+"</ul>";
       c.querySelector(".infos").appendChild(d)}
     L.appendChild(c)});
   resumePubli();
@@ -1320,7 +1327,7 @@ function majBoutonPubliFiche(){const b=$("#aPublier"); if(!b) return; const v=ch
   b.style.display=""; b.disabled=!lireJeton(); b.textContent=textePubli(v); b.classList.toggle("on",filePubli().includes(v.fichier))}
 const remplacant=n=>{const vus=new Set(); let r; while(!vus.has(n)&&(r=(DATA||[]).find(x=>x.remplace===n&&x.fichier))){vus.add(n); n=r.fichier} return n};   // vidéo refaite : la nouvelle reprend la place « À publier » (publication_auto.remplacant)
 const filePubli=()=>[...new Set([...String((VARS&&VARS.PUBLI_FILE)||"").split(/\n+/).map(x=>remplacant(x.trim())),
-  ...(DATA||[]).filter(v=>v.publier_auto&&v.fichier&&!String((VARS&&VARS.PUBLI_NON)||"").split(/\n+/).includes(v.fichier)).map(v=>v.fichier)].filter(Boolean))];   // + vidéos rejouées, mises en file par le robot (sauf retirées : PUBLI_NON)
+  ...(DATA||[]).filter(v=>autoOk(v)&&v.fichier&&!String((VARS&&VARS.PUBLI_NON)||"").split(/\n+/).includes(v.fichier)).map(v=>v.fichier)].filter(Boolean))];   // + vidéos rejouées, mises en file par le robot (sauf retirées : PUBLI_NON)
 const attentePubli=f=>alternerPubli(f.filter(n=>{const v=DATA.find(x=>x.fichier===n); return v&&v.publie==null}));   // cochées, pas encore publiées (échec : sautée)
 function alternerPubli(f){                                                 // jamais deux sons du même profil d'affilée (moteur/publication_auto.py)
   const pr=n=>{const v=DATA.find(x=>x.fichier===n); return v?profilDe(v):""};
@@ -1333,7 +1340,7 @@ function alternerPubli(f){                                                 // ja
 async function basculerPubli(nom,b){
   if(!lireJeton()){toast("Connectez d'abord la régie (onglet Réglages)");allerOnglet("config");return}
   let f=filePubli(); const on=f.includes(nom), v_=DATA.find(x=>x.fichier===nom), avant=VARS.PUBLI_FILE;
-  if(!on&&v_&&(v_.a_verifier||[]).length&&!confirm(`Cette vidéo a ${v_.a_verifier.length} point(s) à vérifier :\n`+v_.a_verifier.slice(0,8).map(p=>"• "+(p.t!=null?p.t+" s : ":"")+p.quoi).join("\n")+"\n\nVous l'avez regardée et elle vous convient : la mettre en publication ?")) return;
+  if(!on&&v_&&(v_.a_verifier||[]).length&&!confirm(`Cette vidéo a ${v_.a_verifier.length} point(s) à vérifier :\n`+v_.a_verifier.slice(0,8).map(p=>"• "+(p.t!=null?p.t+" s : ":"")+clair(p.quoi)).join("\n")+"\n\nVous l'avez regardée et elle vous convient : la mettre en publication ?")) return;
   b.disabled=true;
   f=on?f.filter(x=>x!==nom):[...f,nom];
   f=f.filter(n=>DATA.some(x=>x.fichier===n&&x.publie!==true));                // la liste ne garde que les vidéos à venir
@@ -1420,7 +1427,7 @@ function rendreAujourdhui(){
   if(pretes.length) lignes.push(`✅ <b>${pretes.length}</b> vidéo${pretes.length>1?"s":""} prête${pretes.length>1?"s":""} à cocher « À publier »`);
   const av=tk.filter(v=>(v.a_verifier||[]).length);
   if(av.length){
-    const pq=[...new Set(av.flatMap(v=>(v.a_verifier||[]).map(p=>String(p.quoi||"").split(/[:(]/)[0].trim())).filter(Boolean))].slice(0,3);
+    const pq=[...new Set(av.flatMap(v=>(v.a_verifier||[]).map(p=>clair(p.quoi).split(/[:(]/)[0].trim())).filter(Boolean))].slice(0,3);
     lignes.push(`⚠️ <b>${av.length}</b> à vérifier`+(pq.length?` : ${pq.map(esc).join(" · ")}`:""));
   }
   if(lireJeton()){

@@ -52,7 +52,8 @@ def regles(sk, texte):
     return qui, corr
 
 
-NOMS_ROLES = {"invite": r"\binvit[ée]e?s?\b", "presentateur": r"\bpr[ée]sentat(eur|rice)\b", "envoyee": r"\benvoy[ée]e\b"}
+NOMS_ROLES = {"invite": r"\binvit[ée]e?s?\b|\bperso(nnage)? ?2\b", "presentateur": r"\bpr[ée]sentat(eur|rice)\b|\bperso(nnage)? ?1\b",
+              "envoyee": r"\benvoy[ée]e\b|\bperso(nnage)? ?3\b", "eleve": r"\bperso(nnage)? ?4\b"}
 
 
 def role_par_nom(t, roles):
@@ -98,17 +99,17 @@ def interpreter(sk, texte):
     try:
         import reseau, ecrire, qualite
         if not reseau.ia_disponible(): raise RuntimeError("aucune IA")
-        reps = sk.get("repliques") or []
-        lignes = "\n".join(f"{k}. ({float(r.get('_deb', 0)):.1f}–{float(r.get('_fin', 0)):.1f} s) {r.get('p')} : {str(r.get('t'))[:140]}" for k, r in enumerate(reps))[:7000]
+        reps = sk.get("repliques") or []; from noms_roles import demasque, masque
+        lignes = "\n".join(f"{k}. ({float(r.get('_deb', 0)):.1f}–{float(r.get('_fin', 0)):.1f} s) {masque(r.get('p'))} : {str(r.get('t'))[:140]}" for k, r in enumerate(reps))[:7000]
         P = ((sk.get("studio") or {}).get("personnages") or {}) if isinstance(sk.get("studio"), dict) else {}
         outil = {"name": "corrections", "description": "Corrections à faire sur la vidéo.", "input_schema": ecrire._schema({
-            "qui": {"type": "array", "items": ecrire._schema({"replique": {"type": "integer"}, "personnage": {"type": "string", "enum": list(ROLES)}}, ["replique", "personnage"])},
+            "qui": {"type": "array", "items": ecrire._schema({"replique": {"type": "integer"}, "personnage": {"type": "string", "enum": [masque(x) for x in ROLES]}}, ["replique", "personnage"])},
             "corrections": {"type": "array", "items": {"type": "object"}},
             "un_seul_personnage": {"type": "boolean"}, "dans": {"type": "string"},
             "compris": {"type": "string"}}, ["qui", "corrections", "compris"])}
         txt = (f"L'auteur d'une chaîne TikTok a regardé une de nos vidéos (dessin animé joué en play-back sur le son d'une vidéo TikTok) et "
                f"dit ce qui ne va pas :\n« {texte} »\n\nRépliques (numéro, instants, personnage qui la dit, texte) :\n{lignes}\n"
-               f"Personnages : {json.dumps(P, ensure_ascii=False)[:800]}\nLieux actuels : {[sc.get('lieu') or sc.get('decor') for sc in sk.get('decoupage') or []]}\n\n"
+               f"Personnages : {json.dumps({masque(k): v for k, v in P.items()}, ensure_ascii=False)[:800]}\nLieux actuels : {[sc.get('lieu') or sc.get('decor') for sc in sk.get('decoupage') or []]}\n\n"
                "Traduis sa remarque en corrections, SANS rien inventer d'autre :\n"
                "- \"qui\" : les répliques à rendre à un autre personnage ({replique, personnage}) ;\n"
                "- \"corrections\" : au format du moteur : lieu {type:lieu, scene, lieu parmi " + ", ".join(__import__("decor_dessin").LIEUX) + "}, "
@@ -121,6 +122,7 @@ def interpreter(sk, texte):
                "- \"compris\" : en une phrase, ce que tu as compris.\n"
                "Réponds avec l'outil corrections.")
         r = ecrire._appel(reseau.claude(raisonner=True), None, [{"role": "user", "content": txt}], outil, max_tokens=4000)
+        r = demasque(r)
         for x in ecrire._liste(r.get("qui")):
             try:
                 k = int(x.get("replique")); p_ = str(x.get("personnage"))

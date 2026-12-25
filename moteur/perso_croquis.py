@@ -102,7 +102,7 @@ def traits(F):
 
 
 def _fx(p, e):
-    fx = {"regard": tuple(p["regard"]) if p.get("regard") is not None and any(p["regard"]) else None}
+    fx = {"ecoute": bool(p.get("ecoute")), "regard": tuple(p["regard"]) if p.get("regard") is not None and any(p["regard"]) else None}
     if p.get("yeux") == "roule": fx["regard"] = (0.0, -0.85)
     fx["leve"] = 1.0 if p.get("sourcils") == "hausses" else float(p.get("sourcils_h") or 0.0) * 0.5
     fx["son"] = SON.get(str(p.get("viseme") or "").upper(), "a")

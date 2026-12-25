@@ -186,8 +186,9 @@ def echo(sig, sr, mots):
 # ------------------------------------------------------------------ idée 1 : la fiche écrite par Gemini (vidéo + son), sinon une IA de texte
 def _consigne(sk, lieux):
     import studio
-    lignes = "\n".join(f"{i}. [{r.get('p')}] {str(r.get('t') or '')[:180]}" for i, r in enumerate(sk.get("repliques") or []))
-    roles = sorted({r.get("p") for r in sk.get("repliques") or [] if r.get("p") and r.get("p") != "narrateur"})
+    from noms_roles import masque
+    lignes = "\n".join(f"{i}. [{masque(r.get('p'))}] {str(r.get('t') or '')[:180]}" for i, r in enumerate(sk.get("repliques") or []))
+    roles = sorted({masque(r.get("p")) for r in sk.get("repliques") or [] if r.get("p") and r.get("p") != "narrateur"})
     import marionnette as M, metiers
     return f"""Tu prépares le TOURNAGE d'un petit dessin animé qui reprend EXACTEMENT ce son TikTok (mêmes voix, mêmes répliques).
 Personnages (identifiants à garder) : {", ".join(roles)} ; "narrateur" = voix sans personnage.
@@ -255,7 +256,7 @@ def _ia_texte(texte, exclure=()):
 def nettoyer(f, sk):
     """Fiche brute (IA) -> fiche propre : chaque valeur vérifiée contre les listes autorisées, le reste retiré."""
     import decor_dessin as DD, studio, marionnette as M, metiers
-    f = f if isinstance(f, dict) else {}
+    f = __import__("noms_roles").demasque(f) if isinstance(f, dict) else {}
     roles = sorted({r.get("p") for r in sk.get("repliques") or [] if r.get("p") and r.get("p") != "narrateur"})
     n_rep = len(sk.get("repliques") or [])
     def mot(v, autorises, defaut=""):
@@ -565,7 +566,7 @@ def faire(sk, video="", sig=None, sr=22050, mots=None, B=None):
         if F.get("lieu") != l_ecrit: journal(f"  fiche de tournage : lieu {F.get('lieu')} -> {l_ecrit} (écrit sur la vidéo d'origine)")
         F["lieu"] = l_ecrit; F["_lieu_dit"] = True
     journal(f"  fiche de tournage écrite ({ {'video': 'Gemini a regardé et écouté l original', 'ia': 'IA de texte sur le dialogue', 'regles': 'règles seules'}[source] }) : "
-            f"{F['lieu']} ({F['lieu_precis'][:50]}), {F['moment']}, {F['meteo'] or 'temps normal'}, ambiance {F['ambiance'] or '?'}, niveau {F['niveau'] or '?'}"
+            f"{F['lieu']} ({str(F.get('lieu_precis') or '')[:50]}), {F['moment']}, {F['meteo'] or 'temps normal'}, ambiance {F['ambiance'] or '?'}, niveau {F['niveau'] or '?'}"
             + (f", bruits entendus : {', '.join(son['entendus'])}" if son["entendus"] else ""))
     def note(controle, cor, ok=True):
         if B is not None: B.note("fiche de tournage", controle, ok, ("; ".join(cor)[:190] + " (corrigé)") if cor else "")
@@ -806,9 +807,12 @@ def fidelite(video, sk, R=None):
     if os.environ.get("FIDELITE", "1") == "0" or not actif() or not video or not os.path.exists(video): return None
     F = sk.get("_fiche")
     if not isinstance(F, dict): return None
-    lignes = "\n".join(f"{i}. [{r.get('p')}] {str(r.get('t') or '')[:140]}" for i, r in enumerate(sk.get("repliques") or []))
+    from noms_roles import MASQUES, demasque, masque
+    lignes = "\n".join(f"{i}. [{masque(r.get('p'))}] {str(r.get('t') or '')[:140]}" for i, r in enumerate(sk.get("repliques") or []))
+    fiche_ = resume(F)
+    for r_, n_ in MASQUES.items(): fiche_ = re.sub(r"(?<!\w)" + r_ + r"(?!\w)", n_, fiche_)
     txt = (f"Voici NOTRE petit dessin animé (style croquis voulu : grosses têtes, personnages simples, animaux qui parlent voulus) fait "
-           f"sur un son TikTok. Dialogue :\n{lignes}\n\nFiche de tournage prévue : {resume(F)}\n\n"
+           f"sur un son TikTok. Dialogue :\n{lignes}\n\nFiche de tournage prévue : {fiche_}\n\n"
            "Regarde ET écoute la vidéo. Liste UNIQUEMENT ce qui contredit vraiment l'audio ou la fiche : un objet dont on parle et qu'on "
            "ne voit pas, une tenue hors sujet, une expression contraire au ton de la voix, un lieu ou un moment de la journée faux, "
            "la météo. PAS de remarque sur les sous-titres, le style du dessin, les plans ou la caméra. Pour chaque problème : \"t\" "
@@ -816,7 +820,9 @@ def fidelite(video, sk, R=None):
            "meteo, personnages.<identifiant>.tenue, repliques.<n>.objet, repliques.<n>.emotion…) et \"valeur\". "
            "JSON : {\"problemes\": [...]} (liste vide si tout colle).")
     brut = _gemini_brut(video, txt)
+    if not isinstance(brut, dict): brut = _fidelite_images(video, sk, R, txt)   # Gemini muet : une autre IA regarde les images + le texte
     if not isinstance(brut, dict): return None
+    brut = demasque(brut)
     out = []
     for x in brut.get("problemes") or []:
         if not isinstance(x, dict) or not str(x.get("probleme") or "").strip(): continue
@@ -825,8 +831,32 @@ def fidelite(video, sk, R=None):
         ch = str(x.get("champ") or "").strip()
         try: t = float(x.get("t"))
         except (TypeError, ValueError): t = None
-        out.append({"t": t, "probleme": pb, "champ": ch if CHAMPS_AUTORISES.match(ch) else "", "valeur": x.get("valeur")})
+        out.append({"t": t, "probleme": pb, "champ": ch if CHAMPS_AUTORISES.match(ch) else "", "valeur": x.get("valeur"), **({"leger": True} if brut.get("images") else {})})
     return out[:8]
+
+
+def _fidelite_images(video, sk, R, texte):
+    """Remplaçant de Gemini (25 décembre 2026 : contrôle sauté 26 fois en un mois) : une autre IA reçoit des images de la vidéo finie, minutées, avec
+    le dialogue et la fiche. Elle n'entend pas : les expressions et la météo ne sont pas jugées. FIDELITE_IMAGES=0 pour couper."""
+    if os.environ.get("FIDELITE_IMAGES", "1") == "0": return None
+    try:
+        import controle, ecrire, reseau
+        if not reseau.ia_disponible(): return None
+        ph = (R or {}).get("ph") or []; total = float((R or {}).get("total") or 0) or 40.0
+        T = [round(total * (k + 0.5) / 12, 1) for k in range(12)]
+        def dit(t): return next((str(q.get("texte") or "")[:60] for q in ph if float(q["deb"]) - 0.1 <= t <= float(q["fin"]) + 0.2), "")
+        cont = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(p).decode()}} for p in controle.planches(video, T)]
+        cont.append({"type": "text", "text": texte.replace("Regarde ET écoute la vidéo.", "Tu ne vois que des images de la vidéo, numérotées ; tu n'entends rien : ne juge "
+                     "ni les expressions ni la météo. Instants : " + " ; ".join(f"{k + 1} = {t} s « {dit(t)} »" for k, t in enumerate(T)) + ".")})
+        r = ecrire._appel(reseau.claude(exclure=("gemini",)), None, [{"role": "user", "content": cont}],
+                          {"name": "fidelite", "description": "Ce qui contredit le dialogue ou la fiche.", "input_schema": {"type": "object", "properties": {
+                              "problemes": {"type": "array", "items": {"type": "object", "properties": {"t": {"type": "number"}, "probleme": {"type": "string"},
+                                            "champ": {"type": "string"}, "valeur": {"type": "string"}}, "required": ["probleme"]}}}, "required": ["problemes"]}}, max_tokens=1500)
+        if not isinstance(r, dict) or not isinstance(r.get("problemes"), list): return None
+        journal("  fidélité à l'audio : Gemini muet, contrôlée sur 12 images par une autre IA")
+        return {"images": True, "problemes": [x for x in r["problemes"] if isinstance(x, dict) and not re.search(r"expression|émotion|sourire|bouche|météo|pluie|neige", str(x.get("probleme")), re.I)][:4]}
+    except Exception as e:
+        journal(f"  fidélité à l'audio par une autre IA impossible ({str(e)[:100]})"); return None
 
 
 def _gemini_brut(video, texte):
