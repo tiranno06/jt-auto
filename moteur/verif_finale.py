@@ -312,6 +312,7 @@ _IA_FAUSSES = [
     r"m[êe]me apparence|se ressemblent|identiques?|style (simple|cohérent)|distinguer",                  # style croquis voulu
     r"\b(jojo|k[ée]vin|lila)\b|allure|âge|ans\b|une femme|un homme|féminin|masculin",                  # âge / genre : décidés par le vote des voix
     r"il manque (le|les|un|des) personnage|personnages? (absent|manqu)|devraient être présents|arrière-plan",   # personnes dont on parle
+    r"géante?s?\b|apparition|le décor (réagit|devient|se transforme)|particules|image fantôme|silhouette (géante|derrière)",   # style « Le décor réagit », voulu
     r"question \d|non validée|décalés?|flott|décor change|téléphone",
 ]
 _IA_GRAVES = r"dupliqu|en double|en trop|deux têtes|coupée? en deux|tête coupée|déform|membres? (en trop|manquant)|bras (dupliqu|en trop)"

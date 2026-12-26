@@ -28,6 +28,8 @@ FIXE_NET, FIXE_LOIN, FIXE_PART, FIXE_PENTE = 0.41, 0.3, 0.06, 10   # plan fixe :
 FIXE_TROIS = 0.28, 0.12                                                # écart et part de parole d'une 3e voix (un cri isolé ne compte pas)
 ECHANGES = 4         # deux cadres qui se répondent au moins 4 fois (champ / contrechamp) = deux personnes, jamais mêlées (FIL_ECHANGES=0 pour couper)
 DUO_MEME, DUO_AUTRE = 0.5, 0.3   # plan à deux : ressemblance avec la voix connue (au moins), avec l'autre paquet (au plus) (FIL_DUO=0 pour couper)
+COTES_LOIN, COTES_CROISE, COTES_HAUT, COTES_PART = 0.15, 0.4, 0.12, 0.15   # deux bouches dans le même plan : écart sur le côté, ce qui bouge chez
+                     # l'autre en même temps (au plus), écart de hauteur (au plus), part de parole de chacun (FIL_COTES=0 pour couper)
 GESTES_SUR, POIDS_GESTES = 0.85, 8.0   # témoin « où ça bouge » : accord demandé avec les phrases sûres, force
 VOIX_SURE = 0.85                                                           # Nemotron écouté seulement s'il retrouve 85 % des phrases sûres
 FLOU = 75   # certitude (%) sous laquelle une réplique est citée dans le contrôle final
@@ -133,10 +135,10 @@ def _voix(s16, a, b):
     return wespeaker.empreinte(x) if len(x) > 8000 else None
 
 
-def gestes(video,spans,large=480):
+def gestes(video,spans,large=480,cartes=None):
     """Témoin « où ça bouge » (23 décembre 2026) : pendant une phrase, ce qui bouge à l'image est surtout la bouche de celui qui parle.
     A[i, j] = ressemblance entre l'endroit qui bouge pendant la phrase i et pendant la phrase j, recalée sur le cadrage de i (plan zoomé ou
-    décalé) ; nan si ce n'est pas le même décor. Aucune reconnaissance de visage : marche sur les dessins animés. FIL_GESTES=0 pour couper."""
+    décalé) ; nan si ce n'est pas le même décor. cartes : liste remplie avec l'endroit qui bouge pendant chaque phrase (petite image), pour cotes(). Aucune reconnaissance de visage : marche sur les dessins animés. FIL_GESTES=0 pour couper."""
     import cv2
     v = cv2.VideoCapture(video); fps = v.get(cv2.CAP_PROP_FPS) or 25; pas=max(1,round(fps/25)); n=len(spans); I=[[] for _ in spans]; k=0
     fin=max(b for a,b in spans)+.3
@@ -150,6 +152,7 @@ def gestes(video,spans,large=480):
         if not ok:continue
         h_,w_=x.shape[:2]; e=large/max(h_,w_); g=cv2.cvtColor(cv2.resize(x,(round(w_*e),round(h_*e)),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY)
         for i in w:I[i].append(g)
+    if cartes is not None: cartes[:] = [None] * n
     orb=cv2.ORB_create(600,fastThreshold=8); bf=cv2.BFMatcher(cv2.NORM_HAMMING,crossCheck=True); P=[]
     for g in I:
         if len(g)<4:P.append(None); continue
@@ -157,6 +160,7 @@ def gestes(video,spans,large=480):
         a,b=max(zip(c,c[1:]),key=lambda z:z[1]-z[0]); X=X[a:b]
         if len(X)<3:P.append(None); continue
         d=np.abs(X[1:]-X[:-1]); m=cv2.GaussianBlur(np.clip(d-6,0,40).mean(0),(0,0),4); im=np.median(X[::max(1,len(X)//9)],0).astype(np.uint8); kp,de=orb.detectAndCompute(im,None)
+        if cartes is not None: cartes[len(P)] = cv2.resize(m, (m.shape[1] // 12, m.shape[0] // 12), interpolation=cv2.INTER_AREA)
         P.append(None if de is None or len(kp)<20 or m.max()<.02 else (m,kp,de))
     A=np.full((n,n),np.nan,np.float32)
     for i in range(n):
@@ -205,10 +209,58 @@ def _entendu(V, Q, du):
     return (np.clip(R - R.mean(1, keepdims=True), -2, 2) if accord >= VOIX_SURE else np.zeros((n, K))), accord
 
 
+def cotes(B, Q, par, du):
+    """Deux personnes cachées dans le MÊME plan (26 décembre 2026, « Arbre généalogique » : 25 répliques sur 26 au même, 2 % de doute annoncé ;
+    « Le voisin du dessus » : le couple fondu en une personne). B = l'endroit qui bouge pendant chaque phrase, par = son cadre (-1 : plusieurs).
+    Preuve demandée : dans un cadre tout entier donné à une personne, ça bouge tantôt à gauche, tantôt à droite, à la même hauteur, et jamais
+    des deux côtés à la fois (quelqu'un seul qui remue les mains bouge AUSSI la bouche). -> [(personne, cadre, {phrase: côté 0 / 1})]."""
+    from scipy.cluster.hierarchy import fcluster, linkage
+    q = Q.argmax(1); res = []
+    for k in sorted(set(par.tolist()) - {-1}):
+        ii = np.array([i for i in np.where(par == k)[0] if B[i] is not None and np.max(B[i]) > 0 and du[i] >= 0.3])
+        if len(ii) < 6: continue
+        p = Counter(q[ii].tolist()).most_common(1)[0][0]; ii = ii[q[ii] == p]
+        if len(ii) < 6: continue
+        h, l = B[ii[0]].shape; X = _nrm(np.stack([np.asarray(B[i], np.float32).ravel() for i in ii])); w = np.minimum(2, du[ii]); mieux = None
+        for m in ("average", "ward"):
+            g = fcluster(linkage(X, m), 2, "maxclust") - 1
+            for _ in range(15):
+                if len(set(g.tolist())) < 2: break
+                C = _nrm(np.stack([(X * (w * (g == z))[:, None]).sum(0) for z in (0, 1)])); g2 = (X @ C.T).argmax(1)
+                if (g2 == g).all(): break
+                g = g2
+            if len(set(g.tolist())) < 2: continue
+            s = float((w * (X * C[g]).sum(1)).sum())
+            if mieux is None or s > mieux[0]: mieux = (s, g, C)
+        if mieux is None: continue
+        _, g, C = mieux; ou = [np.unravel_index(int(c.argmax()), (h, l)) for c in C]
+        if any(not 0.08 <= x / l <= 0.92 for _, x in ou): continue            # au bord de l'image : un reflet, une vague dessinée, pas une bouche
+        croise = max(float(C[z].reshape(h, l)[ou[1 - z]] / C[z].max()) for z in (0, 1)); part = [float(w[g == z].sum()) for z in (0, 1)]
+        if (abs(ou[0][1] - ou[1][1]) / l < COTES_LOIN or abs(ou[0][0] - ou[1][0]) / h > COTES_HAUT or croise > COTES_CROISE
+                or min(part) < max(1.5, COTES_PART * sum(part)) or min((g == 0).sum(), (g == 1).sum()) < 3): continue
+        s = X @ C.T; res.append((int(p), int(k), {int(i): int(x) for i, x, e in zip(ii, g, np.abs(s[:, 0] - s[:, 1])) if e > 0.1}))
+    return res
+
+
+def _dedoubler(Q, par, trouve, EE, ok, du):
+    """Une personne de plus par plan à deux : chaque phrase nette va de son côté ; les autres phrases de cette personne sont partagées selon la
+    voix si les deux voix sont différentes, sinon laissées DOUTEUSES (les témoins suivants, dont « où ça bouge » d'un plan zoomé, tranchent)."""
+    for p, k, cote in trouve:
+        t = [sum(du[i] for i, c in cote.items() if c == z) for z in (0, 1)]; neuf = int(t[1] <= t[0]); q = Q.argmax(1)   # le moins bavard : la nouvelle personne
+        voix = [_nrm(sum((EE[i] * min(3, du[i]) * ok[i] for i, c in cote.items() if c == z), np.zeros(EE.shape[1]))) for z in (0, 1)]
+        nettes = float(voix[0] @ voix[1]) < 0.5; Q = np.concatenate([Q, np.zeros((len(Q), 1))], 1)
+        for i in np.where(q == p)[0]:
+            if i in cote: part = 0.95 if cote[i] == neuf else 0.05
+            elif nettes and ok[i] and du[i] >= 0.35: part = 1 / (1 + np.exp(-8 * float(EE[i] @ voix[neuf] - EE[i] @ voix[1 - neuf])))
+            else: part = 0.4
+            Q[i, -1] = Q[i, p] * part; Q[i, p] *= 1 - part
+    return Q
+
+
 # ------------------------------------------------------------------ 3. le fil : tout ensemble
-def fil(M, T, lab, U, E, nb_plans, A=None, V=None):
+def fil(M, T, lab, U, E, nb_plans, A=None, V=None, B=None):
     """(personne de chaque mot, infos) ou (None, raison). M : [(début, fin, mot, rôle donné)], E : empreinte de chaque phrase."""
-    if nb_plans < 4: return fixe(M, U, E, "un seul plan de caméra", V)
+    if nb_plans < 4: return _seul_cadre(M, U, E, "un seul plan de caméra", V, B, A)
     n = len(U)
     if n < 4: return None, "trop peu de phrases"
     du = np.array([max(0.05, M[u[-1]][1] - M[u[0]][0]) for u in U]); ok = np.array([e is not None for e in E], float)
@@ -222,7 +274,7 @@ def fil(M, T, lab, U, E, nb_plans, A=None, V=None):
         S[i] /= S[i].sum() + 1e-9
     poids = np.minimum(3, du) * ok; part = (S * du[:, None]).sum(0)
     G = [[int(k)] for k in np.argsort(-part) if part[k] >= max(0.8, 0.02 * du.sum())]
-    if len(G) < 2: return fixe(M, U, E, "un seul cadre où l'on parle", V)
+    if len(G) < 2: return _seul_cadre(M, U, E, "un seul cadre où l'on parle", V, B, A, np.where(S.max(1) > 0.8, S.argmax(1), -1))
 
     def peser(G, a_deux=None):
         K = len(G); Pl = np.stack([S[:, q].sum(1) for q in G], 1)
@@ -277,6 +329,11 @@ def fil(M, T, lab, U, E, nb_plans, A=None, V=None):
         G[f[1]] = G[f[1]] + G[f[0]]; del G[f[0]]; Q, C, pente = peser(G)
     seul = {}; duo = plans_a_deux(G, S, du * ok, EE, seul) if os.environ.get("FIL_DUO", "1") != "0" else {}
     if duo: Q, C, pente = peser(G, duo)
+    cote = []
+    if B is not None and len(B) == n and os.environ.get("FIL_COTES", "1") != "0":   # deux personnes dans le même plan
+        cote = cotes(B, Q, np.where(S.max(1) > 0.8, S.argmax(1), -1), du)
+        if cote and len(G) + len(cote) <= MAX_PERSONNES: Q = _dedoubler(Q, S.argmax(1), cote, EE, ok, du); G = G + [[k] for _, k, _ in cote]
+        else: cote = []
     accord = 0.0
     if A is not None and len(A) == n and os.environ.get("FIL_GESTES", "1") != "0":   # 4e témoin : où ça bouge pendant la phrase
         Z, accord = _bouge(np.asarray(A, float), Q, du)
@@ -292,7 +349,7 @@ def fil(M, T, lab, U, E, nb_plans, A=None, V=None):
     for u, q in zip(U, Q):
         for i in u: out[i] = int(q.argmax()); sur[i] = float(q.max())
     doute = float(du[Q.max(1) < DOUTE].sum() / du.sum())
-    return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur, "cadres": G, "gestes": round(accord, 2), "entendu": round(entendu, 2)}
+    return out, {"personnes": len(G), "voix": int(pente), "doute": round(doute, 3), "sur": sur, "cadres": G, "cotes": len(cote), "gestes": round(accord, 2), "entendu": round(entendu, 2)}
 
 
 def _deux_paquets(X, w, du):
@@ -348,6 +405,25 @@ def fixe(M, U, E, raison, V=None):
     if len(set(out)) < 2: return None, raison
     return out, {"personnes": 2, "voix": FIXE_PENTE, "doute": round(float(du[np.maximum(P, 1 - P) < DOUTE].sum() / du.sum()), 3), "sur": sur,
                  "cadres": [[], []], "gestes": 0.0, "fixe": round(net, 2), "entendu": round(entendu, 2)}
+
+
+def _seul_cadre(M, U, E, raison, V=None, B=None, A=None, par=None):
+    """Un seul cadre : les voix d'abord (fixe) ; si elles se ressemblent trop (un seul doubleur), l'endroit qui bouge (cotes)."""
+    out, info = fixe(M, U, E, raison, V); n = len(U)
+    if out is not None or B is None or len(B) != n or os.environ.get("FIL_COTES", "1") == "0": return out, info
+    du = np.array([max(0.05, M[u[-1]][1] - M[u[0]][0]) for u in U]); ok = np.array([e is not None for e in E], float)
+    dim = next((len(e) for e in E if e is not None), 1); EE = np.stack([_nrm(np.asarray(e, float)) if e is not None else np.zeros(dim) for e in E])
+    par = np.zeros(n, int) if par is None else par; c = cotes(B, np.ones((n, 1)), par, du)
+    if len(c) != 1: return None, info
+    Q = _dedoubler(np.ones((n, 1)), par, c, EE, ok, du); accord = entendu = 0.0
+    if A is not None and len(A) == n: Z, accord = _bouge(np.asarray(A, float), Q, du); Q = Q ** 0.9 * np.exp(Z); Q /= Q.sum(1, keepdims=True)
+    if V is not None and len(V) == n: Z, entendu = _entendu(V, Q, du); Q = Q ** 0.9 * np.exp(Z); Q /= Q.sum(1, keepdims=True)
+    out, sur = [None] * len(M), [0.0] * len(M)
+    for u, q in zip(U, Q):
+        for i in u: out[i] = int(q.argmax()); sur[i] = float(q.max())
+    return out, {"personnes": 2, "voix": 0, "doute": max(0.2, round(float(du[Q.max(1) < DOUTE].sum() / du.sum()), 3)), "sur": sur,   # (un seul témoin : 81 % juste)
+                 "cadres": [[], []], "cotes": 1,
+                 "gestes": round(accord, 2), "entendu": round(entendu, 2)}
 
 
 def plans_a_deux(G, S, du, EE, seul):
@@ -442,14 +518,14 @@ def appliquer(sk, video, sig, sr, journal=print):
     from scipy.signal import resample_poly
     g = gcd(16000, int(sr)); s16 = np.asarray(resample_poly(np.asarray(sig, np.float32), 16000 // g, int(sr) // g), np.float32) if sr != 16000 else np.asarray(sig, np.float32)
     U = phrases(M); E = [_voix(s16, M[u[0]][0], M[u[-1]][1]) for u in U]
-    A = None
-    if nb >= 4 and os.environ.get("FIL_GESTES", "1") != "0":
-        try: A = gestes(video, [(M[u[0]][0], M[u[-1]][1]) for u in U])
+    A, B = None, []
+    if os.environ.get("FIL_GESTES", "1") != "0":
+        try: A = gestes(video, [(M[u[0]][0], M[u[-1]][1]) for u in U], cartes=B)
         except Exception as e: __import__("pannes").avale(e)
     V = None
     try: V = __import__("ecoute_libre").par_phrase(s16, [(M[u[0]][0], M[u[-1]][1]) for u in U], journal)   # témoin gratuit, sans clé (26 décembre)
     except Exception as e: __import__("pannes").avale(e)
-    out, info = fil(M, T, lab, U, E, nb, A, V)
+    out, info = fil(M, T, lab, U, E, nb, A, V, B)
     if out is None: return rien(info)
     if info["personnes"] > MAX_PERSONNES: return rien(f"{info['personnes']} personnes à l'image")
     # personnes -> rôles déjà connus (le plus de parole en commun), sinon un nouveau rôle
@@ -496,10 +572,24 @@ def appliquer(sk, video, sig, sr, journal=print):
         if isinstance(P_[r], dict) and r in avant and garde[r] < 0.6 * avant[r]: P_[r].pop("genre_vu", None)
     sk.pop("_hauteurs_roles", None)
     D["fil"] = {k_: v for k_, v in info.items() if k_ not in ("sur", "cadres")}; D["fil"]["changees"] = n
+    trop = seul_a_parler(nouv, D)                                         # presque tout à une seule personne alors qu'ils sont deux : ne plus se dire sûr
+    if trop: D["fil"]["doute"] = max(0.3, D["fil"]["doute"]); D["fil"]["seul"] = round(trop, 2); info["doute"] = D["fil"]["doute"]; journal(f"  ⚠️ {trop:.0%} de la parole à un seul personnage alors que l'on en voit plusieurs et qu'ils se répondent : qui parle n'est pas sûr")
     D["fil"]["portraits"] = {nom[p]: t for p, t in _instants(M, T, lab, out, info["sur"], info["cadres"]).items()}
     journal(f"  [équipe · casting voix] ✔ qui parle (plans de caméra + voix, ensemble) : {info['personnes']} personnages, {n} réplique(s) "
             f"corrigée(s) ou coupée(s), {info['doute']:.0%} de la parole incertaine")
     return n
+
+
+def seul_a_parler(reps, D):
+    """Fausse certitude (26 décembre 2026) : part de parole du plus bavard si elle est invraisemblable (90 % ou plus alors que l'original montre au
+    moins deux personnes et que le dialogue est fait de questions et de réponses), sinon 0. SEUL_A_PARLER=0 pour couper."""
+    if os.environ.get("SEUL_A_PARLER", "1") == "0" or int(D.get("nb_vus") or 0) < 2 or len(reps) < 8: return 0.0
+    t = Counter()
+    for r in reps:
+        if _compte(r): t[r["p"]] += max(0.05, float(r["_fin"]) - float(r["_deb"]))
+    q = sum("?" in str(r.get("t") or "") or bool(re.match(r"(attends|quoi|comment ça|pourquoi|ah ouais|c'est qui)\b", str(r.get("t") or "").lower())) for r in reps)
+    part = max(t.values()) / sum(t.values()) if t else 0.0
+    return part if part >= 0.9 and q >= 2 else 0.0
 
 
 def points(sk):

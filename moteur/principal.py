@@ -449,6 +449,8 @@ def main():
             except Exception as e: print(f"  jeu du dessin animé illisible ({str(e)[:120]})", flush=True)
         try: __import__("suites").preparer(sk, historique)                 # partie 1, 2… : fin « à suivre », mêmes personnages
         except Exception as e: print(f"Parties : {str(e)[:120]}", flush=True)
+        try: __import__("legende").varier(sk, historique)                  # question pas déjà posée sur les dernières vidéos (26 décembre)
+        except Exception as _e: __import__("pannes").avale(_e)
         try: __import__("anglais").preparer(sk, historique)                # sous-titres anglais en plus (21 novembre, idée 3)
         except Exception as e: print(f"Sous-titres anglais : {str(e)[:120]}", flush=True)
         if fin_carte_essai(historique) is False: sk["_sans_fin"] = True; print("Essai : sans carton de fin « Abonne-toi »", flush=True)

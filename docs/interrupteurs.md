@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-186 interrupteurs.
+195 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -70,11 +70,13 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `ETIQUETTES` | verif_finale.py |
 | `EXPRESSION_VOIX` | cartoon.py |
 | `FANTOMES` | doublage.py |
+| `FAUSSES_ALERTES` | fiche_tournage.py |
 | `FICHE` | fiche_tournage.py |
 | `FICHE_2E_AVIS` | fiche_tournage.py |
 | `FICHE_RESERVE` | pre_ecoute.py |
 | `FIDELITE` | fiche_tournage.py, verif_finale.py |
 | `FIDELITE_IMAGES` | fiche_tournage.py |
+| `FIL_COTES` | fil_unique.py |
 | `FIL_DUO` | fil_unique.py |
 | `FIL_ECHANGES` | fil_unique.py |
 | `FIL_FANTOME` | fil_unique.py |
@@ -97,6 +99,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `IMAGE_FORTE` | verif_finale.py |
 | `INA_GENRE` | voix_genre.py |
 | `INFOS_DEMAIN` | principal.py |
+| `JEU_AUTRE_IA` | jeu_dessin.py |
 | `JEU_DESSIN` | jeu_dessin.py |
 | `JEU_ORIGINAL` | jeu_original.py |
 | `JURY` | principal.py |
@@ -109,6 +112,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `LUMIERE_DECOR` | cartoon.py |
 | `MAINS` | visages.py |
 | `MANGA` | cartoon.py |
+| `MASQUER_GROS_MOTS` | legende.py |
 | `MOTS_JUSTES` | mots_justes.py |
 | `MUETS_VUS` | studio.py |
 | `MUSIQUE_IA` | sons_modernes.py |
@@ -152,6 +156,8 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `REDIFFUSION` | publication_auto.py |
 | `REGARD` | regard.py |
 | `REJOUER` | rejouer.py |
+| `RELECTURE` | relecture.py |
+| `RELECTURE_IA` | relecture.py |
 | `RELIRE_DIALOGUE` | doublage.py |
 | `REMBOBINAGE` | cartoon.py |
 | `RENDU_DETAILLE` | cartoon.py, decors.py, doublage.py |
@@ -159,6 +165,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `RHUBARB` | rhubarb.py |
 | `SAISON_SI_DIT` | cartoon.py |
 | `SAUTES_SOIR` | controleur_soir.py |
+| `SEUL_A_PARLER` | fil_unique.py |
 | `SIGNATURE` | cartoon.py |
 | `SIGNES` | cartoon.py |
 | `SILENCES_COURTS` | doublage.py |
@@ -174,6 +181,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `TABLE` | studio.py |
 | `TEMOINS_LEGERS` | equipe.py |
 | `TENDANCES` | ecrire.py |
+| `THEMES_STRICTS` | legende.py |
 | `TITRE_ENTIER` | ecrire.py |
 | `TRAITS` | perso_croquis.py |
 | `TRANSNET` | plans_video.py |
@@ -181,6 +189,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `UNITE_LUMIERE` | cartoon.py |
 | `V2_UTILE` | qualite.py |
 | `VAD` | ecoute.py |
+| `VARIER_QUESTION` | legende.py |
 | `VEHICULES_METIERS` | cartoon.py |
 | `VEILLE_ROBOTS` | veille_robots.py |
 | `VERIF_FINALE` | verif_finale.py |

@@ -43,7 +43,7 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    son texte fait foi** (`ocr.ecrit_fait_foi`).
 3. **Qui parle** : anciens témoins (empreintes, hauteur, visages, Light-ASD, Gemini, dialogue : `equipe.py`, `attribution.py`,
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
-   personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO` ;
+   personnages ; deux personnes dans le MÊME cadre = séparées par le côté qui bouge, `FIL_COTES` ; presque tout au même alors qu'on en voit deux = doute, `SEUL_A_PARLER` ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO` ;
    l'endroit qui bouge à l'image, seulement s'il est d'accord avec les phrases sûres, `FIL_GESTES` ; même règle pour l'écoute Nemotron, `NEMOTRON`). Un seul plan fixe : les deux voix décident si elles sont nettement différentes (`FIL_FIXE`) ; un personnage
    presque muet qui a la voix d'un autre = la même personne (`FIL_FANTOME`). Muette si voix trop proches, plus de 4 personnes ou correction de l'auteur.
    Une vidéo rejouée ou « juste le décor » y passe aussi (`FIL_REJOUER`). 6 plans ou plus : témoins lents / payants sautés.
@@ -51,6 +51,9 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    Une voix nettement grave (≤ 150 Hz, l'autre voix étant bien plus aiguë) n'est jamais donnée à la voix aiguë par l'image (`VOIX_GRAVE`).
    La hauteur seule ne déplace plus une réplique : le timbre doit être d'accord (`HAUTEUR_SEULE=1` pour l'ancien). La bande
    son montée doit durer ce que l'écoute a mesuré, sinon recalée ou refusée (`doublage.piste_calee`) : tout essai fait à la main passe par elle.
+   Puis **`relecture.py`** relit tout juste avant le dessin (points d'interrogation, mots qui sonnent pareil, fin de phrase rendue à celui qui l'a commencée ;
+   l'IA propose, le son décide ; « ce n'est pas lui qui dit ça » = seulement un doute ; `RELECTURE`). Toute modification des textes passe par
+   `python moteur/banc_textes.py` (0 phrase juste abîmée, le test refuse une baisse).
 4. **Mettre en scène** : `fiche_tournage.py` (Gemini écoute et regarde l'original, 3 contrôles ; ce qui est DIT gagne) ; `coherence.py` (« je suis
    ta mère » passe avant la voix, l'image et l'IA) ; `studio.genre_voix` (vote homme / femme ; un homme ET une femme vus sur les portraits comptent) ; `portraits.py` (cheveux, barbe, haut… vus sur
    l'original) ; `studio.distinguer` (deux personnages jamais identiques) ; `gag_visuel.py`, `objets_tri.py` (objet gardé seulement s'il est
@@ -60,7 +63,8 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 6. **Contrôler** : `verif_finale.py` (qui parle, voix et dessin, synchro, sous-titres, fidélité, karaoké), `qualite.py` (jury), `compte_rendu.py`
    (corrige tout de suite, 2 tours ; n'a pas le droit de changer qui parle, le genre ou le nombre de personnages), `deuxieme_chance.py`
    (barrière : une vidéo tirée au hasard avec un défaut grave mesuré est recalée et remplacée, 2 fois au plus). **Confiance honnête** : un
-   contrôle sauté ou une parole incertaine (> 12 %) baisse la note. **Écoute complète** (`ECOUTE_COMPLETE`) : chaque écart entre sous-titre et voix est réécouté à part.
+   contrôle sauté ou une parole incertaine (> 12 %) baisse la note. Un écart avec la fiche ne compte que si le dialogue
+   en parle (`FAUSSES_ALERTES`). **Écoute complète** (`ECOUTE_COMPLETE`) : chaque écart entre sous-titre et voix est réécouté à part.
    La note du jury ne dépasse jamais ce qui est mesuré (`JURY_HONNETE`). Gemini muet = une autre IA contrôle sur images (`FIDELITE_IMAGES`).
 7. **Publier** : `publication_auto.py` + `publier.py` (Buffer, seulement le compte @petitsdramas), `verif_envois.py` (chaque envoi relu),
    `legende.py` (description, ~15 hashtags, francophonie, phrase d'abonnement, commentaire à épingler).
@@ -98,7 +102,9 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
 - Essai « son officiel » (5 vidéos publiées à la main) : menu 🧪 de l'onglet TikTok, suivi tout seul.
 - File « À publier » (PUBLI_FILE) ; deux vidéos par jour si PUBLI_DEUX : heure de France + 22 h 30 pour la francophonie ; jamais deux fois de suite le
   même créateur ni le même lieu ; son récent qui monte et vidéo qui décolle passent devant ; son long = deux parties.
-- Descriptions pour toute la francophonie, sans lien, sans #france / #fyp ; hashtags à risque retirés.
+- Descriptions pour toute la francophonie, sans lien, sans #france / #fyp ; hashtags à risque retirés ; un thème
+  (#prof, #couple…) seulement si la vidéo en parle vraiment (`THEMES_STRICTS`) ; question jamais répétée sur 12 vidéos (`VARIER_QUESTION`).
+- Gros mots masqués à l'écran et dans la description (`MASQUER_GROS_MOTS`), jamais dans la voix ni dans la ligne du crédit.
 - TikTok ne permet pas à un robot d'épingler ni de lire les commentaires.
 
 ## Robots de fond (GitHub Actions)
