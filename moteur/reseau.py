@@ -49,10 +49,11 @@ FOURNISSEURS["openrouter"] = dict(                                         # 4e 
     cle="OPENROUTER_API_KEY", url="https://openrouter.ai/api/v1/chat/completions",
     texte=(), images=())                                                    # liste lue en direct (les modèles gratuits changent souvent)
 # DeepSeek hébergé par OVHcloud (demande de l'auteur du 22 décembre 2026 : « secours gratuit », ne rien payer) : appelé SANS CLÉ, c'est
-# gratuit (2 demandes par minute). AVEC une clé OVH, chaque mot est FACTURÉ : le robot n'en envoie donc JAMAIS. Texte seulement.
+# gratuit (2 demandes par minute et par modèle). AVEC une clé OVH, chaque mot est FACTURÉ : le robot n'en envoie donc JAMAIS.
+# (26 décembre, accord de l'auteur : Qwen3.8 y voit les IMAGES, dernier secours des contrôles à l'image ; OVH_IMAGES=0 pour couper)
 FOURNISSEURS["ovh"] = dict(
     cle=None, url="https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
-    texte=("DeepSeek-V4.1-Flash-1017",), images=())
+    texte=("DeepSeek-V4.1-Flash-1017",), images=("Qwen3.8-27B",))
 PREF_OPENROUTER = ("gemma-4-31b", "nemotron-3-ultra", "nemotron-3.5-super", "inkling:free", "gemma-4-26b", "inkling-small",
                    "dots-3", "xing", "flint", "nemotron-3.5-lightning", "omni")
 _OR = {}
@@ -234,6 +235,7 @@ def _appel_openai(fourn, kw):
     outils = [t for t in (kw.get("tools") or []) if isinstance(t, dict) and "input_schema" in t]   # la recherche web côté serveur est propre à Claude
     corps = {"messages": msgs, "max_tokens": min(int(kw.get("max_tokens") or 4000), 8000), "temperature": 0.8}
     if fourn == "ovh": corps["max_tokens"] = 8000                          # DeepSeek réfléchit avant d'écrire : il lui faut de la place
+    if fourn == "ovh" and images: corps["reasoning_effort"] = "none"        # sans clé, OVH coupe à 500 jetons : la réflexion les mangeait tous
     if outils:
         corps["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t.get("description", "")[:1000],
                                                            "parameters": _libre(t["input_schema"]) if fourn == "gemini" else t["input_schema"]}} for t in outils]
@@ -302,6 +304,7 @@ def _appel_openai(fourn, kw):
                 d = "suivant"; break
         if d == "suivant" or d is None: continue
         msg = (d.get("choices") or [{}])[0].get("message") or {}
+        if fourn == "ovh" and images and (d.get("choices") or [{}])[0].get("finish_reason") == "length": derniere = "réponse coupée"; continue   # jamais une moitié de réponse
         blocs = []
         if msg.get("content"):
             txt = msg["content"] if isinstance(msg["content"], str) else " ".join(x.get("text", "") for x in msg["content"] if isinstance(x, dict))
@@ -339,7 +342,7 @@ def ordre_ia(images=False, raisonner=False):
     o = [] if os.environ.get("CLAUDE_INDISPONIBLE") == "1" else ["claude"]
     autres = ["gemini", "mistral", "groq"] if images else (["groq", "gemini", "mistral"] if raisonner else ["mistral", "groq", "gemini"])
     autres += ["github", "openrouter"]                                     # GitHub Models (sans clé) puis OpenRouter, quand les trois autres sont à court
-    if not images: autres.append("ovh")                                    # DeepSeek chez OVH (gratuit, sans clé) : dernier avant Modal (payant)
+    if not images or os.environ.get("OVH_IMAGES", "1") != "0": autres.append("ovh")                                    # DeepSeek chez OVH (gratuit, sans clé) : dernier avant Modal (payant)
     o += [f for f in autres if utilisable(f) and f not in HORS_SERVICE]
     if os.environ.get("IA_MODAL_PRETE") == "1" and os.environ.get("IA_MODAL", "1") != "0": o.append("modal")   # notre IA sur Modal : tout dernier recours
     return [f for f in o if f not in HORS_SERVICE and EN_PAUSE.get(f, 0) <= time.time()] or [f for f in o if f not in HORS_SERVICE]

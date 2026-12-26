@@ -1366,3 +1366,18 @@ julieventurelli (72 000), guimauve.tv (67 000), estebanvial (1 M, plus rien depu
 vaut 7 jours (3 avant), textes à l'écran lus en parallèle (`OCR_AVANCE`) et arrêtés après une image sur 4 si rien ne change (`OCR_RAPIDE`), objets cherchés seulement s'ils sont dits (`OBJETS_RAPIDE`).
 
 **Alléger (26).** Rien n'a été effacé. 23 Go de vidéos archivées, dont 8 Go qui ne sont plus dans la liste (~100 vidéos) : à l'auteur de décider. Les archives GitHub ne coûtent rien.
+
+## 26 décembre 2026 : trois outils gratuits sans clé (accord de l'auteur : « Branche les trois »)
+
+- **Nemotron 3 Diarization** (NVIDIA, 100 M, OpenMDW 1.1) : seul, 89 % de la parole au bon personnage sur les 15 vidéos du banc dont le son est gardé (notre méthode : 97 %),
+  1 s de calcul. Branché en 5e témoin de `fil_unique` (`_entendu`), écouté seulement s'il retrouve 85 % des phrases déjà sûres. Accord mesuré : 89 à 100 % sur les vidéos où il a raison,
+  13, 41 et 60 % sur les trois où il se trompe (canicule, couple en voiture, petit frère) : l'écart est net. Banc : 96,6 -> 96,9 % (ces 15 vidéos : 97,5 -> 98,1), aucune baisse.
+  Les 12 autres vidéos du banc n'ont plus leur son : elles tournent sans ce témoin (clé « V » absente du fichier).
+- **Cohere Transcribe 2 Nano** (450 M, Apache 2.0) : 86 % de mots communs avec nos textes sur 16 sons, ~5 s par son, début des mots à 0,05 s près (milieu) mais plus de 0,5 s pour un sur
+  dix : il ne remplace pas le calage. Un son presque entièrement raté : `fiable` l'écarte sous 70 % de mots communs. Témoin de `mots_justes` (`temoins`) : il compte pour corriger une phrase
+  en doute, ne crée pas de doute seul ; et il remplace Groq (2e et 3e écoute) quand Groq ne répond pas.
+- Tous deux demandent transformers 5.27 (robot : 5.22.1) : version posée à part, programme séparé (`ecoute_libre._lancer`), donc rien d'autre ne change. Aucun code téléchargé
+  (`use_kernels=False`, pas de `trust_remote_code`), poids .safetensors, versions figées. 1,3 Go de plus en cache (clé hf-ecoute-v6).
+- **Qwen3.8 chez OVH** (images, sans clé) : dernier gratuit, avant Modal. OVH coupe les réponses sans clé à 500 jetons, la réflexion les mangeait : `reasoning_effort = none`, et une réponse
+  coupée est refusée. Souvent saturé (2 demandes par minute). DeepSeek (texte) a peut-être le même plafond : pas pu être vérifié ce jour-là (saturé).
+- Écartés : Pollinations (100 réponses par jour), LLM7 et Kilo (intermédiaires), MOSS et Trelis (code à télécharger), Gemma 4 et plus gros (trop lourds pour GitHub).

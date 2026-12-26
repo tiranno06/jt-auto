@@ -50,7 +50,8 @@ class TestDeepSeekOVH(unittest.TestCase):
 
     def test_ordre_et_interrupteur(self):
         self.assertEqual(reseau.ordre_ia(), ["mistral", "openrouter", "ovh", "modal"])
-        self.assertNotIn("ovh", reseau.ordre_ia(images=True))
+        self.assertIn("ovh", reseau.ordre_ia(images=True))                 # 26 décembre : Qwen3.8 y voit les images, sans clé
+        with mock.patch.dict(os.environ, {"OVH_IMAGES": "0"}): self.assertNotIn("ovh", reseau.ordre_ia(images=True))
         os.environ["OVH_IA"] = "0"; self.assertNotIn("ovh", reseau.ordre_ia())
 
     def test_jamais_de_cle(self):
