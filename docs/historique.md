@@ -1400,3 +1400,7 @@ Point de départ : les 6 sons de la réserve relus et réécoutés un par un. De
 10. **Expressions** : Gemini muet sur 4 sons sur 6 -> une autre IA gratuite (`jeu_dessin._autre_ia`) ; et un original en gros plans tour à tour, qui ne donnait jamais rien, est lu.
 11. **Fausses alertes** : `fiche_tournage.trier_fidelite`, essayé sur les 22 remarques des 90 dernières vidéos : 7 écartées, 5 légères, 10 gardées graves.
 12. **Relecture finale** : le dialogue entier, personnages compris ; une réplique qui n'a pas de sens dans cette bouche baisse la certitude, sans rien déplacer.
+
+**Première vraie écoute (21 h, 6 sons neufs).** Relecture et autre IA pour les expressions : elles marchent. Trois défauts vus et corrigés : texte écrit mal lu à l'image (« troplalloco »,
+« cceur ») préféré aux mots entendus -> contrôlé au dictionnaire (`ECRIT_CONTROLE`) ; « Sous-titres par Juanfrance » inventé par l'écoute -> retiré ; « chal chal chal » et 7 personnes
+filmées dans la rue -> écartés au tirage (`SON_INEXPLOITABLE`).

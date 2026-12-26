@@ -275,7 +275,7 @@ def fins_de_phrase(mots):
 
 HALLUCINATIONS = (r"sous[- ]titrage (soci[ée]t[ée] )?radio[- ]canada|sous[- ]titres? r[ée]alis[ée]s? (par|para)|amara\.?org|"
                   r"sous[- ]titrage st'? ?501|merci d'avoir regard[ée]|abonnez[- ]vous [àa] la cha[iî]ne|n'oubliez pas de vous abonner|"
-                  r"merci de votre attention|sous[- ]titrage fr|transcription par|www\.\w+\.(com|fr)")
+                  r"merci de votre attention|sous[- ]titrage fr|transcription par|sous[- ]titres?\.? (?:faits? )?par \w+|www\.\w+\.(com|fr)")
 
 
 def sans_hallucinations(mots):

@@ -128,4 +128,27 @@ class TestExpressionsEtAlertes(unittest.TestCase):
         with mock.patch.dict(os.environ, FAUSSES_ALERTES="0"): self.assertEqual(F.trier_fidelite("Il porte un chapeau", sk), "grave")
 
 
+class TestSonsReels(unittest.TestCase):
+    """Défauts vus sur la 1re vraie écoute avec le nouveau code (26 décembre, 21 h)."""
+    def test_mal_lus(self):
+        import ocr
+        mots = [{"w": w} for w in "tu sens trop l'alloco mon coeur est ouvert va te faire enculer sur nifan".split()]
+        P = [(0, 3, "tu sens troplalloco"), (4, 7, "Mon coeur est ouvert"), (8, 11, "Va te faire enc*ler"), (12, 13, "sur onlifan")]
+        dico = lambda l: {k: ["x"] for k, t in enumerate(l) if any(x in t for x in ("troplalloco", "nifan", "onlifan"))}
+        self.assertEqual(ocr._mal_lus(P, {k: t for k, (_, _, t) in enumerate(P)}, mots, dico), {0, 2})
+        with mock.patch.dict(os.environ, ECRIT_CONTROLE="0"): self.assertEqual(ocr._mal_lus(P, {}, mots, dico), set())
+
+    def test_phrase_inventee(self):
+        import locuteurs
+        m = [{"w": w, "s": k, "e": k + 1} for k, w in enumerate("Bon jeu. Sous-titres par Juanfrance".split())]
+        self.assertEqual([x["w"] for x in locuteurs.sans_hallucinations(m)], ["Bon", "jeu."])
+
+    def test_inexploitable(self):
+        import doublage as D
+        sk = {"repliques": [{"t": "chal " * 15}, {"t": "un prénom basque original"}], "doublage": {"fil": {"muet": "7 personnes à l'image"}}}
+        self.assertIn("chal", D.mal_compris(sk)); self.assertEqual(D.mal_compris(sk, seuil=1), "")   # lien collé à la main : jamais refusé
+        sk["repliques"] = [{"t": "Bonjour à tous"}]; self.assertIn("7 personnes", D.mal_compris(sk))
+        with mock.patch.dict(os.environ, SON_INEXPLOITABLE="0"): self.assertEqual(D.mal_compris(sk), "")
+
+
 if __name__ == "__main__": unittest.main()

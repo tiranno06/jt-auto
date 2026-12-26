@@ -322,6 +322,17 @@ def _sans_ia(t, mots):
     return re.sub(r"\s+([.,])", r"\1", " ".join(bon))
 
 
+def _mal_lus(P, propre, mots, dico=None):
+    """Passages écrits que l'image a mal rendus (26 décembre 2026 : « troplalloco », « cceur », « pasjejoueIa » remplaçaient des mots bien entendus) :
+    plus de mots absents du dictionnaire dans le texte lu que dans ce qu'on entend, ou un mot censuré (« enc*ler »). -> {n°}. ECRIT_CONTROLE=0."""
+    if os.environ.get("ECRIT_CONTROLE", "1") == "0" or not P: return set()
+    lus = [propre.get(k) or _sans_ia(t, mots) or "" for k, (a, z, t) in enumerate(P)]; dits = [" ".join(m["w"] for m in mots[a:z + 1]) for a, z, _ in P]
+    faux = {k for k, t in enumerate(lus) if "*" in t}
+    try: I = (dico or __import__("orthographe").mots_inconnus)(lus + dits)
+    except Exception as e: __import__("pannes").avale(e); I = {}
+    n = len(P); return faux | {k for k in range(n) if len(I.get(k) or []) > len(I.get(n + k) or [])}
+
+
 def ecrit_fait_foi(mots, lignes, B=None, journal=print):
     """Le créateur a écrit ses sous-titres : son texte remplace ce qui a été mal entendu (« Fais-le changer tous les deux » -> « On va se
     venger tous les deux »). Instants gardés, répartis sur les nouveaux mots. ECRIT=0 pour couper."""
@@ -329,8 +340,10 @@ def ecrit_fait_foi(mots, lignes, B=None, journal=print):
     if os.environ.get("ECRIT", "1") == "0" or not mots or not lignes: return mots
     accord, P = passages(mots, lignes)
     if accord < ECRIT_FAIT_FOI: return mots
-    ETAT["accord"] = accord; propre = _remettre(P, mots); out, fin, n = [], 0, 0
+    ETAT["accord"] = accord; propre = _remettre(P, mots); out, fin, n = [], 0, 0; faux = _mal_lus(P, propre, mots)
+    if faux: journal(f"  sous-titres écrits : {len(faux)} passage(s) mal lu(s) à l'image, les mots entendus sont gardés")
     for k, (a, z, t) in enumerate(P):
+        if k in faux: continue
         t = propre.get(k) or _sans_ia(t, mots)
         if not t: continue
         out += mots[fin:a]; fin = z + 1; n += 1
