@@ -19,8 +19,9 @@ _FAIT, _PANNE = {}, set()                                                  # ré
 
 
 def actif(quoi):
-    garde = os.environ.get("NEMOTRON", "1") if quoi == "voix" else os.environ.get("COHERE_NANO", "1")
-    return garde != "0" and quoi not in _PANNE
+    if quoi == "voix" and os.environ.get("NEMOTRON", "1") == "0": return False
+    if quoi == "mots" and os.environ.get("COHERE_NANO", "1") == "0": return False
+    return quoi not in _PANNE
 
 
 def installer(journal=print):
