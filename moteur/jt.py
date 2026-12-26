@@ -73,7 +73,7 @@ LARG_SOUS_TITRE = 820                                                      # px 
 def carton(txt, actif=None):
     """Sous-titre : mot le plus long en jaune ; en karaoké (actif = n° du mot dit à cet instant), c'est CE mot qui est en jaune."""
     if (txt, actif) in _cache: return _cache[(txt, actif)]
-    mots = txt.upper().split()
+    mots = __import__("legende").masquer(txt).upper().split()                # gros mots masqués à l'écran (MASQUER_GROS_MOTS=0 : en toutes lettres)
     cle = max(range(len(mots)), key=lambda i: len(re.sub(r"\W", "", mots[i])))
     if len(re.sub(r"\W", "", mots[cle])) < 5 and not re.search(r"\d", txt): cle = -1
     if actif is not None: cle = actif

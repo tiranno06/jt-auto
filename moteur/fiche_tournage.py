@@ -818,7 +818,7 @@ def fidelite(video, sk, R=None):
            "la météo. PAS de remarque sur les sous-titres, le style du dessin, les plans ou la caméra. Pour chaque problème : \"t\" "
            "(secondes), \"probleme\" (en français, court), et si possible la correction de la fiche : \"champ\" (lieu, moment, "
            "meteo, personnages.<identifiant>.tenue, repliques.<n>.objet, repliques.<n>.emotion…) et \"valeur\". "
-           "JSON : {\"problemes\": [...]} (liste vide si tout colle).")
+           "JSON : {\"problemes\": [...]} (liste vide si tout colle)." + __import__("spectacle").consigne())
     brut = _gemini_brut(video, txt)
     if not isinstance(brut, dict): brut = _fidelite_images(video, sk, R, txt)   # Gemini muet : une autre IA regarde les images + le texte
     if not isinstance(brut, dict): return None
@@ -828,11 +828,40 @@ def fidelite(video, sk, R=None):
         if not isinstance(x, dict) or not str(x.get("probleme") or "").strip(): continue
         pb = str(x["probleme"]).strip()[:170]
         if re.search(r"sous-titre|caméra|plan |style|croquis|dessin simple", pb, re.I): continue
+        g = trier_fidelite(pb, sk)
+        if g is None: journal(f"    remarque écartée (voulu, ou personne n'en parle) : {pb[:100]}"); continue
         ch = str(x.get("champ") or "").strip()
         try: t = float(x.get("t"))
         except (TypeError, ValueError): t = None
-        out.append({"t": t, "probleme": pb, "champ": ch if CHAMPS_AUTORISES.match(ch) else "", "valeur": x.get("valeur"), **({"leger": True} if brut.get("images") else {})})
+        out.append({"t": t, "probleme": pb, "champ": ch if CHAMPS_AUTORISES.match(ch) else "", "valeur": x.get("valeur"), **({"leger": True} if brut.get("images") or g == "leger" else {})})
     return out[:8]
+
+
+_VIDE = set("""dans avec sans pour mais alors fiche tournage indique indiqué indiquée prévu prévue video vidéo personnage personnages présentateur invite scene scène visible visibles absent absente
+apparaît apparait présent présente montre porte tient objet objets lieu decor décor moment journée meteo météo tenue mentionne mention parle parlant dialogue audio image images toute aucun aucune
+celui celle cette entre leur leurs être sont est pas plus correspond contredit totalement répliques malgré associés nulle part prévus porter tenir voit animé animée animation déroule intérieur
+extérieur moderne main mains homme femme""".split())
+
+
+def _dit(pb, sk):
+    """Le problème parle-t-il d'une chose vraiment DITE dans le dialogue ? (« le café » alors que personne ne parle de café : non)"""
+    nu = lambda t: {re.sub(r"(s|x)$", "", w) for w in re.findall(r"[a-zàâäéèêëîïôöûüçœ]{4,}", str(t).lower()) if w not in _VIDE}
+    return bool(nu(pb) & nu(" ".join(str(r.get("t") or "") for r in sk.get("repliques") or [])))
+
+
+def trier_fidelite(pb, sk):
+    """Point 11 (26 décembre 2026) : fausses alertes qui baissaient la confiance et cachaient les vrais défauts. -> None (voulu, écarté), "leger", "grave".
+    La fiche est notre PRÉVISION, pas la vérité : un écart avec elle ne compte que si le dialogue en parle. FAUSSES_ALERTES=0 : tout reste grave."""
+    if os.environ.get("FAUSSES_ALERTES", "1") == "0": return "grave"
+    if re.search(r"\b(slip|caleçon|sous-vêtements?|nue?s?|torse nu|pantalon)\b", pb, re.I): return "grave"
+    if re.search(r"(femme|homme|fille|garçon|voix)\b.{0,60}\b(alors qu|mais|au lieu)", pb, re.I) and not re.search(r"chapeau|haut|t-shirt|tenue|lieu|décor", pb, re.I): return "grave"
+    if re.search(r"d'autres? (personnages?|personnes?)|figurants?|personne d'autre|malgré '?les\b", pb, re.I): return None   # jamais de figurants (choix de l'auteur)
+    if re.search(r"géante?s?|flott|apparition|tempête|décor (change|se transforme|devient)|transform|effets?\b|particules|éclairs?", pb, re.I): return None   # style « Le décor réagit »
+    dit = _dit(pb, sk)
+    if re.search(r"chapeau|casquette|haut |t-shirt|chemise|veste|pull|robe|coiffure|cheveux|tenue|lunettes|porte un", pb, re.I): return "grave" if dit else None   # tenues : prises sur l'original
+    if re.search(r"\blieu|décor|restaurant|salon|cuisine|\brue\b|chambre|\bnuit\b|\bjour\b|journée|météo|neige|pleut|pluie", pb, re.I): return "grave" if dit else "leger"   # décor déjà payé, même genre
+    if re.search(r"objets?|n'appara|absent|aucun|pas visible|invisible|tient|ne montre", pb, re.I): return "grave" if dit else None
+    return "grave"
 
 
 def _fidelite_images(video, sk, R, texte):

@@ -332,12 +332,12 @@ def transcrire(chemin, mono):
     if not mots: raise RuntimeError("aucune parole reconnue dans la vidéo")
     return mots
 
-def isolee(chemin, a, b):
+def isolee(chemin, a, b, modele="whisper-large-v3"):
     """Un seul passage du son, transcrit à part par le grand Whisper de Groq (gratuit) ; "" si impossible."""
     import ecoute
     p = os.path.join(tempfile.mkdtemp(), "passage.wav")
     r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", chemin, "-af", "apad=pad_dur=0.5", "-ac", "1", "-ar", "16000", p], capture_output=True)
-    return "" if r.returncode or not os.path.exists(p) else " ".join(m["w"] for m in ecoute.groq(p, modele="whisper-large-v3"))
+    return "" if r.returncode or not os.path.exists(p) else " ".join(m["w"] for m in ecoute.groq(p, modele=modele))
 
 def whisper_local(mono):
     """Repli 100 % gratuit : Whisper (faster-whisper, modèle « large-v3-turbo » : bien moins de fautes que « small », ponctuation
@@ -510,8 +510,8 @@ Avec l'outil doublage :
 - "sujet" (30 caractères max), "titre_accroche" (« POV : … » ou « Quand … », 30 caractères et 6 mots au plus : l'enjeu de la scène,
   lu en une seconde), "legende" (1 phrase en français, comprise dans TOUS les pays francophones : Belgique, Suisse, Québec, Afrique ;
   pas de référence seulement française : émission, marque, administration, ville),
-  "question" (pour les commentaires), "commentaire" (une AUTRE question courte, à épingler en 1er commentaire : un choix à faire
-  « Team … ou team … ? », « Vous auriez fait quoi ? », avec un emoji), "hashtags" (4 à 6, sans #, ceux que tapent les francophones
+  "question" (pour les commentaires, sur un détail précis de l'histoire), "commentaire" (une AUTRE question courte, à épingler en 1er commentaire : un choix à faire
+  propre à CETTE histoire, qui en cite un détail, jamais « Vous auriez fait quoi ? » ; avec un emoji), "hashtags" (4 à 6, sans #, ceux que tapent les francophones
   du monde entier : jamais #france, #paris, #tiktokfrance ni #fyp / #pourtoi) ;
 {studio}"""
 
@@ -784,6 +784,8 @@ def preparer(url):
         ocr.ETAT["accord"] = 0.0
         if lignes_ocr: mots = ocr.corriger_mots(ocr.ecrit_fait_foi(mots, lignes_ocr, B, journal), lignes_ocr, B)   # le texte écrit fait foi (22 déc.)
     except Exception as e: journal(f"  sous-titres de l'original illisibles ({str(e)[:120]})")
+    try: mots = __import__("relecture").questions(__import__("relecture").coller(mots))   # mots recollés, « Êtes-vous prêt ? » (26 décembre)
+    except Exception as _e: __import__("pannes").avale(_e)
     ecoute.MUSIQUE_PART[0] = None
     b_ = ecoute.bruits(mono)                                               # rires, cris, sirène, aboiement… entendus dans l'original
     if not EVENEMENTS: EVENEMENTS[:] = b_                                  # (+ musique de fond mesurée à chaque fois : 11 décembre)
@@ -1026,6 +1028,9 @@ def preparer(url):
     if ec_: sk["doublage"]["ecrit"] = round(ec_, 2)                        # sous-titres du créateur suivis (contrôle final)
     try: __import__("fil_unique").appliquer(sk, info.get("_fichier") or "", sig, SR, journal=journal)   # tous les indices ensemble (22 déc.)
     except Exception as e: journal(f"  qui parle (plans + voix) impossible ({str(e)[:120]})")
+    def passage(a, b): return [isolee(chemin_voix, max(0.0, a - 0.2), b + 0.2), isolee(chemin_voix, max(0.0, a - 0.2), b + 0.2, "whisper-large-v3-turbo")]
+    try: __import__("relecture").appliquer(sk, passage, journal=journal)   # relecture finale des textes, juste avant le dessin (26 décembre)
+    except Exception as e: journal(f"  relecture finale impossible ({str(e)[:120]})")
     try: __import__("portraits").prendre(sk, info.get("_fichier") or "", journal)   # à quoi ressemble chacun (22 décembre, idée 6)
     except Exception as e: journal(f"  portraits impossibles ({str(e)[:120]})")
     audios, mots = [], []                                                  # (22 décembre : refaits APRÈS la dernière coupe ; une réplique coupée

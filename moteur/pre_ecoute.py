@@ -71,10 +71,10 @@ def _id(url):
 # -> la version est maintenant l'EMPREINTE des fichiers qui font l'écoute : tout changement de l'un d'eux jette les vieilles écoutes.
 FICHIERS_ECOUTE = ("doublage.py", "equipe.py", "locuteurs.py", "attribution.py", "video_ia.py", "ecoute.py", "fiche_tournage.py",
                    "qui_parle_lasd.py", "visages.py", "regard.py", "personnes_vues.py", "ocr.py", "objets_vus.py", "gag_visuel.py",
-                   "studio.py", "plans_parole.py", "verif_finale.py", "fil_unique.py", "portraits.py", "mots_justes.py", "ecoute_libre.py")
+                   "studio.py", "plans_parole.py", "verif_finale.py", "fil_unique.py", "portraits.py", "mots_justes.py", "ecoute_libre.py", "relecture.py")
 # (25 décembre 2026, point 24) ceux qui passent EN DERNIER, sur une écoute déjà faite : quand eux seuls changent, le son n'est plus réécouté
 # (~9 min chacun), il est remis à jour en quelques secondes au moment d'être pris (rafraichir). ECOUTE_LEGERE=0 : tout est réécouté, comme avant.
-LEGERS = ("fil_unique.py", "portraits.py", "verif_finale.py", "fiche_tournage.py", "gag_visuel.py", "studio.py")
+LEGERS = ("relecture.py", "fil_unique.py", "portraits.py", "verif_finale.py", "fiche_tournage.py", "gag_visuel.py", "studio.py")
 SANS_ECOUTE = {"doublage.py": ("depuis_sketch", "piste_calee", "recouper")}  # fonctions qui ne servent pas à l'écoute
 
 
@@ -125,6 +125,12 @@ def rafraichir(prep, avant, journal=print):
         fil_unique.appliquer(sk, d.get("video_origine") or "", mono, doublage.SR, journal=journal)
         if [(r.get("p"), r.get("t")) for r in sk["repliques"]] != roles:
             portraits.prendre(sk, d.get("video_origine") or "", journal); audios, mots = doublage.recouper(sk, mono); change.add("fiche_tournage.py")
+    if change & {"relecture.py", "fil_unique.py"}:                         # textes relus sans réécouter (le passage seul est réécouté au besoin)
+        import doublage
+        son = os.path.join(tempfile.mkdtemp(), "mono.wav"); mono = doublage._vers_mono(d["piste"], son) if os.path.exists(d.get("piste") or "") else None
+        n = __import__("relecture").appliquer(sk, (lambda a, b: [doublage.isolee(son, max(0.0, a - 0.2), b + 0.2)]) if mono is not None else None, journal=journal)
+        if mono is not None: audios, mots = doublage.recouper(sk, mono)
+        if n[1]: change.add("fiche_tournage.py")
     if change & {"fiche_tournage.py", "gag_visuel.py"}: sk.pop("_fiche", None)   # (refaite par la fabrication)
     journal(f"  son de la réserve remis à jour sans tout réécouter ({', '.join(sorted(change))})")
     return sk, audios, mots

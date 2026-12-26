@@ -266,7 +266,7 @@ F_TIT = ImageFont.truetype(FB, 54)
 def titre(txt):
     """Titre façon TikTok : texte noir gras dans un cadre blanc arrondi, centré en haut."""
     if not txt: return None
-    txt = re.sub(r"\s+", " ", str(txt)).strip()[:60]
+    txt = __import__("legende").masquer(re.sub(r"\s+", " ", str(txt)).strip()[:60])   # gros mots masqués à l'écran (26 décembre)
     d0 = ImageDraw.Draw(Image.new("RGB", (1, 1))); mots, lignes, cur = txt.split(), [], ""
     for m in mots:
         if d0.textlength((cur + " " + m).strip(), font=F_TIT) > 880: lignes.append(cur); cur = m

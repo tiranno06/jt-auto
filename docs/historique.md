@@ -1381,3 +1381,22 @@ vaut 7 jours (3 avant), textes à l'écran lus en parallèle (`OCR_AVANCE`) et a
 - **Qwen3.8 chez OVH** (images, sans clé) : dernier gratuit, avant Modal. OVH coupe les réponses sans clé à 500 jetons, la réflexion les mangeait : `reasoning_effort = none`, et une réponse
   coupée est refusée. Souvent saturé (2 demandes par minute). DeepSeek (texte) a peut-être le même plafond : pas pu être vérifié ce jour-là (saturé).
 - Écartés : Pollinations (100 réponses par jour), LLM7 et Kilo (intermédiaires), MOSS et Trelis (code à télécharger), Gemma 4 et plus gros (trop lourds pour GitHub).
+
+## 26 décembre 2026 (suite) : douze points contre les défauts (accord de l'auteur : « Fais tout »)
+
+Point de départ : les 6 sons de la réserve relus et réécoutés un par un. Deux étaient mal répartis alors que le robot n'annonçait presque aucun doute.
+
+1. **Qui parle, fausse certitude.** « Arbre généalogique » (25 répliques sur 26 au même homme, 2 % de doute) et « Le voisin du dessus » (couple fondu en une personne). Cause : les deux
+   personnes sont dans le MÊME cadre et ont des voix proches. `fil_unique.cotes` : ça bouge à gauche puis à droite, à la même hauteur, jamais des deux côtés à la fois, pas au bord de
+   l'image. Banc porté à 29 vidéos : 95,3 % sans, 96,9 % avec, aucune ancienne en baisse. `seul_a_parler` : 90 % de la parole au même alors qu'on en voit deux = doute de 30 % au moins.
+2. **Points d'interrogation** (`relecture.est_question`) : tournures sûres, sans IA ; servent aussi à la mine de question. Banc des textes : 26 -> 70 % de questions trouvées, 0 à tort.
+3. **Mots faux** : `FAUTES` (« évaluerais-vous », « c'est qui luit ») sans IA ; les autres par l'IA, gardés seulement si ça sonne pareil (80 %) ou si le passage réécouté seul le dit.
+4. **Phrases mal coupées** : `coller` (« d 'abord », « ? » seul, « J. ») avant de couper en répliques, `recoudre` (« fière de son » / « corps. ») après « qui parle ».
+5. **`banc_textes.py`** : 6 vrais sons, vérité dans tests/banc_textes.json (null = douteux même à la relecture : à compléter à l'oreille, jamais deviné).
+6. **Hashtags** : #prof / #ecole sur 14 des 60 dernières vidéos à cause de « note », « cours », « classe ». Il faut maintenant 2 points (mot sûr 1, ambigu 0,5, sûr dans le résumé 2).
+7. **Commentaire** « Donc ou Paris ? » : prénoms d'une liste, ou vraiment appelés (« Non Kenza ! »).
+8. **Question répétée** (12 sur 60) : `varier`, et l'exemple est retiré de la consigne donnée à l'IA.
+9. **Gros mots** : masqués à l'affichage seulement (`legende.masquer`). L'effet sur les vues n'est pas prouvé ; bouton sur le site.
+10. **Expressions** : Gemini muet sur 4 sons sur 6 -> une autre IA gratuite (`jeu_dessin._autre_ia`) ; et un original en gros plans tour à tour, qui ne donnait jamais rien, est lu.
+11. **Fausses alertes** : `fiche_tournage.trier_fidelite`, essayé sur les 22 remarques des 90 dernières vidéos : 7 écartées, 5 légères, 10 gardées graves.
+12. **Relecture finale** : le dialogue entier, personnages compris ; une réplique qui n'a pas de sens dans cette bouche baisse la certitude, sans rien déplacer.

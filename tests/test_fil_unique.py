@@ -9,7 +9,8 @@ EXIGE = {"beau_pere": 0.95, "amis_tensions": .97, "argent_mort": .94, "boulanger
          "fils_harceleur": .95, "genealogie": .85, "noel_ivre": .97, "petit_frere": .95, "pire_date": .96, "prix_ami": .94, "vengeance": .75, "virement_banque": .96,
          # 25 décembre 2026 : 8 vidéos filmées en plan fixe (deux voix), « Historique », « Psychologie », et une à 3 personnes
          "fixe_ce_soir": .97, "fixe_allo_bebe": .95, "fixe_gaetan": .97, "fixe_tupperware": .97, "fixe_audience": .97, "fixe_anniversaire": .97,
-         "fixe_voiture_odeur": .89, "fixe_voiture_age": .97, "historique": .97, "psychologie": .97, "acteur_menage": .97}
+         "fixe_voiture_odeur": .89, "fixe_voiture_age": .97, "historique": .97, "psychologie": .97, "acteur_menage": .97,
+         "genealogie_ancetres": .94, "voisin_couple": .97}
 
 
 class TestBancFil(unittest.TestCase):
@@ -86,7 +87,7 @@ class TestBranchement(unittest.TestCase):
     def test_son_recoupe_apres_la_derniere_coupe(self):
         with open(os.path.join(MOTEUR, "doublage.py"), encoding="utf-8") as f: s = f.read()
         i = s.index('__import__("fil_unique").appliquer(sk, info.get("_fichier") or "", sig, SR'); j = s.index("audios, mots = [], []", i)
-        self.assertLess(j - i, 500); self.assertGreater(i, s.index('__import__("plans_parole").appliquer'))
+        self.assertLess(j - i, 1200); self.assertGreater(i, s.index('__import__("plans_parole").appliquer'))
 
     def test_confiance_honnete(self):
         import fil_unique as F

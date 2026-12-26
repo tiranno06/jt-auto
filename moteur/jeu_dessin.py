@@ -31,36 +31,60 @@ def choisir_repliques(reps, n=14):
 
 
 def interpreter(rep, choisies):
-    """Réponse de Gemini -> {rôle: [[deb, fin, émotion, force]]}. Le côté de chaque rôle = vote « qui parle »."""
+    """Réponse de l'IA -> {rôle: [[deb, fin, émotion, force]]}. Deux personnages à l'image : le côté de chaque rôle = vote « qui parle ». Un seul à
+    l'image (26 décembre : l'original filmé en gros plans tour à tour ne donnait jamais rien) : c'est celui qui dit la réplique, si l'IA le voit parler."""
     images = (rep or {}).get("images") if isinstance(rep, dict) else None
     if not isinstance(images, list): return {}
-    vote = {}                                                              # (rôle, côté) -> voix
-    for x in images:
-        try: i = int(x.get("i")); cote = str(x.get("parle") or "").lower()
-        except (AttributeError, TypeError, ValueError): continue
-        if 0 <= i < len(choisies) and cote in ("gauche", "droite"):
-            role = choisies[i][1]["p"]; vote[(role, cote)] = vote.get((role, cote), 0) + 1
-    roles = sorted({r["p"] for _, r in choisies})
-    if len(roles) != 2: return {}
-    a, b = roles
-    direct = vote.get((a, "gauche"), 0) + vote.get((b, "droite"), 0)
-    inverse = vote.get((a, "droite"), 0) + vote.get((b, "gauche"), 0)
-    if max(direct, inverse) < 3 or max(direct, inverse) < 2 * min(direct, inverse): return {}   # côtés pas nets : rien
-    cote_de = {a: "gauche", b: "droite"} if direct >= inverse else {a: "droite", b: "gauche"}
-    out = {}
+    lues, seuls = [], []
     for x in images:
         try: i = int(x.get("i"))
         except (AttributeError, TypeError, ValueError): continue
         if not 0 <= i < len(choisies): continue
-        r = choisies[i][1]; deb, fin = float(r["_deb"]), float(r["_fin"])
-        for role, cote in cote_de.items():
-            e = x.get(cote) if isinstance(x.get(cote), dict) else None
-            emo = EMOS.get(str((e or {}).get("emotion") or "").lower().strip())
-            if not emo: continue
-            try: force = max(1, min(3, int((e or {}).get("force") or 1)))
-            except (TypeError, ValueError): force = 1
-            out.setdefault(role, []).append([round(deb, 2), round(fin, 2), emo, force])
+        deux = isinstance(x.get("gauche"), dict) and isinstance(x.get("droite"), dict)
+        (lues if deux else seuls).append((i, x))
+    vote = {}                                                              # (rôle, côté) -> voix
+    for i, x in lues:
+        cote = str(x.get("parle") or "").lower()
+        if cote in ("gauche", "droite"):
+            role = choisies[i][1]["p"]; vote[(role, cote)] = vote.get((role, cote), 0) + 1
+    roles = sorted({r["p"] for _, r in choisies}); cote_de = {}
+    if len(roles) == 2:
+        a, b = roles
+        direct = vote.get((a, "gauche"), 0) + vote.get((b, "droite"), 0)
+        inverse = vote.get((a, "droite"), 0) + vote.get((b, "gauche"), 0)
+        if max(direct, inverse) >= 3 and max(direct, inverse) >= 2 * min(direct, inverse):   # côtés pas nets : rien
+            cote_de = {a: "gauche", b: "droite"} if direct >= inverse else {a: "droite", b: "gauche"}
+    out = {}
+    def noter(i, role, e):
+        r = choisies[i][1]; emo = EMOS.get(str((e or {}).get("emotion") or "").lower().strip())
+        if not emo: return
+        try: force = max(1, min(3, int((e or {}).get("force") or 1)))
+        except (TypeError, ValueError): force = 1
+        out.setdefault(role, []).append([round(float(r["_deb"]), 2), round(float(r["_fin"]), 2), emo, force])
+    for i, x in lues:
+        for role, cote in cote_de.items(): noter(i, role, x.get(cote))
+    for i, x in seuls:
+        cote = "gauche" if isinstance(x.get("gauche"), dict) else "droite"
+        if isinstance(x.get(cote), dict) and str(x.get("parle") or "").lower() == cote: noter(i, choisies[i][1]["p"], x[cote])
     return out
+
+
+def _autre_ia(video, choisies, q):
+    """Gemini muet (4 sons sur 6 de la réserve le 26 décembre) : une autre IA gratuite regarde les mêmes instants, en planches numérotées.
+    JEU_AUTRE_IA=0 pour couper."""
+    if os.environ.get("JEU_AUTRE_IA", "1") == "0": return None
+    import base64, controle, ecrire, reseau
+    if not reseau.ia_disponible(): return None
+    T = [(float(r["_deb"]) + float(r["_fin"])) / 2 for _, r in choisies]
+    cont = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(p).decode()}} for p in controle.planches(video, T)]
+    cont.append({"type": "text", "text": q.replace(f"numérotées de 0 à {len(T) - 1}", f"numérotées de 1 à {len(T)} (pastille rouge)")})
+    e = {"type": "object", "properties": {"emotion": {"type": "string", "enum": list(EMOS)}, "force": {"type": "integer"}}, "required": ["emotion", "force"]}
+    r = ecrire._appel(reseau.claude(exclure=("gemini",)), None, [{"role": "user", "content": cont}], {
+        "name": "expressions", "description": "Qui parle et l'expression de chaque visage, image par image.", "input_schema": {"type": "object", "properties": {
+            "images": {"type": "array", "items": {"type": "object", "properties": {"i": {"type": "integer"}, "parle": {"type": "string"}, "gauche": e, "droite": e},
+                                                  "required": ["i", "parle"]}}}, "required": ["images"]}}, max_tokens=2500)
+    if not isinstance(r, dict) or not isinstance(r.get("images"), list): return None
+    return {"images": [dict(x, i=int(x["i"]) - 1) for x in r["images"] if isinstance(x, dict) and str(x.get("i")).isdigit()]}
 
 
 def extraire(video, reps, journal=print, regarder=None):
@@ -75,11 +99,16 @@ def extraire(video, reps, journal=print, regarder=None):
         if not ok: cap.release(); return {}
         ims.append(cv2.cvtColor(im, cv2.COLOR_BGR2RGB))
     cap.release()
-    q = QUESTION.format(n=len(ims), m=len(ims) - 1)
+    q = QUESTION.format(n=len(ims), m=len(ims) - 1); qui = "Gemini"
     rep = (regarder or (lambda ims_, q_: __import__("fiche_tournage")._gemini_images(ims_, q_, timeout=120)))(ims, q)
+    if not isinstance(rep, dict) and not regarder:
+        qui = "une autre IA (Gemini muet)"
+        try: rep = _autre_ia(video, choisies, q)
+        except Exception as e: __import__("pannes").avale(e)
     out = interpreter(rep, choisies)
-    if out: journal(f"  jeu du dessin animé lu par Gemini : {', '.join(f'{r} {len(l)} expression(s)' for r, l in out.items())}")
-    else: journal("  jeu du dessin animé : Gemini n'a pas pu lire les expressions (rien de recopié)")
+    if out: journal(f"  jeu du dessin animé lu par {qui} : {', '.join(f'{r} {len(l)} expression(s)' for r, l in out.items())}")
+    elif not isinstance(rep, dict): journal("  jeu du dessin animé : aucune IA n'a pu lire les expressions (rien de recopié)")
+    else: journal("  jeu du dessin animé : expressions neutres ou côtés pas nets (rien de recopié)")
     return out
 
 
