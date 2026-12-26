@@ -39,12 +39,12 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    plus ancienne est refaite ; si seuls les fichiers `LEGERS` ont changé, elle est remise à jour en quelques secondes) ou en direct dans `doublage.preparer`. Au tirage : trop de musique (≥ 50 %) écarté AVANT la longue écoute ;
    « qui parle » incertain plus de 15 % du temps = écarté (`doublage.mal_compris`). Un lien collé à la main n'est jamais refusé.
    Voix isolée (Demucs), deux transcriptions + une 3e pour départager, calage de chaque mot ; chaque phrase différente ou bizarre
-   est relue avec toutes les écoutes (`mots_justes.py` ; jamais un mot que personne n'a entendu) ; **si le créateur a écrit ses sous-titres,
+   est relue avec toutes les écoutes (`mots_justes.py` ; jamais un mot que personne n'a entendu ; écoute Cohere en plus, `COHERE_NANO`) ; **si le créateur a écrit ses sous-titres,
    son texte fait foi** (`ocr.ecrit_fait_foi`).
 3. **Qui parle** : anciens témoins (empreintes, hauteur, visages, Light-ASD, Gemini, dialogue : `equipe.py`, `attribution.py`,
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
    personnages ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO` ;
-   l'endroit qui bouge à l'image, seulement s'il est d'accord avec les phrases sûres, `FIL_GESTES`). Un seul plan fixe : les deux voix décident si elles sont nettement différentes (`FIL_FIXE`) ; un personnage
+   l'endroit qui bouge à l'image, seulement s'il est d'accord avec les phrases sûres, `FIL_GESTES` ; même règle pour l'écoute Nemotron, `NEMOTRON`). Un seul plan fixe : les deux voix décident si elles sont nettement différentes (`FIL_FIXE`) ; un personnage
    presque muet qui a la voix d'un autre = la même personne (`FIL_FANTOME`). Muette si voix trop proches, plus de 4 personnes ou correction de l'auteur.
    Une vidéo rejouée ou « juste le décor » y passe aussi (`FIL_REJOUER`). 6 plans ou plus : témoins lents / payants sautés.
    Voix hors champ ou écho = sous-titre sans personnage. Jamais plus de personnes que dans l'original.
@@ -109,7 +109,10 @@ des robots), crédits. Une seule demande perdue = un bug : la file (`file_attent
 ## IA et quotas
 - Tous les appels passent par `reseau.claude()` : Claude (s'il a du crédit) puis gratuites (Mistral, Groq, Gemini, OpenRouter, GitHub Models,
   DeepSeek chez OVH, notre IA sur Modal). Images : Gemini d'abord.
-- **DeepSeek chez OVH** (`OVH_IA`) : gratuit SANS clé seulement ; **ne jamais ajouter de clé OVH ni DeepSeek** (payant). Texte, 2 demandes / minute.
+- **DeepSeek chez OVH** (`OVH_IA`) : gratuit SANS clé seulement ; **ne jamais ajouter de clé OVH ni DeepSeek** (payant). 2 demandes / minute, réponses
+  coupées à 500 jetons ; les images y sont lues par Qwen3.8 en tout dernier gratuit (`OVH_IMAGES`).
+- **`ecoute_libre.py`** (Nemotron de NVIDIA, Cohere Transcribe Nano) : gratuits, sans clé, sur la machine du robot, dans un programme à part avec sa
+  propre version de transformers (ne pas toucher à celle de `contraintes.txt` pour eux) ; versions des poids figées.
 - **Gemini** : quota du JOUR (coupe) ≠ limite à la MINUTE (pause de 60 s) ; ses appels vont d'abord à la vidéo d'origine, à la fiche et au
   contrôle final ; modèle mort retenu 7 jours.
 - Modal : `budget_modal.py` coupe à BUDGET_MODAL − 2 $, réserve de sons comprise. ElevenLabs épuisé = plus appelé de la fabrication.

@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-183 interrupteurs.
+186 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -29,6 +29,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `CHEVEUX_PLEINS` | perso_croquis.py |
 | `CLAP` | ecoute.py |
 | `COHERENCE` | coherence.py |
+| `COHERE_NANO` | ecoute_libre.py |
 | `COMPO_ORIGINALE` | decors.py |
 | `COMPTE_RENDU` | compte_rendu.py |
 | `CONCURRENCE` | concurrence.py |
@@ -111,6 +112,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `MOTS_JUSTES` | mots_justes.py |
 | `MUETS_VUS` | studio.py |
 | `MUSIQUE_IA` | sons_modernes.py |
+| `NEMOTRON` | ecoute_libre.py |
 | `NOM_RESERVE` | nom_video.py |
 | `NUMBA` | rapide.py |
 | `OBJETS_RAPIDE` | objets_vus.py |
@@ -123,6 +125,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `ORIGINES` | decouverte.py, profils_tiktok.py |
 | `ORTHOGRAPHE` | orthographe.py |
 | `OVH_IA` | reseau.py |
+| `OVH_IMAGES` | reseau.py |
 | `PALIERS` | paliers.py |
 | `PARALLAXE` | cartoon.py |
 | `PARTIES` | parties.py |

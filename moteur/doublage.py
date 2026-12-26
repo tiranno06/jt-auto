@@ -761,17 +761,19 @@ def preparer(url):
     sig = voix_sig if voix_sig is not None and len(voix_sig) >= len(mono) * 0.9 else mono
     if SOURCE_MOTS[0] != "elevenlabs":                                    # 2e transcription par un autre outil, comparée mot à mot
         try:
-            autre = whisper_local(mono) if SOURCE_MOTS[0] == "groq" else ecoute.groq(chemin_voix)
+            libre = __import__("ecoute_libre").mots(sig, SR, journal)      # une écoute d'une autre famille, gratuite et sans clé (26 décembre)
+            if libre and not __import__("ecoute_libre").fiable(libre, mots): journal("  écoute Cohere trop différente : pas utilisée"); libre = []
+            autre = whisper_local(mono) if SOURCE_MOTS[0] == "groq" else (ecoute.groq(chemin_voix) or libre)
             tierce = []
             def troisieme():
-                if not tierce: tierce.append(ecoute.groq(chemin_voix, modele="whisper-large-v3") or [])
+                if not tierce: tierce.append(ecoute.groq(chemin_voix, modele="whisper-large-v3") or (libre if autre is not libre else []))
                 return tierce[0]
             entendre = lambda ps: __import__("video_ia").ecouter(chemin_voix, ps)
             if autre:
                 brut = [dict(m) for m in mots]
                 mots = equipe.deux_transcriptions(mots, autre, B, troisieme=troisieme, ecouter=entendre)
                 mots = __import__("mots_justes").corriger(mots, [brut, autre, troisieme()], B, entendre, journal, isoler=lambda a, b: isolee(chemin_voix, a, b),
-                                                                dico=__import__("orthographe").mots_inconnus)   # même faute dans deux écoutes (23 décembre)
+                                                                dico=__import__("orthographe").mots_inconnus, temoins=[libre])   # même faute dans deux écoutes (23 décembre)
         except Exception as e: journal(f"  2e transcription impossible ({str(e)[:120]})")
         mots = ecoute.aligner(mots, sig)                                   # chaque mot recalé sur la voix (lèvres, sous-titres)
         __import__("locuteurs").fins_de_phrase(mots)                       # points oubliés par Whisper (« …rouge Mais pourquoi… »)

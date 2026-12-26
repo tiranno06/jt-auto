@@ -112,14 +112,16 @@ JUSTE = ("Dialogue de sketch TikTok français. Pour chaque phrase, plusieurs log
          "sens : écris celle qui SONNE presque pareil (un mot absent du dictionnaire est de l'argot, un prénom, ou un mot mal entendu) et répond à la phrase d'avant. En cas de doute, garde la version A.")
 
 
-def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, isoler=None, dico=None):
-    """mots : l'écoute gardée ; autres : les autres écoutes (listes de mots avec leurs instants). -> mots corrigés (mêmes instants)."""
+def corriger(mots, autres, B=None, ecouter=None, journal=print, demander=None, isoler=None, dico=None, temoins=()):
+    """mots : l'écoute gardée ; autres : les autres écoutes (listes de mots avec leurs instants). -> mots corrigés (mêmes instants).
+    temoins : écoutes de plus, qui comptent pour corriger une phrase en doute mais ne la mettent pas en doute toutes seules (Cohere)."""
     if os.environ.get("MOTS_JUSTES", "1") == "0" or not mots: return mots
     demander = demander or _demander; P = phrases(mots); T = [" ".join(mots[i]["w"] for i in p) for p in P]
     bornes = [(float(mots[p[0]]["s"]), float(mots[p[-1]]["e"])) for p in P]
     var = [[v for v in (pendant(a, *b) for a in autres if a) if v] for b in bornes]      # doublons gardés : deux écoutes d'accord comptent double
     plat = lambda t: " ".join(nu(w) for w in t.split() if nu(w))
     voir = {k for k in range(len(P)) if any(plat(v) != plat(T[k]) for v in var[k])}
+    for k, b in enumerate(bornes): var[k] += [v for v in (pendant(a, *b) for a in temoins if a and not any(a is x for x in autres)) if v]
     try: louches = set(demander([f"{k}. {t}" for k, t in enumerate(T)], SENS, {"probleme": {"type": "string"}})) & set(range(len(P)))
     except Exception as e: __import__("pannes").avale(e); louches = set()
     try: inconnus = {k: v for k, v in (dico(T) if dico else {}).items() if 0 <= k < len(P)}

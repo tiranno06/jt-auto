@@ -304,8 +304,9 @@ jobs:
             outils/gesture_recognizer.task
             outils/rhubarb
             outils/wespeaker
-          key: hf-ecoute-v5
+          key: hf-ecoute-v6
           restore-keys: |
+            hf-ecoute-v5
             hf-ecoute-v4
             hf-ecoute-v3
             hf-ecoute-v2
