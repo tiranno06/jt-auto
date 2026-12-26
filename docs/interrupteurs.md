@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-195 interrupteurs.
+197 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -62,6 +62,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `ECOUTE_VIVANTE` | cartoon.py, reactions_auto.py |
 | `ECRAN_TEL` | cartoon.py |
 | `ECRIT` | ocr.py |
+| `ECRIT_CONTROLE` | ocr.py |
 | `ELEVENLABS` | doublage.py, voix_banque.py, voix_refs.py |
 | `EMOTION2VEC` | ecoute.py |
 | `EMOTION_VOIX` | ecoute.py |
@@ -172,6 +173,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `SONS_CALENDRIER` | saisons.py |
 | `SONS_PRIS` | profils_tiktok.py |
 | `SONS_TENDANCE` | profils_tiktok.py |
+| `SON_INEXPLOITABLE` | doublage.py |
 | `SON_QUI_MONTE` | publication_auto.py |
 | `SPECTACLE_IA` | spectacle_voix.py |
 | `SSAA` | cartoon.py |

@@ -37,10 +37,10 @@ interrupteurs (`REGLAGE=0`) : `docs/interrupteurs.md` (refait par `python moteur
    Jamais deux fois le même son (registre « pris_ » de la release « sons-prets ») ; un son écarté est retenu 30 jours (« ecarte_ »).
 2. **Écouter** : `pre_ecoute.py` (réserve de RESERVE_SONS = 6 sons, toutes les 2 h ; sa version = empreinte de `FICHIERS_ECOUTE`, une écoute
    plus ancienne est refaite ; si seuls les fichiers `LEGERS` ont changé, elle est remise à jour en quelques secondes) ou en direct dans `doublage.preparer`. Au tirage : trop de musique (≥ 50 %) écarté AVANT la longue écoute ;
-   « qui parle » incertain plus de 15 % du temps = écarté (`doublage.mal_compris`). Un lien collé à la main n'est jamais refusé.
+   « qui parle » incertain plus de 15 % du temps = écarté (`doublage.mal_compris`), comme une écoute ratée ou 6 personnes et plus à l'image (`SON_INEXPLOITABLE`). Un lien collé à la main n'est jamais refusé.
    Voix isolée (Demucs), deux transcriptions + une 3e pour départager, calage de chaque mot ; chaque phrase différente ou bizarre
    est relue avec toutes les écoutes (`mots_justes.py` ; jamais un mot que personne n'a entendu ; écoute Cohere en plus, `COHERE_NANO`) ; **si le créateur a écrit ses sous-titres,
-   son texte fait foi** (`ocr.ecrit_fait_foi`).
+   son texte fait foi** (`ocr.ecrit_fait_foi`), sauf mal lu à l'image (mots absents du dictionnaire, `ECRIT_CONTROLE`).
 3. **Qui parle** : anciens témoins (empreintes, hauteur, visages, Light-ASD, Gemini, dialogue : `equipe.py`, `attribution.py`,
    `plans_parole.py`) puis **`fil_unique.py` décide EN DERNIER** (plan de caméra + voix + avis précédents, phrase par phrase, et nombre de
    personnages ; deux personnes dans le MÊME cadre = séparées par le côté qui bouge, `FIL_COTES` ; presque tout au même alors qu'on en voit deux = doute, `SEUL_A_PARLER` ; deux plans qui se répondent 4 fois ou plus = deux personnes, `FIL_ECHANGES` ; plan à deux = la voix choisit, `FIL_DUO` ;

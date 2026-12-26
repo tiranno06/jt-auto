@@ -277,6 +277,12 @@ def mal_compris(sk, ressemblance=None, seuil=0.6):
     Plans de caméra + voix d'accord (moteur/fil_unique.py) : bon son, MÊME si un seul acteur fait toutes les voix (avant : écarté, et
     une écoute entière perdue). Méthode muette (un seul plan) : il faut des voix bien différentes."""
     f = ((sk or {}).get("doublage") or {}).get("fil") or {}
+    if seuil < 1 and os.environ.get("SON_INEXPLOITABLE", "1") != "0":      # (26 décembre 2026 : « chal chal chal… », sept personnes filmées dans la rue)
+        l = re.findall(r"[^\W\d_]{3,}", " ".join(str(r.get("t") or "") for r in (sk or {}).get("repliques") or []).lower())
+        w = max(set(l), key=l.count) if l else ""
+        if l.count(w) >= 10 and l.count(w) > 0.2 * len(l): return f"écoute ratée : « {w} » répété {l.count(w)} fois"
+        nb = re.match(r"(\d+) personnes à l'image", str(f.get("muet") or ""))
+        if nb and int(nb.group(1)) >= 6: return f"{nb.group(1)} personnes à l'image : impossible de savoir qui parle"
     if f.get("personnes"):
         d = float(f.get("doute") or 0)
         return f"qui parle incertain pendant {d:.0%} de la parole" if d > 0.15 and seuil < 1 else ""
