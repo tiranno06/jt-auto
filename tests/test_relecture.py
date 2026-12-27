@@ -161,6 +161,14 @@ class TestSonsReels(unittest.TestCase):
         d = R.coller([{"w": "portugais.", "s": 0, "e": 1}, {"w": "D.", "s": 1, "e": 1.1}, {"w": "Accord", "s": 1.2, "e": 1.5}])
         self.assertEqual([m["w"] for m in d], ["portugais.", "D'accord"])
 
+    def test_questions_ecrites(self):
+        import ocr
+        mots = [{"w": w, "s": k * 0.3, "e": k * 0.3 + 0.25} for k, w in enumerate("Pierre. Ouais. Donc tu prends son parti. Ah non, je prends pas son parti.".split())]
+        L = [{"t": "Pierre ?", "deb": 0, "fin": 0.4, "n": 1}, {"t": "Ouais", "deb": 0.4, "fin": 0.6, "n": 1}, {"t": "Donctuprends son parti ?", "deb": 0.6, "fin": 2, "n": 2}, {"t": "Ah non je prends pas son parti", "deb": 2, "fin": 4, "n": 2}]
+        self.assertEqual(" ".join(m["w"] for m in ocr.questions_ecrites(mots, L, lambda *a: None)), "Pierre? Ouais. Donc tu prends son parti? Ah non, je prends pas son parti.")
+        with mock.patch.dict(os.environ, ECRIT_QUESTIONS="0"): self.assertEqual(ocr.questions_ecrites(mots, L), mots)
+        self.assertEqual(ocr.questions_ecrites(mots, [{"t": "MENU DU JOUR ?", "deb": 0, "fin": 9, "n": 9}]), mots)   # une pancarte : rien
+
     def test_inexploitable(self):
         import doublage as D
         sk = {"repliques": [{"t": "chal " * 15}, {"t": "un prénom basque original"}], "doublage": {"fil": {"muet": "7 personnes à l'image"}}}

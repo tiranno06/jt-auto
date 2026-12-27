@@ -1408,3 +1408,7 @@ filmées dans la rue -> écartés au tirage (`SON_INEXPLOITABLE`).
 **Phrase partagée entre deux personnages (27 décembre 2026, `RECOUDRE_LONG`).** Seconde écoute réelle : « Nan, je » (elle) / « parle avec ma copine Clara. » (lui) et « D. » / « Accord ». La règle de
 `relecture.recoudre` ne rendait que 1 ou 2 mots. Une réplique qui finit par un mot appelant une suite (« je », « ma », « de »… jamais « mais » : c'est souvent quelqu'un qu'on coupe) est désormais recollée jusqu'à
 6 mots, au plus 0,7 s après ; un seul mot isolé en fin de réplique part au contraire avec la suite. La certitude de ces répliques descend à 70 : le contrôle final sait qu'il y a un doute. `coller` refait « D'accord ».
+
+**Points d'interrogation écrits par le créateur (27 décembre 2026, `ECRIT_QUESTIONS`).** Vidéo d'essai « Fausse dispute pour virer un pote » : 34 répliques sur 34 au bon personnage, mais « Pierre ? », « Donc tu prends
+son parti ? », « Il parle de moi dans mon dos ? » étaient écrits avec leur « ? » dans l'original et l'avaient perdu chez nous (seuls les mots DIFFÉRENTS étaient repris). `ocr.questions_ecrites` les repose sur le mot entendu,
+au même instant, si les textes à l'écran sont bien les sous-titres du dialogue. Mesuré sur 6 sons : 21 de plus, tous écrits par le créateur.
