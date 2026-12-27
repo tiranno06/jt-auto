@@ -788,7 +788,7 @@ def preparer(url):
         import ocr
         lignes_ocr = ocr.recuperer(info.get("_fichier") or "")
         ocr.ETAT["accord"] = 0.0
-        if lignes_ocr: mots = ocr.corriger_mots(ocr.ecrit_fait_foi(mots, lignes_ocr, B, journal), lignes_ocr, B)   # le texte écrit fait foi (22 déc.)
+        if lignes_ocr: mots = ocr.questions_ecrites(ocr.corriger_mots(ocr.ecrit_fait_foi(mots, lignes_ocr, B, journal), lignes_ocr, B), lignes_ocr, journal)   # le texte écrit fait foi (22 déc.)
     except Exception as e: journal(f"  sous-titres de l'original illisibles ({str(e)[:120]})")
     try: mots = __import__("relecture").questions(__import__("relecture").coller(mots))   # mots recollés, « Êtes-vous prêt ? » (26 décembre)
     except Exception as _e: __import__("pannes").avale(_e)

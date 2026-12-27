@@ -3,7 +3,7 @@
 Liste écrite par `python moteur/interrupteurs.py` (lue dans le code). Chaque réglage est **activé par défaut** ;
 le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot reprend l'ancien fonctionnement.
 
-198 interrupteurs.
+199 interrupteurs.
 
 | Réglage | Fichier(s) |
 |---|---|
@@ -63,6 +63,7 @@ le mettre à `0` (variable GitHub du même nom) coupe la fonction et le robot re
 | `ECRAN_TEL` | cartoon.py |
 | `ECRIT` | ocr.py |
 | `ECRIT_CONTROLE` | ocr.py |
+| `ECRIT_QUESTIONS` | ocr.py |
 | `ELEVENLABS` | doublage.py, voix_banque.py, voix_refs.py |
 | `EMOTION2VEC` | ecoute.py |
 | `EMOTION_VOIX` | ecoute.py |

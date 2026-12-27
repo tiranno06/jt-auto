@@ -361,6 +361,31 @@ def ecrit_fait_foi(mots, lignes, B=None, journal=print):
     return out
 
 
+def questions_ecrites(mots, lignes, journal=print):
+    """Points d'interrogation ÉCRITS par le créateur (« Pierre ? », « Donc tu prends son parti ? ») posés sur le mot entendu : le texte remplacé ne
+    l'était que s'il différait, la ponctuation était perdue (27 décembre 2026). Rien d'autre n'est touché. ECRIT_QUESTIONS=0 pour couper."""
+    if os.environ.get("ECRIT_QUESTIONS", "1") == "0" or not mots or not lignes: return mots
+    lw = [_lu(m["w"]) for m in mots]; A = "".join(lw); qui = [i for i, w in enumerate(lw) for _ in w]; B, marques = "", []
+    for l in sorted(lignes, key=lambda l: l["deb"]):
+        t = str(l["t"])
+        for k, c in enumerate(t):
+            if c == "?" and B and re.search(r"\w", t[:k]): marques.append((len(B) - 1, l))
+            B += _lu(c)
+    if not A or not marques: return mots
+    blocs = difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks()
+    if sum(b.size for b in blocs) < 0.6 * len(A): return mots              # ce ne sont pas les sous-titres du dialogue
+    n = 0; out = list(mots)
+    for j, l in marques:
+        b = next((b for b in blocs if b.b <= j < b.b + b.size), None)
+        if b is None: continue
+        i = b.a + j - b.b; k = qui[i]; m = out[k]
+        if j - b.b + 1 < min(3, len(lw[k])) or i + 1 < len(A) and qui[i + 1] == k: continue   # la dernière lettre du mot, et le mot vraiment reconnu
+        if not l["deb"] - 1.5 <= float(m["e"]) <= l["fin"] + 1.5 or "?" in m["w"]: continue
+        out[k] = dict(m, w=re.sub(r"[.,;:!…]+$", "", m["w"]) + "?"); n += 1
+    if n: journal(f"  sous-titres écrits : {n} point(s) d'interrogation du créateur repris")
+    return out
+
+
 def couleurs_voix(mots, lignes, B=None, journal=print):
     """Une couleur de sous-titre par personnage : les phrases écrites de la couleur de A mais rangées sur la voix de B reviennent à A."""
     if not mots or not lignes: return mots
