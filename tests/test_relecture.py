@@ -143,6 +143,24 @@ class TestSonsReels(unittest.TestCase):
         m = [{"w": w, "s": k, "e": k + 1} for k, w in enumerate("Bon jeu. Sous-titres par Juanfrance".split())]
         self.assertEqual([x["w"] for x in locuteurs.sans_hallucinations(m)], ["Bon", "jeu."])
 
+    def test_phrase_partagee(self):
+        import relecture as R
+        def rep(p, t, deb, pas=0.1):
+            L = t.split(); return {"p": p, "t": t, "_deb": deb, "_fin": deb + len(L) * pas, "_certitude": 95, "_mots": [[w, k * pas, (k + 1) * pas] for k, w in enumerate(L)]}
+        def lire(*reps):
+            sk = {"repliques": list(reps)}; R.recoudre(sk, lambda *a: None); return [(r["p"], r["t"]) for r in sk["repliques"]], sk["repliques"]
+        t, reps = lire(rep("a", "Nan, je", 5.0), rep("b", "parle avec ma copine Clara. Ouais, c'est ça.", 5.77))
+        self.assertEqual(t, [("a", "Nan, je parle avec ma copine Clara."), ("b", "Ouais, c'est ça.")]); self.assertLessEqual(reps[0]["_certitude"], 70)
+        self.assertAlmostEqual(reps[1]["_deb"], 6.27, 2); self.assertAlmostEqual(reps[0]["_mots"][2][1], 0.77, 2)   # chaque mot garde son instant
+        t, reps = lire(rep("a", "Je t'avais prévenu. Je", 0.0), rep("b", "t'avais prévenu maman, les retombées sont là.", 0.5))
+        self.assertEqual(t, [("a", "Je t'avais prévenu."), ("b", "Je t'avais prévenu maman, les retombées sont là.")])
+        self.assertAlmostEqual(reps[1]["_deb"], 0.3, 2); self.assertAlmostEqual(reps[1]["_mots"][1][1], 0.2, 2)
+        seul = [("a", "Mais"), ("b", "non papa c'est ton père.")]
+        self.assertEqual(lire(rep("a", "Mais", 0.0), rep("b", "non papa c'est ton père.", 0.2))[0], seul)   # quelqu'un qu'on coupe : rien
+        with mock.patch.dict(os.environ, RECOUDRE_LONG="0"): self.assertEqual(len(lire(rep("a", "Nan, je", 5.0), rep("b", "parle avec ma copine Clara.", 5.3))[0]), 2)
+        d = R.coller([{"w": "portugais.", "s": 0, "e": 1}, {"w": "D.", "s": 1, "e": 1.1}, {"w": "Accord", "s": 1.2, "e": 1.5}])
+        self.assertEqual([m["w"] for m in d], ["portugais.", "D'accord"])
+
     def test_inexploitable(self):
         import doublage as D
         sk = {"repliques": [{"t": "chal " * 15}, {"t": "un prénom basque original"}], "doublage": {"fil": {"muet": "7 personnes à l'image"}}}

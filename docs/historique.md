@@ -1404,3 +1404,7 @@ Point de départ : les 6 sons de la réserve relus et réécoutés un par un. De
 **Première vraie écoute (21 h, 6 sons neufs).** Relecture et autre IA pour les expressions : elles marchent. Trois défauts vus et corrigés : texte écrit mal lu à l'image (« troplalloco »,
 « cceur ») préféré aux mots entendus -> contrôlé au dictionnaire (`ECRIT_CONTROLE`) ; « Sous-titres par Juanfrance » inventé par l'écoute -> retiré ; « chal chal chal » et 7 personnes
 filmées dans la rue -> écartés au tirage (`SON_INEXPLOITABLE`).
+
+**Phrase partagée entre deux personnages (27 décembre 2026, `RECOUDRE_LONG`).** Seconde écoute réelle : « Nan, je » (elle) / « parle avec ma copine Clara. » (lui) et « D. » / « Accord ». La règle de
+`relecture.recoudre` ne rendait que 1 ou 2 mots. Une réplique qui finit par un mot appelant une suite (« je », « ma », « de »… jamais « mais » : c'est souvent quelqu'un qu'on coupe) est désormais recollée jusqu'à
+6 mots, au plus 0,7 s après ; un seul mot isolé en fin de réplique part au contraire avec la suite. La certitude de ces répliques descend à 70 : le contrôle final sait qu'il y a un doute. `coller` refait « D'accord ».

@@ -28,6 +28,10 @@ FIN_Q = re.compile(r"(?:\b(?:tu|vous|il|elle|on|ils|elles|ça|t'\w+)\b.{0,30}\b(
 SURE_PAS = re.compile(r"\b(?:je (?:sais|vois|comprends|me demande)|tu sais|vous savez|il sait|elle sait|dis-moi|dites-moi|voilà|parce que|c'est là|quand)\b", re.I)
 
 
+# mots qui ne finissent jamais une phrase : ce qui suit est la même phrase, donc la même personne (pas « mais » : souvent quelqu'un qu'on coupe)
+SUITE = set("je tu j le la les un une des du de d ma ta sa mes tes ses mon ton son notre votre ce cet cette ces au aux à avec pour dans chez sans sur que qu".split())
+
+
 def actif(): return os.environ.get("RELECTURE", "1") != "0"
 
 
@@ -66,6 +70,8 @@ def coller(mots):
     for k, m in enumerate(mots):
         w = str(m["w"]).strip()
         if not w: continue
+        if out and re.fullmatch(r"[dD]['’.,]?", out[-1]["w"]) and re.match(r"accord\b", w, re.I) and float(m["s"]) - float(out[-1]["e"]) < 0.6:
+            out[-1] = dict(out[-1], w=out[-1]["w"][0] + "'" + w.lower(), e=float(m["e"])); continue   # « D. » / « Accord » (vu le 26 décembre)
         if out and (not re.search(r"\w", w) or re.match(r"['’]\w", w) or re.match(r"-[^\W\d]", w) or re.search(r"\w['’]$", out[-1]["w"]) and float(m["s"]) - float(out[-1]["e"]) < 0.3):
             if re.search(r"\w", w) or not FIN.search(out[-1]["w"]): out[-1] = dict(out[-1], w=out[-1]["w"] + w, e=max(float(out[-1]["e"]), float(m["e"])))
             continue
@@ -132,8 +138,16 @@ def recoudre(sk, journal=print):
         A, B = _lire(a), _lire(b)
         if not A or not B or re.search(r"[.!?…,:;]$", A[-1]["w"]) or not B[0]["w"][:1].islower(): continue
         ecart = float(b["_deb"]) + B[0]["s"] - (float(a["_deb"]) + A[-1]["e"])
-        p = _phrases(B)[0]
-        if ecart > 0.45 or len(p) > 2 or not FIN.search(B[p[-1]]["w"]): continue
+        p = _phrases(B)[0]; coupe = nu(A[-1]["w"]) in SUITE and os.environ.get("RECOUDRE_LONG", "1") != "0"
+        if coupe and ecart <= 0.7 and len(p) > 2:                             # « Nan, je » / « parle avec ma copine Clara. »
+            debut = _phrases(A)[-1]
+            if len(debut) == 1 and len(A) > 1:                                 # un seul mot en fin de réplique (« … prévenu. Je » / « t'avais prévenu ») : il va avec la suite
+                m = A.pop(); d = float(a["_deb"]) + m["s"] - float(b["_deb"]); B = [dict(m, s=0.0, e=m["e"] - m["s"])] + [dict(x, s=x["s"] - d, e=x["e"] - d) for x in B]
+                b["_deb"] = round(float(b["_deb"]) + d, 3); a["_fin"] = round(float(a["_deb"]) + A[-1]["e"], 3); _ecrire(a, A, esp); _ecrire(b, B, esp); n += 1; continue
+            for x in (a, b): x["_certitude"] = min(70, int(x.get("_certitude") or 70))   # une phrase à deux voix : on n'est plus sûr, le contrôle final le saura
+            if len(debut) == 1 or len(p) > 6: continue
+        elif ecart > 0.45 or len(p) > 2: continue
+        if not FIN.search(B[p[-1]]["w"]): continue
         d = float(b["_deb"]) - float(a["_deb"]); A += [dict(B[i], s=B[i]["s"] + d, e=B[i]["e"] + d) for i in p]; B = B[len(p):]
         a["_fin"] = round(float(a["_deb"]) + A[-1]["e"], 3); _ecrire(a, A, esp); n += 1
         if not B: vides.add(k + 1); continue
