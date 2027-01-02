@@ -1,152 +1,101 @@
-Modal : 0.00 $ dépensés ce mois-ci (plafond 30 $)
+Modal : 0.42 $ dépensés ce mois-ci (plafond 30 $)
 Casting déjà fait.
-Type de vidéo : sketch long (+1 min)
+Type de vidéo : gag éclair (~15 s)
   github : github : service fermé pour ce compte (réponse « OK »)
-Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter ok, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
-  son téléchargé (yt-dlp --impersonate chrome)
-[0;93m2027-01-01 02:59:38.257633616 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-  Nemotron-3-Diarization (gratuit, sans clé) : 9 s
-  contrôle des voix de la vidéo rejouée impossible (list indices must be integers or slices, not dict)
-  son d'origine repris pour 28 répliques (mêmes instants)
-Refaire (decors) : « PAPA ET SON FILS », mêmes répliques
-Sketch : « PAPA ET SON FILS », 28 répliques
-Son TikTok : une seule scène, un seul décor (pas de changement inutile)
+  openrouter : openrouter 429 : {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai
+Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter epuise, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
+Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jayzocc/video/7430875878957124896) : on passe directement à la suite
+Chaîne : vidéo 2/10 lancée
+Essai : sans carton de fin « Abonne-toi »
+Accroche (original) : « Quand tu vas chez Apple #sociétédeconsommation »
+Sketch : « ACHAT IPHONE APPLE STORE », 36 répliques
+Lieux séparés : chaque personnage a son propre décor (appel, visio, l'un ailleurs)
+Personnages d'après leur portrait dans l'original : presentateur, invite
+Personnages distingués : invite : coiffure banane
+Personnages distingués : invite : cheveux d'une autre couleur
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1798772406.782541    4322 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798910141.585844    3775 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1798772408.855594    4322 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798910143.891317    3775 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m 262144/3244808[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m2457600/3244808[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m 278528/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step[1m2490368/6040200[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
-montage : 1 plans (0.3:large>pre/coupe)
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3457024/6040200[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+Personnages d'après leur portrait dans l'original : presentateur, invite
+Personnages distingués : invite : coiffure banane
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 30 plans (0.0:large>pre/coupe 1.1:large>inv/coupe 2.3:large>pre/coupe 3.1:large>inv/coupe 7.4:large>pre/coupe 8.0:large>inv/coupe 9.6:large>pre/coupe 10.7:large>inv/coupe 11.7:large>pre/coupe 12.1:large>inv/coupe 13.9:large>pre/coupe 15.0:large>inv/coupe 16.5:large>pre/coupe 16.6:large>inv/coupe 21.0:large>pre/coupe 22.2:large>inv/coupe 24.7:large>pre/coupe 28.4:large>inv/coupe 29.2:large>pre/coupe 31.4:large>inv/coupe 33.2:large>pre/coupe 34.3:large>inv/coupe 34.9:large>pre/coupe 35.8:large>inv/coupe 37.3:large>pre/coupe 39.6:large>inv/coupe 41.1:large>pre/coupe 43.0:large>inv/coupe 44.0:large>pre/coupe 45.8:large>inv/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=chemise, 0 figurant(s), ambiances ['poussiere', 'vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 98.6 s, 28 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  objets : 3 objet(s) retiré(s) (ni dits ni du gag), 0 gardé(s)
-montage : 1 plans (0.3:large>pre/coupe)
+studio : jour, lieux ['rue', 'salon'], tenues presentateur=tshirt, invite=capuche, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 49.1 s, 36 répliques, 2 scène(s), personnages ['presentateur', 'invite']
+  objets : 29 objet(s) retiré(s) (ni dits ni du gag), 7 gardé(s)
+Personnages d'après leur portrait dans l'original : presentateur, invite
+Personnages distingués : invite : coiffure banane
+Personnages distingués : invite : cheveux d'une autre couleur
+montage : 30 plans (0.0:large>pre/coupe 1.1:large>inv/coupe 2.3:large>pre/coupe 3.1:large>inv/coupe 7.4:large>pre/coupe 8.0:large>inv/coupe 9.6:large>pre/coupe 10.7:large>inv/coupe 11.7:large>pre/coupe 12.1:large>inv/coupe 13.9:large>pre/coupe 15.0:large>inv/coupe 16.5:large>pre/coupe 16.6:large>inv/coupe 21.0:large>pre/coupe 22.2:large>inv/coupe 24.7:large>pre/coupe 28.4:large>inv/coupe 29.2:large>pre/coupe 31.4:large>inv/coupe 33.2:large>pre/coupe 34.3:large>inv/coupe 34.9:large>pre/coupe 35.8:large>inv/coupe 37.3:large>pre/coupe 39.6:large>inv/coupe 41.1:large>pre/coupe 43.0:large>inv/coupe 44.0:large>pre/coupe 45.8:large>inv/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=chemise, 0 figurant(s), ambiances ['poussiere', 'vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 98.6 s, 28 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-spectacle : 2 vision(s), 2 apparition(s), 3 objet(s), 22 effet(s), 12 coup(s), fin « rouge »
-spectacle : presentateur = croquis petit, invite = croquis grand
-  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1478 images)
-  release des morceaux relue (refaite entre-temps), nouvel essai
-  morceau 2956–4435 reçu d'une machine d'aide
-  morceau 1478–2956 reçu d'une machine d'aide
-  morceau 4435–5913 reçu d'une machine d'aide
-  dessin partagé terminé en 6.5 min
+studio : jour, lieux ['rue', 'salon'], tenues presentateur=tshirt, invite=capuche, 0 figurant(s), ambiances ['neon'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+appel : écran partagé du début à la fin (chacun dans son décor, aucun changement de plan)
+cartoon : durée 49.1 s, 36 répliques, 2 scène(s), personnages ['presentateur', 'invite']
+spectacle : 0 vision(s), 3 apparition(s), 5 objet(s), 10 effet(s), 6 coup(s), fin « rouge »
+spectacle : presentateur = croquis grand, invite = croquis petit
+  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~981 images)
+  morceau 982–1963 reçu d'une machine d'aide
+  morceau 1963–2945 reçu d'une machine d'aide
+  dessin partagé terminé en 5.7 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-  Gemini : gemini-2.5-flash n'existe plus (404), plus appelé pendant 7 jours
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 6 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.8/10 — Humoriste 8.8/10 :  | Réalisateur 9.8/10 :  | Directeur artistique 8.0/10 : 55 s La demoiselle absente est bien suggérée mais le décor du salon pourrait intégrer plus d'éléments désordonnés de jeunes. | Ingénieur du son 8.8/10 :  | Spectateur TikTok 8.8/10 : 
+Jury : 3 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
+Jury : 8 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 8.0/10 — Humoriste 7.8/10 :  | Réalisateur 7.8/10 : 16 s Le personnage à droite mériterait une réaction plus marquée à l'annonce de l'obsolescence. | Directeur artistique 8.0/10 : 1 s Le style de dessin est propre mais l'intégration des bulles et du texte par moments surcharge l'image.; 4 s Le texte 'Le 14, 15, 16' dans la bulle est inversé par rapport à l'original (16 au 13).; 16 s Le prix de 450 euros affiché ne correspond pas exactement au texte original. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 8.6/10 : 
+Manque par rapport à la vidéo d'origine : L'énumération des téléphones dans l'original suit l'ordre 'le 16 le 15 le 14 le 13' (plan 4). ; Les sous-titres de l'original sont centrés et épurés, sans surcharge graphique excessive dans le décor.
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré +0.23 s (mesure seulement : le son n'est jamais déplacé)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 294 mots
+  transcription Groq (Whisper, gratuit) : 172 mots
+  transcription Groq (whisper-large-v3, gratuit) : 2 mots
   transcription Groq (whisper-large-v3, gratuit) : 1 mots
+  sous-titre « Voilà. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 2 mots
+  transcription Groq (whisper-large-v3, gratuit) : 4 mots
+  sous-titre « 869 euros. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 2 mots
+  sous-titre « Un iPhone. » confirmé par une écoute à part
   transcription Groq (whisper-large-v3, gratuit) : 1 mots
-  sous-titre « Bonjour. » confirmé par une écoute à part
+  sous-titre « Non. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 3 mots
+  sous-titre « Quelques petites choses. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 2 mots
+  sous-titre « L'iPhone 16. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 3 mots
+  sous-titre « Qui fait ça? » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 3 mots
+  sous-titre « Voilà, c'est ça. » confirmé par une écoute à part
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste)
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste)
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
   transcription Groq (whisper-large-v3, gratuit) : 7 mots
-  sous-titre « cas... Bah, attends, attends, attends, c » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 13 mots
-  sous-titre « Mais je lui ai dit, je lui ai dit, je lu » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 1 mots
-  transcription Groq (whisper-large-v3, gratuit) : 4 mots
-  transcription Groq (whisper-large-v3, gratuit) : 4 mots
-  sous-titre « Tu lui as dit bonjour? » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 5 mots
-  sous-titre « Mais il faut dire quoi, là? » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 15 mots
-  sous-titre « Je sais pas, mais pas mademoiselle, papa » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 5 mots
-  sous-titre « Catherine, pas du tout » confirmé par une écoute à part
-  [vidéo finie · sous-titres] ✘ sous-titres vérifiés à l'oreille (accord 76 %)
+  sous-titre « Ceux qui n'ont pas les moyens d'acheter. » confirmé par une écoute à part
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste)
+  karaoké contrôlé à l'oreille : 145 mots, écart médian 0.05 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 89 %)
   [vidéo finie · contrôle IA] 0 remarque(s)
-  contrôle voix et dessin impossible ('list' object has no attribute 'get')
+  [vidéo finie · fidélité à l'audio] ✘ Gemini a regardé et écouté la vidéo finie : 1 écart(s)
+  [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · cohérence des personnages] ✔ homme / femme et âge d'après le dialogue
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  [vidéo finie · qui parle] ✔ image de l'original illisible, contrôlé par le timbre des voix : 99% bien rangé
-  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), voix et dessin (note de confiance plafonnée)
-  1 remarque(s) légère(s) gardée(s) au journal seulement : 76.7 s on entend « Ah putain, j'ai pas son 06 06, 07 Ah p
-Contrôle de la vidéo finie : 1 point(s) à vérifier — 66.3 s sous-titre « Solange? » mais deux écoutes entendent « Soline
-Jury : note ramenée de 8.8 à 8.0/10 (8.0 : 1 défaut(s) mesuré(s))
-Compte rendu (tour 1, confiance 76/100) : corrections demandées au robot :
-
-Compte rendu : sous-titre 22 : « Solange? » -> « Soline? »
-montage : 1 plans (0.3:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : soir, lieux ['salon'], tenues presentateur=tshirt, invite=chemise, 0 figurant(s), ambiances ['poussiere', 'vapeur'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 98.6 s, 28 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-spectacle : 2 vision(s), 2 apparition(s), 3 objet(s), 22 effet(s), 12 coup(s), fin « rouge »
-spectacle : presentateur = croquis petit, invite = croquis grand
-  image 300/5913 (4 processeurs)
-  image 600/5913
-  image 900/5913
-  image 1200/5913
-  image 1500/5913
-  image 1800/5913
-  image 2100/5913
-  image 2400/5913
-  image 2700/5913
-  image 3000/5913
-  image 3300/5913
-  image 3600/5913
-  image 3900/5913
-  image 4200/5913
-  image 4500/5913
-  image 4800/5913
-  image 5100/5913
-  image 5400/5913
-  image 5700/5913
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
-  [vidéo finie · synchro] décalage mesuré +0.17 s (mesure seulement : le son n'est jamais déplacé)
-  [vidéo finie · synchro] ✘ bouches du bon personnage : 2 réplique(s) à revoir
-  [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
-  [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 294 mots
-  transcription Groq (whisper-large-v3, gratuit) : 1 mots
-  sous-titre « Bonjour. » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 7 mots
-  sous-titre « cas... Bah, attends, attends, attends, c » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 13 mots
-  sous-titre « Mais je lui ai dit, je lui ai dit, je lu » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 1 mots
-  transcription Groq (whisper-large-v3, gratuit) : 4 mots
-  transcription Groq (whisper-large-v3, gratuit) : 4 mots
-  sous-titre « Tu lui as dit bonjour? » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 5 mots
-  sous-titre « Mais il faut dire quoi, là? » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 15 mots
-  sous-titre « Je sais pas, mais pas mademoiselle, papa » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 5 mots
-  sous-titre « Catherine, pas du tout » confirmé par une écoute à part
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 76 %)
-  [vidéo finie · contrôle IA] 1 remarque(s)
-  contrôle voix et dessin impossible ('list' object has no attribute 'get')
-  [vidéo finie · cohérence des personnages] ✔ homme / femme et âge d'après le dialogue
-  [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  [vidéo finie · qui parle] ✔ image de l'original illisible, contrôlé par le timbre des voix : 99% bien rangé
-  contrôles qui n'ont pas pu se faire : fidélité à l'audio (Gemini n'a pas répondu), voix et dessin (note de confiance plafonnée)
-  2 remarque(s) légère(s) gardée(s) au journal seulement : 23.0 s Un micro apparaît soudainement à côté de la tête d ; 76.7 s on entend « Ah putain, j'ai pas son 06 06, 07 Ah p
-Contrôle de la vidéo finie : 2 point(s) à vérifier — 4.4 s pendant la réplique de Personnage 1 (« Tu lui as dit bonjour ; 40.8 s pendant la réplique de Personnage 1 (« Bah, c'est... »), c'e
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 7 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 8.8/10 — Humoriste 8.8/10 : 15 s Le fils manque d'agacement visuel sur l'expression vieillotte; 79 s Le geste de composition du numéro pourrait être plus net | Réalisateur 8.8/10 : 33 s Le personnage insiste mais ses bras restent immobiles; 68 s L'hésitation sur les prénoms manque d'un petit geste de main interrogateur | Directeur artistique 9.8/10 : 1 s Le style croquis est parfaitement respecté et cohérent avec l'univers | Ingénieur du son 8.8/10 :  | Spectateur TikTok 7.8/10 : 1 s Les sous-titres au début sont un peu denses à lire rapidement; 98 s L'appel final boucle bien sur l'identité de Sophie
-Jury : note ramenée de 8.8 à 8.5/10 (8.5 : contrôles pas faits)
-Jury : note ramenée de 8.8 à 7.0/10 (7.0 : 2 défaut(s) mesuré(s))
-Compte rendu : la version corrigée n'est pas meilleure (76 → 64) : on garde la première
+  1 remarque(s) légère(s) gardée(s) au journal seulement : 0.0 s Le lieu du tournage est un salon avec des fauteuil
+Contrôle de la vidéo finie : 0 point(s) à vérifier
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Jury : note ramenée de 8.8 à 8.0/10 (8.0 : 1 défaut(s) mesuré(s))
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = mistral ×1, gemini ×4, appels = {'mistral': 1, 'gemini': 4}, epuisees = ['github'], quota = {'groq': {'reste_jour': 99, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 26572, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.0}
-⏱️ Temps par étape : Installation de la machine 3.1 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.7 min, Décors 0.0 min, Dessin des images 9.7 min, Contrôle qualité par le jury 4.1 min, Contrôle de la vidéo finie 0.9 min, Corrections du compte rendu 24.1 min
-Vidéo refaite : l'ancienne version est déjà publiée sur TikTok : les deux restent dans la liste
-Quota de l'API GitHub : 4809 appels restants
-OK : sortie/2027-01-01_03h59_emission.mp4 (99 s)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = mistral ×1, gemini ×3, appels = {'mistral': 1, 'gemini': 3}, epuisees = ['github', 'openrouter'], quota = {'groq': {'reste_jour': 93, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 15846, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.0}
+⏱️ Temps par étape : Installation de la machine 2.9 min, Démarrage du robot 0.3 min, Écoute du son TikTok 0.2 min, Décors 0.0 min, Dessin des images 7.3 min, Contrôle qualité par le jury 2.2 min, Contrôle de la vidéo finie 3.0 min, Corrections du compte rendu 0.3 min
+Quota de l'API GitHub : 4817 appels restants
+OK : sortie/2027-01-02_18h15_emission.mp4 (50 s)
