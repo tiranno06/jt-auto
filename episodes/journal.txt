@@ -5,90 +5,96 @@ Type de vidéo : gag éclair (~15 s)
   openrouter : openrouter 429 : {"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai
 Crédits au départ : Claude secours, Mistral ok, Gemini ok, Groq ok, GitHub Models ferme, OpenRouter epuise, IA Modal ok, ElevenLabs epuise — IA utilisée : mistral
 Sons TikTok : vidéo tirée des profils @yan_animation0, @eliotlehanneur, @motiontoonz, @same_same53, @charly.bse, @kodanimation, @vignianimation, @vincedessine, @aguerin30, @jayzocc, @jawedyoussef, @beberengalere
-Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jayzocc/video/7447224488434961686) : on passe directement à la suite
-Chaîne : vidéo 6/10 lancée
-Essai : sans carton de fin « Abonne-toi »
-Accroche (ia) : « POV : Retrait bancaire refusé 🛑 »
-Sketch : « RETRAIT BANCAIRE BLOQUÉ », 33 répliques
+Réserve de sons : son déjà écouté pris dans la réserve (https://www.tiktok.com/@jayzocc/video/7467289902376291606) : on passe directement à la suite
+Chaîne : vidéo 7/10 lancée
+Accroche (ia) : « POV: T'y connais rien en crédit immo »
+Sketch : « ERREUR PRÊT IMMOBILIER », 42 répliques
 Personnages d'après leur portrait dans l'original : presentateur, invite
 Personnages distingués : invite : coiffure banane
 Personnages distingués : invite : cheveux d'une autre couleur
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1798911915.183435    3986 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798912380.950400    3754 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1798911918.003448    3986 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798912383.147202    3754 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_speech_music_noise_cnn.hdf5
-[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m1376256/3244808[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/3244808[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m3244808/3244808[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 /home/runner/venv/lib/python3.12/site-packages/keras/src/layers/reshaping/reshape.py:39: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
   super().__init__(**kwargs)
 Downloading data from https://github.com/ina-foss/inaSpeechSegmenter/releases/download/models/keras_male_female_cnn.hdf5
-[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m2424832/6040200[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m0s[0m 0us/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
+[1m      0/6040200[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step[1m6040200/6040200[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 0us/step
 Personnages d'après leur portrait dans l'original : presentateur, invite
 Personnages distingués : invite : coiffure banane
 Personnages distingués : invite : cheveux d'une autre couleur
 montage : 1 plans (0.0:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['banque'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['pluie'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 58.0 s, 33 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-  objets : 1 objet(s) retiré(s) (ni dits ni du gag), 1 gardé(s)
+studio : jour, lieux ['salon'], tenues presentateur=col_roule, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 81.8 s, 42 répliques, 1 scène(s), personnages ['presentateur', 'invite']
 Personnages d'après leur portrait dans l'original : presentateur, invite
 Personnages distingués : invite : coiffure banane
 Personnages distingués : invite : cheveux d'une autre couleur
 montage : 1 plans (0.0:large>pre/coupe)
 style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['banque'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['pluie'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 58.0 s, 33 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-spectacle : 1 vision(s), 2 apparition(s), 8 objet(s), 14 effet(s), 7 coup(s), fin « or »
+studio : jour, lieux ['salon'], tenues presentateur=col_roule, invite=tshirt, 0 figurant(s), ambiances [] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
+cartoon : durée 81.8 s, 42 répliques, 1 scène(s), personnages ['presentateur', 'invite']
+spectacle : 2 vision(s), 2 apparition(s), 4 objet(s), 16 effet(s), 10 coup(s), fin « rouge »
 spectacle : presentateur = croquis petit, invite = croquis grand
-  dessin partagé : 2 machine(s) d'aide + celle-ci (3 morceaux de ~1159 images)
-  morceau 2318–3477 reçu d'une machine d'aide
+  dessin partagé : 3 machine(s) d'aide + celle-ci (4 morceaux de ~1226 images)
   release des morceaux relue (refaite entre-temps), nouvel essai
-  morceau 1159–2318 reçu d'une machine d'aide
-  dessin partagé terminé en 6.5 min
+  morceau 1227–2454 reçu d'une machine d'aide
+  morceau 2454–3680 reçu d'une machine d'aide
+  morceau 3680–4907 reçu d'une machine d'aide
+  dessin partagé terminé en 5.6 min
 Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Jury : 1 remarque(s) sur les plans / zooms retirée(s) (montage « plan large » voulu)
-Jury : 4 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
-Jury qualité (ia) : 7.8/10 — Humoriste 7.8/10 : 51.8 s Le gag de la fin est un peu plat visuellement. | Réalisateur 8.8/10 : 1.8 s Manque de variation dans les expressions du banquier au début. | Directeur artistique 7.0/10 : 41.5 s Le décor change brusquement à l'image 13 en bureau moderne alors qu'on est censé être au guichet de la banque. | Ingénieur du son 7.8/10 :  | Spectateur TikTok 7.8/10 : 0.4 s Le texte en bas est un peu rapide à lire pour un spectateur distrait.
-Manque par rapport à la vidéo d'origine : L'original se passe dans une pièce simple avec un mur uni derrière, pas dans un hall de palace somptueux.
-Bouches : 1 réplique(s) où un autre personnage bougeait plus que celui qui parle (11) : redessinées (celui qui écoute reste calme)
-Personnages d'après leur portrait dans l'original : presentateur, invite
-Personnages distingués : invite : coiffure banane
-Personnages distingués : invite : cheveux d'une autre couleur
-montage : 1 plans (0.0:large>pre/coupe)
-style croquis : décors passés à l'encre et à l'aquarelle
-studio : jour, lieux ['banque'], tenues presentateur=pull, invite=chemise, 0 figurant(s), ambiances ['pluie'] ; plans large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe large/fixe
-cartoon : durée 58.0 s, 33 répliques, 1 scène(s), personnages ['presentateur', 'invite']
-spectacle : 1 vision(s), 2 apparition(s), 8 objet(s), 14 effet(s), 7 coup(s), fin « or »
-spectacle : presentateur = croquis petit, invite = croquis grand
-  redessin partiel : 240/3477 images à redessiner (1 passage(s)), le reste repris tel quel
-Contrôle technique : ok (format, son, durée, pas d'image noire ni figée)
-Bouches corrigées : 1 → 0 réplique(s) à revoir
+Jury : 2 remarque(s) sur le son d'origine retirée(s) (dialogue, vannes et rythme imposés par la vidéo TikTok)
+Jury qualité (ia) : 9.5/10 — Humoriste 7.8/10 : 67.3 s L'effet comique de la révélation des intérêts pourrait être renforcé par une grimace plus marquée. | Réalisateur 10.0/10 :  | Directeur artistique 10.0/10 :  | Ingénieur du son 10.0/10 :  | Spectateur TikTok 9.9/10 : 
+Manque par rapport à la vidéo d'origine : Manque l'ambiance neutre et épurée du décor d'origine sans surcharge excessive de détails.
+Jury : note ramenée de 9.5 à 7.2/10 (7.2 : ses notes détaillées)
 fin en boucle : la dernière image se raccorde à la première (0.35 s de fondu)
   [vidéo finie · synchro] ✔ bouches du bon personnage
   [vidéo finie · bouches] ✔ bouche immobile quand le personnage se tait
   [vidéo finie · technique] ✔ sauts, clignotements, personnages (0 remarque(s))
-  transcription Groq (Whisper, gratuit) : 194 mots
-  3 mot(s) inventé(s) par la reconnaissance vocale retiré(s) (« sous-titrage société radio-canada »)
-  transcription Groq (whisper-large-v3, gratuit) : 9 mots
-  transcription Groq (whisper-large-v3, gratuit) : 9 mots
-  sous-titre « Parce que c'est beaucoup d'argent, 6 000 » confirmé par une écoute à part
-  transcription Groq (whisper-large-v3, gratuit) : 9 mots
+  transcription Groq (Whisper, gratuit) : 292 mots
+  transcription Groq (whisper-large-v3, gratuit) : 1 mots
+  sous-titre « C'est-à-dire? » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 1 mots
+  sous-titre « Quoi? » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 4 mots
+  transcription Groq (whisper-large-v3, gratuit) : 3 mots
   transcription Groq (whisper-large-v3, gratuit) : 2 mots
-  sous-titre « Non plus. » confirmé par une écoute à part
+  sous-titre « Incroyable quoi. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 3 mots
+  sous-titre « 200 000 euros. » confirmé par une écoute à part
   transcription Groq (whisper-large-v3, gratuit) : 2 mots
-  sous-titre « On sait. » confirmé par une écoute à part
-  karaoké contrôlé à l'oreille : 159 mots, écart médian 0.06 s
-  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 88 %)
-  [vidéo finie · contrôle IA] 0 remarque(s)
+  sous-titre « Non monsieur. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 3 mots
+  sous-titre « Oui, bien sûr. » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 2 mots
+  sous-titre « Comment ça? » confirmé par une écoute à part
+  transcription Groq (whisper-large-v3, gratuit) : 4 mots
+  sous-titre « Bienvenue au Crédit Citadin. » confirmé par une écoute à part
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste)
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste)
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq (whisper-large-v3, gratuit) : 3 mots
+  sous-titre « Oui, ça va. » confirmé par une écoute à part
+  réseau : erreur 429 passagère, nouvel essai dans 2 s
+  transcription Groq impossible (HTTP Error 429: Too Many Requests {"error":{"message":"Rate limit reached for model `whisper-large-v3` in organization `org_01m674dng2ejgrq8t5dr162dpk` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requeste)
+  karaoké contrôlé à l'oreille : 198 mots, écart médian 0.06 s
+  [vidéo finie · sous-titres] ✔ sous-titres vérifiés à l'oreille (accord 85 %)
+  [vidéo finie · contrôle IA] 2 remarque(s)
   [vidéo finie · fidélité à l'audio] ✔ Gemini a regardé et écouté la vidéo finie
   [vidéo finie · voix et dessin] ✔ chaque réplique sur la bonne voix, homme / femme d'après la voix
   [vidéo finie · cohérence des personnages] ✔ homme / femme et âge d'après le dialogue
   [vidéo finie · attribution] ✔ qui dit chaque phrase, comparé à l'image de l'original
-  1 remarque(s) légère(s) gardée(s) au journal seulement : None s répliques à vérifier (qui parle) : « Pour une banq
+  3 remarque(s) légère(s) gardée(s) au journal seulement : None s répliques à vérifier (qui parle) : « 200 000 euros ; 1.0 s Le décor (des colonnes de banque/palais) ne corres ; 3.0 s Le décor est un palais/banque au lieu d'un salon.
 Contrôle de la vidéo finie : 0 point(s) à vérifier
+Jury : note ramenée de 9.5 à 7.2/10 (7.2 : ses notes détaillées)
 Qualité : 0/100 — vidéo manuelle (bande son d'une vidéo TikTok)
-Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = mistral ×1, gemini ×3, appels = {'mistral': 1, 'gemini': 3}, epuisees = ['github', 'openrouter'], quota = {'groq': {'reste_jour': 88, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
-Dépenses : {'claude_usd': 0.0, 'claude_jetons': 17089, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.0}
-⏱️ Temps par étape : Installation de la machine 2.8 min, Démarrage du robot 0.4 min, Écoute du son TikTok 0.2 min, Décors 0.0 min, Dessin des images 8.7 min, Contrôle qualité par le jury 0.6 min, Correction des bouches 5.1 min, Contrôle de la vidéo finie 1.1 min, Corrections du compte rendu 0.4 min
-Quota de l'API GitHub : 4305 appels restants
-OK : sortie/2027-01-02_18h45_emission.mp4 (59 s)
+Jury : note ramenée de 9.5 à 7.2/10 (7.2 : ses notes détaillées)
+Outils utilisés : claude = secours, mistral = ok, gemini = ok, groq = ok, ia = mistral ×1, gemini ×3, appels = {'mistral': 1, 'gemini': 3}, epuisees = ['github', 'openrouter'], quota = {'groq': {'reste_jour': 86, 'limite_jour': 100}}, voix = tiktok, decors = dessines, eco = False
+Dépenses : {'claude_usd': 0.0, 'claude_jetons': 16325, 'cache_lu': 0, 'eleven_caracteres': 0, 'gpu_s': 0, 'total_usd': 0.0, 'modal_mesure_usd': 0.0}
+⏱️ Temps par étape : Installation de la machine 2.6 min, Démarrage du robot 0.4 min, Écoute du son TikTok 0.2 min, Décors 0.0 min, Dessin des images 7.9 min, Contrôle qualité par le jury 3.3 min, Contrôle de la vidéo finie 1.4 min, Corrections du compte rendu 0.4 min
+Quota de l'API GitHub : 4951 appels restants
+OK : sortie/2027-01-02_18h52_emission.mp4 (82 s)
